@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Piquet Decoder</title>
+<link rel="icon" href="/favicon.svg">
+<style>
+:root { --base: #0E1117; --panel: #151A23; --line: #262E3D; --text: #E6E9F0; --muted: #96A1B6; --accent: #6EA8FE; --brand: #D0343F; --ok: #3FB27F; color-scheme: dark; }
+@media (prefers-color-scheme: light) { :root { --base: #F4F6FA; --panel: #FFFFFF; --line: #DDE3EC; --text: #141A26; --muted: #556178; --accent: #2357C6; color-scheme: light; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--base); color: var(--text); font: 15px/1.5 "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+main { max-width: 680px; margin: 0 auto; padding: 24px 16px 48px; }
+header { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+header img { width: 40px; height: 40px; }
+h1 { font-size: 20px; margin: 0; letter-spacing: .02em; }
+header p { margin: 0; color: var(--muted); font-size: 13px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+label { display: grid; gap: 6px; font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+textarea, input { font: 14px/1.4 ui-monospace, "JetBrains Mono", SFMono-Regular, Menlo, Consolas, monospace; color: var(--text); background: var(--base);
+  border: 1px solid var(--line); border-radius: 8px; padding: 10px; width: 100%; }
+textarea { min-height: 120px; resize: vertical; overflow-wrap: anywhere; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+button { font: 600 14px/1 inherit; font-family: inherit; padding: 11px 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--text); cursor: pointer; }
+button.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+.three { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+.three label:last-child { grid-column: 1 / -1; }
+#out { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; }
+#out a { color: var(--accent); }
+.msg { font-size: 13px; color: var(--muted); }
+.msg.bad { color: var(--brand); } .msg.good { color: var(--ok); }
+small { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <header><img src="/logo.svg" alt="" onerror="this.remove()"><div><h1>PIQUET DECODER</h1><p>Opens sealed dispatches. Everything happens on this device; nothing is sent anywhere.</p></div></header>
+  <div class="card">
+    <label>Sealed message: long-press the push in ntfy, Copy, and paste here, or open a sealed attachment
+      <textarea id="blob" spellcheck="false" autocapitalize="off" placeholder="U2FsdGVkX1..."></textarea></label>
+    <div class="row" style="margin:-4px 0 12px"><button type="button" id="paste">Paste</button><button type="button" id="filebtn">Open a sealed file</button><input type="file" id="file" accept=".txt,text/plain" hidden><small id="fpinfo"></small></div>
+    <div class="three">
+      <label>Key<input id="k" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <label>Value<input id="v" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <label>Phrase<input id="p" type="password" autocomplete="off" spellcheck="false"></label>
+    </div>
+    <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="remember" style="width:auto"> Remember key, value and phrase on this device</label>
+    <div class="row"><button type="button" class="primary" id="go">Open dispatch</button><span class="msg" id="msg"></span></div>
+  </div>
+  <div class="card" id="res" hidden><div id="out"></div></div>
+  <div class="card"><label>Sealed block from a publication<textarea id="bc" spellcheck="false" autocapitalize="off"></textarea></label>
+    <div class="three"><label>Cipher<select id="bm" style="font:inherit;padding:10px;background:var(--base);color:var(--text);border:1px solid var(--line);border-radius:8px"><option value="aes">AES-256</option><option value="vigenere">Vigenère</option><option value="caesar">Caesar shift</option><option value="atbash">Atbash</option><option value="rail">Rail fence</option><option value="morse">Morse code</option></select></label><label>Key<input id="bk" autocomplete="off" autocapitalize="off" spellcheck="false"></label></div>
+    <div class="row"><button type="button" class="primary" id="bgo">Open block</button><span class="msg" id="bmsg"></span></div><div id="bout" style="white-space:pre-wrap;overflow-wrap:anywhere;margin-top:10px"></div></div>
+  <p><small>Format: OpenSSL "Salted__", AES-256-CBC, key from PBKDF2-HMAC-SHA256, 100,000 rounds. Cipher = key-value-phrase.
+    Save this page to open dispatches with no connection to Piquet.</small></p>
+</main>
+<script>
+"use strict";
+/* ---------- SHA-256, HMAC and PBKDF2 in plain JavaScript, for pages without WebCrypto (plain http) ---------- */
+const K = new Uint32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+const IV = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+const W = new Uint32Array(64);
+function compress(H, b, off) {
+  for (let i = 0; i < 16; i++) W[i] = (b[off + 4 * i] << 24) | (b[off + 4 * i + 1] << 16) | (b[off + 4 * i + 2] << 8) | b[off + 4 * i + 3];
+  for (let i = 16; i < 64; i++) {
+    const x = W[i - 15], y = W[i - 2];
+    W[i] = (((x >>> 7 | x << 25) ^ (x >>> 18 | x << 14) ^ (x >>> 3)) + W[i - 7] + ((y >>> 17 | y << 15) ^ (y >>> 19 | y << 13) ^ (y >>> 10)) + W[i - 16]) | 0;
+  }
+  let [a, c1, c2, c3, e, f, g, h] = H;
+  for (let i = 0; i < 64; i++) {
+    const t1 = (h + ((e >>> 6 | e << 26) ^ (e >>> 11 | e << 21) ^ (e >>> 25 | e << 7)) + ((e & f) ^ (~e & g)) + K[i] + W[i]) | 0;
+    const t2 = (((a >>> 2 | a << 30) ^ (a >>> 13 | a << 19) ^ (a >>> 22 | a << 10)) + ((a & c1) ^ (a & c2) ^ (c1 & c2))) | 0;
+    h = g; g = f; f = e; e = (c3 + t1) | 0; c3 = c2; c2 = c1; c1 = a; a = (t1 + t2) | 0;
+  }
+  H[0] = (H[0] + a) | 0; H[1] = (H[1] + c1) | 0; H[2] = (H[2] + c2) | 0; H[3] = (H[3] + c3) | 0;
+  H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+}
+function sha256(msg, H = IV.slice(), prefixLen = 0) {
+  const len = msg.length, total = prefixLen + len, n = ((len + 9 + 63) >> 6) << 6, b = new Uint8Array(n);
+  b.set(msg); b[len] = 0x80;
+  const bits = total * 8; b[n - 4] = bits >>> 24; b[n - 3] = bits >>> 16; b[n - 2] = bits >>> 8; b[n - 1] = bits; b[n - 5] = Math.floor(bits / 2 ** 32);
+  for (let o = 0; o < n; o += 64) compress(H, b, o);
+  const out = new Uint8Array(32); H.forEach((v, i) => { out[4 * i] = v >>> 24; out[4 * i + 1] = v >>> 16; out[4 * i + 2] = v >>> 8; out[4 * i + 3] = v; });
+  return out;
+}
+function pbkdf2(pass, salt, iters, len) {
+  let key = pass.length > 64 ? sha256(pass) : pass;
+  const k = new Uint8Array(64); k.set(key);
+  const ip = k.map(x => x ^ 0x36), op = k.map(x => x ^ 0x5c);
+  const Hi = IV.slice(), Ho = IV.slice(); compress(Hi, ip, 0); compress(Ho, op, 0);
+  const mac = m => sha256(sha256(m, Hi.slice(), 64), Ho.slice(), 64);
+  const out = new Uint8Array(len);
+  for (let blk = 1, pos = 0; pos < len; blk++) {
+    const s = new Uint8Array(salt.length + 4); s.set(salt); s[salt.length + 3] = blk;
+    let u = mac(s); const t = u.slice();
+    for (let i = 1; i < iters; i++) { u = mac(u); for (let j = 0; j < 32; j++) t[j] ^= u[j]; }
+    out.set(t.subarray(0, Math.min(32, len - pos)), pos); pos += 32;
+  }
+  return out;
+}
+/* ---------- AES-256 decryption ---------- */
+const SB = new Uint8Array(256), IS = new Uint8Array(256);
+(() => { let p = 1, q = 1; const r = (x, s) => ((x << s) | (x >> (8 - s))) & 255;
+  do { p = p ^ ((p << 1) & 255) ^ (p & 128 ? 27 : 0); q ^= (q << 1) & 255; q ^= (q << 2) & 255; q ^= (q << 4) & 255; if (q & 128) q ^= 9;
+    SB[p] = q ^ r(q, 1) ^ r(q, 2) ^ r(q, 3) ^ r(q, 4) ^ 99; } while (p !== 1);
+  SB[0] = 99; for (let i = 0; i < 256; i++) IS[SB[i]] = i; })();
+const xt = a => a & 128 ? ((a << 1) ^ 27) & 255 : a << 1;
+const mul = (a, b) => { let r = 0; while (b) { if (b & 1) r ^= a; a = xt(a); b >>= 1; } return r; };
+function keys(key) {
+  const w = []; for (let i = 0; i < 8; i++) w.push([...key.slice(4 * i, 4 * i + 4)]);
+  for (let i = 8, rc = 1; i < 60; i++) { let t = w[i - 1].slice();
+    if (i % 8 === 0) { t = [t[1], t[2], t[3], t[0]].map(x => SB[x]); t[0] ^= rc; rc = xt(rc); } else if (i % 8 === 4) t = t.map(x => SB[x]);
+    w.push(w[i - 8].map((x, j) => x ^ t[j])); }
+  const rk = []; for (let r = 0; r < 15; r++) rk.push([].concat(w[4 * r], w[4 * r + 1], w[4 * r + 2], w[4 * r + 3])); return rk;
+}
+function decBlock(rk, s) {
+  s = s.map((x, i) => x ^ rk[14][i]);
+  for (let rnd = 13; rnd >= 0; rnd--) {
+    const t = new Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) t[((c + r) % 4) * 4 + r] = s[c * 4 + r];
+    s = t.map(x => IS[x]).map((x, i) => x ^ rk[rnd][i]);
+    if (rnd) { const m = []; for (let c = 0; c < 4; c++) { const [a0, a1, a2, a3] = s.slice(4 * c, 4 * c + 4);
+      m.push(mul(a0, 14) ^ mul(a1, 11) ^ mul(a2, 13) ^ mul(a3, 9), mul(a0, 9) ^ mul(a1, 14) ^ mul(a2, 11) ^ mul(a3, 13),
+             mul(a0, 13) ^ mul(a1, 9) ^ mul(a2, 14) ^ mul(a3, 11), mul(a0, 11) ^ mul(a1, 13) ^ mul(a2, 9) ^ mul(a3, 14)); } s = m; }
+  }
+  return s;
+}
+function cbcDecrypt(key, iv, data) {
+  const rk = keys(key), out = new Uint8Array(data.length); let prev = [...iv];
+  for (let o = 0; o < data.length; o += 16) { const blk = [...data.slice(o, o + 16)], p = decBlock(rk, blk);
+    for (let j = 0; j < 16; j++) out[o + j] = p[j] ^ prev[j]; prev = blk; }
+  const pad = out[out.length - 1];
+  if (pad < 1 || pad > 16 || out.slice(out.length - pad).some(x => x !== pad)) throw new Error("pad");
+  return out.slice(0, out.length - pad);
+}
+/* ---------- opening a dispatch ---------- */
+const $ = id => document.getElementById(id), enc = new TextEncoder();
+async function derive(pass, salt) {
+  if (window.crypto && crypto.subtle) {
+    try { const k = await crypto.subtle.importKey("raw", pass, "PBKDF2", false, ["deriveBits"]);
+      return new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations: 100000 }, k, 384)); } catch (_) {}
+  }
+  return pbkdf2(pass, salt, 100000, 48);
+}
+function linkify(t) {
+  const e = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  return e(t).replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`);
+}
+async function open_() {
+  const raw = $("blob").value.replace(/[^A-Za-z0-9+/=]/g, "").replace(/^.*?(U2FsdGVkX1)/, "$1");
+  const msg = $("msg"); msg.className = "msg"; $("res").hidden = true;
+  if (!raw.startsWith("U2FsdGVkX1")) { msg.textContent = "That doesn't look like a sealed dispatch. Copy the whole message."; msg.className = "msg bad"; return; }
+  const cipher = `${$("k").value.trim()}-${$("v").value.trim()}-${$("p").value.trim()}`;
+  let bytes; try { bytes = Uint8Array.from(atob(raw), c => c.charCodeAt(0)); } catch (_) { msg.textContent = "The message is cut short. Copy it again."; msg.className = "msg bad"; return; }
+  msg.textContent = "Opening…"; await new Promise(r => setTimeout(r, 30));
+  try {
+    const dk = await derive(enc.encode(cipher), bytes.slice(8, 16));
+    const text = new TextDecoder("utf-8", { fatal: true }).decode(cbcDecrypt(dk.slice(0, 32), dk.slice(32, 48), bytes.slice(16)));
+    $("out").innerHTML = linkify(text); $("res").hidden = false; msg.textContent = "Opened."; msg.className = "msg good";
+    try { if ($("remember").checked) localStorage.setItem("piquet-cipher", JSON.stringify({ k: $("k").value, v: $("v").value, p: $("p").value })); else localStorage.removeItem("piquet-cipher"); } catch (_) {}
+  } catch (_) { msg.textContent = "Wrong key, value or phrase, or the message was cut short."; msg.className = "msg bad"; }
+}
+$("go").onclick = open_;
+$("filebtn").onclick = () => $("file").click();
+$("file").onchange = async e => { const f = e.target.files[0]; if (!f) return; $("blob").value = await f.text(); if ($("p").value) open_(); };
+$("paste").onclick = async () => { try { $("blob").value = await navigator.clipboard.readText(); } catch (_) { $("blob").focus(); } };
+try { const c = JSON.parse(localStorage.getItem("piquet-cipher") || "null"); if (c) { $("k").value = c.k; $("v").value = c.v; $("p").value = c.p; $("remember").checked = true; } } catch (_) {}
+if (location.hash.length > 12) { $("blob").value = decodeURIComponent(location.hash.slice(1)); history.replaceState(null, "", location.pathname); if ($("p").value) open_(); }
+/* ---------- Sealed blocks of a publication: each cipher undone as Piquet does it ---------- */
+const shiftBack = (t, step) => { let n = 0; return t.replace(/[A-Za-z]/g, c => { const b = c < "a" ? 65 : 97; return String.fromCharCode(((c.charCodeAt(0) - b - step(n++)) % 26 + 26) % 26 + b); }); };
+const unrail = (t, rails) => { const c = [...t], row = []; let r = 0, d = 1; for (let i = 0; i < c.length; i++) { row.push(r); if (rails > 1) { d = r === 0 ? 1 : r === rails - 1 ? -1 : d; r += d; } }
+  const out = []; let p = 0; for (let k = 0; k < rails; k++) row.forEach((x, i) => { if (x === k) out[i] = c[p++]; }); return out.join(""); };
+async function unsealBlock(t, key) { const bytes = Uint8Array.from(atob(t.replace(/\s/g, "")), c => c.charCodeAt(0)), dk = await derive(enc.encode(key), bytes.slice(8, 16));
+  return new TextDecoder("utf-8", { fatal: true }).decode(cbcDecrypt(dk.slice(0, 32), dk.slice(32, 48), bytes.slice(16))); }
+const MORSE = Object.fromEntries(".- -... -.-. -.. . ..-. --. .... .. .--- -.- .-.. -- -. --- .--. --.- .-. ... - ..- ...- .-- -..- -.-- --.. ----- .---- ..--- ...-- ....- ..... -.... --... ---.. ----.".split(" ").map((m, i) => [m, "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"[i]]));
+document.getElementById("bgo").onclick = async () => { const m = document.getElementById("bm").value, t = document.getElementById("bc").value.trim(), k = document.getElementById("bk").value, say = document.getElementById("bmsg"), out = document.getElementById("bout"); say.textContent = ""; out.textContent = "";
+  try { if (m === "aes") { out.textContent = await unsealBlock(t, k); return; }
+    if (m === "vigenere") { const ks = [...k.toLowerCase()].filter(c => c >= "a" && c <= "z").map(c => c.charCodeAt(0) - 97); if (!ks.length) throw new Error("The key needs letters"); out.textContent = shiftBack(t, n => ks[n % ks.length]); }
+    if (m === "caesar") out.textContent = shiftBack(t, () => parseInt(k, 10) || 0);
+    if (m === "atbash") out.textContent = t.replace(/[A-Za-z]/g, c => String.fromCharCode((c < "a" ? 155 : 219) - c.charCodeAt(0)));
+    if (m === "rail") out.textContent = unrail(t, parseInt(k, 10) || 2);
+    if (m === "morse") out.textContent = t.split(" ").map(x => x === "/" ? " " : MORSE[x] || "").join("");
+  } catch (e) { say.textContent = e.message || "That key does not open it"; } };
+</script>
+</body>
+</html>

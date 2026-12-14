@@ -1,0 +1,646 @@
+{
+ "about": "Each theater's history for its encyclopedia's road-to-war page, kept by hand: eras, then dated entries, every entry with the sources it rests on (official and academic first; an encyclopedia beside them) and the day it was last checked (checked: when it was written or last changed). Words here are the page's words; Piquet adds each edition's main events after them and writes nothing of its own. A theater's \"opening\" is the war's first days for the page's map: its time frame, each axis of advance (from, via, to, as [lat, lon], approximate), and its marks (strike, airborne, taken, battle, amphibious), with the published accounts it rests on. Positions are approximate, as those accounts give them.",
+ "theaters": {
+  "russia-ukraine": {
+   "eras": [
+    {
+     "name": "Independence",
+     "from": "1991",
+     "to": "2004"
+    },
+    {
+     "name": "Between West and East",
+     "from": "2004",
+     "to": "2014"
+    },
+    {
+     "name": "War in the east",
+     "from": "2014",
+     "to": "2022-02-24"
+    },
+    {
+     "name": "Full-scale war",
+     "from": "2022-02-24",
+     "to": ""
+    }
+   ],
+   "entries": [
+    {
+     "date": "1991-08-24",
+     "checked": "2026-12-07",
+     "label": "1991",
+     "title": "Independence",
+     "text": "The Verkhovna Rada resolves \"On 24 August 1991 to declare Ukraine to be an independent democratic state\"; over 90% of ballots cast confirm it in the referendum of 1 December.",
+     "sources": [
+      {
+       "publisher": "U.S. Helsinki Commission",
+       "title": "Report: Ukraine's Referendum on Independence and Presidential Election",
+       "url": "https://www.csce.gov/publications/report-ukraine-s-referendum-on-independence-and-presidential-election"
+      },
+      {
+       "publisher": "Verkhovna Rada of Ukraine",
+       "title": "Resolution on the Declaration of Independence of Ukraine (No. 1427-XII)",
+       "url": "https://zakon.rada.gov.ua/laws/show/1427-12?lang=en"
+      }
+     ],
+     "facts": [
+      {
+       "text": "On 24 August 1991 to declare Ukraine to be an independent democratic state",
+       "src": 1
+      },
+      {
+       "text": "over 90% of ballots cast confirm it in the referendum of 1 December",
+       "src": 0
+      }
+     ]
+    },
+    {
+     "date": "1994-12-05",
+     "checked": "2026-12-07",
+     "label": "1994",
+     "title": "Budapest Memorandum",
+     "text": "The General Assembly later recalls \"the Memorandum on Security Assurances in Connection with Ukraine’s Accession to the Treaty on the Non-Proliferation of Nuclear Weapons (Budapest Memorandum) of 5 December 1994\".",
+     "sources": [
+      {
+       "publisher": "United Nations",
+       "title": "A/49/765, Memorandum on Security Assurances",
+       "url": "https://docs.un.org/en/A/49/765"
+      },
+      {
+       "publisher": "United Nations General Assembly",
+       "title": "A/RES/ES-11/1, Aggression against Ukraine",
+       "url": "https://docs.un.org/en/A/RES/ES-11/1"
+      }
+     ],
+     "facts": [
+      {
+       "text": "the Memorandum on Security Assurances in Connection with Ukraine’s Accession to the Treaty on the Non-Proliferation of Nuclear Weapons (Budapest Memorandum) of 5 December 1994",
+       "src": 1
+      }
+     ]
+    },
+    {
+     "date": "2004-11-21",
+     "checked": "2026-12-07",
+     "label": "2004",
+     "title": "Orange Revolution",
+     "text": "ODIHR: \"the 31 October (first round) and 21 November (second round) votes failed to meet a considerable number of OSCE Commitments, Council of Europe and other international standards for democratic elections\"; \"the 26 December repeat second round vote brought Ukraine substantially closer to meeting them\".",
+     "sources": [
+      {
+       "publisher": "OSCE/ODIHR",
+       "title": "Ukraine, Presidential Election 2004",
+       "url": "https://odihr.osce.org/node/57852"
+      }
+     ],
+     "facts": [
+      {
+       "text": "the 31 October (first round) and 21 November (second round) votes failed to meet a considerable number of OSCE Commitments, Council of Europe and other international standards for democratic elections",
+       "src": 0
+      },
+      {
+       "text": "the 26 December repeat second round vote brought Ukraine substantially closer to meeting them",
+       "src": 0
+      }
+     ]
+    },
+    {
+     "date": "2008-04-03",
+     "checked": "2026-12-07",
+     "label": "2008",
+     "title": "NATO's Bucharest summit",
+     "text": "On Ukraine and Georgia, NATO’s leaders declare: \"We agreed today that these countries will become members of NATO.\"",
+     "sources": [
+      {
+       "publisher": "NATO",
+       "title": "Bucharest Summit Declaration",
+       "url": "https://www.nato.int/cps/en/natolive/official_texts_8443.htm"
+      }
+     ],
+     "facts": [
+      {
+       "text": "We agreed today that these countries will become members of NATO",
+       "src": 0
+      }
+     ]
+    },
+    {
+     "date": "2013-11-21",
+     "checked": "2026-12-07",
+     "label": "2013-14",
+     "title": "Euromaidan",
+     "text": "\"In November 2013, Yanukovych refused to sign the long-awaited Association Agreement with the European Union\"; the UN notes \"protests that have taken place in the Ukrainian capital, Kyiv, and elsewhere since November 2013\", which became \"a revolution that lasted until February 2014, ending with Yanukovych fleeing to Russia\".",
+     "sources": [
+      {
+       "publisher": "UN News",
+       "title": "Ukraine: UN rights office report (15 April 2014)",
+       "url": "https://news.un.org/en/story/2014/04/466222"
+      },
+      {
+       "publisher": "The Kyiv Independent",
+       "title": "Explaining Ukraine: the EuroMaidan Revolution",
+       "url": "https://kyivindependent.com/explaining-ukraine/euro-maidan-revolution"
+      }
+     ],
+     "facts": [
+      {
+       "text": "protests that have taken place in the Ukrainian capital, Kyiv, and elsewhere since November 2013",
+       "src": 0
+      },
+      {
+       "text": "In November 2013, Yanukovych refused to sign the long-awaited Association Agreement with the European Union",
+       "src": 1
+      },
+      {
+       "text": "a revolution that lasted until February 2014, ending with Yanukovych fleeing to Russia",
+       "src": 1
+      }
+     ]
+    },
+    {
+     "date": "2014-03-18",
+     "checked": "2026-12-07",
+     "label": "2014",
+     "title": "Crimea annexed",
+     "text": "Russia annexes Crimea; the General Assembly \"Affirms its commitment to the sovereignty, political independence, unity and territorial integrity of Ukraine within its internationally recognized borders\", and later condemns the occupation, \"reaffirming the non-recognition of its annexation\".",
+     "sources": [
+      {
+       "publisher": "United Nations",
+       "title": "General Assembly resolution 68/262",
+       "url": "https://docs.un.org/en/A/RES/68/262"
+      },
+      {
+       "publisher": "United Nations",
+       "title": "General Assembly resolution 71/205 (Crimea and Sevastopol)",
+       "url": "https://docs.un.org/en/A/RES/71/205"
+      }
+     ],
+     "facts": [
+      {
+       "text": "reaffirming the non-recognition of its annexation",
+       "src": 1
+      },
+      {
+       "text": "Affirms its commitment to the sovereignty, political independence, unity and territorial integrity of Ukraine within its internationally recognized borders",
+       "src": 0
+      }
+     ]
+    },
+    {
+     "date": "2014-04-06",
+     "checked": "2026-12-07",
+     "label": "2014",
+     "title": "War in the Donbas",
+     "text": "The Minsk Memorandum of September 19, 2014 sets the line around \"certain areas of the Donetsk and Luhansk regions\", as the Security Council later names them.",
+     "sources": [
+      {
+       "publisher": "United Nations Security Council",
+       "title": "S/RES/2202 (2015)",
+       "url": "https://docs.un.org/en/S/RES/2202(2015)"
+      }
+     ],
+     "facts": [
+      {
+       "text": "Minsk Memorandum of September 19, 2014",
+       "src": 0
+      },
+      {
+       "text": "certain areas of the Donetsk and Luhansk regions",
+       "src": 0
+      }
+     ]
+    },
+    {
+     "date": "2014-07-17",
+     "checked": "2026-12-07",
+     "label": "2014",
+     "title": "MH17 shot down",
+     "text": "All 298 people on board are killed; \"In November 2022 a Dutch court found three men guilty of murder\".",
+     "sources": [
+      {
+       "publisher": "District Court of The Hague",
+       "title": "MH17 trial",
+       "url": "https://www.courtmh17.com/en/"
+      },
+      {
+       "publisher": "Encyclopaedia Britannica",
+       "title": "Malaysia Airlines flight 17",
+       "url": "https://www.britannica.com/event/Malaysia-Airlines-flight-17"
+      }
+     ],
+     "facts": [
+      {
+       "text": "All 298 people on board are killed",
+       "src": 0
+      },
+      {
+       "text": "In November 2022 a Dutch court found three men guilty of murder",
+       "src": 1
+      }
+     ]
+    },
+    {
+     "date": "2014-09-05",
+     "checked": "2026-12-07",
+     "label": "2014",
+     "title": "Minsk I",
+     "text": "The OSCE keeps the \"Protocol on the results of consultations of the Trilateral Contact Group, signed in Minsk, 5 September 2014\".",
+     "sources": [
+      {
+       "publisher": "OSCE Main Website",
+       "title": "Protocol on the results of consultations of the Trilateral Contact Group, signed in Minsk, 5 September 2014",
+       "url": "https://www.osce.org/home/123257"
+      }
+     ],
+     "facts": [
+      {
+       "text": "Protocol on the results of consultations of the Trilateral Contact Group, signed in Minsk, 5 September 2014",
+       "src": 0
+      }
+     ]
+    },
+    {
+     "date": "2015-02-12",
+     "checked": "2026-12-07",
+     "label": "2015",
+     "title": "Minsk II",
+     "text": "The Security Council \"Endorses the ‘Package of measures for the Implementation of the Minsk Agreements’, adopted and signed in Minsk on 12 February 2015\".",
+     "sources": [
+      {
+       "publisher": "UN Security Council",
+       "title": "Resolution 2202 (2015)",
+       "url": "https://docs.un.org/en/S/RES/2202(2015)"
+      }
+     ],
+     "facts": [
+      {
+       "text": "Endorses the ‘Package of measures for the Implementation of the Minsk Agreements’, adopted and signed in Minsk on 12 February 2015",
+       "src": 0
+      }
+     ]
+    },
+    {
+     "date": "2022-02-24",
+     "checked": "2026-12-07",
+     "label": "2022",
+     "title": "Full-scale invasion",
+     "text": "The General Assembly, \"Condemning the 24 February 2022 declaration by the Russian Federation of a ‘special military operation’ in Ukraine\", \"Deplores in the strongest terms the aggression by the Russian Federation against Ukraine\".",
+     "sources": [
+      {
+       "publisher": "United Nations",
+       "title": "General Assembly resolution ES-11/1",
+       "url": "https://docs.un.org/en/A/RES/ES-11/1"
+      }
+     ],
+     "facts": [
+      {
+       "text": "Condemning the 24 February 2022 declaration by the Russian Federation of a ‘special military operation’ in Ukraine",
+       "src": 0
+      },
+      {
+       "text": "Deplores in the strongest terms the aggression by the Russian Federation against Ukraine",
+       "src": 0
+      }
+     ]
+    },
+    {
+     "date": "2022-09-30",
+     "checked": "2026-12-07",
+     "label": "2022",
+     "title": "Four regions claimed",
+     "text": "The General Assembly declares that the referendums \"in parts of the Donetsk, Kherson, Luhansk and Zaporizhzhia regions of Ukraine\" and \"the subsequent attempted illegal annexation of these regions, have no validity under international law\".",
+     "sources": [
+      {
+       "publisher": "United Nations",
+       "title": "General Assembly resolution ES-11/4",
+       "url": "https://docs.un.org/en/A/RES/ES-11/4"
+      }
+     ],
+     "facts": [
+      {
+       "text": "in parts of the Donetsk, Kherson, Luhansk and Zaporizhzhia regions of Ukraine",
+       "src": 0
+      },
+      {
+       "text": "the subsequent attempted illegal annexation of these regions, have no validity under international law",
+       "src": 0
+      }
+     ]
+    },
+    {
+     "date": "2022-11-11",
+     "checked": "2026-12-07",
+     "label": "2022",
+     "title": "Kherson retaken",
+     "text": "In Kherson, \"the Government of Ukraine regained control of the city\"; UN aid arrives less than 72 hours later.",
+     "sources": [
+      {
+       "publisher": "United Nations in Ukraine",
+       "title": "Humanitarians bring supplies to Kherson",
+       "url": "https://ukraine.un.org/en/node/207300"
+      }
+     ],
+     "facts": [
+      {
+       "text": "the Government of Ukraine regained control of the city",
+       "src": 0
+      },
+      {
+       "text": "UN aid arrives less than 72 hours later",
+       "src": 0
+      }
+     ]
+    },
+    {
+     "date": "2024-08-06",
+     "checked": "2026-12-07",
+     "label": "2024",
+     "title": "Kursk incursion",
+     "text": "ISW: \"Ukrainian cross-border mechanized offensive operations into Kursk Oblast that began on August 6\".",
+     "sources": [
+      {
+       "publisher": "ISW and AEI's Critical Threats Project",
+       "title": "Russian Offensive Campaign Assessment, August 8, 2024",
+       "url": "https://www.criticalthreats.org/analysis/russian-offensive-campaign-assessment-august-8-2024"
+      }
+     ],
+     "facts": [
+      {
+       "text": "Ukrainian cross-border mechanized offensive operations into Kursk Oblast that began on August 6",
+       "src": 0
+      }
+     ]
+    }
+   ],
+   "actors": [
+    {
+     "country": "Russia",
+     "leader": "Vladimir Putin",
+     "checked": "2026-11-18",
+     "role": "President",
+     "source": {
+      "publisher": "President of Russia",
+      "title": "Official site",
+      "url": "http://en.kremlin.ru/"
+     }
+    },
+    {
+     "country": "Ukraine",
+     "leader": "Volodymyr Zelenskyy",
+     "checked": "2026-11-18",
+     "role": "President",
+     "source": {
+      "publisher": "President of Ukraine",
+      "title": "Official site",
+      "url": "https://www.president.gov.ua/en"
+     }
+    }
+   ],
+   "opening": {
+    "frame": "The first week of the full-scale invasion, 24 February to 2 March 2022 (positions approximate)",
+    "attacker": "Russia",
+    "defender": "Ukraine",
+    "moves": [
+     {
+      "label": "From Belarus toward Kyiv",
+      "date": "24 Feb",
+      "from": [
+       51.75,
+       29.55
+      ],
+      "via": [
+       [
+        51.39,
+        30.1
+       ]
+      ],
+      "to": [
+       50.62,
+       30.22
+      ]
+     },
+     {
+      "label": "Toward Chernihiv",
+      "date": "24 Feb",
+      "from": [
+       52.05,
+       31.55
+      ],
+      "to": [
+       51.52,
+       31.3
+      ]
+     },
+     {
+      "label": "Sumy axis toward Kyiv",
+      "date": "24 Feb",
+      "from": [
+       51.1,
+       35.3
+      ],
+      "via": [
+       [
+        51.24,
+        33.2
+       ]
+      ],
+      "to": [
+       50.75,
+       31.6
+      ]
+     },
+     {
+      "label": "Toward Kharkiv",
+      "date": "24 Feb",
+      "from": [
+       50.6,
+       36.6
+      ],
+      "to": [
+       50.05,
+       36.25
+      ]
+     },
+     {
+      "label": "From Donbas toward Mariupol",
+      "date": "24 Feb",
+      "from": [
+       47.75,
+       38.15
+      ],
+      "to": [
+       47.15,
+       37.65
+      ]
+     },
+     {
+      "label": "From Crimea toward Kherson",
+      "date": "24 Feb",
+      "from": [
+       46.1,
+       33.69
+      ],
+      "to": [
+       46.6,
+       32.7
+      ]
+     },
+     {
+      "label": "From Crimea toward Melitopol",
+      "date": "24 Feb",
+      "from": [
+       46.05,
+       34.55
+      ],
+      "via": [
+       [
+        46.85,
+        35.37
+       ]
+      ],
+      "to": [
+       46.78,
+       36.7
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "kind": "strike",
+      "at": [
+       50.45,
+       30.52
+      ],
+      "label": "Kyiv struck, 24 Feb",
+      "date": "2022-02-24"
+     },
+     {
+      "kind": "strike",
+      "at": [
+       49.99,
+       36.23
+      ],
+      "label": "Kharkiv struck, 24 Feb and 1 Mar",
+      "date": "2022-02-24"
+     },
+     {
+      "kind": "strike",
+      "at": [
+       46.48,
+       30.73
+      ],
+      "label": "Odesa struck, 24 Feb",
+      "date": "2022-02-24"
+     },
+     {
+      "kind": "strike",
+      "at": [
+       48.88,
+       24.69
+      ],
+      "label": "Ivano-Frankivsk airfield, 24 Feb",
+      "date": "2022-02-24"
+     },
+     {
+      "kind": "strike",
+      "at": [
+       48.72,
+       37.56
+      ],
+      "label": "Kramatorsk struck, 24 Feb",
+      "date": "2022-02-24"
+     },
+     {
+      "kind": "airborne",
+      "at": [
+       50.6,
+       30.19
+      ],
+      "label": "Hostomel airport, 24 Feb",
+      "date": "2022-02-24"
+     },
+     {
+      "kind": "taken",
+      "at": [
+       51.39,
+       30.1
+      ],
+      "label": "Chornobyl zone, 24 Feb",
+      "date": "2022-02-24"
+     },
+     {
+      "kind": "taken",
+      "at": [
+       45.26,
+       30.2
+      ],
+      "label": "Snake Island, 24 Feb",
+      "date": "2022-02-24"
+     },
+     {
+      "kind": "taken",
+      "at": [
+       46.85,
+       35.37
+      ],
+      "label": "Melitopol, 26 Feb",
+      "date": "2022-02-26"
+     },
+     {
+      "kind": "taken",
+      "at": [
+       46.76,
+       36.79
+      ],
+      "label": "Berdiansk, 27 Feb",
+      "date": "2022-02-27"
+     },
+     {
+      "kind": "taken",
+      "at": [
+       46.64,
+       32.61
+      ],
+      "label": "Kherson, 2 Mar",
+      "date": "2022-03-02"
+     },
+     {
+      "kind": "battle",
+      "at": [
+       51.49,
+       31.29
+      ],
+      "label": "Chernihiv held",
+      "date": "2022-02-25"
+     },
+     {
+      "kind": "battle",
+      "at": [
+       47.1,
+       37.55
+      ],
+      "label": "Mariupol besieged, 1-2 Mar",
+      "date": "2022-03-01"
+     }
+    ],
+    "sources": [
+     {
+      "publisher": "Institute for the Study of War",
+      "title": "Russian Offensive Campaign Assessments, 24 February to 2 March 2022",
+      "url": "https://www.understandingwar.org/backgrounder/russian-offensive-campaign-assessment-march-2"
+     },
+     {
+      "publisher": "UN OHCHR",
+      "title": "Ukraine: civilian casualty updates, 24 February to 2 March 2022",
+      "url": "https://www.ohchr.org/en/news/2022/03/ukraine-civilian-casualty-update-2-march-2022"
+     },
+     {
+      "publisher": "Encyclopaedia Britannica",
+      "title": "Russia-Ukraine War",
+      "url": "https://www.britannica.com/event/2022-Russian-invasion-of-Ukraine"
+     }
+    ],
+    "check": "Set 2026-11-23 from the published accounts named; positions approximate. Check each before treating as fact."
+   }
+  }
+ }
+}

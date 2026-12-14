@@ -1,0 +1,1949 @@
+{
+ "about": "What one item costs, kept by hand: a low and high price in US$ millions, the year the price is for, whether it comes from a government document (official) or an analyst or the press (estimate), and the sources to check it by. A war cost is only ever worked out from an item listed here; anything else is shown as not priced. match: the words a report names it by (regular expressions, matched whole, capitals as written). role: who pays when it is used or lost: attack (the side that fires it), defence (the side that fires it to intercept), platform (the side that loses it). assume: in a theater, a side's count of a kind with no type named in the reports (drones) priced as one item, marked as an assumed type.",
+ "checked": "2026-11-14",
+ "damage": [
+  {
+   "theater": "russia-ukraine",
+   "side": "Ukraine",
+   "what": "Direct damage",
+   "usd": 195100,
+   "period": "24 February 2022 to 31 December 2025",
+   "published": "2026-02-23",
+   "by": "Government of Ukraine, World Bank, European Commission and United Nations (RDNA5)",
+   "basis": "official",
+   "note": "Physical damage to buildings and infrastructure in the fifth Rapid Damage and Needs Assessment; recovery and reconstruction needs over 2026-2035 are put at almost $588 billion.",
+   "sources": [
+    {
+     "name": "World Bank, Updated Ukraine Recovery and Reconstruction Needs Assessment Released (23 February 2026)",
+     "url": "https://www.worldbank.org/en/news/press-release/2026/02/23/updated-ukraine-recovery-and-reconstruction-needs-assessment-released"
+    },
+    {
+     "name": "Kyiv Post, on RDNA5's $195.1 billion of direct damage",
+     "url": "https://www.kyivpost.com/post/70620"
+    }
+   ]
+  },
+  {
+   "theater": "israel-gaza",
+   "side": "Palestinian Territories",
+   "what": "Damage to physical structures in Gaza",
+   "usd": 30000,
+   "period": "October 2023 to October 2024",
+   "published": "2025-02-18",
+   "by": "World Bank, European Union and United Nations (Gaza and West Bank IRDNA)",
+   "basis": "official",
+   "note": "About $30 billion of damage to physical structures; reconstruction and recovery needs in Gaza are put at $53 billion.",
+   "sources": [
+    {
+     "name": "World Bank, New Report Assesses Damages, Losses and Needs in Gaza and the West Bank (18 February 2025)",
+     "url": "https://www.worldbank.org/en/news/press-release/2025/02/18/new-report-assesses-damages-losses-and-needs-in-gaza-and-the-west-bank"
+    }
+   ]
+  },
+  {
+   "theater": "israel-lebanon",
+   "side": "Lebanon",
+   "what": "Damage to physical structures",
+   "usd": 6800,
+   "period": "8 October 2023 to 20 December 2024",
+   "published": "2025-03-07",
+   "by": "World Bank (Lebanon RDNA)",
+   "basis": "official",
+   "note": "$6.8 billion of damage to physical structures and $7.2 billion of economic losses, $14 billion in all; recovery and reconstruction needs about $11 billion.",
+   "sources": [
+    {
+     "name": "World Bank, Lebanon's recovery and reconstruction needs estimated at US$11 billion (7 March 2025)",
+     "url": "https://www.worldbank.org/en/news/press-release/2025/03/07/lebanon-s-recovery-and-reconstruction-needs-estimated-at-us-11-billion"
+    }
+   ]
+  }
+ ],
+ "troop_cost": {
+  "low": 0.39,
+  "high": 0.91,
+  "low_year": 2016,
+  "high_year": 2011,
+  "unit": "US$ m a troop a year",
+  "basis": "official",
+  "note": "Low: CRS's average cost per U.S. troop for everything from pay to procurement, $390,000 in the FY2016 request. High: CRS's cost per deployed troop in Afghanistan, which ran from $820,000 to $910,000 a year in FY2008-FY2011 with combat operations included. Both are older than the counts they are applied to; U.S. troops only, since other forces have no comparable figure.",
+  "sources": [
+   {
+    "name": "FAS Secrecy News, on CRS Defense Spending and the Budget Control Act Limits (R44039), May 2015",
+    "url": "https://fas.org/blogs/secrecy/2015/05/troop-cost"
+   },
+   {
+    "name": "Congressional Research Service, The Cost of Iraq, Afghanistan, and Other Global War on Terror Operations Since 9/11 (RL33110), December 2014",
+    "url": "https://www.everycrsreport.com/files/20141208_RL33110_60ffce73e83086fff4b916d2999c46cd39f8e9b0.html"
+   }
+  ]
+ },
+ "assume": [
+  {
+   "theater": "russia-ukraine",
+   "side": "Russia",
+   "what": "drones",
+   "item": "shahed136",
+   "why": "Russia's long-range attack drones on Ukraine are mostly Shahed-136 and Geran-2 types (and decoys, which cost less), so a count of drones with no type is priced as Shaheds and marked as an assumed type."
+  }
+ ],
+ "items": [
+  {
+   "id": "ka52",
+   "name": "Ka-52 attack helicopter",
+   "role": "platform",
+   "kind": "helicopter",
+   "maker": "Russia",
+   "match": [
+    "Ka-52M?( Alligators?)?",
+    "Alligator (attack )?helicopters?"
+   ],
+   "low": 15.0,
+   "high": 16.0,
+   "year": 2023,
+   "basis": "estimate",
+   "note": "A Ka-52M contract price of 1.075 billion roubles, about $15 million (2021); Wikipedia gives $16 million as of 2023.",
+   "sources": [
+    {
+     "name": "ESUT, price of the Russian Super Alligators disclosed (2021)",
+     "url": "https://esut.de/en/2021/10/meldungen/30475/preis-fuer-russische-super-alligatoren-offengelegt/"
+    },
+    {
+     "name": "Wikipedia, Kamov Ka-52",
+     "url": "https://en.wikipedia.org/wiki/Kamov_Ka-52"
+    }
+   ]
+  },
+  {
+   "id": "su34",
+   "name": "Su-34 strike aircraft",
+   "role": "platform",
+   "kind": "aircraft",
+   "maker": "Russia",
+   "match": [
+    "Su-34s?"
+   ],
+   "low": 36.0,
+   "high": 36.0,
+   "year": 2022,
+   "basis": "estimate",
+   "note": "Forbes Ukraine's price in its estimates of Russia's losses: $36 million.",
+   "sources": [
+    {
+     "name": "Ukrainska Pravda, on Forbes Ukraine's valuation of Russian losses (March 2022)",
+     "url": "https://www.pravda.com.ua/eng/news/2022/03/5/7328510/"
+    }
+   ]
+  },
+  {
+   "id": "su30",
+   "name": "Su-30 multirole aircraft",
+   "role": "platform",
+   "kind": "aircraft",
+   "maker": "Russia",
+   "match": [
+    "Su-30(SM2?|M2)?s?"
+   ],
+   "low": 33.0,
+   "high": 33.0,
+   "year": 2022,
+   "basis": "estimate",
+   "note": "Forbes Ukraine's price in its estimates of Russia's losses: $33 million.",
+   "sources": [
+    {
+     "name": "Ukrainska Pravda, on Forbes Ukraine's valuation of Russian losses (March 2022)",
+     "url": "https://www.pravda.com.ua/eng/news/2022/03/5/7328510/"
+    }
+   ]
+  },
+  {
+   "id": "su25",
+   "name": "Su-25 close air support aircraft",
+   "role": "platform",
+   "kind": "aircraft",
+   "maker": "Russia",
+   "match": [
+    "Su-25(SM3?|UB|M1)?s?"
+   ],
+   "low": 11.0,
+   "high": 11.0,
+   "year": 2022,
+   "basis": "estimate",
+   "note": "Forbes Ukraine's price in its estimates of Russia's losses: $11 million.",
+   "sources": [
+    {
+     "name": "Ukrainska Pravda, on Forbes Ukraine's valuation of Russian losses (March 2022)",
+     "url": "https://www.pravda.com.ua/eng/news/2022/03/5/7328510/"
+    }
+   ]
+  },
+  {
+   "id": "pantsir",
+   "name": "Pantsir-S1 air defence system",
+   "role": "platform",
+   "kind": "air defence",
+   "maker": "Russia",
+   "match": [
+    "Pantsir-S1s?"
+   ],
+   "low": 13.15,
+   "high": 14.67,
+   "year": 2020,
+   "basis": "estimate",
+   "note": "The export unit cost Wikipedia gives, from its cited sources: $13.15 to $14.67 million.",
+   "sources": [
+    {
+     "name": "Wikipedia, Pantsir missile system",
+     "url": "https://en.wikipedia.org/wiki/Pantsir_missile_system"
+    }
+   ]
+  },
+  {
+   "id": "btr82a",
+   "name": "BTR-82A armoured personnel carrier",
+   "role": "platform",
+   "kind": "armoured vehicle",
+   "maker": "Russia",
+   "match": [
+    "BTR-82AT?s?"
+   ],
+   "low": 0.9,
+   "high": 0.9,
+   "year": 2021,
+   "basis": "estimate",
+   "note": "The unit price Belarus agreed with Rosoboronexport, Russia's arms export agency: $900,000 (upgrading a BTR-80 to the standard costs $350,000).",
+   "sources": [
+    {
+     "name": "Shephard, Belarus re-caps land equipment",
+     "url": "https://www.shephardmedia.com/news/landwarfareintl/belarus-re-caps-land-equipment/"
+    }
+   ]
+  },
+  {
+   "id": "m2bradley",
+   "name": "M2 Bradley infantry fighting vehicle",
+   "role": "platform",
+   "kind": "armoured vehicle",
+   "maker": "United States",
+   "match": [
+    "M2A2( Bradley)?( ODS(-SA)?)?",
+    "M2 Bradleys?",
+    "Bradley (IFVs?|fighting vehicles?|infantry fighting vehicles?)"
+   ],
+   "low": 3.166,
+   "high": 5.841,
+   "year": 2025,
+   "basis": "estimate",
+   "note": "The program's average unit cost: $3,166,000 in 1998 (5,664.1 million for 1,602), $5,841,000 in 2025 dollars, as Wikipedia gives it.",
+   "sources": [
+    {
+     "name": "Wikipedia, M2 Bradley",
+     "url": "https://en.wikipedia.org/wiki/M2_Bradley"
+    }
+   ]
+  },
+  {
+   "id": "mq9a",
+   "name": "MQ-9A Reaper",
+   "role": "platform",
+   "kind": "drone",
+   "maker": "United States",
+   "match": [
+    "MQ-9A?( Reapers?)?",
+    "Reaper drones?",
+    "Reaper (UAVs?|aircraft)"
+   ],
+   "low": 28.7,
+   "high": 50.0,
+   "year": 2026,
+   "basis": "official",
+   "note": "The Air Force's average procurement unit cost of $23.5 million in FY2020 ($28.7 million in 2026 dollars, from its Selected Acquisition Report of December 2019); an Air Force official testified in May 2026 that one can cost up to $50 million with its sensors.",
+   "sources": [
+    {
+     "name": "Congressional Research Service, Air Force MQ-9A Reaper (IF13318), September 2026",
+     "url": "https://www.everycrsreport.com/files/2026-09-23_IF13318_afa383ff2e308f03ba7218d33606c071ace9127f.html"
+    }
+   ]
+  },
+  {
+   "id": "pac3mse",
+   "name": "Patriot PAC-3 MSE interceptor",
+   "role": "defence",
+   "kind": "interceptor",
+   "maker": "United States",
+   "match": [
+    "PAC-3( MSE)?",
+    "Patriot (interceptors?|missiles?)"
+   ],
+   "low": 3.871,
+   "high": 5.3,
+   "year": 2026,
+   "basis": "official",
+   "note": "Flyaway unit cost of $3.871 million in the Army's FY2026 budget request; about $5.3 million in its FY2027 request, as reported.",
+   "sources": [
+    {
+     "name": "Army Recognition, on the Army's FY2026 budget",
+     "url": "https://www.armyrecognition.com/archives/archives-land-defense/defense-news-army-2025/us-army-multiplies-pac-3-mse-missile-production-by-four-to-support-long-term-air-defense-strategy"
+    },
+    {
+     "name": "The War Zone, on the Army's search for a cheaper Patriot interceptor",
+     "url": "https://www.twz.com/land/cheap-patriot-interceptor-costing-under-1-million-now-being-sought-by-army"
+    }
+   ]
+  },
+  {
+   "id": "thaad",
+   "name": "THAAD interceptor",
+   "role": "defence",
+   "kind": "interceptor",
+   "maker": "United States",
+   "match": [
+    "THAAD( interceptors?| missiles?)?"
+   ],
+   "low": 12.4,
+   "high": 15.0,
+   "year": 2025,
+   "basis": "estimate",
+   "note": "The Missile Defense Agency's budgets reportedly give about $12.4 to $12.8 million a missile (flyaway); analysts put it at $12 to $15 million.",
+   "sources": [
+    {
+     "name": "Norsk Luftvern, THAAD cost analysis",
+     "url": "https://norskluftvern.com/2025/07/19/thaad-missile-defense-system-cost-analysis-and-performance-comparison/"
+    }
+   ]
+  },
+  {
+   "id": "sm3iia",
+   "name": "SM-3 Block IIA interceptor",
+   "role": "defence",
+   "kind": "interceptor",
+   "maker": "United States",
+   "match": [
+    "SM-3( Block IIA)?"
+   ],
+   "low": 27.9,
+   "high": 36.0,
+   "year": 2025,
+   "basis": "estimate",
+   "note": "About $27.9 million from FY2025 procurement figures; cost databases give $28 to $36 million.",
+   "sources": [
+    {
+     "name": "Norsk Luftvern, SM-3 and Aegis cost analysis",
+     "url": "https://norskluftvern.com/2025/07/19/sm-3-aegis-bmd-missile-defense-system-cost-analysis-and-performance-comparison/"
+    }
+   ]
+  },
+  {
+   "id": "sm6",
+   "name": "SM-6 Block IA",
+   "role": "defence",
+   "kind": "interceptor",
+   "maker": "United States",
+   "match": [
+    "SM-6s?",
+    "Standard Missile-6"
+   ],
+   "low": 5.3,
+   "high": 5.5,
+   "year": 2025,
+   "basis": "estimate",
+   "note": "About $5.5 million in FY2025 and $5.3 million an all-up round in FY2026, from the Navy's budgets as reported.",
+   "sources": [
+    {
+     "name": "Norsk Luftvern, SM-6 cost analysis",
+     "url": "https://norskluftvern.com/2025/07/19/sm-6-missile-defense-system-cost-analysis-and-performance-comparison/"
+    }
+   ]
+  },
+  {
+   "id": "amraam",
+   "name": "AIM-120 AMRAAM",
+   "role": "defence",
+   "kind": "missile",
+   "maker": "United States",
+   "match": [
+    "AIM-120( AMRAAM)?",
+    "AMRAAMs?"
+   ],
+   "low": 1.38,
+   "high": 1.38,
+   "year": 2025,
+   "basis": "official",
+   "note": "$665.1 million for 483 missiles in the Air Force's FY2025 plan, about $1.38 million each, as reported.",
+   "sources": [
+    {
+     "name": "Air & Space Forces Magazine, Air Force budget plan seeks to boost munitions",
+     "url": "https://www.airandspaceforces.com/air-force-budget-plan-seeks-to-boost-munitions/"
+    }
+   ]
+  },
+  {
+   "id": "jassm",
+   "name": "JASSM-ER cruise missile",
+   "role": "attack",
+   "kind": "missile",
+   "maker": "United States",
+   "match": [
+    "JASSM(-ER)?s?"
+   ],
+   "low": 1.5,
+   "high": 2.6,
+   "year": 2025,
+   "basis": "estimate",
+   "note": "Reported at $1.5 million apiece, and about $2.6 million apiece in a later budget.",
+   "sources": [
+    {
+     "name": "Air & Space Forces Magazine, Air Force's 5-year plan for cheap cruise missiles",
+     "url": "https://www.airandspaceforces.com/air-force-5-year-plan-12b-28000-cheap-cruise-missiles/"
+    },
+    {
+     "name": "Air & Space Forces Magazine, Air Force munitions get a boost from reconciliation",
+     "url": "https://www.airandspaceforces.com/air-force-munitions-budget-reconciliation/"
+    }
+   ]
+  },
+  {
+   "id": "tamir",
+   "name": "Iron Dome Tamir interceptor",
+   "role": "defence",
+   "kind": "interceptor",
+   "maker": "Israel",
+   "match": [
+    "Iron Dome( interceptors?)?",
+    "Tamir"
+   ],
+   "low": 0.03,
+   "high": 0.05,
+   "year": 2025,
+   "basis": "estimate",
+   "note": "Estimates run from about $30,000 (Globes, 2025) to $40,000 to $50,000 an interceptor.",
+   "sources": [
+    {
+     "name": "Globes, Can Israel handle all of Iran's ballistic missiles?",
+     "url": "https://en.globes.co.il/en/article-can-israel-handle-all-of-irans-ballistic-missiles-1001513313"
+    },
+    {
+     "name": "Israel Policy Forum, the asymmetrical missile, rocket and drone paradigm",
+     "url": "https://israelpolicyforum.org/wp-content/uploads/2024/11/The-Asymmetrical-Missile-Rocket-Drone-Paradigm-One-Pager.pdf"
+    }
+   ]
+  },
+  {
+   "id": "davidssling",
+   "name": "David's Sling (Stunner) interceptor",
+   "role": "defence",
+   "kind": "interceptor",
+   "maker": "Israel",
+   "match": [
+    "David'?s Sling",
+    "Stunner (interceptors?|missiles?)"
+   ],
+   "low": 0.7,
+   "high": 1.0,
+   "year": 2024,
+   "basis": "estimate",
+   "note": "About $700,000 (Globes, 2024); most reports put it near $1 million.",
+   "sources": [
+    {
+     "name": "Globes, Can Israel handle all of Iran's ballistic missiles?",
+     "url": "https://en.globes.co.il/en/article-can-israel-handle-all-of-irans-ballistic-missiles-1001513313"
+    },
+    {
+     "name": "Jordan News, the costs of Israel's defence systems",
+     "url": "https://www.jordannews.jo/Section-20/Middle-East/The-costs-of-Israel-s-defense-systems-from-Iron-Dome-to-David-s-Sling-32853"
+    }
+   ]
+  },
+  {
+   "id": "arrow3",
+   "name": "Arrow 3 interceptor",
+   "role": "defence",
+   "kind": "interceptor",
+   "maker": "Israel",
+   "match": [
+    "Arrow[- ]?3",
+    "Arrow (interceptors?|missiles?)"
+   ],
+   "low": 2.0,
+   "high": 3.5,
+   "year": 2024,
+   "basis": "estimate",
+   "note": "About $2 million (Globes) to about $3.5 million (Reuters, as reported by The National).",
+   "sources": [
+    {
+     "name": "Globes, Can Israel handle all of Iran's ballistic missiles?",
+     "url": "https://en.globes.co.il/en/article-can-israel-handle-all-of-irans-ballistic-missiles-1001513313"
+    },
+    {
+     "name": "The National, can Iran's missile barrages drain Israeli defences?",
+     "url": "https://www.thenationalnews.com/news/mena/2024/10/11/billion-dollar-attack-can-irans-missile-barrages-drain-israeli-defences"
+    }
+   ]
+  },
+  {
+   "id": "shahed136",
+   "name": "Shahed-136 / Geran-2 one-way attack drone",
+   "role": "attack",
+   "kind": "drone",
+   "maker": "Iran, Russia",
+   "match": [
+    "Shahed(-136)?s?",
+    "Geran(-2)?s?"
+   ],
+   "low": 0.02,
+   "high": 0.08,
+   "year": 2024,
+   "basis": "estimate",
+   "note": "Estimates of what one costs to make run from $20,000 to $80,000; CSIS uses about $35,000 and Forbes Ukraine $50,000. Leaked Alabuga plans for 2023 gave about $48,800 with production fully in Russia; the price Russia first paid Iran was reportedly far higher.",
+   "sources": [
+    {
+     "name": "CSIS, Calculating the cost-effectiveness of Russia's drone strikes",
+     "url": "https://www.csis.org/analysis/calculating-cost-effectiveness-russias-drone-strikes"
+    },
+    {
+     "name": "The War Zone, What does a Shahed-136 really cost?",
+     "url": "https://www.twz.com/news-features/what-does-a-shahed-136-really-cost"
+    },
+    {
+     "name": "Militarnyi, the cost of Shahed-136 for Russia",
+     "url": "https://mil.in.ua/en/news/the-cost-of-shahed-136-for-russia-has-been-reported"
+    }
+   ]
+  },
+  {
+   "id": "kh101",
+   "name": "Kh-101 cruise missile",
+   "role": "attack",
+   "kind": "missile",
+   "maker": "Russia",
+   "match": [
+    "Kh-101s?",
+    "Х-101"
+   ],
+   "low": 13.0,
+   "high": 13.0,
+   "year": 2024,
+   "basis": "estimate",
+   "note": "Forbes Ukraine's price for its estimates of Russian strikes: $13 million.",
+   "sources": [
+    {
+     "name": "Ukrainska Pravda, on Forbes Ukraine's estimate of the 2 January 2024 attack",
+     "url": "https://www.pravda.com.ua/eng/news/2024/01/2/7435545/"
+    }
+   ]
+  },
+  {
+   "id": "kalibr",
+   "name": "Kalibr cruise missile",
+   "role": "attack",
+   "kind": "missile",
+   "maker": "Russia",
+   "match": [
+    "Kalibrs?",
+    "3M-14"
+   ],
+   "low": 6.5,
+   "high": 6.5,
+   "year": 2024,
+   "basis": "estimate",
+   "note": "Forbes Ukraine's price for its estimates of Russian strikes: $6.5 million.",
+   "sources": [
+    {
+     "name": "Ukrainska Pravda, on Forbes Ukraine's estimate of the 2 January 2024 attack",
+     "url": "https://www.pravda.com.ua/eng/news/2024/01/2/7435545/"
+    }
+   ]
+  },
+  {
+   "id": "iskanderm",
+   "name": "Iskander-M ballistic missile",
+   "role": "attack",
+   "kind": "missile",
+   "maker": "Russia",
+   "match": [
+    "Iskander(-M)?s?"
+   ],
+   "low": 3.0,
+   "high": 3.0,
+   "year": 2024,
+   "basis": "estimate",
+   "note": "Forbes Ukraine's price for its estimates of Russian strikes: $3 million.",
+   "sources": [
+    {
+     "name": "Ukrainska Pravda, on Forbes Ukraine's estimate of the 2 January 2024 attack",
+     "url": "https://www.pravda.com.ua/eng/news/2024/01/2/7435545/"
+    }
+   ]
+  },
+  {
+   "id": "kinzhal",
+   "name": "Kh-47M2 Kinzhal missile",
+   "role": "attack",
+   "kind": "missile",
+   "maker": "Russia",
+   "match": [
+    "Kinzhals?",
+    "Kh-47M2"
+   ],
+   "low": 10.0,
+   "high": 15.0,
+   "year": 2024,
+   "basis": "estimate",
+   "note": "Forbes Ukraine uses $15 million; earlier reports put it at $10 million or more.",
+   "sources": [
+    {
+     "name": "Ukrainska Pravda, on Forbes Ukraine's estimate of the 2 January 2024 attack",
+     "url": "https://www.pravda.com.ua/eng/news/2024/01/2/7435545/"
+    }
+   ]
+  },
+  {
+   "id": "bmp1",
+   "name": "BMP-1 infantry fighting vehicle",
+   "role": "platform",
+   "kind": "vehicle",
+   "maker": "Soviet Union",
+   "match": [
+    "BMP-1(?:\\(P\\)|AM|TS)?(?!/)"
+   ],
+   "low": 0.5615,
+   "high": 0.5615,
+   "year": 2021,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"BMP-1\" $561,543. Average unit costs based on four different contracts from SIPRI database and the source adjusted to $2021.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"BMP-1\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"BMP-1\" (Contracts)",
+     "url": "https://armstrade.sipri.org/armstrade/page/trade_register.php"
+    }
+   ]
+  },
+  {
+   "id": "bmp2",
+   "name": "BMP-2 infantry fighting vehicle",
+   "role": "platform",
+   "kind": "vehicle",
+   "maker": "Soviet Union",
+   "match": [
+    "BMP-2(?:\\(K\\)|M|K)?(?!/)"
+   ],
+   "low": 1.0163,
+   "high": 1.0163,
+   "year": 2021,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"BMP-2\" $1,016,349. Average unit cost based on two contracts between Russia and India from SIPRI database and the source and adjusted to 2021$.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"BMP-2\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"BMP-2\" (Contracts)",
+     "url": "https://armstrade.sipri.org/armstrade/page/trade_register.php"
+    }
+   ]
+  },
+  {
+   "id": "t72old",
+   "name": "T-72 tank (older variants: A, AV, M, M1, AMT, EA, B(1), B Obr. 1989)",
+   "role": "platform",
+   "kind": "vehicle",
+   "maker": "Soviet Union",
+   "match": [
+    "T-72(?:AV?|AMT|EA|M/M1\\(R\\)|M1\\(R\\)|M1R?|M|B\\(1\\)|B Obr\\. 1989)"
+   ],
+   "low": 0.5,
+   "high": 1.6161,
+   "year": 2021,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"unrefurbished T-72 (US, NL, CZ)\" $500,000; \"Modified T-72 tank (T-72A/T-72M1/M1R)\" $1,616,066. . Kiel's range runs from an unrefurbished T-72 to the modified T-72A/M1/M1R; the modernised T-72B3 and B Obr. 2022 are not priced.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"unrefurbished T-72 (US, NL, CZ)\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"Modified T-72 tank (T-72A/T-72M1/M1R)\" (Contracts)",
+     "url": "https://armstrade.sipri.org/armstrade/page/trade_register.php"
+    }
+   ]
+  },
+  {
+   "id": "mi8",
+   "name": "Mi-8 transport helicopter",
+   "role": "platform",
+   "kind": "aircraft",
+   "maker": "Soviet Union",
+   "match": [
+    "Mi-8(?:MTV?|AMTSh|MTPR-1)?(?: transport helicopter)?"
+   ],
+   "low": 4.5419,
+   "high": 4.5419,
+   "year": 2021,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"Mi-8\" $4,541,937. Average unit cost based on different contracts from SIPRI database and the source and adjusted to 2021$.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"Mi-8\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"Mi-8\" (Contracts)",
+     "url": "https://armstrade.sipri.org/armstrade/page/trade_register.php"
+    }
+   ]
+  },
+  {
+   "id": "mi24",
+   "name": "Mi-24 attack helicopter",
+   "role": "platform",
+   "kind": "aircraft",
+   "maker": "Soviet Union",
+   "match": [
+    "Mi-24(?:P|V|VP|PN)?",
+    "Mi-35M?"
+   ],
+   "low": 12.0,
+   "high": 12.0,
+   "year": 2021,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"Mi-24 attack helicopter\" $12,000,000. Source reports a price for the Mi-24 helicopter.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"Mi-24 attack helicopter\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "mi2",
+   "name": "Mi-2 helicopter",
+   "role": "platform",
+   "kind": "aircraft",
+   "maker": "Poland",
+   "match": [
+    "Mi-2"
+   ],
+   "low": 0.65,
+   "high": 0.65,
+   "year": 2021,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"Mi-2\" $650,000. The source reports prices between 70000 USD, 80000 USD and 1.8 million USD. We therefore report the average price. Kiel averages market listings from $70,000 to $1.8 million.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"Mi-2\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"Mi-2\" (Online marketplaces and stores)",
+     "url": "https://www.globalplanesearch.com/europe/helicopters/mil/mi_2.htm"
+    }
+   ]
+  },
+  {
+   "id": "mig29",
+   "name": "MiG-29 fighter",
+   "role": "platform",
+   "kind": "aircraft",
+   "maker": "Soviet Union",
+   "match": [
+    "MiG-29(?:A|S|SMT|MU1|MU2)?(?: fighter aircraft)?"
+   ],
+   "low": 32.1945,
+   "high": 32.1945,
+   "year": 2021,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"MiG-29\" $32,194,450. Average unit cost based on different contracts from SIPRI database and source, adjusted to 2021$. Note that we include contracts after the 2000s to allow for potential modernisation.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"MiG-29\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"MiG-29\" (Contracts)",
+     "url": "https://armstrade.sipri.org/armstrade/page/trade_register.php"
+    }
+   ]
+  },
+  {
+   "id": "m113",
+   "name": "M113 armoured personnel carrier",
+   "role": "platform",
+   "kind": "vehicle",
+   "maker": "United States",
+   "match": [
+    "M113(?:A1|A2|A3|AS4|G\\d?)?"
+   ],
+   "low": 0.0568,
+   "high": 0.0568,
+   "year": 2021,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"M113 armored personnel carrier\" $56,813. Average unit costs are derived from various contracts in the SIPRI database and the source, adjusted to $2021. In this case, we exclude contracts conducted before the 2000s, as they predominantly reflect prices for the newly created M113. Kiel leaves out contracts before 2000, which priced new vehicles.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"M113 armored personnel carrier\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"M113 armored personnel carrier\" (Contracts)",
+     "url": "https://armstrade.sipri.org/armstrade/page/trade_register.php"
+    }
+   ]
+  },
+  {
+   "id": "hmmwv",
+   "name": "HMMWV (Humvee)",
+   "role": "platform",
+   "kind": "vehicle",
+   "maker": "United States",
+   "match": [
+    "HMMWV"
+   ],
+   "low": 0.2547,
+   "high": 0.2547,
+   "year": 2020,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"High mobility multipurpose wheeled vehicle (HMMWV)\" $254,717. The source lists the 2020 price for military humvees as 254717 USD.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"High mobility multipurpose wheeled vehicle (HMMWV)\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"High mobility multipurpose wheeled vehicle (HMMWV)\" (Military media (incl. websites))",
+     "url": "https://www.thesoldiersproject.org/how-much-does-a-military-humvee-cost/"
+    }
+   ]
+  },
+  {
+   "id": "maxxpro",
+   "name": "MaxxPro MRAP",
+   "role": "platform",
+   "kind": "vehicle",
+   "maker": "United States",
+   "match": [
+    "(?:International )?M1224 MaxxPro",
+    "MaxxPro"
+   ],
+   "low": 0.4055,
+   "high": 0.4055,
+   "year": 2019,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"MaxxPro Mine Resistant Ambush Protected Vehicles\" $405,530. Based on a contract between 2017 and 2019 valued at USD 440 million for 1085 Vehicles. This brings the unit cost to USD 405,530.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"MaxxPro Mine Resistant Ambush Protected Vehicles\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"MaxxPro Mine Resistant Ambush Protected Vehicles\" (Contracts)",
+     "url": "http://www.army-guide.com/eng/product4033.html"
+    }
+   ]
+  },
+  {
+   "id": "m109",
+   "name": "M109 self-propelled howitzer",
+   "role": "platform",
+   "kind": "artillery",
+   "maker": "United States",
+   "match": [
+    "M109[A-Z0-9/]*"
+   ],
+   "low": 1.7348,
+   "high": 1.7348,
+   "year": 2021,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"M109 155mm howitzer\" $1,734,787. Average unit costs based on different contracts from SIPRI database and the source and adjusted to $2021.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"M109 155mm howitzer\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"M109 155mm howitzer\" (Contracts)",
+     "url": "https://armstrade.sipri.org/armstrade/page/trade_register.php"
+    }
+   ]
+  },
+  {
+   "id": "leo2a4",
+   "name": "Leopard 2A4 tank",
+   "role": "platform",
+   "kind": "vehicle",
+   "maker": "Germany",
+   "match": [
+    "Leopard 2A4",
+    "Leopard 2R"
+   ],
+   "low": 2.1381,
+   "high": 2.1381,
+   "year": 2021,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"Leopard-2A4\" $2,138,073. Average unit cost based on different contracts from SIPRI database and the source and adjusted to 2021$.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"Leopard-2A4\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"Leopard-2A4\" (Contracts)",
+     "url": "https://armstrade.sipri.org/armstrade/page/trade_register.php"
+    }
+   ]
+  },
+  {
+   "id": "leo2a5",
+   "name": "Leopard 2A5 tank (Strv 122)",
+   "role": "platform",
+   "kind": "vehicle",
+   "maker": "Germany",
+   "match": [
+    "Leopard 2A5",
+    "Strv 122"
+   ],
+   "low": 1.7143,
+   "high": 1.7143,
+   "year": 2021,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"Leopard-2A5 (Second Hand)\" $1,714,286. According to the Sipri database, Poland bought 105 second hand Leopard-2A5 in 2013 for €180 Mio. Therefore, we assume the same price, inflation adjusted in USD.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"Leopard-2A5 (Second Hand)\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"Leopard-2A5 (Second Hand)\" (Contracts)",
+     "url": "https://armstrade.sipri.org/armstrade/page/trade_register.php"
+    }
+   ]
+  },
+  {
+   "id": "leo2a6",
+   "name": "Leopard 2A6 tank",
+   "role": "platform",
+   "kind": "vehicle",
+   "maker": "Germany",
+   "match": [
+    "Leopard 2A6"
+   ],
+   "low": 10.0,
+   "high": 10.0,
+   "year": 2021,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"Leopard-2A6\" $10,000,000. Source reports multiple contracts, with the average unit price coming to 10 million USD.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"Leopard-2A6\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"Leopard-2A6\" (Contracts)",
+     "url": "https://armstrade.sipri.org/armstrade/page/trade_register.php"
+    }
+   ]
+  },
+  {
+   "id": "leo1",
+   "name": "Leopard 1A5 tank",
+   "role": "platform",
+   "kind": "vehicle",
+   "maker": "Germany",
+   "match": [
+    "Leopard 1A5(?:DK|BE)?"
+   ],
+   "low": 0.5823,
+   "high": 0.5823,
+   "year": 2021,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"Leopard-1A5\" $582,305. Average unit cost based on different contracts from SIPRI database and the source and adjusted to 2021$.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"Leopard-1A5\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"Leopard-1A5\" (Contracts)",
+     "url": "https://armstrade.sipri.org/armstrade/page/trade_register.php"
+    }
+   ]
+  },
+  {
+   "id": "d30",
+   "name": "D-30 122mm howitzer",
+   "role": "platform",
+   "kind": "artillery",
+   "maker": "Soviet Union",
+   "match": [
+    "D-30(?: howitzer)?"
+   ],
+   "low": 0.0805,
+   "high": 0.0805,
+   "year": 2021,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"D-30 howitzer\" $80,504. Average unit costs based on different contracts from SIPRI database and the source and adjusted to $2021.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"D-30 howitzer\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"D-30 howitzer\" (Contracts)",
+     "url": "https://armstrade.sipri.org/armstrade/page/trade_register.php"
+    }
+   ]
+  },
+  {
+   "id": "bm21",
+   "name": "BM-21 Grad rocket launcher",
+   "role": "platform",
+   "kind": "artillery",
+   "maker": "Soviet Union",
+   "match": [
+    "BM-21 Grad"
+   ],
+   "low": 1.6379,
+   "high": 1.6379,
+   "year": 2021,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"BM-21 GRAD\" $1,637,934. We use the price of the closest variant with the available price. In this case, it is a Chinese Type-90BM 122mm MLRS. Average unit costs of Type-90BM are based on different contracts from the SIPRI database and adjusted to $2021. Kiel prices it by its closest priced variant, China's Type-90BM.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"BM-21 GRAD\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"BM-21 GRAD\" (Contracts)",
+     "url": "https://armstrade.sipri.org/armstrade/page/trade_register.php"
+    }
+   ]
+  },
+  {
+   "id": "2s1",
+   "name": "2S1 Gvozdika self-propelled howitzer",
+   "role": "platform",
+   "kind": "artillery",
+   "maker": "Soviet Union",
+   "match": [
+    "2S1 Gvozdika"
+   ],
+   "low": 0.36,
+   "high": 0.36,
+   "year": 2024,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"2S1 Gvozdika\" $360,000. We take the price of a second-hand 2S1 in 2024 USD. Second-hand price.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"2S1 Gvozdika\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"2S1 Gvozdika\" (Contracts)",
+     "url": "https://armstrade.sipri.org/armstrade/page/trade_register.php"
+    }
+   ]
+  },
+  {
+   "id": "krab",
+   "name": "AHS Krab self-propelled howitzer",
+   "role": "platform",
+   "kind": "artillery",
+   "maker": "Poland",
+   "match": [
+    "AHS Krab"
+   ],
+   "low": 12.7812,
+   "high": 12.7812,
+   "year": 2021,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"AHS Krab self-propelled howitzer\" $12,781,188. According to the source, the Polish government bought 96 AHS Krab self propelled howitzers for 1,1 billion USD from a local manufacturer. We divided the total price by the number of items to compute the price per unit. We also convert it to $2021.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"AHS Krab self-propelled howitzer\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"AHS Krab self-propelled howitzer\" (Government information)",
+     "url": "https://www.defensenews.com/land/2016/12/15/poland-orders-howitzers-in-1-1b-artillery-deal/"
+    }
+   ]
+  },
+  {
+   "id": "as90",
+   "name": "AS-90 self-propelled howitzer",
+   "role": "platform",
+   "kind": "artillery",
+   "maker": "United Kingdom",
+   "match": [
+    "AS-90"
+   ],
+   "low": 13.28,
+   "high": 13.28,
+   "year": 2021,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"AS-90 howitzer\" $13,280,048. We could not find a robust source for this item, so we took the average price of its two close variants, Pzh2000 and Krab howitzer, as a proxy. Kiel found no source and uses the average of the PzH 2000 and Krab.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"AS-90 howitzer\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "m777",
+   "name": "M777 howitzer",
+   "role": "platform",
+   "kind": "artillery",
+   "maker": "United States",
+   "match": [
+    "M777(?:A2)?(?: howitzer)?"
+   ],
+   "low": 5.17,
+   "high": 5.17,
+   "year": 2021,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"M777 howitzer\" $5,170,000. Source lists a unit price of 5.17 million USD.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"M777 howitzer\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "caesar",
+   "name": "CAESAR self-propelled howitzer",
+   "role": "platform",
+   "kind": "artillery",
+   "maker": "France",
+   "match": [
+    "CAESAR"
+   ],
+   "low": 6.3457,
+   "high": 6.3457,
+   "year": 2021,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"CAESAR artillery howitzer\" $6,345,669. Average unit costs based on  different contracts from SIPRI database and the source adjusted to $2021.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"CAESAR artillery howitzer\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"CAESAR artillery howitzer\" (Contracts)",
+     "url": "https://armstrade.sipri.org/armstrade/page/trade_register.php"
+    }
+   ]
+  },
+  {
+   "id": "pzh2000",
+   "name": "PzH 2000 self-propelled howitzer",
+   "role": "platform",
+   "kind": "artillery",
+   "maker": "Germany",
+   "match": [
+    "PzH 2000",
+    "Panzerhaubitze 2000"
+   ],
+   "low": 13.7789,
+   "high": 13.7789,
+   "year": 2021,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"Panzerhaubitze 2000\" $13,778,907. Average unit cost based on a contract signed in July 2022, between Ukraine and a private german company (Krauss-Maffei Wegmann), over 100 Pzh2000 for a total of 1.7 billion EUR (1.717 billion USD), and on different contracts from SIPRI database adjusted to $2021.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"Panzerhaubitze 2000\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"Panzerhaubitze 2000\" (Contracts)",
+     "url": "https://mil.in.ua/en/news/germany-agreed-to-sell-100-panzerhaubitze-2000-to-ukraine/"
+    }
+   ]
+  },
+  {
+   "id": "bushmaster",
+   "name": "Bushmaster protected vehicle",
+   "role": "platform",
+   "kind": "vehicle",
+   "maker": "Australia",
+   "match": [
+    "Bushmaster(?: Protected Mobility Vehicle)?"
+   ],
+   "low": 1.65,
+   "high": 1.65,
+   "year": 2022,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"Bushmaster Protected Mobility Vehicles\" $1,650,000. According to the Australian Source, 20 Bushmaster Protected Mobility Vehicles amounts to 48 million AUD, brining the unit price to 1.65 million USD.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"Bushmaster Protected Mobility Vehicles\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"Bushmaster Protected Mobility Vehicles\" (Miscellaneous)",
+     "url": "https://www.peterdutton.com.au/australia-to-provide-Armored-personnel-carriers-and-more-bushmasters-to-ukraine/"
+    }
+   ]
+  },
+  {
+   "id": "mastiff",
+   "name": "Mastiff, Wolfhound and Husky vehicles",
+   "role": "platform",
+   "kind": "vehicle",
+   "maker": "United Kingdom",
+   "match": [
+    "Mastiff(?: Protected Patrol)?",
+    "Husky Tactical Support Vehicle",
+    "Wolfhound"
+   ],
+   "low": 0.744,
+   "high": 0.744,
+   "year": 2021,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"Mastiff 6x6, Wolfhound and Husky Armored vehicle\" $743,989. Average unit cost based on different contracts from SIPRI database and the source and adjusted to 2021$.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"Mastiff 6x6, Wolfhound and Husky Armored vehicle\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"Mastiff 6x6, Wolfhound and Husky Armored vehicle\" (Contracts)",
+     "url": "https://armstrade.sipri.org/armstrade/page/trade_register.php"
+    }
+   ]
+  },
+  {
+   "id": "senator",
+   "name": "Roshel Senator",
+   "role": "platform",
+   "kind": "vehicle",
+   "maker": "Canada",
+   "match": [
+    "Roshel Senator(?: MRAP| IMV)?"
+   ],
+   "low": 0.35,
+   "high": 0.35,
+   "year": 2020,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"Roshel Senator 4x4 armored personnel carrier\" $350,000. Since Roshel does not provide detailed information regarding its individually designed and produced armored vehicles we relied on the price for an INKA Sentry Civilian, which is normally used by SWAT units from the police. INKA is also a Canadian-based armored vehicle company such as Roshel. We are using this price as an estimator for the Roshel Senator APC. Kiel prices it by a similar Canadian armoured vehicle (INKAS Sentry).",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"Roshel Senator 4x4 armored personnel carrier\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"Roshel Senator 4x4 armored personnel carrier\" (Media reports (incl. social media))",
+     "url": "https://www.businessinsider.com/armored-car-inkas-sentry-civilian-bulletproof-suv-military-price-2020-9"
+    }
+   ]
+  },
+  {
+   "id": "stryker",
+   "name": "Stryker armoured vehicle",
+   "role": "platform",
+   "kind": "vehicle",
+   "maker": "United States",
+   "match": [
+    "(?:M11\\d\\d )?Stryker"
+   ],
+   "low": 2.4454,
+   "high": 2.4454,
+   "year": 2021,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"Stryker Armored Personnel Carrier\" $2,445,377. Average unit cost based on different contracts from SIPRI database and the source and adjusted to 2021$.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"Stryker Armored Personnel Carrier\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"Stryker Armored Personnel Carrier\" (Contracts)",
+     "url": "https://armstrade.sipri.org/armstrade/page/trade_register.php"
+    }
+   ]
+  },
+  {
+   "id": "marder",
+   "name": "Marder 1A3 infantry fighting vehicle",
+   "role": "platform",
+   "kind": "vehicle",
+   "maker": "Germany",
+   "match": [
+    "Marder 1A3"
+   ],
+   "low": 1.53,
+   "high": 1.53,
+   "year": 2023,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"infantry fighting vehicle MARDER\" $1,530,000. Source reports a contract value between Germany and Ukraine over 100 Marder for a total of 153 million EUR, bringing the unit price to 1.53 million USD.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"infantry fighting vehicle MARDER\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"infantry fighting vehicle MARDER\" (Media reports (incl. social media))",
+     "url": "https://www.focus.de/politik/macht-rheinmetall-ordentlich-kasse-bericht-ukraine-soll-fuer-marder-panzer-70-prozent-aufpreis-zahlen_id_98142080.html"
+    }
+   ]
+  },
+  {
+   "id": "cv90",
+   "name": "CV90 infantry fighting vehicle",
+   "role": "platform",
+   "kind": "vehicle",
+   "maker": "Sweden",
+   "match": [
+    "CV90(?:40|35)?[A-Z]*"
+   ],
+   "low": 6.8224,
+   "high": 11.6266,
+   "year": 2024,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"CV90 combat vehicle\" $6,822,368; \"CV9035 MKIIIC\" $11,626,598. Article mentions Slovak contract over 152 units with a total value of 1.37 billion USD. New-build contracts: Slovakia's and Sweden and Denmark's.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"CV90 combat vehicle\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"CV90 combat vehicle\" (Media reports (incl. Social media))",
+     "url": "https://www.aa.com.tr/en/europe/slovakia-signs-deal-to-purchase-152-armored-combat-vehicles/2762233"
+    },
+    {
+     "name": "Kiel's source for \"CV9035 MKIIIC\" (Government information)",
+     "url": "https://www.government.se/press-releases/2024/12/joint-infantry-fighting-vehicle-procurement-worth-sek-25-billion-signed/"
+    }
+   ]
+  },
+  {
+   "id": "challenger2",
+   "name": "Challenger 2 tank",
+   "role": "platform",
+   "kind": "vehicle",
+   "maker": "United Kingdom",
+   "match": [
+    "Challenger 2"
+   ],
+   "low": 13.6444,
+   "high": 13.6444,
+   "year": 2021,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"Challenger 2\" $13,644,373. Average unit cost based on different contracts from SIPRI database and the source and adjusted to 2021$.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"Challenger 2\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"Challenger 2\" (Contracts)",
+     "url": "https://armstrade.sipri.org/armstrade/page/trade_register.php"
+    }
+   ]
+  },
+  {
+   "id": "gepard",
+   "name": "Gepard anti-aircraft gun",
+   "role": "platform",
+   "kind": "vehicle",
+   "maker": "Germany",
+   "match": [
+    "(?:Flakpanzer )?Gepard"
+   ],
+   "low": 1.1907,
+   "high": 1.1907,
+   "year": 2021,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"Gepard rapid-fire armored vehicle\" $1,190,652. The source states 37 Gepard Units being sold by Germany to Brazil in 2013 for a total of 37 million EUR. This indicates a EUR value of 1 million EUR per Gepard, translating to roughly 1.05 million USD. We also convert it to $2021.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"Gepard rapid-fire armored vehicle\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"Gepard rapid-fire armored vehicle\" (Military media (incl. websites))",
+     "url": "https://www.globalsecurity.org/military/world/europe/gepard.htm"
+    }
+   ]
+  },
+  {
+   "id": "ypr765",
+   "name": "YPR-765",
+   "role": "platform",
+   "kind": "vehicle",
+   "maker": "Netherlands",
+   "match": [
+    "YPR-765"
+   ],
+   "low": 0.334,
+   "high": 0.334,
+   "year": 2021,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"YPR-765 infantry vehicle\" $334,029. The source provides the average unit costs based on a number of different contracts.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"YPR-765 infantry vehicle\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"YPR-765 infantry vehicle\" (Contracts)",
+     "url": "http://www.army-guide.com/eng/product1033.html"
+    }
+   ]
+  },
+  {
+   "id": "kirpi",
+   "name": "BMC Kirpi MRAP",
+   "role": "platform",
+   "kind": "vehicle",
+   "maker": "Turkey",
+   "match": [
+    "(?:BMC )?Kirpi"
+   ],
+   "low": 0.3355,
+   "high": 0.3355,
+   "year": 2018,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"BMC Kirpi\" $335,470. Based on a contract between 2008 and 2018 valued at USD 157 million for 468 Kirpis. This brings the unit cost to USD 335,470.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"BMC Kirpi\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"BMC Kirpi\" (Contracts)",
+     "url": "http://www.military-today.com/apc/kirpi.htm"
+    }
+   ]
+  },
+  {
+   "id": "vab",
+   "name": "VAB armoured personnel carrier",
+   "role": "platform",
+   "kind": "vehicle",
+   "maker": "France",
+   "match": [
+    "VAB"
+   ],
+   "low": 1.2068,
+   "high": 1.2068,
+   "year": 2021,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"VAB Armored Personnel Carrier\" $1,206,834. Average unit costs based on different contracts from SIPRI database and the source and adjusted to $2021.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"VAB Armored Personnel Carrier\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"VAB Armored Personnel Carrier\" (Contracts)",
+     "url": "https://armstrade.sipri.org/armstrade/page/trade_register.php"
+    }
+   ]
+  },
+  {
+   "id": "ivecolmv",
+   "name": "Iveco LMV",
+   "role": "platform",
+   "kind": "vehicle",
+   "maker": "Italy",
+   "match": [
+    "Iveco LMV"
+   ],
+   "low": 0.5,
+   "high": 0.5,
+   "year": 2021,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"Iveco LMV\" $500,000. .",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"Iveco LMV\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"Iveco LMV\" (News Article)",
+     "url": "https://www.shephardmedia.com/news/landwarfareintl/brazil-orders-more-iveco-light-multirole-vehicles/"
+    }
+   ]
+  },
+  {
+   "id": "spartan",
+   "name": "FV103 Spartan",
+   "role": "platform",
+   "kind": "vehicle",
+   "maker": "United Kingdom",
+   "match": [
+    "FV103 Spartan"
+   ],
+   "low": 0.11,
+   "high": 0.11,
+   "year": 2022,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"FV103 Spartan\" $110,000. In November 2022 50 Spartans were purchased for 5.5 USD million. Second-hand, bought by crowdfunding.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"FV103 Spartan\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"FV103 Spartan\" (Contracts)",
+     "url": "https://www.theguardian.com/world/2022/nov/03/a-joke-that-went-out-of-control-crowdfunding-weapons-for-ukraines-war"
+    }
+   ]
+  },
+  {
+   "id": "bvs10",
+   "name": "BvS 10",
+   "role": "platform",
+   "kind": "vehicle",
+   "maker": "Sweden",
+   "match": [
+    "(?:Bandvagn )?BvS ?10"
+   ],
+   "low": 2.4405,
+   "high": 2.4405,
+   "year": 2021,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"BvS 10\" $2,440,543. Average unit cost based on different contracts from SIPRI database and the source and adjusted to 2021$.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"BvS 10\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"BvS 10\" (Contracts)",
+     "url": "https://armstrade.sipri.org/armstrade/page/trade_register.php"
+    }
+   ]
+  },
+  {
+   "id": "btr60",
+   "name": "BTR-60",
+   "role": "platform",
+   "kind": "vehicle",
+   "maker": "Soviet Union",
+   "match": [
+    "BTR-60(?:PB|PU)?"
+   ],
+   "low": 0.0308,
+   "high": 0.0308,
+   "year": 2024,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"BTR-60\" $30,772. . A repaired one for sale.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"BTR-60\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"BTR-60\" (Online marketplaces and stores)",
+     "url": "https://web.archive.org/web/20240229145117/https://mortarinvestments.eu/catalog/onStock/btr-60-repaired"
+    }
+   ]
+  },
+  {
+   "id": "dana",
+   "name": "vz. 77 Dana self-propelled howitzer",
+   "role": "platform",
+   "kind": "artillery",
+   "maker": "Czechoslovakia",
+   "match": [
+    "vz\\. 77 Dana",
+    "Dana howitzers?"
+   ],
+   "low": 1.55,
+   "high": 1.55,
+   "year": 2020,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"Dana Howitzer\" $1,550,000. The source lists a unit price from a contract from 2020 of 1.55 million USD.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"Dana Howitzer\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"Dana Howitzer\" (Military media (incl. websites))",
+     "url": "https://military-today.com/artillery/dana.htm"
+    }
+   ]
+  },
+  {
+   "id": "bohdana",
+   "name": "2S22 Bohdana self-propelled howitzer",
+   "role": "platform",
+   "kind": "artillery",
+   "maker": "Ukraine",
+   "match": [
+    "2S22 'Bohdana'(?: 4\\.0)?",
+    "Bohdana"
+   ],
+   "low": 2.5,
+   "high": 2.5,
+   "year": 2024,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"Bohdana self-propelled howitzer\" $2,500,000. .",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"Bohdana self-propelled howitzer\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"Bohdana self-propelled howitzer\" (Media reports (incl. social media))",
+     "url": "https://www.kyivpost.com/post/35669#:~:text=Developed%20and%20manufactured%20domestically%20in,each%20vehicle%20is%20%242.5%20million"
+    }
+   ]
+  },
+  {
+   "id": "m270",
+   "name": "M270 rocket launcher",
+   "role": "platform",
+   "kind": "artillery",
+   "maker": "United States",
+   "match": [
+    "M270(?:A1|B1)?"
+   ],
+   "low": 3.1935,
+   "high": 13.6157,
+   "year": 2021,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"M270 weapon system (Norway)\" $3,193,504; \"M270 weapon system\" $13,615,659. We estimate the price based on the contract between Netherlands and Finland to buy stored second-hand M270. The price is taken form the SIPRI database and adjusted to $2021. Low: stored second-hand; high: average unit cost.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"M270 weapon system (Norway)\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"M270 weapon system (Norway)\" (Contracts)",
+     "url": "https://armstrade.sipri.org/armstrade/page/trade_register.php"
+    }
+   ]
+  },
+  {
+   "id": "pt91",
+   "name": "PT-91 Twardy tank",
+   "role": "platform",
+   "kind": "vehicle",
+   "maker": "Poland",
+   "match": [
+    "PT-91(?: Twardy)?"
+   ],
+   "low": 3.3183,
+   "high": 3.3183,
+   "year": 2021,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"PT-91 Twardy\" $3,318,331. Average unit cost based on different contracts from SIPRI database and the source and adjusted to 2021$.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"PT-91 Twardy\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"PT-91 Twardy\" (Contracts)",
+     "url": "https://armstrade.sipri.org/armstrade/page/trade_register.php"
+    }
+   ]
+  },
+  {
+   "id": "amx10rc",
+   "name": "AMX-10 RC",
+   "role": "platform",
+   "kind": "vehicle",
+   "maker": "France",
+   "match": [
+    "AMX-10 RC"
+   ],
+   "low": 2.8574,
+   "high": 2.8574,
+   "year": 2021,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"AMX-10 RC\" $2,857,353. take the price of the variants: CENTAURO b1, Piranha-3 (strycker), CV-90 (maybe). Kiel prices it by similar vehicles.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"AMX-10 RC\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"AMX-10 RC\" (Contracts)",
+     "url": "https://armstrade.sipri.org/armstrade/page/trade_register.php"
+    }
+   ]
+  },
+  {
+   "id": "l39",
+   "name": "L-39 jet trainer",
+   "role": "platform",
+   "kind": "aircraft",
+   "maker": "Czechoslovakia",
+   "match": [
+    "L-39(?:ZA|M1|C)?"
+   ],
+   "low": 3.1154,
+   "high": 3.1154,
+   "year": 2021,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"Light attack aircraft L-39ZA \"Albatros\"\" $3,115,394. Average unit cost based on different contracts from SIPRI database and the source and adjusted to 2021$.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"Light attack aircraft L-39ZA \"Albatros\"\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"Light attack aircraft L-39ZA \"Albatros\"\" (Contracts)",
+     "url": "https://armstrade.sipri.org/armstrade/page/trade_register.php"
+    }
+   ]
+  },
+  {
+   "id": "f16",
+   "name": "F-16 fighter",
+   "role": "platform",
+   "kind": "aircraft",
+   "maker": "United States",
+   "match": [
+    "F-16(?:AM|BM|A|B)?"
+   ],
+   "low": 41.13,
+   "high": 41.13,
+   "year": 2021,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"F-16\" $41,129,954. We take the price of F-16A and F-16C as a proxy. Average unit cost based on different contracts from the SIPRI database and the source and adjusted to 2021$. Kiel prices it by the F-16A and F-16C.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"F-16\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"F-16\" (Contracts)",
+     "url": "https://armstrade.sipri.org/armstrade/page/trade_register.php"
+    }
+   ]
+  },
+  {
+   "id": "tb2",
+   "name": "Bayraktar TB2 drone",
+   "role": "platform",
+   "kind": "drone",
+   "maker": "Turkey",
+   "match": [
+    "Bayraktar TB2"
+   ],
+   "low": 9.53,
+   "high": 9.53,
+   "year": 2021,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"Bayraktar TB2 Drone\" $9,530,000. Average Unit cost based on 3 contracts listed in the SIPRI arms trade database.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"Bayraktar TB2 Drone\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"Bayraktar TB2 Drone\" (Contracts)",
+     "url": "https://armstrade.sipri.org/armstrade/page/trade_register.php"
+    }
+   ]
+  },
+  {
+   "id": "dingo",
+   "name": "Dingo MRAP",
+   "role": "platform",
+   "kind": "vehicle",
+   "maker": "Germany",
+   "match": [
+    "Dingo(?: 2)?"
+   ],
+   "low": 0.5,
+   "high": 0.5,
+   "year": 2015,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"MRAP vehicle DINGO\" $500,000. Source reports a prices of USD 500000.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"MRAP vehicle DINGO\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"MRAP vehicle DINGO\" (Military media (incl. websites))",
+     "url": "https://web.archive.org/web/20150518063830/http://defense-update.com/products/d/dingo-kmw.htm"
+    }
+   ]
+  },
+  {
+   "id": "m55s",
+   "name": "M-55S tank",
+   "role": "platform",
+   "kind": "vehicle",
+   "maker": "Slovenia",
+   "match": [
+    "M-55S"
+   ],
+   "low": 0.9684,
+   "high": 0.9684,
+   "year": 2018,
+   "basis": "estimate",
+   "note": "Kiel's price list: \"M-55S tank\" $968,420. The source reports an auction price of 820000 EUR that the Slovenian Ministry of Defence agreed upon in 2018. Since the tank is a heavily upgraded version of a soviet T-55 tank and the upgrades reportedly having been very expensive, we report this price instead of a unit price with singular upgrade costs added.",
+   "sources": [
+    {
+     "name": "Kiel Institute, Ukraine Support Tracker (release 31), sheet \"Price List, Weapons & Items\", row \"M-55S tank\"",
+     "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"
+    },
+    {
+     "name": "Kiel's source for \"M-55S tank\" (Media reports (incl. social media))",
+     "url": "https://www.rtvslo.si/news-in-english/the-ministry-of-defense-s-auction-of-old-m-55s-results-in-a-single-sale/453024"
+    }
+   ]
+  },
+  {
+   "id": "t90m",
+   "name": "T-90M main battle tank",
+   "role": "platform",
+   "kind": "vehicle",
+   "maker": "Russia",
+   "match": [
+    "T-90Ms?(?![A-Za-z0-9])"
+   ],
+   "low": 4.5,
+   "high": 4.5,
+   "year": 2026,
+   "basis": "estimate",
+   "note": "Glavcom's table of the price of destroyed Russian equipment: \"Т-90М «Прорив»\" $4.5 million. Glavcom gives no source for its prices and calls its sums approximate; a press estimate only.",
+   "sources": [
+    {
+     "name": "Glavcom, \"Втрати ворога станом на 14 листопада 2026: свіжі дані Генштабу та ціна розбитої техніки\" (V. Litvinova, 14 November 2026)",
+     "url": "https://glavcom.ua/news/vtrati-voroha-stanom-na-14-listopada-2026-svizhi-dani-henshtabu-ta-tsina-rozbitoji-tekhniki-1155558.html"
+    }
+   ]
+  },
+  {
+   "id": "t80bvm",
+   "name": "T-80BVM main battle tank",
+   "role": "platform",
+   "kind": "vehicle",
+   "maker": "Russia",
+   "match": [
+    "T-80BVM(?: Obr\\. 2022)?s?(?![\\dA-Za-z])"
+   ],
+   "low": 3.0,
+   "high": 4.0,
+   "year": 2026,
+   "basis": "estimate",
+   "note": "Glavcom's table of the price of destroyed Russian equipment: \"Т-80БВМ / Т-72Б3 (модернізовані танки)\" $3 million to $4 million. Glavcom gives no source for its prices and calls its sums approximate; a press estimate only.",
+   "sources": [
+    {
+     "name": "Glavcom, \"Втрати ворога станом на 14 листопада 2026: свіжі дані Генштабу та ціна розбитої техніки\" (V. Litvinova, 14 November 2026)",
+     "url": "https://glavcom.ua/news/vtrati-voroha-stanom-na-14-listopada-2026-svizhi-dani-henshtabu-ta-tsina-rozbitoji-tekhniki-1155558.html"
+    }
+   ]
+  },
+  {
+   "id": "t72b3",
+   "name": "T-72B3 main battle tank",
+   "role": "platform",
+   "kind": "vehicle",
+   "maker": "Russia",
+   "match": [
+    "T-72B3M?(?: Obr\\. 20(?:16|22))?s?(?![\\dA-Za-z])"
+   ],
+   "low": 3.0,
+   "high": 4.0,
+   "year": 2026,
+   "basis": "estimate",
+   "note": "Glavcom's table of the price of destroyed Russian equipment: \"Т-80БВМ / Т-72Б3 (модернізовані танки)\" $3 million to $4 million. Glavcom gives no source for its prices and calls its sums approximate; a press estimate only.",
+   "sources": [
+    {
+     "name": "Glavcom, \"Втрати ворога станом на 14 листопада 2026: свіжі дані Генштабу та ціна розбитої техніки\" (V. Litvinova, 14 November 2026)",
+     "url": "https://glavcom.ua/news/vtrati-voroha-stanom-na-14-listopada-2026-svizhi-dani-henshtabu-ta-tsina-rozbitoji-tekhniki-1155558.html"
+    }
+   ]
+  },
+  {
+   "id": "bmp3",
+   "name": "BMP-3 infantry fighting vehicle",
+   "role": "platform",
+   "kind": "vehicle",
+   "maker": "Russia",
+   "match": [
+    "BMP-3M?(?: 688A-sb6-2KP)?s?(?![\\dA-Za-z/])"
+   ],
+   "low": 1.0,
+   "high": 1.0,
+   "year": 2026,
+   "basis": "estimate",
+   "note": "Glavcom's table of the price of destroyed Russian equipment: \"БМП-3 (бойова машина піхоти)\" $1 million. Glavcom gives no source for its prices and calls its sums approximate; a press estimate only.",
+   "sources": [
+    {
+     "name": "Glavcom, \"Втрати ворога станом на 14 листопада 2026: свіжі дані Генштабу та ціна розбитої техніки\" (V. Litvinova, 14 November 2026)",
+     "url": "https://glavcom.ua/news/vtrati-voroha-stanom-na-14-listopada-2026-svizhi-dani-henshtabu-ta-tsina-rozbitoji-tekhniki-1155558.html"
+    }
+   ]
+  },
+  {
+   "id": "2s19",
+   "name": "2S19 Msta-S self-propelled howitzer",
+   "role": "platform",
+   "kind": "artillery",
+   "maker": "Russia",
+   "match": [
+    "(?:152mm )?2S19(?:M1|M2|\\(M1\\))?(?: 'Msta-S')?",
+    "Msta-S"
+   ],
+   "low": 4.0,
+   "high": 4.0,
+   "year": 2026,
+   "basis": "estimate",
+   "note": "Glavcom's table of the price of destroyed Russian equipment: \"САУ «Мста-С» (самохідна артилерія)\" $4 million. Glavcom gives no source for its prices and calls its sums approximate; a press estimate only.",
+   "sources": [
+    {
+     "name": "Glavcom, \"Втрати ворога станом на 14 листопада 2026: свіжі дані Генштабу та ціна розбитої техніки\" (V. Litvinova, 14 November 2026)",
+     "url": "https://glavcom.ua/news/vtrati-voroha-stanom-na-14-listopada-2026-svizhi-dani-henshtabu-ta-tsina-rozbitoji-tekhniki-1155558.html"
+    }
+   ]
+  },
+  {
+   "id": "mtlb",
+   "name": "MT-LB multipurpose tracked armoured vehicle",
+   "role": "platform",
+   "kind": "vehicle",
+   "maker": "Soviet Union",
+   "match": [
+    "MT-LBs?(?![A-Za-z])"
+   ],
+   "low": 0.154,
+   "high": 0.193,
+   "year": 2012,
+   "basis": "estimate",
+   "note": "Bulgaria's sale of 500 MT-LBs to Iraq (Terem-Khan Krum plant), as Prime Minister Boyko Borisov gave it in June 2012: \"around 300,000 levs per unit\", 150 million levs in all, which the report gives as \"appr. USD 77 mln\" ($154,000 a vehicle; that figure matches the total in euros). The high end is 300,000 levs at June 2012's rate (1.956 levs a euro, about $1.26 a euro). Whether they were new or refurbished is not stated.",
+   "sources": [
+    {
+     "name": "Army Recognition, \"Bulgaria has signed contract for sale of 500 MT-LB multirole tracked armoured vehicles Iraq\" (16 June 2012)",
+     "url": "https://www.armyrecognition.com/archives/archives-land-defense/land-defense-2012/bulgaria-16-june-2012-news-uk"
+    }
+   ]
+  },
+  {
+   "id": "btr4",
+   "name": "BTR-4 armoured personnel carrier",
+   "role": "platform",
+   "kind": "vehicle",
+   "maker": "Ukraine",
+   "match": [
+    "BTR-4(?:\\(E\\)|E|M|K|KSh)?s?(?![\\dA-Za-z])"
+   ],
+   "low": 1.09,
+   "high": 1.09,
+   "year": 2009,
+   "basis": "estimate",
+   "note": "Ukraine's 2009 contract with Iraq: \"420 BTR-4 vehicles for a total of $457.5 million\" (Ukrinform), $1.09 million a vehicle on average across the variants ordered (troop carriers, command, medical and recovery vehicles).",
+   "sources": [
+    {
+     "name": "Ukrinform, \"Iraq defense ministry accepts 40 Ukrainian BTR-4\" (7 February 2013)",
+     "url": "https://www.ukrinform.net/rubric-economy/1454372-iraq_defense_ministry_accepts_40_ukrainian_btr_4_298237.html"
+    }
+   ]
+  }
+ ]
+}

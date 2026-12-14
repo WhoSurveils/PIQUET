@@ -1,0 +1,1559 @@
+{
+  "_note": "A trailing * matches any word ending (sanction* hits sanctions, sanctioned). Without * the whole word must match. ALL-CAPS aliases match case-sensitively.",
+  "categories": {
+    "political": [
+      "election*",
+      "parliament*",
+      "congress*",
+      "senate",
+      "senator*",
+      "president*",
+      "prime minister",
+      "minister*",
+      "government*",
+      "legislat*",
+      "lawmaker*",
+      "voter*",
+      "ballot*",
+      "campaign*",
+      "cabinet",
+      "coalition",
+      "opposition",
+      "referendum*",
+      "impeach*",
+      "white house",
+      "kremlin",
+      "supreme court",
+      "governor*",
+      "diplomat*",
+      "embassy",
+      "embassies",
+      "summit*",
+      "treaty",
+      "treaties",
+      "tariff*",
+      "sanction*",
+      "executive order*",
+      "regime"
+    ],
+    "financial": [
+      "market*",
+      "stock*",
+      "shares",
+      "bond*",
+      "treasury yield*",
+      "inflation",
+      "interest rate*",
+      "central bank*",
+      "federal reserve",
+      "ecb",
+      "gdp",
+      "recession*",
+      "earnings",
+      "revenue*",
+      "profit*",
+      "bank*",
+      "currenc*",
+      "dollar",
+      "euro",
+      "yuan",
+      "oil price*",
+      "crude",
+      "brent",
+      "bitcoin",
+      "crypto*",
+      "debt",
+      "default*",
+      "imf",
+      "world bank",
+      "trade deficit",
+      "unemployment",
+      "jobs report",
+      "ipo",
+      "merger*",
+      "acquisition*",
+      "bankrupt*",
+      "investor*",
+      "economy",
+      "economic*"
+    ],
+    "military": [
+      "military",
+      "troops",
+      "soldier*",
+      "army",
+      "armies",
+      "navy",
+      "naval",
+      "air force",
+      "marines",
+      "missile*",
+      "drone*",
+      "airstrike*",
+      "air strike*",
+      "artillery",
+      "warship*",
+      "fighter jet*",
+      "pentagon",
+      "defense ministry",
+      "defence ministry",
+      "nato",
+      "brigade*",
+      "battalion*",
+      "offensive",
+      "frontline*",
+      "front line*",
+      "ceasefire",
+      "invasion",
+      "invade*",
+      "munition*",
+      "weapon*",
+      "nuclear",
+      "warhead*",
+      "ballistic",
+      "hypersonic",
+      "submarine*",
+      "aircraft carrier*",
+      "deploy*",
+      "military drill*",
+      "war"
+    ],
+    "conflict / terror": [
+      "attack*",
+      "terror*",
+      "insurgen*",
+      "militant*",
+      "rebel*",
+      "hostage*",
+      "bombing*",
+      "bomb",
+      "explosion*",
+      "gunmen",
+      "clashes",
+      "killed",
+      "casualt*",
+      "massacre*",
+      "shelling",
+      "siege",
+      "extremis*",
+      "jihad*",
+      "hamas",
+      "hezbollah",
+      "houthi*",
+      "isis",
+      "islamic state",
+      "al-qaeda",
+      "al-shabaab",
+      "wagner",
+      "militia*"
+    ],
+    "religious": [
+      "church*",
+      "pope",
+      "vatican",
+      "catholic*",
+      "christian*",
+      "muslim*",
+      "islam",
+      "islamic",
+      "mosque*",
+      "imam*",
+      "jewish",
+      "jews",
+      "synagogue*",
+      "rabbi*",
+      "hindu*",
+      "temple*",
+      "buddhis*",
+      "sikh*",
+      "bishop*",
+      "clergy",
+      "pastor*",
+      "evangelical*",
+      "religio*",
+      "persecut*",
+      "blasphem*",
+      "pilgrim*",
+      "archbishop*",
+      "diocese*",
+      "antisemit*",
+      "islamophob*"
+    ],
+    "crime": [
+      "police",
+      "arrest*",
+      "charged",
+      "indict*",
+      "convict*",
+      "sentenced",
+      "prison*",
+      "jail*",
+      "trial",
+      "prosecutor*",
+      "murder*",
+      "homicide*",
+      "shooting*",
+      "stabbing*",
+      "robbery",
+      "robberies",
+      "fraud*",
+      "smuggl*",
+      "traffick*",
+      "cartel*",
+      "gang*",
+      "kidnap*",
+      "drug*",
+      "fentanyl",
+      "cocaine",
+      "fbi",
+      "justice department",
+      "extradit*",
+      "money launder*",
+      "scam*",
+      "suspect*",
+      "manhunt",
+      "child exploitation",
+      "sextortion",
+      "csam"
+    ],
+    "cyber": [
+      "cyber*",
+      "hacker*",
+      "hacking",
+      "hacked",
+      "ransomware",
+      "malware",
+      "data breach*",
+      "breach",
+      "data leak*",
+      "vulnerabilit*",
+      "zero-day",
+      "exploited",
+      "phishing",
+      "ddos",
+      "botnet*",
+      "cisa",
+      "spyware",
+      "infostealer*",
+      "threat actor*",
+      "CVE-20*"
+    ],
+    "disaster": [
+      "earthquake*",
+      "tsunami*",
+      "hurricane*",
+      "typhoon*",
+      "cyclone*",
+      "flood*",
+      "wildfire*",
+      "volcan*",
+      "eruption*",
+      "tornado*",
+      "landslide*",
+      "drought*",
+      "heatwave*",
+      "magnitude",
+      "evacuat*",
+      "storm*",
+      "famine"
+    ],
+    "health": [
+      "outbreak*",
+      "pandemic*",
+      "epidemic*",
+      "virus",
+      "viruses",
+      "cholera",
+      "ebola",
+      "measles",
+      "mpox",
+      "bird flu",
+      "h5n1",
+      "vaccine*",
+      "world health organization",
+      "cdc",
+      "disease*"
+    ],
+    "energy / infrastructure": [
+      "pipeline*",
+      "power grid",
+      "blackout*",
+      "refiner*",
+      "opec",
+      "lng",
+      "natural gas",
+      "nuclear plant*",
+      "power plant*",
+      "ports",
+      "shipping",
+      "strait of hormuz",
+      "red sea",
+      "suez",
+      "panama canal",
+      "supply chain*",
+      "semiconductor*",
+      "rare earth*",
+      "undersea cable*"
+    ]
+  },
+  "_interests_note": "Topics the reader can rank or mute under Settings, Priorities. They never change an event's precedence. An event takes one when its headline names a term, or two of its reports do.",
+  "interests": {
+    "sports": [
+      "NFL",
+      "NBA",
+      "MLB",
+      "NHL",
+      "MLS",
+      "WNBA",
+      "NCAA",
+      "UFC",
+      "PGA",
+      "NASCAR",
+      "ESPN",
+      "quarterback*",
+      "touchdown*",
+      "playoff*",
+      "postseason",
+      "preseason",
+      "halftime",
+      "inning*",
+      "home run*",
+      "head coach*",
+      "football",
+      "basketball",
+      "baseball",
+      "softball",
+      "hockey",
+      "soccer",
+      "golf",
+      "tennis",
+      "wrestling",
+      "lacrosse",
+      "volleyball",
+      "Super Bowl",
+      "World Series",
+      "Stanley Cup",
+      "World Cup",
+      "Olympic*",
+      "Grand Slam",
+      "championship*",
+      "tournament*",
+      "athlete*",
+      "varsity",
+      "season opener",
+      "roster",
+      "draft pick*",
+      "free agent*",
+      "rookie*",
+      "stadium",
+      "Premier League",
+      "F1",
+      "Formula 1",
+      "SEC football",
+      "ACC football"
+    ],
+    "entertainment": [
+      "celebrit*",
+      "Hollywood",
+      "box office",
+      "movie*",
+      "film festival",
+      "premiere*",
+      "Oscar*",
+      "Grammy*",
+      "Emmy*",
+      "Golden Globe*",
+      "Netflix",
+      "streaming series",
+      "TV show",
+      "sitcom",
+      "reality show",
+      "album*",
+      "concert*",
+      "tour dates",
+      "pop star",
+      "rapper",
+      "singer*",
+      "actor*",
+      "actress*",
+      "red carpet",
+      "Taylor Swift",
+      "Beyonc*",
+      "Kardashian*",
+      "royal family"
+    ],
+    "science / tech": [
+      "NASA",
+      "SpaceX",
+      "rocket launch*",
+      "spacecraft",
+      "astronaut*",
+      "telescope",
+      "asteroid*",
+      "artificial intelligence",
+      "AI model*",
+      "chatbot*",
+      "OpenAI",
+      "Anthropic",
+      "smartphone*",
+      "iPhone*",
+      "semiconductor*",
+      "chipmaker*",
+      "study finds",
+      "quantum"
+    ],
+    "lifestyle": [
+      "recipe*",
+      "restaurant*",
+      "food festival",
+      "fashion",
+      "travel tips",
+      "horoscope*",
+      "wedding*",
+      "lottery",
+      "Powerball",
+      "Mega Millions",
+      "zoo",
+      "festival*",
+      "parade*",
+      "holiday shopping",
+      "pets",
+      "pet owner*"
+    ]
+  },
+  "_topics_note": "Priority topics with no category of their own. An event takes one when its reports' headlines name a term.",
+  "topics": {
+    "border": [
+      "border crossing*",
+      "border security",
+      "southern border",
+      "border wall",
+      "migrant*",
+      "immigra*",
+      "deport*",
+      "asylum",
+      "cartel*",
+      "ICE agents",
+      "ICE raid*",
+      "CBP",
+      "Border Patrol",
+      "fentanyl",
+      "human smuggl*"
+    ]
+  },
+  "triggers": {
+    "tier1": [
+      "nuclear test",
+      "nuclear strike",
+      "nuclear detonation",
+      "declares war",
+      "declared war",
+      "declaration of war",
+      "coup",
+      "martial law",
+      "state of emergency",
+      "assassinat*",
+      "tsunami warning",
+      "mass casualty",
+      "terror attack",
+      "terrorist attack",
+      "invasion",
+      "invaded",
+      "chemical weapon*",
+      "biological weapon*",
+      "dirty bomb",
+      "shot down",
+      "general mobilization",
+      "mobilization order",
+      "embassy evacuat*",
+      "no-fly zone",
+      "blockade",
+      "pandemic declared",
+      "nationwide blackout",
+      "government collapse*"
+    ],
+    "tier2": [
+      "killed",
+      "dead",
+      "missile*",
+      "airstrike*",
+      "air strike*",
+      "drone strike*",
+      "explosion*",
+      "shooting",
+      "hostage*",
+      "sanctions",
+      "ceasefire",
+      "earthquake",
+      "hurricane",
+      "cyberattack*",
+      "ransomware",
+      "outage",
+      "evacuat*",
+      "curfew",
+      "riot*",
+      "protest*",
+      "arrested",
+      "default",
+      "rate hike",
+      "rate cut",
+      "market crash",
+      "plunge*",
+      "emergency",
+      "outbreak",
+      "zero-day",
+      "indicted",
+      "resign*",
+      "intercept*",
+      "sabotage",
+      "tsunami advisory",
+      "shot down",
+      "derail*",
+      "collapse*",
+      "stampede",
+      "state of alert"
+    ]
+  },
+  "regions": {
+    "Americas": {
+      "United States": [
+        "United States",
+        "U.S.",
+        "US",
+        "USA",
+        "American",
+        "Americans",
+        "Washington",
+        "White House",
+        "Pentagon",
+        "Alabama",
+        "Alaska",
+        "Arizona",
+        "Arkansas",
+        "California",
+        "Colorado",
+        "Connecticut",
+        "Delaware",
+        "Florida",
+        "Hawaii",
+        "Idaho",
+        "Illinois",
+        "Indiana",
+        "Iowa",
+        "Kansas",
+        "Kentucky",
+        "Louisiana",
+        "Maine",
+        "Maryland",
+        "Massachusetts",
+        "Michigan",
+        "Minnesota",
+        "Mississippi",
+        "Missouri",
+        "Montana",
+        "Nebraska",
+        "Nevada",
+        "Ohio",
+        "Oklahoma",
+        "Oregon",
+        "Pennsylvania",
+        "Tennessee",
+        "Texas",
+        "Utah",
+        "Vermont",
+        "Virginia",
+        "Wisconsin",
+        "Wyoming",
+        "New Hampshire",
+        "New Jersey",
+        "New Mexico",
+        "New York",
+        "North Carolina",
+        "South Carolina",
+        "North Dakota",
+        "South Dakota",
+        "Rhode Island",
+        "West Virginia",
+        "Los Angeles",
+        "Chicago",
+        "Houston",
+        "Philadelphia",
+        "San Francisco",
+        "Seattle",
+        "Miami",
+        "Atlanta",
+        "Boston",
+        "Phoenix",
+        "Dallas",
+        "Denver"
+      ],
+      "Canada": [
+        "Canada",
+        "Canadian",
+        "Ottawa",
+        "Alberta",
+        "Ontario",
+        "Quebec",
+        "British Columbia",
+        "Toronto",
+        "Montreal",
+        "Vancouver",
+        "Calgary",
+        "Edmonton",
+        "Carney"
+      ],
+      "Mexico": [
+        "Mexico",
+        "Mexican"
+      ],
+      "Brazil": [
+        "Brazil",
+        "Brazilian"
+      ],
+      "Argentina": [
+        "Argentina",
+        "Argentine",
+        "Buenos Aires"
+      ],
+      "Colombia": [
+        "Colombia",
+        "Colombian",
+        "Bogota"
+      ],
+      "Venezuela": [
+        "Venezuela",
+        "Venezuelan",
+        "Caracas"
+      ],
+      "Chile": [
+        "Chile",
+        "Chilean"
+      ],
+      "Peru": [
+        "Peru",
+        "Peruvian"
+      ],
+      "Ecuador": [
+        "Ecuador",
+        "Ecuadorian"
+      ],
+      "Bolivia": [
+        "Bolivia",
+        "Bolivian"
+      ],
+      "Cuba": [
+        "Cuba",
+        "Cuban",
+        "Havana"
+      ],
+      "Haiti": [
+        "Haiti",
+        "Haitian",
+        "Port-au-Prince"
+      ],
+      "Nicaragua": [
+        "Nicaragua",
+        "Nicaraguan"
+      ],
+      "Guatemala": [
+        "Guatemala",
+        "Guatemalan"
+      ],
+      "Honduras": [
+        "Honduras",
+        "Honduran"
+      ],
+      "El Salvador": [
+        "El Salvador",
+        "Salvadoran"
+      ],
+      "Panama": [
+        "Panama",
+        "Panamanian"
+      ],
+      "Dominican Republic": [
+        "Dominican Republic"
+      ],
+      "Puerto Rico": [
+        "Puerto Rico"
+      ],
+      "Paraguay": [
+        "Paraguay"
+      ],
+      "Uruguay": [
+        "Uruguay"
+      ],
+      "Antigua and Barbuda": [
+        "Antigua and Barbuda"
+      ],
+      "Bahamas": [
+        "Bahamas"
+      ],
+      "Barbados": [
+        "Barbados"
+      ],
+      "Belize": [
+        "Belize"
+      ],
+      "Costa Rica": [
+        "Costa Rica"
+      ],
+      "Dominica": [
+        "Dominica"
+      ],
+      "Grenada": [
+        "Grenada"
+      ],
+      "Guyana": [
+        "Guyana"
+      ],
+      "Jamaica": [
+        "Jamaica"
+      ],
+      "Saint Kitts and Nevis": [
+        "Saint Kitts and Nevis"
+      ],
+      "Saint Lucia": [
+        "Saint Lucia"
+      ],
+      "Saint Vincent and the Grenadines": [
+        "Saint Vincent and the Grenadines"
+      ],
+      "Suriname": [
+        "Suriname"
+      ],
+      "Trinidad and Tobago": [
+        "Trinidad and Tobago"
+      ]
+    },
+    "Europe": {
+      "United Kingdom": [
+        "United Kingdom",
+        "Britain",
+        "British",
+        "UK",
+        "England",
+        "Scotland",
+        "Wales",
+        "London"
+      ],
+      "Ireland": [
+        "Ireland",
+        "Irish",
+        "Dublin"
+      ],
+      "France": [
+        "France",
+        "French",
+        "Paris",
+        "Macron"
+      ],
+      "Germany": [
+        "Germany",
+        "German",
+        "Berlin",
+        "Düsseldorf",
+        "Dusseldorf",
+        "Munich",
+        "Hamburg",
+        "Frankfurt",
+        "Cologne",
+        "Stuttgart",
+        "Bundestag",
+        "Bundeswehr",
+        "Merz"
+      ],
+      "Italy": [
+        "Italy",
+        "Italian",
+        "Rome"
+      ],
+      "Spain": [
+        "Spain",
+        "Spanish",
+        "Madrid"
+      ],
+      "Portugal": [
+        "Portugal",
+        "Portuguese",
+        "Lisbon"
+      ],
+      "Netherlands": [
+        "Netherlands",
+        "Dutch",
+        "Amsterdam",
+        "The Hague"
+      ],
+      "Belgium": [
+        "Belgium",
+        "Belgian"
+      ],
+      "Poland": [
+        "Poland",
+        "Polish",
+        "Warsaw"
+      ],
+      "Ukraine": [
+        "Ukraine",
+        "Ukrainian",
+        "Ukrainians",
+        "Kyiv",
+        "Kiev",
+        "Zelensky",
+        "Zelenskyy",
+        "Kharkiv",
+        "Odesa",
+        "Donbas",
+        "Crimea"
+      ],
+      "Belarus": [
+        "Belarus",
+        "Belarusian",
+        "Minsk",
+        "Lukashenko"
+      ],
+      "Moldova": [
+        "Moldova",
+        "Moldovan",
+        "Transnistria"
+      ],
+      "Romania": [
+        "Romania",
+        "Romanian",
+        "Bucharest"
+      ],
+      "Hungary": [
+        "Hungary",
+        "Hungarian",
+        "Budapest",
+        "Orban"
+      ],
+      "Czech Republic": [
+        "Czech",
+        "Czechia",
+        "Prague"
+      ],
+      "Slovakia": [
+        "Slovakia",
+        "Slovak"
+      ],
+      "Austria": [
+        "Austria",
+        "Austrian",
+        "Vienna"
+      ],
+      "Switzerland": [
+        "Switzerland",
+        "Swiss",
+        "Geneva"
+      ],
+      "Sweden": [
+        "Sweden",
+        "Swedish",
+        "Stockholm"
+      ],
+      "Norway": [
+        "Norway",
+        "Norwegian",
+        "Oslo"
+      ],
+      "Finland": [
+        "Finland",
+        "Finnish",
+        "Helsinki"
+      ],
+      "Denmark": [
+        "Denmark",
+        "Danish",
+        "Copenhagen"
+      ],
+      "Greenland": [
+        "Greenland"
+      ],
+      "Estonia": [
+        "Estonia",
+        "Estonian"
+      ],
+      "Latvia": [
+        "Latvia",
+        "Latvian"
+      ],
+      "Lithuania": [
+        "Lithuania",
+        "Lithuanian"
+      ],
+      "Greece": [
+        "Greece",
+        "Greek",
+        "Athens",
+        "Rhodes",
+        "Crete",
+        "Thessaloniki",
+        "Piraeus",
+        "Mitsotakis"
+      ],
+      "Serbia": [
+        "Serbia",
+        "Serbian",
+        "Belgrade"
+      ],
+      "Albania": [
+        "Albania",
+        "Albanian government",
+        "Tirana"
+      ],
+      "Iceland": [
+        "Iceland",
+        "Icelandic",
+        "Reykjavik"
+      ],
+      "Luxembourg": [
+        "Luxembourg"
+      ],
+      "Montenegro": [
+        "Montenegro",
+        "Montenegrin",
+        "Podgorica"
+      ],
+      "North Macedonia": [
+        "North Macedonia",
+        "Skopje"
+      ],
+      "Slovenia": [
+        "Slovenia",
+        "Slovenian",
+        "Ljubljana"
+      ],
+      "Cyprus": [
+        "Cyprus",
+        "Cypriot",
+        "Nicosia"
+      ],
+      "Malta": [
+        "Malta",
+        "Maltese",
+        "Valletta"
+      ],
+      "Andorra": [
+        "Andorra"
+      ],
+      "Liechtenstein": [
+        "Liechtenstein"
+      ],
+      "Monaco": [
+        "Monaco"
+      ],
+      "San Marino": [
+        "San Marino"
+      ],
+      "Kosovo": [
+        "Kosovo"
+      ],
+      "Bosnia": [
+        "Bosnia",
+        "Bosnian"
+      ],
+      "Croatia": [
+        "Croatia",
+        "Croatian"
+      ],
+      "Bulgaria": [
+        "Bulgaria",
+        "Bulgarian"
+      ],
+      "Georgia (country)": [
+        "Tbilisi",
+        "Georgian government",
+        "Georgian Dream",
+        "Kobakhidze",
+        "Ivanishvili",
+        "Zourabichvili",
+        "Kavelashvili",
+        "Georgian Foreign Ministry",
+        "Georgian foreign minister",
+        "Georgian prime minister",
+        "Georgian president",
+        "Georgian parliament",
+        "Georgian opposition",
+        "Georgian authorities",
+        "Georgian police",
+        "Georgian lawmakers",
+        "Georgian Orthodox",
+        "Batumi",
+        "Kutaisi",
+        "Abkhazia",
+        "South Ossetia",
+        "Georgia's ruling party",
+        "Georgia’s ruling party",
+        "Georgia's government",
+        "Georgia’s government",
+        "Georgia's prime minister",
+        "Georgia’s prime minister",
+        "Georgia's president",
+        "Georgia’s president",
+        "Georgia's parliament",
+        "Georgia’s parliament",
+        "Georgia's foreign ministry",
+        "Georgia’s foreign ministry",
+        "Georgia's opposition",
+        "Georgia’s opposition"
+      ],
+      "Armenia": [
+        "Armenia",
+        "Armenian",
+        "Yerevan"
+      ],
+      "Azerbaijan": [
+        "Azerbaijan",
+        "Azerbaijani",
+        "Baku"
+      ],
+      "European Union": [
+        "European Union",
+        "EU",
+        "Brussels",
+        "European Commission"
+      ]
+    },
+    "Russia / Central Asia": {
+      "Russia": [
+        "Russia",
+        "Russian",
+        "Russians",
+        "Moscow",
+        "Kremlin",
+        "Putin"
+      ],
+      "Kazakhstan": [
+        "Kazakhstan",
+        "Kazakh"
+      ],
+      "Uzbekistan": [
+        "Uzbekistan",
+        "Uzbek"
+      ],
+      "Kyrgyzstan": [
+        "Kyrgyzstan",
+        "Kyrgyz"
+      ],
+      "Tajikistan": [
+        "Tajikistan",
+        "Tajik"
+      ],
+      "Turkmenistan": [
+        "Turkmenistan"
+      ]
+    },
+    "Middle East": {
+      "Israel": [
+        "Israel",
+        "Israeli",
+        "Israelis",
+        "Jerusalem",
+        "Tel Aviv",
+        "IDF",
+        "Netanyahu"
+      ],
+      "Palestinian Territories": [
+        "Palestinian",
+        "Palestinians",
+        "Gaza",
+        "West Bank",
+        "Hamas"
+      ],
+      "Lebanon": [
+        "Lebanon",
+        "Lebanese",
+        "Beirut",
+        "Hezbollah"
+      ],
+      "Syria": [
+        "Syria",
+        "Syrian",
+        "Damascus",
+        "Aleppo"
+      ],
+      "Iraq": [
+        "Iraq",
+        "Iraqi",
+        "Baghdad"
+      ],
+      "Iran": [
+        "Iran",
+        "Iranian",
+        "Tehran",
+        "IRGC",
+        "Khamenei"
+      ],
+      "Saudi Arabia": [
+        "Saudi Arabia",
+        "Saudi",
+        "Riyadh"
+      ],
+      "Yemen": [
+        "Yemen",
+        "Yemeni",
+        "Houthi",
+        "Houthis",
+        "Sanaa"
+      ],
+      "United Arab Emirates": [
+        "UAE",
+        "Emirati",
+        "Dubai",
+        "Abu Dhabi"
+      ],
+      "Qatar": [
+        "Qatar",
+        "Qatari",
+        "Doha"
+      ],
+      "Kuwait": [
+        "Kuwait",
+        "Kuwaiti"
+      ],
+      "Bahrain": [
+        "Bahrain"
+      ],
+      "Oman": [
+        "Oman",
+        "Omani",
+        "Muscat"
+      ],
+      "Jordan": [
+        "Jordanian",
+        "Amman"
+      ],
+      "Turkey": [
+        "Turkey",
+        "Turkish",
+        "Türkiye",
+        "Ankara",
+        "Istanbul",
+        "Erdogan"
+      ],
+      "Egypt": [
+        "Egypt",
+        "Egyptian",
+        "Cairo"
+      ]
+    },
+    "Africa": {
+      "Libya": [
+        "Libya",
+        "Libyan",
+        "Tripoli"
+      ],
+      "Tunisia": [
+        "Tunisia",
+        "Tunisian"
+      ],
+      "Algeria": [
+        "Algeria",
+        "Algerian"
+      ],
+      "Morocco": [
+        "Morocco",
+        "Moroccan"
+      ],
+      "Sudan": [
+        "Sudan",
+        "Sudanese",
+        "Khartoum",
+        "Darfur",
+        "RSF"
+      ],
+      "South Sudan": [
+        "South Sudan"
+      ],
+      "Ethiopia": [
+        "Ethiopia",
+        "Ethiopian",
+        "Addis Ababa",
+        "Tigray"
+      ],
+      "Eritrea": [
+        "Eritrea",
+        "Eritrean"
+      ],
+      "Somalia": [
+        "Somalia",
+        "Somali",
+        "Mogadishu"
+      ],
+      "Kenya": [
+        "Kenya",
+        "Kenyan",
+        "Nairobi"
+      ],
+      "Uganda": [
+        "Uganda",
+        "Ugandan"
+      ],
+      "Rwanda": [
+        "Rwanda",
+        "Rwandan",
+        "Kigali"
+      ],
+      "DR Congo": [
+        "Congo",
+        "Congolese",
+        "DRC",
+        "Kinshasa",
+        "Goma"
+      ],
+      "Nigeria": [
+        "Nigeria",
+        "Nigerian",
+        "Abuja",
+        "Lagos",
+        "Borno",
+        "Maiduguri",
+        "Kano",
+        "Kaduna",
+        "Zamfara"
+      ],
+      "Niger": [
+        "Niger",
+        "Niamey"
+      ],
+      "Gabon": [
+        "Gabon",
+        "Gabonese",
+        "Libreville"
+      ],
+      "Equatorial Guinea": [
+        "Equatorial Guinea",
+        "Malabo"
+      ],
+      "Mali": [
+        "Mali",
+        "Malian",
+        "Bamako"
+      ],
+      "Burkina Faso": [
+        "Burkina Faso"
+      ],
+      "Chad": [
+        "Chadian",
+        "N'Djamena"
+      ],
+      "Senegal": [
+        "Senegal",
+        "Senegalese"
+      ],
+      "Ghana": [
+        "Ghana",
+        "Ghanaian"
+      ],
+      "Ivory Coast": [
+        "Ivory Coast",
+        "Côte d'Ivoire"
+      ],
+      "Cameroon": [
+        "Cameroon"
+      ],
+      "Central African Republic": [
+        "Central African Republic"
+      ],
+      "South Africa": [
+        "South Africa",
+        "South African",
+        "Johannesburg",
+        "Pretoria",
+        "Cape Town"
+      ],
+      "Zimbabwe": [
+        "Zimbabwe"
+      ],
+      "Mozambique": [
+        "Mozambique"
+      ],
+      "Angola": [
+        "Angola",
+        "Angolan"
+      ],
+      "Tanzania": [
+        "Tanzania",
+        "Tanzanian"
+      ],
+      "Madagascar": [
+        "Madagascar"
+      ],
+      "Zambia": [
+        "Zambia"
+      ],
+      "Benin": [
+        "Benin"
+      ],
+      "Botswana": [
+        "Botswana"
+      ],
+      "Burundi": [
+        "Burundi"
+      ],
+      "Cabo Verde": [
+        "Cabo Verde"
+      ],
+      "Comoros": [
+        "Comoros"
+      ],
+      "Republic of the Congo": [
+        "Republic of the Congo"
+      ],
+      "Djibouti": [
+        "Djibouti"
+      ],
+      "Eswatini": [
+        "Eswatini"
+      ],
+      "Gambia": [
+        "Gambia"
+      ],
+      "Guinea": [
+        "Guinea"
+      ],
+      "Guinea-Bissau": [
+        "Guinea-Bissau"
+      ],
+      "Lesotho": [
+        "Lesotho"
+      ],
+      "Liberia": [
+        "Liberia"
+      ],
+      "Malawi": [
+        "Malawi"
+      ],
+      "Mauritania": [
+        "Mauritania"
+      ],
+      "Mauritius": [
+        "Mauritius"
+      ],
+      "Namibia": [
+        "Namibia"
+      ],
+      "Sao Tome and Principe": [
+        "Sao Tome and Principe"
+      ],
+      "Seychelles": [
+        "Seychelles"
+      ],
+      "Sierra Leone": [
+        "Sierra Leone"
+      ],
+      "Togo": [
+        "Togo"
+      ]
+    },
+    "Asia-Pacific": {
+      "China": [
+        "China",
+        "Chinese",
+        "Beijing",
+        "Xi Jinping",
+        "PLA"
+      ],
+      "Taiwan": [
+        "Taiwan",
+        "Taiwanese",
+        "Taipei"
+      ],
+      "Hong Kong": [
+        "Hong Kong"
+      ],
+      "Japan": [
+        "Japan",
+        "Japanese",
+        "Tokyo"
+      ],
+      "South Korea": [
+        "South Korea",
+        "South Korean",
+        "Seoul"
+      ],
+      "North Korea": [
+        "North Korea",
+        "North Korean",
+        "Pyongyang",
+        "Kim Jong Un"
+      ],
+      "India": [
+        "India",
+        "Indian",
+        "New Delhi",
+        "Modi"
+      ],
+      "Pakistan": [
+        "Pakistan",
+        "Pakistani",
+        "Islamabad"
+      ],
+      "Afghanistan": [
+        "Afghanistan",
+        "Afghan",
+        "Taliban",
+        "Kabul"
+      ],
+      "Bangladesh": [
+        "Bangladesh",
+        "Bangladeshi",
+        "Dhaka"
+      ],
+      "Sri Lanka": [
+        "Sri Lanka"
+      ],
+      "Nepal": [
+        "Nepal",
+        "Nepali"
+      ],
+      "Myanmar": [
+        "Myanmar",
+        "Burma"
+      ],
+      "Thailand": [
+        "Thailand",
+        "Thai",
+        "Bangkok"
+      ],
+      "Vietnam": [
+        "Vietnam",
+        "Vietnamese",
+        "Hanoi"
+      ],
+      "Brunei": [
+        "Brunei"
+      ],
+      "Laos": [
+        "Laos",
+        "Laotian",
+        "Vientiane"
+      ],
+      "Cambodia": [
+        "Cambodia",
+        "Cambodian"
+      ],
+      "Malaysia": [
+        "Malaysia",
+        "Malaysian"
+      ],
+      "Singapore": [
+        "Singapore"
+      ],
+      "Indonesia": [
+        "Indonesia",
+        "Indonesian",
+        "Jakarta"
+      ],
+      "Philippines": [
+        "Philippines",
+        "Philippine",
+        "Filipino",
+        "Manila"
+      ],
+      "Australia": [
+        "Australia",
+        "Australian",
+        "Canberra"
+      ],
+      "New Zealand": [
+        "New Zealand"
+      ],
+      "Mongolia": [
+        "Mongolia"
+      ],
+      "South China Sea": [
+        "South China Sea"
+      ],
+      "Vanuatu": [
+        "Vanuatu",
+        "Port Vila"
+      ],
+      "Fiji": [
+        "Fiji",
+        "Fijian",
+        "Suva"
+      ],
+      "Papua New Guinea": [
+        "Papua New Guinea",
+        "Port Moresby"
+      ],
+      "Solomon Islands": [
+        "Solomon Islands",
+        "Honiara"
+      ],
+      "Samoa": [
+        "Samoa",
+        "Samoan",
+        "Apia"
+      ],
+      "Tonga": [
+        "Tonga",
+        "Tongan",
+        "Nuku'alofa"
+      ],
+      "Kiribati": [
+        "Kiribati"
+      ],
+      "Micronesia": [
+        "Micronesia"
+      ],
+      "Palau": [
+        "Palau"
+      ],
+      "Marshall Islands": [
+        "Marshall Islands"
+      ],
+      "Nauru": [
+        "Nauru"
+      ],
+      "Tuvalu": [
+        "Tuvalu"
+      ],
+      "New Caledonia": [
+        "New Caledonia",
+        "Nouméa",
+        "Noumea"
+      ],
+      "French Polynesia": [
+        "French Polynesia",
+        "Tahiti"
+      ],
+      "Timor-Leste": [
+        "Timor-Leste",
+        "East Timor"
+      ],
+      "Bhutan": [
+        "Bhutan"
+      ],
+      "Maldives": [
+        "Maldives"
+      ]
+    }
+  },
+  "_region_exclude_note": "Phrases removed before country matching, so they do not tag a country.",
+  "region_exclude": [
+    "Indian Summer",
+    "Indian Ocean",
+    "Indian Country",
+    "Native American",
+    "Native Americans",
+    "American Samoa",
+    "Latin America",
+    "Latin American",
+    "South American",
+    "Central American",
+    "North American"
+  ],
+  "_incidents_note": "Incident kinds on a theater's map: the first kind whose words a fighting story's headline or opening carries. Checked in this order.",
+  "incidents": {
+    "airspace": ["airspace violation", "violated airspace", "airspace incursion", "entered airspace", "intruded into airspace", "scrambled jets", "scrambled fighter*", "jets scrambled", "intercepted aircraft", "air defense zone", "ADIZ", "incursion"],
+    "drone": ["drone attack*", "drone strike*", "drones struck", "drone hit", "UAV*", "Shahed*", "kamikaze drone*", "drone swarm*", "unmanned aerial", "drones"],
+    "missile": ["missile*", "ballistic", "cruise missile*", "rocket fire", "rockets fired", "rocket attack*", "Iskander", "Kinzhal", "intercepted rocket*"],
+    "strike": ["airstrike*", "air strike*", "air raid*", "shelling", "shelled", "artillery", "bombardment", "bombed", "glide bomb*", "struck", "strikes on", "strikes", "strike on", "attack on", "attacks on", "bombing", "explosion*", "blast"],
+    "clash": ["clash*", "fighting", "ground assault", "offensive", "advance*", "captured", "recaptured", "battle for", "firefight", "ambush*", "raid", "seize*", "seized", "took control", "takes control", "retake*", "retook", "liberat*", "gunfight", "gunmen"],
+    "exercise": ["military exercise*", "military drill*", "drills", "war games", "live-fire", "naval exercise*", "joint exercise*", "maneuvers"],
+    "naval": ["vessel attacked", "ship attacked", "tanker", "merchant ship", "boarded", "seized ship", "naval", "warship*", "frigate", "destroyer", "maritime incident"]
+  }
+}

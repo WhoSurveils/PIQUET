@@ -1,0 +1,1063 @@
+{
+ "about": "Holdings (what a country fields), copied by hand from published tables. Each value is exactly as the table prints it: a number, null where it prints no data (bd.), or [number, qualifier] where it says about (ok.) or up to (do). Years are the edition of the source (The Military Balance 2025 is the 2025 edition). A type row names its total in 'of'; the loader checks the types add up to the total. 'where' is the row's label in the source, so a figure can be found there. Add a country or a source by adding a table; sources are named in 'sources' and cited on every figure. 'given' names the type as Oryx lists it among the country's donations to Ukraine, shown beside the row as context (it explains drops; it is not subtracted).",
+ "sources": {
+  "iiss-demagog": {
+   "publisher": "IISS",
+   "title": "The Military Balance",
+   "via": "Demagog.org.pl",
+   "via_title": "Wojsko Polskie w świetle danych The Military Balance",
+   "url": "https://media.demagog.org.pl/uploads/2026/06/Wojsko-Polskie-w-swietle-danych-The-Military-Balance.pdf",
+   "published": "2026-06",
+   "copied": "2026-11-17",
+   "note": "Demagog's table of IISS Military Balance figures for the Polish Armed Forces, one page; the years are Military Balance editions. Ground vehicles are the Land Forces' holdings, air defence and aircraft the Air Force's, as the table heads them."
+  },
+  "time-iiss": {
+   "publisher": "IISS",
+   "title": "The Military Balance",
+   "via": "TIME",
+   "via_title": "How Taiwan's military compares with China's (citing The Military Balance 2022)",
+   "url": "https://time.com/6245036/taiwan-conscription-military-comparison/",
+   "published": "2023-01",
+   "copied": "2026-11-18",
+   "note": "TIME's comparison box, from the IISS Military Balance 2022: active personnel, reservists and combat-capable aircraft for Taiwan and China. The page refuses plain requests; it opens in a browser."
+  },
+  "yahoo-2023": {
+   "publisher": "Yahoo News (syndicated report)",
+   "title": "China vs Taiwan: How do the two rivals' military forces compare?",
+   "via": "",
+   "via_title": "",
+   "url": "https://sg.news.yahoo.com/china-vs-taiwan-two-rivals-084542576.html",
+   "published": "2023-04",
+   "copied": "2026-11-18",
+   "note": "Tanks, self-propelled artillery, submarines and naval ships for China and Taiwan, as the report gives them (personnel attributed there to the IISS)."
+  },
+  "us-cmpr-2025": {
+   "publisher": "U.S. Department of War",
+   "title": "Military and Security Developments Involving the People's Republic of China 2025 (Annual Report to Congress)",
+   "via": "",
+   "via_title": "",
+   "url": "https://media.defense.gov/2025/Dec/23/2003849070/-1/-1/1/ANNUAL-REPORT-TO-CONGRESS-MILITARY-AND-SECURITY-DEVELOPMENTS-INVOLVING-THE-PEOPLES-REPUBLIC-OF-CHINA-2025.PDF",
+   "archive": "https://web.archive.org/web/20261117103040/https://media.defense.gov/2025/Dec/23/2003849070/-1/-1/1/ANNUAL-REPORT-TO-CONGRESS-MILITARY-AND-SECURITY-DEVELOPMENTS-INVOLVING-THE-PEOPLES-REPUBLIC-OF-CHINA-2025.PDF",
+   "archived": "2026-11-17",
+   "published": "2025-12-23",
+   "copied": "2026-12-06",
+   "note": "Appendix, Taiwan Strait Military Balance (report pages 69-70, PDF pages 77-78): the China Total and Taiwan Total columns of the Ground, Naval and Air Forces tables. The PLA's Taiwan Strait Area / Eastern and Southern Theater column is not copied. Fighters count combat-capable trainers; the table's figure with all fighter trainers is given in the row's 'where'. Fire support is towed and self-propelled artillery, multiple rocket launchers and mortars. The tables are images; read from the archived copy (media.defense.gov refuses automated reads)."
+  }
+ },
+ "countries": {
+  "Poland": {
+   "tables": [
+    {
+     "source": "iiss-demagog",
+     "years": [
+      2025,
+      2024,
+      2023,
+      2022,
+      2021,
+      2020
+     ],
+     "rows": [
+      {
+       "key": "personnel:active",
+       "group": "Personnel",
+       "label": "Active",
+       "where": "służba czynna",
+       "values": [
+        173400,
+        164100,
+        100400,
+        114050,
+        114050,
+        114050
+       ]
+      },
+      {
+       "key": "personnel:reserve",
+       "group": "Personnel",
+       "label": "Reserve",
+       "where": "rezerwa",
+       "values": [
+        36500,
+        37500,
+        32450,
+        null,
+        null,
+        null
+       ]
+      },
+      {
+       "key": "tanks",
+       "group": "Land forces",
+       "label": "Main battle tanks",
+       "where": "CZOŁGI",
+       "values": [
+        897,
+        662,
+        476,
+        647,
+        797,
+        808
+       ],
+       "total": true
+      },
+      {
+       "key": "tanks:k2",
+       "group": "Land forces",
+       "label": "K2",
+       "where": "K2",
+       "values": [
+        180,
+        71,
+        28,
+        10,
+        0,
+        0
+       ],
+       "of": "tanks"
+      },
+      {
+       "key": "tanks:leopard",
+       "group": "Land forces",
+       "label": "Leopard 2",
+       "where": "Leopard",
+       "values": [
+        233,
+        191,
+        233,
+        247,
+        247,
+        247
+       ],
+       "of": "tanks",
+       "given": "Leopard 2"
+      },
+      {
+       "key": "tanks:abrams",
+       "group": "Land forces",
+       "label": "M1 Abrams",
+       "where": "Abrams",
+       "values": [
+        233,
+        116,
+        14,
+        28,
+        0,
+        0
+       ],
+       "of": "tanks"
+      },
+      {
+       "key": "tanks:pt91",
+       "group": "Land forces",
+       "label": "PT-91 Twardy",
+       "where": "PT-91 Twardy",
+       "values": [
+        205,
+        206,
+        201,
+        [
+         232,
+         "up to"
+        ],
+        232,
+        232
+       ],
+       "of": "tanks",
+       "given": "PT-91"
+      },
+      {
+       "key": "tanks:t72",
+       "group": "Land forces",
+       "label": "T-72M1/M1R",
+       "where": "T-72M1/M1R",
+       "values": [
+        46,
+        78,
+        0,
+        130,
+        318,
+        329
+       ],
+       "of": "tanks",
+       "given": "T-72"
+      },
+      {
+       "key": "ifv",
+       "group": "Land forces",
+       "label": "Infantry fighting vehicles",
+       "where": "BOJOWE WOZY PIECHOTY",
+       "values": [
+        1416,
+        1525,
+        1271,
+        1567,
+        1611,
+        1611
+       ],
+       "total": true
+      },
+      {
+       "key": "ifv:bmp1",
+       "group": "Land forces",
+       "label": "BMP-1",
+       "where": "BMP-1",
+       "values": [
+        916,
+        916,
+        916,
+        1212,
+        1252,
+        1252
+       ],
+       "of": "ifv",
+       "given": "BWP-1"
+      },
+      {
+       "key": "ifv:borsuk",
+       "group": "Land forces",
+       "label": "Borsuk",
+       "where": "Borsuk",
+       "values": [
+        15,
+        4,
+        4,
+        4,
+        0,
+        0
+       ],
+       "of": "ifv"
+      },
+      {
+       "key": "ifv:rosomak",
+       "group": "Land forces",
+       "label": "Rosomak",
+       "where": "Rosomak",
+       "values": [
+        485,
+        [
+         605,
+         "about"
+        ],
+        351,
+        351,
+        359,
+        359
+       ],
+       "of": "ifv"
+      },
+      {
+       "key": "mrl",
+       "group": "Artillery",
+       "label": "Multiple rocket launchers",
+       "where": "WIELOPROWADNICOWE WYRZUTNIE RAKIETOWE",
+       "values": [
+        299,
+        199,
+        140,
+        179,
+        179,
+        179
+       ],
+       "total": true
+      },
+      {
+       "key": "mrl:bm21",
+       "group": "Artillery",
+       "label": "BM-21",
+       "where": "BM-21",
+       "values": [
+        27,
+        27,
+        27,
+        75,
+        75,
+        75
+       ],
+       "of": "mrl",
+       "given": "BM-21"
+      },
+      {
+       "key": "mrl:rm70",
+       "group": "Artillery",
+       "label": "RM-70",
+       "where": "RM-70",
+       "values": [
+        29,
+        29,
+        29,
+        29,
+        29,
+        29
+       ],
+       "of": "mrl"
+      },
+      {
+       "key": "mrl:wr40",
+       "group": "Artillery",
+       "label": "WR-40 Langusta",
+       "where": "WR-40 Langusta",
+       "values": [
+        75,
+        75,
+        75,
+        75,
+        75,
+        75
+       ],
+       "of": "mrl"
+      },
+      {
+       "key": "mrl:himars",
+       "group": "Artillery",
+       "label": "M142 HIMARS",
+       "where": "HIMARS",
+       "values": [
+        18,
+        18,
+        7,
+        0,
+        0,
+        0
+       ],
+       "of": "mrl"
+      },
+      {
+       "key": "mrl:homark",
+       "group": "Artillery",
+       "label": "Homar-K",
+       "where": "HOMAR-K",
+       "values": [
+        150,
+        50,
+        2,
+        0,
+        0,
+        0
+       ],
+       "of": "mrl"
+      },
+      {
+       "key": "sam",
+       "group": "Air defence",
+       "label": "Surface-to-air missile systems",
+       "where": "SYSTEMY RAKIETOWE ZIEMIA-POWIETRZE",
+       "values": [
+        30,
+        30,
+        16,
+        18,
+        18,
+        18
+       ],
+       "total": true
+      },
+      {
+       "key": "sam:s200",
+       "group": "Air defence",
+       "label": "S-200C Vega",
+       "where": "S-200C Vega",
+       "values": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "of": "sam"
+      },
+      {
+       "key": "sam:patriot",
+       "group": "Air defence",
+       "label": "Patriot",
+       "where": "Patriot",
+       "values": [
+        16,
+        16,
+        2,
+        0,
+        0,
+        0
+       ],
+       "of": "sam"
+      },
+      {
+       "key": "sam:s125",
+       "group": "Air defence",
+       "label": "S-125 Newa SC",
+       "where": "S-125 Newa SC",
+       "values": [
+        14,
+        14,
+        14,
+        17,
+        17,
+        17
+       ],
+       "of": "sam",
+       "given": "S-125"
+      },
+      {
+       "key": "spaa",
+       "group": "Air defence",
+       "label": "Self-propelled air defence",
+       "where": "SAMOBIEŻNE ZESTAWY PRZECIWLOTNICZE",
+       "values": [
+        12,
+        12,
+        12,
+        12,
+        0,
+        0
+       ],
+       "total": true
+      },
+      {
+       "key": "spaa:pilica",
+       "group": "Air defence",
+       "label": "Pilica (Piorun missiles)",
+       "where": "Pilica (rakiety Piorun)",
+       "values": [
+        12,
+        12,
+        12,
+        12,
+        0,
+        0
+       ],
+       "of": "spaa"
+      },
+      {
+       "key": "ftr",
+       "group": "Air force",
+       "label": "Fighters",
+       "where": "MYŚLIWCE",
+       "values": [
+        14,
+        14,
+        14,
+        28,
+        28,
+        28
+       ],
+       "total": true
+      },
+      {
+       "key": "ftr:mig29",
+       "group": "Air force",
+       "label": "MiG-29",
+       "where": "MiG-29",
+       "values": [
+        14,
+        14,
+        14,
+        28,
+        28,
+        28
+       ],
+       "of": "ftr",
+       "given": "MiG-29"
+      },
+      {
+       "key": "fga",
+       "group": "Air force",
+       "label": "Multirole fighters",
+       "where": "MYŚLIWCE WIELOZADANIOWE",
+       "values": [
+        81,
+        71,
+        69,
+        66,
+        66,
+        66
+       ],
+       "total": true
+      },
+      {
+       "key": "fga:f16",
+       "group": "Air force",
+       "label": "F-16",
+       "where": "F-16",
+       "values": [
+        65,
+        48,
+        48,
+        48,
+        48,
+        48
+       ],
+       "of": "fga"
+      },
+      {
+       "key": "fga:f35",
+       "group": "Air force",
+       "label": "F-35",
+       "where": "F-35",
+       "values": [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "of": "fga"
+      },
+      {
+       "key": "fga:fa50",
+       "group": "Air force",
+       "label": "FA-50",
+       "where": "FA-50",
+       "values": [
+        12,
+        12,
+        10,
+        0,
+        0,
+        0
+       ],
+       "of": "fga"
+      },
+      {
+       "key": "fga:su22",
+       "group": "Air force",
+       "label": "Su-22",
+       "where": "Su-22",
+       "values": [
+        0,
+        11,
+        11,
+        18,
+        18,
+        18
+       ],
+       "of": "fga"
+      }
+     ]
+    }
+   ]
+  },
+  "China": {
+   "tables": [
+    {
+     "source": "time-iiss",
+     "years": [
+      2022
+     ],
+     "rows": [
+      {
+       "key": "personnel:active",
+       "group": "Personnel",
+       "label": "Active",
+       "where": "China: Active personnel",
+       "values": [
+        2035000
+       ]
+      },
+      {
+       "key": "personnel:reserve",
+       "group": "Personnel",
+       "label": "Reserve",
+       "where": "China: Reservists (around)",
+       "values": [
+        [
+         510000,
+         "about"
+        ]
+       ]
+      },
+      {
+       "key": "cbt",
+       "group": "Air force",
+       "label": "Combat-capable aircraft",
+       "where": "China: Combat-capable aircraft",
+       "values": [
+        2921
+       ]
+      }
+     ]
+    },
+    {
+     "source": "yahoo-2023",
+     "years": [
+      2023
+     ],
+     "rows": [
+      {
+       "key": "tanks",
+       "group": "Land forces",
+       "label": "Main battle tanks",
+       "where": "tanks",
+       "values": [
+        4800
+       ]
+      },
+      {
+       "key": "spa",
+       "group": "Artillery",
+       "label": "Self-propelled artillery",
+       "where": "self-propelled artillery",
+       "values": [
+        9550
+       ]
+      },
+      {
+       "key": "sub",
+       "group": "Navy",
+       "label": "Submarines",
+       "where": "submarines",
+       "values": [
+        59
+       ]
+      },
+      {
+       "key": "ships",
+       "group": "Navy",
+       "label": "Naval ships",
+       "where": "naval ships",
+       "values": [
+        86
+       ]
+      }
+     ]
+    },
+    {
+     "source": "us-cmpr-2025",
+     "years": [
+      2025
+     ],
+     "rows": [
+      {
+       "key": "tanks",
+       "group": "Land forces",
+       "label": "Main battle tanks",
+       "where": "China Total, Ground Forces: Tanks",
+       "values": [
+        3700
+       ]
+      },
+      {
+       "key": "firesup",
+       "group": "Artillery",
+       "label": "Fire support pieces",
+       "where": "China Total, Ground Forces: Fire Support Pieces (towed and self-propelled artillery, multiple rocket launchers, mortars)",
+       "values": [
+        8100
+       ]
+      },
+      {
+       "key": "carrier",
+       "group": "Navy",
+       "label": "Aircraft carriers",
+       "where": "China Total, Naval Forces: Aircraft Carriers",
+       "values": [
+        3
+       ]
+      },
+      {
+       "key": "lha",
+       "group": "Navy",
+       "label": "Amphibious assault ships",
+       "where": "China Total, Naval Forces: Amphibious Assault Ships",
+       "values": [
+        3
+       ]
+      },
+      {
+       "key": "cruiser",
+       "group": "Navy",
+       "label": "Cruisers",
+       "where": "China Total, Naval Forces: Cruisers",
+       "values": [
+        8
+       ]
+      },
+      {
+       "key": "destroyer",
+       "group": "Navy",
+       "label": "Destroyers",
+       "where": "China Total, Naval Forces: Destroyers",
+       "values": [
+        42
+       ]
+      },
+      {
+       "key": "frigate",
+       "group": "Navy",
+       "label": "Frigates",
+       "where": "China Total, Naval Forces: Frigates",
+       "values": [
+        50
+       ]
+      },
+      {
+       "key": "corvette",
+       "group": "Navy",
+       "label": "Corvettes",
+       "where": "China Total, Naval Forces: Corvettes",
+       "values": [
+        50
+       ]
+      },
+      {
+       "key": "landing",
+       "group": "Navy",
+       "label": "Landing ships and transport docks",
+       "where": "China Total, Naval Forces: Medium Landing Ships/Tank Landing Ships/Amphibious Transport Dock",
+       "values": [
+        58
+       ]
+      },
+      {
+       "key": "ssk",
+       "group": "Navy",
+       "label": "Attack submarines (diesel)",
+       "where": "China Total, Naval Forces: Attack Submarines",
+       "values": [
+        46
+       ]
+      },
+      {
+       "key": "ssn",
+       "group": "Navy",
+       "label": "Nuclear-powered attack submarines",
+       "where": "China Total, Naval Forces: Nuclear-Powered Attack Submarines",
+       "values": [
+        6
+       ]
+      },
+      {
+       "key": "ssbn",
+       "group": "Navy",
+       "label": "Nuclear-powered ballistic missile submarines",
+       "where": "China Total, Naval Forces: Nuclear-Powered Ballistic Missile Submarines",
+       "values": [
+        6
+       ]
+      },
+      {
+       "key": "pcg",
+       "group": "Navy",
+       "label": "Missile patrol craft",
+       "where": "China Total, Naval Forces: Coastal Patrol (Missile)",
+       "values": [
+        60
+       ]
+      },
+      {
+       "key": "coastguard",
+       "group": "Coast guard",
+       "label": "Coast guard ships",
+       "where": "China Total, Naval Forces: Coast Guard Ships",
+       "values": [
+        142
+       ]
+      },
+      {
+       "key": "ftr",
+       "group": "Air force",
+       "label": "Fighters (with combat-capable trainers)",
+       "where": "China Total, Air Forces: Fighters (total with combat-capable trainers; China 3,100 and Taiwan 500 with all fighter trainers)",
+       "values": [
+        2200
+       ]
+      },
+      {
+       "key": "fga",
+       "group": "Air force",
+       "label": "Bombers and attack aircraft",
+       "where": "China Total, Air Forces: Bombers/Attack",
+       "values": [
+        550
+       ]
+      },
+      {
+       "key": "transport",
+       "group": "Air force",
+       "label": "Transports and tankers",
+       "where": "China Total, Air Forces: Transport/Tanker",
+       "values": [
+        550
+       ]
+      },
+      {
+       "key": "special",
+       "group": "Air force",
+       "label": "Special mission aircraft",
+       "where": "China Total, Air Forces: Special Mission Aircraft",
+       "values": [
+        300
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "Taiwan": {
+   "tables": [
+    {
+     "source": "time-iiss",
+     "years": [
+      2022
+     ],
+     "rows": [
+      {
+       "key": "personnel:active",
+       "group": "Personnel",
+       "label": "Active",
+       "where": "Taiwan: Active personnel",
+       "values": [
+        169000
+       ]
+      },
+      {
+       "key": "personnel:reserve",
+       "group": "Personnel",
+       "label": "Reserve",
+       "where": "Taiwan: Reservists (around)",
+       "values": [
+        [
+         1660000,
+         "about"
+        ]
+       ]
+      },
+      {
+       "key": "cbt",
+       "group": "Air force",
+       "label": "Combat-capable aircraft",
+       "where": "Taiwan: Combat-capable aircraft",
+       "values": [
+        474
+       ]
+      }
+     ]
+    },
+    {
+     "source": "yahoo-2023",
+     "years": [
+      2023
+     ],
+     "rows": [
+      {
+       "key": "tanks",
+       "group": "Land forces",
+       "label": "Main battle tanks",
+       "where": "tanks",
+       "values": [
+        650
+       ]
+      },
+      {
+       "key": "spa",
+       "group": "Artillery",
+       "label": "Self-propelled artillery",
+       "where": "self-propelled artillery",
+       "values": [
+        2093
+       ]
+      },
+      {
+       "key": "sub",
+       "group": "Navy",
+       "label": "Submarines",
+       "where": "submarines",
+       "values": [
+        4
+       ]
+      },
+      {
+       "key": "ships",
+       "group": "Navy",
+       "label": "Naval ships",
+       "where": "naval ships",
+       "values": [
+        26
+       ]
+      }
+     ]
+    },
+    {
+     "source": "us-cmpr-2025",
+     "years": [
+      2025
+     ],
+     "rows": [
+      {
+       "key": "tanks",
+       "group": "Land forces",
+       "label": "Main battle tanks",
+       "where": "Taiwan Total, Ground Forces: Tanks",
+       "values": [
+        950
+       ]
+      },
+      {
+       "key": "firesup",
+       "group": "Artillery",
+       "label": "Fire support pieces",
+       "where": "Taiwan Total, Ground Forces: Fire Support Pieces (towed and self-propelled artillery, multiple rocket launchers, mortars)",
+       "values": [
+        1300
+       ]
+      },
+      {
+       "key": "carrier",
+       "group": "Navy",
+       "label": "Aircraft carriers",
+       "where": "Taiwan Total, Naval Forces: Aircraft Carriers",
+       "values": [
+        0
+       ]
+      },
+      {
+       "key": "lha",
+       "group": "Navy",
+       "label": "Amphibious assault ships",
+       "where": "Taiwan Total, Naval Forces: Amphibious Assault Ships",
+       "values": [
+        0
+       ]
+      },
+      {
+       "key": "cruiser",
+       "group": "Navy",
+       "label": "Cruisers",
+       "where": "Taiwan Total, Naval Forces: Cruisers",
+       "values": [
+        0
+       ]
+      },
+      {
+       "key": "destroyer",
+       "group": "Navy",
+       "label": "Destroyers",
+       "where": "Taiwan Total, Naval Forces: Destroyers",
+       "values": [
+        4
+       ]
+      },
+      {
+       "key": "frigate",
+       "group": "Navy",
+       "label": "Frigates",
+       "where": "Taiwan Total, Naval Forces: Frigates",
+       "values": [
+        22
+       ]
+      },
+      {
+       "key": "corvette",
+       "group": "Navy",
+       "label": "Corvettes",
+       "where": "Taiwan Total, Naval Forces: Corvettes",
+       "values": [
+        7
+       ]
+      },
+      {
+       "key": "landing",
+       "group": "Navy",
+       "label": "Landing ships and transport docks",
+       "where": "Taiwan Total, Naval Forces: Medium Landing Ships/Tank Landing Ships/Amphibious Transport Dock",
+       "values": [
+        [
+         80,
+         "about"
+        ]
+       ]
+      },
+      {
+       "key": "ssk",
+       "group": "Navy",
+       "label": "Attack submarines (diesel)",
+       "where": "Taiwan Total, Naval Forces: Attack Submarines",
+       "values": [
+        2
+       ]
+      },
+      {
+       "key": "ssn",
+       "group": "Navy",
+       "label": "Nuclear-powered attack submarines",
+       "where": "Taiwan Total, Naval Forces: Nuclear-Powered Attack Submarines",
+       "values": [
+        0
+       ]
+      },
+      {
+       "key": "ssbn",
+       "group": "Navy",
+       "label": "Nuclear-powered ballistic missile submarines",
+       "where": "Taiwan Total, Naval Forces: Nuclear-Powered Ballistic Missile Submarines",
+       "values": [
+        0
+       ]
+      },
+      {
+       "key": "pcg",
+       "group": "Navy",
+       "label": "Missile patrol craft",
+       "where": "Taiwan Total, Naval Forces: Coastal Patrol (Missile)",
+       "values": [
+        [
+         30,
+         "about"
+        ]
+       ]
+      },
+      {
+       "key": "coastguard",
+       "group": "Coast guard",
+       "label": "Coast guard ships",
+       "where": "Taiwan Total, Naval Forces: Coast Guard Ships",
+       "values": [
+        [
+         30,
+         "about"
+        ]
+       ]
+      },
+      {
+       "key": "ftr",
+       "group": "Air force",
+       "label": "Fighters (with combat-capable trainers)",
+       "where": "Taiwan Total, Air Forces: Fighters (total with combat-capable trainers; China 3,100 and Taiwan 500 with all fighter trainers)",
+       "values": [
+        350
+       ]
+      },
+      {
+       "key": "fga",
+       "group": "Air force",
+       "label": "Bombers and attack aircraft",
+       "where": "Taiwan Total, Air Forces: Bombers/Attack",
+       "values": [
+        0
+       ]
+      },
+      {
+       "key": "transport",
+       "group": "Air force",
+       "label": "Transports and tankers",
+       "where": "Taiwan Total, Air Forces: Transport/Tanker",
+       "values": [
+        70
+       ]
+      },
+      {
+       "key": "special",
+       "group": "Air force",
+       "label": "Special mission aircraft",
+       "where": "Taiwan Total, Air Forces: Special Mission Aircraft",
+       "values": [
+        20
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

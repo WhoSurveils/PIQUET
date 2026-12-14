@@ -1,0 +1,96 @@
+{
+ "about": "Arms transfers states report to each other through the OSCE (FSC.EMI documents, the UN Register's categories, small arms and light weapons too), copied by hand: each row as printed, with the page it is on. 'year' is the calendar year the transfers were made, not the filing date. Add a filing by adding its source and its rows.",
+ "sources": {
+  "osce-us-2023": {
+   "publisher": "United States Mission to the OSCE",
+   "title": "United States of America's Information Exchange on Conventional Arms Transfers, calendar year 2023",
+   "doc": "FSC.EMI/3/25",
+   "date": "2025-02-13",
+   "url": "https://cdn.osce.org/sites/default/files/f/documents/c/9/586665.pdf",
+   "reporter": "United States",
+   "year": 2023,
+   "side": "exports",
+   "copied": "2026-11-17",
+   "note": "A scanned filing with a text layer, in the UN Register's categories; the OSCE's document search cannot be read by a program, so it is copied by hand."
+  }
+ },
+ "filings": [
+  {
+   "source": "osce-us-2023",
+   "rows": [
+    {
+     "from": "United States",
+     "to": "Poland",
+     "category": "I. Battle tanks",
+     "n": 30,
+     "what": "M1A1",
+     "page": 3
+    },
+    {
+     "from": "United States",
+     "to": "Poland",
+     "category": "VII. (a) Missiles and missile launchers",
+     "n": 8,
+     "what": "AIM-120C Missile",
+     "page": 8
+    },
+    {
+     "from": "United States",
+     "to": "Poland",
+     "category": "VII. (a) Missiles and missile launchers",
+     "n": 18,
+     "what": "M31 MLRS Rocket Pod",
+     "page": 8
+    },
+    {
+     "from": "United States",
+     "to": "Poland",
+     "category": "VII. (a) Missiles and missile launchers",
+     "n": 27,
+     "what": "AGM-158 Missile",
+     "page": 8
+    },
+    {
+     "from": "United States",
+     "to": "Poland",
+     "category": "Small arms: 4. Assault rifles",
+     "n": 51,
+     "what": "",
+     "page": 13
+    },
+    {
+     "from": "United States",
+     "to": "Poland",
+     "category": "Small arms: 5. Light machine guns",
+     "n": 16,
+     "what": "",
+     "page": 15
+    },
+    {
+     "from": "United States",
+     "to": "Poland",
+     "category": "Light weapons: 1. Heavy machine guns",
+     "n": 2,
+     "what": "",
+     "page": 17
+    },
+    {
+     "from": "United States",
+     "to": "Poland",
+     "category": "Light weapons: 1. Heavy machine guns",
+     "n": 276,
+     "what": "",
+     "page": 17
+    },
+    {
+     "from": "United States",
+     "to": "Poland",
+     "category": "Light weapons: 7. Others",
+     "n": 27,
+     "what": "30mm Cannon",
+     "page": 21
+    }
+   ]
+  }
+ ]
+}

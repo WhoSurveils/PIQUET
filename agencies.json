@@ -1,0 +1,228 @@
+{
+ "_note": "U.S. agencies' offices outside the United States, for the map's country card, entered by hand from each agency's own page. Each agency names its page, when it was checked, the page's own date if it shows one, and whether the list read is complete. A list marked incomplete never says an agency has no office in a country. Agencies whose pages refuse automated reads (DEA, FBI legal attachés, State, USDA FAS, Peace Corps, ATF, NCIS) are not here until their pages are read.",
+ "agencies": {
+  "USSS": {
+   "name": "U.S. Secret Service",
+   "url": "https://www.secretservice.gov/contact/field-offices",
+   "section": "Offices Outside the United States",
+   "checked": "2026-11-12",
+   "page_date": "",
+   "complete": true
+  },
+  "HSI": {
+   "name": "Homeland Security Investigations (ICE)",
+   "url": "https://www.ice.gov/contact/international-offices",
+   "checked": "2026-11-12",
+   "page_date": "2025-08-14",
+   "complete": false,
+   "note": "The page lists over 90 offices in more than 50 countries over four pages; only the first 20 (Abu Dhabi to Dakar) could be read."
+  }
+ },
+ "offices": [
+  {
+   "agency": "USSS",
+   "country": "Brazil",
+   "city": "Brasilia"
+  },
+  {
+   "agency": "USSS",
+   "country": "Canada",
+   "city": "Ottawa"
+  },
+  {
+   "agency": "USSS",
+   "country": "Canada",
+   "city": "Vancouver"
+  },
+  {
+   "agency": "USSS",
+   "country": "Colombia",
+   "city": "Bogota"
+  },
+  {
+   "agency": "USSS",
+   "country": "Mexico",
+   "city": "Mexico City"
+  },
+  {
+   "agency": "USSS",
+   "country": "Peru",
+   "city": "Lima"
+  },
+  {
+   "agency": "USSS",
+   "country": "Australia",
+   "city": "Sydney"
+  },
+  {
+   "agency": "USSS",
+   "country": "Thailand",
+   "city": "Bangkok"
+  },
+  {
+   "agency": "USSS",
+   "country": "Bulgaria",
+   "city": "Sofia"
+  },
+  {
+   "agency": "USSS",
+   "country": "Estonia",
+   "city": "Tallinn"
+  },
+  {
+   "agency": "USSS",
+   "country": "France",
+   "city": "Paris"
+  },
+  {
+   "agency": "USSS",
+   "country": "Germany",
+   "city": "Frankfurt"
+  },
+  {
+   "agency": "USSS",
+   "country": "Italy",
+   "city": "Rome"
+  },
+  {
+   "agency": "USSS",
+   "country": "Netherlands",
+   "city": "The Hague"
+  },
+  {
+   "agency": "USSS",
+   "country": "Romania",
+   "city": "Bucharest"
+  },
+  {
+   "agency": "USSS",
+   "country": "Spain",
+   "city": "Madrid"
+  },
+  {
+   "agency": "USSS",
+   "country": "United Kingdom",
+   "city": "London"
+  },
+  {
+   "agency": "HSI",
+   "country": "United Arab Emirates",
+   "city": "Abu Dhabi",
+   "name": "HSI Abu Dhabi"
+  },
+  {
+   "agency": "HSI",
+   "country": "Jordan",
+   "city": "Amman",
+   "name": "HSI Amman"
+  },
+  {
+   "agency": "HSI",
+   "country": "Türkiye",
+   "city": "Ankara",
+   "name": "HSI Ankara"
+  },
+  {
+   "agency": "HSI",
+   "country": "Belgium",
+   "city": "Antwerp",
+   "name": "HSI Antwerp"
+  },
+  {
+   "agency": "HSI",
+   "country": "Greece",
+   "city": "Athens",
+   "name": "HSI Athens"
+  },
+  {
+   "agency": "HSI",
+   "country": "Thailand",
+   "city": "Bangkok",
+   "name": "HSI Bangkok"
+  },
+  {
+   "agency": "HSI",
+   "country": "China",
+   "city": "Beijing",
+   "name": "HSI Beijing"
+  },
+  {
+   "agency": "HSI",
+   "country": "Germany",
+   "city": "Berlin",
+   "name": "HSI Berlin"
+  },
+  {
+   "agency": "HSI",
+   "country": "Colombia",
+   "city": "Bogota",
+   "name": "HSI Bogota"
+  },
+  {
+   "agency": "HSI",
+   "country": "Brazil",
+   "city": "Brasília",
+   "name": "HSI Brasilia"
+  },
+  {
+   "agency": "HSI",
+   "country": "Belgium",
+   "city": "Brussels",
+   "name": "HSI Brussels"
+  },
+  {
+   "agency": "HSI",
+   "country": "Romania",
+   "city": "Bucharest",
+   "name": "HSI Bucharest"
+  },
+  {
+   "agency": "HSI",
+   "country": "Argentina",
+   "city": "Buenos Aires",
+   "name": "HSI Buenos Aires"
+  },
+  {
+   "agency": "HSI",
+   "country": "Egypt",
+   "city": "Cairo",
+   "name": "HSI Cairo"
+  },
+  {
+   "agency": "HSI",
+   "country": "Canada",
+   "city": "Calgary",
+   "name": "HSI Calgary"
+  },
+  {
+   "agency": "HSI",
+   "country": "Australia",
+   "city": "Canberra ACT",
+   "name": "HSI Canberra"
+  },
+  {
+   "agency": "HSI",
+   "country": "Colombia",
+   "city": "Cartagena",
+   "name": "HSI Cartagena"
+  },
+  {
+   "agency": "HSI",
+   "country": "Morocco",
+   "city": "Casablanca",
+   "name": "HSI Casablanca"
+  },
+  {
+   "agency": "HSI",
+   "country": "Mexico",
+   "city": "Ciudad Juarez",
+   "name": "HSI Ciudad Juarez"
+  },
+  {
+   "agency": "HSI",
+   "country": "Senegal",
+   "city": "Dakar",
+   "name": "HSI Dakar"
+  }
+ ]
+}

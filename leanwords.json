@@ -1,0 +1,46 @@
+{
+  "_note": "Loaded words for the change trace's bias comments. Each list is the side a word leans to: dem (Democrat, left), rep (Republican, right), ind (Independent, or loaded with no clear side). A plain string is a word or phrase; {\"term\", \"tone\"} adds whether it runs for (1) or against (-1) what it names, which sets the thumbs icon when the sentence names the story's subject. Matching ignores case. Edit freely: Piquet reads this file again when it changes.",
+  "dem": [
+    {"term": "undocumented immigrants", "tone": 1}, {"term": "undocumented", "tone": 1}, {"term": "asylum seekers", "tone": 1},
+    {"term": "anti-abortion", "tone": -1}, {"term": "forced birth", "tone": -1}, {"term": "reproductive rights", "tone": 1},
+    {"term": "abortion rights", "tone": 1}, {"term": "reproductive freedom", "tone": 1},
+    {"term": "far-right", "tone": -1}, {"term": "extreme right", "tone": -1}, {"term": "MAGA extremists", "tone": -1},
+    {"term": "extremist", "tone": -1}, {"term": "insurrectionists", "tone": -1}, {"term": "insurrection", "tone": -1},
+    {"term": "white nationalist", "tone": -1}, {"term": "election deniers", "tone": -1}, {"term": "the Big Lie", "tone": -1},
+    {"term": "voter suppression", "tone": -1}, {"term": "gun violence", "tone": 0}, {"term": "gun safety", "tone": 1},
+    {"term": "weapons of war", "tone": -1}, {"term": "Big Oil", "tone": -1}, {"term": "corporate greed", "tone": -1},
+    {"term": "tax cuts for the wealthy", "tone": -1}, {"term": "tax breaks for the rich", "tone": -1},
+    {"term": "climate deniers", "tone": -1}, {"term": "climate crisis", "tone": 0}, {"term": "mostly peaceful", "tone": 1},
+    {"term": "racist", "tone": -1}, {"term": "authoritarian", "tone": -1}, {"term": "fascist", "tone": -1},
+    {"term": "book bans", "tone": -1}, {"term": "Don't Say Gay", "tone": -1}, {"term": "gender-affirming care", "tone": 1},
+    {"term": "living wage", "tone": 1}, {"term": "union-busting", "tone": -1}
+  ],
+  "rep": [
+    {"term": "illegal aliens", "tone": -1}, {"term": "illegal immigrants", "tone": -1}, {"term": "illegals", "tone": -1},
+    {"term": "open borders", "tone": -1}, {"term": "border crisis", "tone": -1}, {"term": "invasion", "tone": -1},
+    {"term": "chain migration", "tone": -1}, {"term": "anchor babies", "tone": -1}, {"term": "amnesty", "tone": -1},
+    {"term": "rioters", "tone": -1}, {"term": "looters", "tone": -1}, {"term": "thugs", "tone": -1}, {"term": "mob", "tone": -1},
+    {"term": "radical left", "tone": -1}, {"term": "far-left", "tone": -1}, {"term": "socialist", "tone": -1},
+    {"term": "Marxist", "tone": -1}, {"term": "woke", "tone": -1}, {"term": "Democrat Party", "tone": -1},
+    {"term": "pro-life", "tone": 1}, {"term": "unborn child", "tone": 1}, {"term": "partial-birth abortion", "tone": -1},
+    {"term": "abortion on demand", "tone": -1}, {"term": "death tax", "tone": -1}, {"term": "job creators", "tone": 1},
+    {"term": "government takeover", "tone": -1}, {"term": "Obamacare", "tone": -1}, {"term": "election integrity", "tone": 1},
+    {"term": "gun grabbers", "tone": -1}, {"term": "Second Amendment rights", "tone": 1}, {"term": "climate alarmists", "tone": -1},
+    {"term": "lawless", "tone": -1}, {"term": "weaponized", "tone": -1}, {"term": "deep state", "tone": -1},
+    {"term": "parental rights", "tone": 1}, {"term": "religious liberty", "tone": 1}, {"term": "biological male", "tone": -1},
+    {"term": "gender ideology", "tone": -1}, {"term": "defund the police", "tone": -1}
+  ],
+  "ind": [
+    {"term": "claimed", "tone": -1}, {"term": "claims", "tone": -1}, {"term": "insisted", "tone": -1}, {"term": "admitted", "tone": -1},
+    {"term": "conceded", "tone": -1}, {"term": "alleged", "tone": -1}, {"term": "purported", "tone": -1}, {"term": "so-called", "tone": -1},
+    {"term": "slammed", "tone": -1}, {"term": "blasted", "tone": -1}, {"term": "ripped", "tone": -1}, {"term": "lashed out", "tone": -1},
+    {"term": "embattled", "tone": -1}, {"term": "disgraced", "tone": -1}, {"term": "notorious", "tone": -1},
+    {"term": "scandal-plagued", "tone": -1}, {"term": "controversial", "tone": -1}, {"term": "baseless", "tone": -1},
+    {"term": "falsely", "tone": -1}, {"term": "debunked", "tone": -1}, {"term": "conspiracy theory", "tone": -1},
+    {"term": "regime", "tone": -1}, {"term": "radical", "tone": -1}, {"term": "extreme", "tone": -1}, {"term": "shocking", "tone": -1},
+    {"term": "outrageous", "tone": -1}, {"term": "chaos", "tone": -1}, {"term": "meltdown", "tone": -1}, {"term": "fumed", "tone": -1},
+    {"term": "hero", "tone": 1}, {"term": "heroic", "tone": 1}, {"term": "brave", "tone": 1}, {"term": "landmark", "tone": 1},
+    {"term": "historic", "tone": 1}, {"term": "beloved", "tone": 1}, {"term": "celebrated", "tone": 1}, {"term": "champion", "tone": 1},
+    {"term": "visionary", "tone": 1}, {"term": "common-sense", "tone": 1}
+  ]
+}

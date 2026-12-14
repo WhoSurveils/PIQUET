@@ -1,0 +1,35 @@
+{
+ "_note": "Hand-kept. Places with a known U.S. presence that no published count Piquet holds covers (rotational forces, a base with no figure). Printed on the command's posture page as \"present, not counted\", with the source. Add a place with its command id (commands.json), country, site, what is there in plain words, the source and a link. Never a guessed number.",
+ "places": [
+  {
+   "command": "centcom",
+   "where": "Kuwait",
+   "site": "Camp Arifjan and Ali al-Salem Air Base",
+   "what": "U.S. forces on lasting and rotational bases; the newest official figure, “approximately 13,500 U.S. forces” (State Department, 20 January 2025), is too old to count as current",
+   "source": "Congressional Research Service, R47390, Kuwait: Issues for the 119th Congress (14 January 2026)",
+   "url": "https://www.congress.gov/crs-product/R47390",
+   "read_at": "https://www.everycrsreport.com/files/2026-01-14_R47390_3f7b7acfda669189e4d98a76f5a5728a42c61c53.html",
+   "checked": "2026-11-22"
+  },
+  {
+   "command": "centcom",
+   "where": "Jordan",
+   "site": "Jordanian defense facilities hosting U.S. troops",
+   "what": "U.S. troops at Jordanian facilities, struck by Iran since February 2026; no published count",
+   "source": "Congressional Research Service, RL33546, Jordan: Background and U.S. Relations (20 October 2026)",
+   "url": "https://www.congress.gov/crs-product/RL33546",
+   "read_at": "https://www.everycrsreport.com/files/2026-10-20_RL33546_d615a0a62b60c54f5f4b23b829d31a5399dbca10.html",
+   "checked": "2026-11-22"
+  },
+  {
+   "command": "centcom",
+   "where": "Bahrain",
+   "site": "Naval Support Activity Bahrain (U.S. Naval Forces Central Command)",
+   "what": "rotational naval forces beyond DMDC's assigned count; the Department ended Bahrain's ordered departure in August 2026; no published count",
+   "source": "Congressional Research Service, 95-1013, Bahrain: Issues for U.S. Policy (23 September 2026)",
+   "url": "https://www.congress.gov/crs-product/95-1013",
+   "read_at": "https://www.everycrsreport.com/files/2026-09-23_95-1013_704eff395362b7a437fe02fede5ad9cb9a707e86.html",
+   "checked": "2026-11-22"
+  }
+ ]
+}

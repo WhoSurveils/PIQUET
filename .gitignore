@@ -1,0 +1,19 @@
+# Runtime data: articles, briefs, your settings, alert topic, SMTP login and the Chrome profile
+data/
+
+# Speech models for the Shows page
+models/
+
+# Personal overrides of config.json (access key and the like)
+config.local.json
+
+__pycache__/
+*.pyc
+*.bak
+*.log
+.DS_Store
+.vscode/
+.idea/
+
+# Working notes, kept local
+plans/

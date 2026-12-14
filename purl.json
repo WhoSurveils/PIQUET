@@ -1,0 +1,16 @@
+{
+  "_note": "NATO's Prioritised Ukraine Requirements List (PURL): allies pay for U.S. weapons sent to Ukraine. Copied by hand from official releases, each figure in the source's own words. Only the countries a source names with an amount are listed; the rest are counted in the total, not shown.",
+  "about": "PURL, from July 2025: allies pay for U.S. weapons for Ukraine, about USD 500 million a package.",
+  "asof": "2026-07-23",
+  "total": {"usd_m": 6700, "countries": 29, "says": "Total contributions have reached USD 6.7 billion. Over the past year, 29 countries have joined the initiative: 26 NATO member states and 3 partner countries."},
+  "contributors": [
+    {"country": "Norway", "usd_m": 1360, "says": "Norway, USD 1.36 billion"},
+    {"country": "Netherlands", "usd_m": 1163, "says": "the Netherlands, USD 1.163 billion"},
+    {"country": "Germany", "usd_m": 900, "says": "Germany, USD 900 million"},
+    {"country": "Canada", "usd_m": 834, "says": "Canada, USD 834 million"},
+    {"country": "Sweden", "usd_m": 546, "says": "Sweden, USD 546 million"}
+  ],
+  "source": {"publisher": "Ministry of Defence of Ukraine, via the Cabinet of Ministers of Ukraine", "title": "A year of PURL: Nearly USD 7 billion for deliveries of critical weapons to Ukraine",
+             "url": "https://www.kmu.gov.ua/en/news/rik-purl-maizhe-7-mlrd-dlia-postavok-krytychnoho-ozbroiennia-dlia-ukrainy", "date": "23 Jul 2026", "checked": "2026-11-22",
+             "where": "\"In 2025 and 2026, the largest contributions under PURL came from\""}
+}

@@ -1,0 +1,3290 @@
+{
+ "about": "Close encounters since 1990, kept by hand: each record as its source states it, with who stated it and the other side's account where one was published. Yearly series are a government's own counts. A year with nothing kept is shown empty, never as none.",
+ "edited": "2026-12-07",
+ "records": [
+  {
+   "day": "1994-10-27",
+   "domain": "sea",
+   "kind": "shadowing",
+   "side_a": "United States",
+   "side_b": "China",
+   "place": "Yellow Sea",
+   "lat": 36.0,
+   "lon": 123.5,
+   "title": "A Chinese Han-class submarine closes on the USS Kitty Hawk battle group in the Yellow Sea; Chinese fighters scramble toward U.S. aircraft (27 to 29 October)",
+   "stated_by": "Naval War College Review",
+   "stance": "reported",
+   "url": "https://digital-commons.usnwc.edu/nwc-review/vol49/iss4/6",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20190722101826/https://digital-commons.usnwc.edu/nwc-review/vol49/iss4/6/",
+    "year": true,
+    "found": [
+     "Yellow",
+     "Han-class"
+    ],
+    "missing": [],
+    "craft": [],
+    "hash": "3e8b4fd2d84d3352"
+   },
+   "archive": "https://web.archive.org/web/20190722101826/https://digital-commons.usnwc.edu/nwc-review/vol49/iss4/6/",
+   "archived": "2019-07-22"
+  },
+  {
+   "day": "1996-03-08",
+   "domain": "sea",
+   "kind": "shadowing",
+   "side_a": "Taiwan",
+   "side_b": "China",
+   "place": "Taiwan Strait",
+   "lat": 24.4,
+   "lon": 119.6,
+   "title": "Third Taiwan Strait crisis: PLA missile tests off Taiwan; the United States sends the Independence and Nimitz carrier groups",
+   "stated_by": "Naval War College Review",
+   "stance": "reported",
+   "url": "https://digital-commons.usnwc.edu/nwc-review/vol52/iss3/2/",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20191116212509/https://digital-commons.usnwc.edu/nwc-review/vol52/iss3/2/",
+    "year": true,
+    "found": [
+     "Taiwan Strait"
+    ],
+    "missing": [],
+    "craft": [],
+    "hash": "2bdc47f59fba373f"
+   },
+   "archive": "https://web.archive.org/web/20191116212509/https://digital-commons.usnwc.edu/nwc-review/vol52/iss3/2/",
+   "archived": "2019-11-16"
+  },
+  {
+   "day": "2001-04-01",
+   "domain": "air",
+   "kind": "collision",
+   "side_a": "United States",
+   "side_b": "China",
+   "place": "South China Sea",
+   "lat": 17.5,
+   "lon": 111.5,
+   "title": "A U.S. Navy EP-3 and a PLA Navy F-8 collide over the South China Sea; the Chinese pilot is lost and the EP-3 lands on Hainan, its crew held 11 days",
+   "stated_by": "Congressional Research Service (RL30946)",
+   "stance": "record",
+   "url": "https://www.everycrsreport.com/reports/RL30946.html",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20160907022756/https://www.everycrsreport.com/reports/RL30946.html",
+    "year": true,
+    "found": [
+     "South China",
+     "EP-3",
+     "F-8"
+    ],
+    "missing": [],
+    "craft": [],
+    "hash": "145ac5bb3424999a"
+   },
+   "archive": "https://web.archive.org/web/20160907022756/https://www.everycrsreport.com/reports/RL30946.html",
+   "archived": "2016-09-07"
+  },
+  {
+   "day": "2004-11-10",
+   "domain": "sea",
+   "kind": "waters",
+   "side_a": "Japan",
+   "side_b": "China",
+   "place": "Ishigaki and Miyako",
+   "lat": 24.6,
+   "lon": 124.6,
+   "title": "A submerged Chinese Han-class nuclear submarine passes through Japanese territorial waters between Miyako and Ishigaki; Japan protests, China says it stayed in international waters",
+   "craft": [
+    {
+     "side": "China",
+     "type": "Han-class nuclear submarine",
+     "n": 1
+    }
+   ],
+   "did": "passed submerged through Japanese territorial waters between Miyako and Ishigaki",
+   "response": "Japan tracked it and protested; Prime Minister Koizumi called it regrettable",
+   "outcome": "it left for Chinese waters; China said it never entered Japan's waters",
+   "stated_by": "Jamestown Foundation, China Brief",
+   "stance": "reported",
+   "url": "https://jamestown.org/?p=63288",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://jamestown.org/?p=63288",
+    "year": true,
+    "found": [
+     "Han-class",
+     "Miyako"
+    ],
+    "missing": [
+     "Ishigaki"
+    ],
+    "craft": [
+     {
+      "type": "Han-class nuclear submarine",
+      "named": true,
+      "counted": true
+     }
+    ],
+    "hash": "1ff131c71e209829"
+   }
+  },
+  {
+   "day": "2005-09-15",
+   "domain": "air",
+   "kind": "airspace",
+   "side_a": "Lithuania",
+   "side_b": "Russia",
+   "place": "Lithuania",
+   "lat": 55.2,
+   "lon": 23.2,
+   "title": "A Russian Su-27 flying from St. Petersburg to Kaliningrad crashes in Lithuania after violating its airspace; the pilot ejects unhurt",
+   "craft": [
+    {
+     "side": "Russia",
+     "n": 1,
+     "type": "Su-27"
+    }
+   ],
+   "response": "Lithuania opened an investigation and held the pilot",
+   "outcome": "the aircraft crashed; the pilot ejected unhurt",
+   "stated_by": "Lithuanian Defense Ministry (via AP, The Moscow Times)",
+   "stance": "record",
+   "url": "https://www.themoscowtimes.com/archive/russian-fighter-plane-crashes-in-lithuania",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20250920035701/https://www.themoscowtimes.com/archive/russian-fighter-plane-crashes-in-lithuania",
+    "year": true,
+    "found": [
+     "Su-27",
+     "Lithuania"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "Su-27",
+      "named": true,
+      "counted": true
+     }
+    ],
+    "hash": "3eb366732a385c79"
+   },
+   "did": "violated Lithuanian airspace on a flight from St. Petersburg to Kaliningrad and crashed",
+   "archive": "https://web.archive.org/web/20250920035701/https://www.themoscowtimes.com/archive/russian-fighter-plane-crashes-in-lithuania",
+   "archived": "2025-09-20"
+  },
+  {
+   "day": "2007-09-06",
+   "domain": "air",
+   "kind": "intercept",
+   "side_a": "NATO",
+   "side_b": "Russia",
+   "place": "Atlantic",
+   "lat": 66.0,
+   "lon": 2.0,
+   "title": "Norway and Britain scramble aircraft to shadow Russian long-range bombers over the Atlantic, weeks after Russia resumed regular bomber patrols",
+   "craft": [
+    {
+     "side": "Russia",
+     "type": "long-range bombers"
+    },
+    {
+     "side": "NATO",
+     "type": "aircraft from Norway and Britain"
+    }
+   ],
+   "response": "",
+   "outcome": "no engagement noted",
+   "stated_by": "Al Jazeera (Norwegian and British militaries)",
+   "stance": "reported",
+   "url": "https://www.aljazeera.com/news/2007/9/6/jets-intercept-russian-bombers",
+   "approx": true,
+   "did": "flew over the Atlantic and were shadowed by aircraft from Norway and Britain",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20220529032602/https://www.aljazeera.com/news/2007/9/6/jets-intercept-russian-bombers",
+    "year": true,
+    "found": [
+     "Norway",
+     "Britain",
+     "Atlantic"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "long-range bombers",
+      "named": true,
+      "counted": true,
+      "own_words": true
+     },
+     {
+      "type": "aircraft from Norway and Britain",
+      "named": true,
+      "counted": true
+     }
+    ],
+    "hash": "aaec892d13c7d8e7"
+   },
+   "archive": "https://web.archive.org/web/20220529032602/https://www.aljazeera.com/news/2007/9/6/jets-intercept-russian-bombers",
+   "archived": "2022-05-29"
+  },
+  {
+   "day": "2008-02-09",
+   "domain": "air",
+   "kind": "intercept",
+   "side_a": "United States",
+   "side_b": "Russia",
+   "place": "western Pacific",
+   "lat": 30.0,
+   "lon": 143.0,
+   "approx": true,
+   "title": "A Russian Tu-95 flies at about 2,000 feet over the carrier USS Nimitz in the western Pacific; F/A-18s intercept and escort the bombers",
+   "craft": [
+    {
+     "side": "Russia",
+     "type": "Tu-95",
+     "n": 2
+    },
+    {
+     "side": "United States",
+     "type": "F/A-18",
+     "n": 4
+    }
+   ],
+   "did": "flew near the carrier USS Nimitz, one passing about 2,000 feet over it",
+   "response": "4 F/A-18s from the Nimitz intercepted and escorted them",
+   "outcome": "no engagement noted",
+   "stated_by": "U.S. Navy (via DVIDS)",
+   "stance": "record",
+   "url": "https://www.dvidshub.net/news/16300/admiral-calls-uss-nimitz-incident-benign",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://www.dvidshub.net/news/16300/admiral-calls-uss-nimitz-incident-benign",
+    "year": true,
+    "found": [
+     "Tu-95",
+     "2",
+     "A-18",
+     "4",
+     "Pacific"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "Tu-95",
+      "named": true,
+      "counted": true,
+      "count_url": "https://www.dvidshub.net/news/16300/admiral-calls-uss-nimitz-incident-benign"
+     },
+     {
+      "type": "F/A-18",
+      "named": true,
+      "counted": true,
+      "count_url": "https://www.dvidshub.net/news/16300/admiral-calls-uss-nimitz-incident-benign"
+     }
+    ],
+    "hash": "644f3000aaf14e7f"
+   }
+  },
+  {
+   "day": "2009-03-08",
+   "domain": "sea",
+   "kind": "unsafe",
+   "side_a": "United States",
+   "side_b": "China",
+   "place": "South China Sea",
+   "lat": 17.5,
+   "lon": 110.5,
+   "title": "Five Chinese vessels close within 25 feet of the survey ship USNS Impeccable south of Hainan; the Pentagon calls it dangerous; China calls it law enforcement",
+   "stated_by": "U.S. Department of Defense (via DVIDS)",
+   "stance": "record",
+   "url": "https://www.dvidshub.net/news/printable/30912",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://www.dvidshub.net/news/printable/30912",
+    "year": true,
+    "found": [
+     "South China"
+    ],
+    "missing": [],
+    "craft": [],
+    "hash": "d6b4b31c39445b40"
+   }
+  },
+  {
+   "day": "2010-09-07",
+   "domain": "sea",
+   "kind": "collision",
+   "side_a": "Japan",
+   "side_b": "China",
+   "place": "Senkaku",
+   "lat": 25.75,
+   "lon": 123.5,
+   "title": "A Japan Coast Guard patrol ship has a scrape with a Chinese trawler about 12 km north of one of the Senkaku islets after warning it to leave Japan's territorial waters; a second patrol ship is damaged as the trawler is caught",
+   "craft": [
+    {
+     "side": "China",
+     "n": 1,
+     "type": "trawler"
+    },
+    {
+     "side": "Japan",
+     "type": "patrol ships Yonakuni and Mizuki"
+    }
+   ],
+   "did": "collided with the Japan Coast Guard patrol ships Yonakuni and Mizuki after being warned to leave Japan's territorial waters",
+   "response": "the patrol ships Mizuki and Hateruma caught up with the trawler",
+   "outcome": "contact: both patrol ships damaged; no injuries reported",
+   "stated_by": "Japan Coast Guard (via The Japan Times)",
+   "stance": "record",
+   "url": "https://www.japantimes.co.jp/news/2010/09/08/national/jcg-has-brush-with-chinese-trawler/",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20210119132025/https://www.japantimes.co.jp/news/2010/09/08/national/jcg-has-brush-with-chinese-trawler/",
+    "year": true,
+    "found": [
+     "Yonakuni",
+     "Mizuki",
+     "Senkaku"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "trawler",
+      "named": true,
+      "counted": true,
+      "own_words": true
+     },
+     {
+      "type": "patrol ships Yonakuni and Mizuki",
+      "named": true,
+      "counted": true
+     }
+    ],
+    "hash": "d1f719686e4810a1"
+   },
+   "archive": "https://web.archive.org/web/20210119132025/https://www.japantimes.co.jp/news/2010/09/08/national/jcg-has-brush-with-chinese-trawler/",
+   "archived": "2021-01-19"
+  },
+  {
+   "day": "2012-12-13",
+   "domain": "air",
+   "kind": "airspace",
+   "side_a": "Japan",
+   "side_b": "China",
+   "place": "Senkaku",
+   "lat": 25.75,
+   "lon": 123.5,
+   "title": "A Chinese Maritime Surveillance fixed-wing plane enters the airspace over the Senkaku Islands, the first Chinese state aircraft Japan has recorded in its airspace; Japan scrambles F-15s",
+   "craft": [
+    {
+     "side": "China",
+     "type": "fixed-wing plane (Chinese Maritime Surveillance)",
+     "n": 1
+    },
+    {
+     "side": "Japan",
+     "type": "F-15",
+     "n": 8
+    }
+   ],
+   "did": "entered the airspace over the Senkaku Islands, the first Chinese state aircraft Japan had recorded in its airspace",
+   "response": "Japan scrambled up to 8 F-15s and protested",
+   "outcome": "it left; no engagement noted",
+   "stated_by": "Japan's Chief Cabinet Secretary (via Al Jazeera)",
+   "stance": "record",
+   "url": "https://www.aljazeera.com/news/2012/12/13/china-aircraft-intrudes-into-japan-airspace",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20201024183307/https://www.aljazeera.com/news/2012/12/13/china-aircraft-intrudes-into-japan-airspace/",
+    "year": true,
+    "found": [
+     "Chinese Maritime Surveillance",
+     "F-15",
+     "8",
+     "Senkaku"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "fixed-wing plane (Chinese Maritime Surveillance)",
+      "named": true,
+      "counted": true
+     },
+     {
+      "type": "F-15",
+      "named": true,
+      "counted": true,
+      "count_url": "https://www.aljazeera.com/news/2012/12/13/china-aircraft-intrudes-into-japan-airspace"
+     }
+    ],
+    "hash": "d43e76cd57fea10b"
+   },
+   "archive": "https://web.archive.org/web/20201024183307/https://www.aljazeera.com/news/2012/12/13/china-aircraft-intrudes-into-japan-airspace/",
+   "archived": "2020-10-24"
+  },
+  {
+   "day": "2013-11-23",
+   "domain": "air",
+   "kind": "adiz",
+   "side_a": "Japan",
+   "side_b": "China",
+   "place": "East China Sea",
+   "lat": 29.0,
+   "lon": 125.0,
+   "title": "China declares an East China Sea ADIZ over the Senkaku Islands, overlapping Japan's; Japan's Foreign Minister protests",
+   "stated_by": "Japan Ministry of Foreign Affairs",
+   "stance": "record",
+   "url": "https://www.mofa.go.jp/press/release/press4e_000098.html",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20131128174302/http://www.mofa.go.jp:80/press/release/press4e_000098.html",
+    "year": true,
+    "found": [
+     "East China"
+    ],
+    "missing": [],
+    "craft": [],
+    "hash": "152e3b28a298afcf"
+   },
+   "archive": "https://web.archive.org/web/20131128174302/http://www.mofa.go.jp:80/press/release/press4e_000098.html",
+   "archived": "2013-11-28"
+  },
+  {
+   "day": "2013-12-05",
+   "domain": "sea",
+   "kind": "unsafe",
+   "side_a": "United States",
+   "side_b": "China",
+   "place": "South China Sea",
+   "lat": 17.5,
+   "lon": 112.5,
+   "title": "A Chinese warship near the carrier Liaoning nearly collides with the U.S. cruiser Cowpens in the South China Sea; the Cowpens takes evasive action",
+   "craft": [
+    {
+     "side": "China",
+     "type": "warship (amphibious dock ship, as AFP reported)",
+     "n": 1
+    },
+    {
+     "side": "United States",
+     "type": "guided-missile cruiser (USS Cowpens)",
+     "n": 1
+    }
+   ],
+   "did": "closed to under 500 yards of the U.S. cruiser Cowpens near the carrier Liaoning",
+   "response": "the Cowpens took evasive action",
+   "outcome": "collision avoided; China said the Cowpens entered its drill area",
+   "stated_by": "U.S. Pacific Fleet (via VOA)",
+   "stance": "record",
+   "url": "https://www.voanews.com/a/us-chinese-warships-avert-nearcollision-in-south-china-sea/1810230.html",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20170614153456/https://www.voanews.com/a/us-chinese-warships-avert-nearcollision-in-south-china-sea/1810230.html",
+    "year": true,
+    "found": [
+     "Cowpens",
+     "South China"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "warship (amphibious dock ship, as AFP reported)",
+      "named": true,
+      "counted": true,
+      "own_words": true
+     },
+     {
+      "type": "guided-missile cruiser (USS Cowpens)",
+      "named": true,
+      "counted": true
+     }
+    ],
+    "hash": "ffd1ed76c9ab6a02"
+   },
+   "archive": "https://web.archive.org/web/20170614153456/https://www.voanews.com/a/us-chinese-warships-avert-nearcollision-in-south-china-sea/1810230.html",
+   "archived": "2017-06-14"
+  },
+  {
+   "day": "2014-04-12",
+   "domain": "air",
+   "kind": "unsafe",
+   "side_a": "United States",
+   "side_b": "Russia",
+   "place": "Black Sea",
+   "lat": 43.0,
+   "lon": 31.0,
+   "title": "A Russian Su-24 makes 12 low passes near the destroyer USS Donald Cook in the western Black Sea over 90 minutes; the Pentagon calls it provocative and unprofessional",
+   "craft": [
+    {
+     "side": "Russia",
+     "type": "Su-24",
+     "n": 2
+    },
+    {
+     "side": "United States",
+     "type": "destroyer (USS Donald Cook)",
+     "n": 1
+    }
+   ],
+   "did": "made 12 low passes near the destroyer USS Donald Cook over 90 minutes",
+   "response": "the ship's warnings went unanswered",
+   "outcome": "no engagement noted",
+   "stated_by": "U.S. Department of Defense (via DVIDS)",
+   "stance": "record",
+   "url": "https://www.dvidshub.net/news/506331/russian-aircraft-flies-near-us-navy-ship-black-sea",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20250907163623/https://www.dvidshub.net/news/506331/russian-aircraft-flies-near-us-navy-ship-black-sea",
+    "year": true,
+    "found": [
+     "Su-24",
+     "2",
+     "Donald Cook",
+     "Black"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "Su-24",
+      "named": true,
+      "counted": true,
+      "count_url": "https://www.dvidshub.net/news/506331/russian-aircraft-flies-near-us-navy-ship-black-sea"
+     },
+     {
+      "type": "destroyer (USS Donald Cook)",
+      "named": true,
+      "counted": true
+     }
+    ],
+    "hash": "6bd71847b1f34328"
+   },
+   "archive": "https://web.archive.org/web/20250907163623/https://www.dvidshub.net/news/506331/russian-aircraft-flies-near-us-navy-ship-black-sea",
+   "archived": "2025-09-07"
+  },
+  {
+   "day": "2014-05-24",
+   "domain": "air",
+   "kind": "unsafe",
+   "side_a": "Japan",
+   "side_b": "China",
+   "place": "East China Sea",
+   "lat": 31.0,
+   "lon": 125.5,
+   "approx": true,
+   "title": "Chinese Su-27s fly within about 50 metres of a Japanese OP-3C and 30 metres of a YS-11EB watching a China-Russia naval drill over the East China Sea",
+   "craft": [
+    {
+     "side": "China",
+     "n": 2,
+     "type": "SU-27"
+    },
+    {
+     "side": "Japan",
+     "n": 1,
+     "type": "OP-3C"
+    },
+    {
+     "side": "Japan",
+     "n": 1,
+     "type": "YS-11EB"
+    }
+   ],
+   "did": "flew within about 50 metres of a Japanese OP-3C and 30 metres of a YS-11EB watching a China-Russia naval drill",
+   "response": "Japan protested",
+   "outcome": "no engagement noted; China said the Japanese planes interfered with the drill",
+   "stated_by": "Japan Ministry of Defense (via VOA)",
+   "stance": "record",
+   "url": "https://www.globalsecurity.org/military/library/news/2014/05/mil-140525-vor01.htm",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20140528235601/http://www.globalsecurity.org:80/military/library/news/2014/05/mil-140525-vor01.htm",
+    "year": true,
+    "found": [
+     "SU-27",
+     "2",
+     "OP-3C",
+     "YS-11EB",
+     "East China"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "SU-27",
+      "named": true,
+      "counted": false,
+      "why": "its page does not give this count beside the craft, so the count is not printed"
+     },
+     {
+      "type": "OP-3C",
+      "named": true,
+      "counted": true
+     },
+     {
+      "type": "YS-11EB",
+      "named": true,
+      "counted": true
+     }
+    ],
+    "hash": "8396c9a742fd0d47"
+   },
+   "archive": "https://web.archive.org/web/20140528235601/http://www.globalsecurity.org:80/military/library/news/2014/05/mil-140525-vor01.htm",
+   "archived": "2014-05-28"
+  },
+  {
+   "day": "2014-08-19",
+   "domain": "air",
+   "kind": "unsafe",
+   "side_a": "United States",
+   "side_b": "China",
+   "place": "South China Sea",
+   "lat": 19.0,
+   "lon": 112.8,
+   "title": "An armed Chinese fighter jet makes passes under and alongside a U.S. Navy P-8 Poseidon east of Hainan Island and rolls over it; the Pentagon calls it a dangerous intercept",
+   "stated_by": "U.S. Department of Defense (DoD News, via GlobalSecurity.org)",
+   "stance": "reported",
+   "url": "https://www.globalsecurity.org/military/library/news/2014/08/mil-140822-afps01.htm",
+   "check": {
+    "ok": true,
+    "on": "2026-12-07",
+    "via": "https://www.globalsecurity.org/military/library/news/2014/08/mil-140822-afps01.htm",
+    "year": true,
+    "found": [
+     "South China",
+     "P-8"
+    ],
+    "missing": [],
+    "craft": [],
+    "hash": "db2240239b7831d4"
+   }
+  },
+  {
+   "day": "2014-10-29",
+   "domain": "air",
+   "kind": "intercept",
+   "side_a": "NATO",
+   "side_b": "Russia",
+   "place": "North Sea",
+   "lat": 56.5,
+   "lon": 3.0,
+   "title": "NATO tracks large-scale Russian air activity over the Baltic, North Sea, Atlantic and Black Sea; over 100 intercepts of Russian aircraft so far in 2014, three times 2013's",
+   "craft": [],
+   "response": "NATO jets intercepted the aircraft",
+   "outcome": "no engagement noted",
+   "stated_by": "NATO",
+   "stance": "record",
+   "url": "https://www.nato.int/en/news-and-events/articles/news/2014/10/30/nato-tracks-large-scale-russian-air-activity-in-europe",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20260309210113/https://www.nato.int/en/news-and-events/articles/news/2014/10/30/nato-tracks-large-scale-russian-air-activity-in-europe",
+    "year": true,
+    "found": [
+     "North"
+    ],
+    "missing": [],
+    "craft": [],
+    "hash": "9107239f428cdf23"
+   },
+   "archive": "https://web.archive.org/web/20260309210113/https://www.nato.int/en/news-and-events/articles/news/2014/10/30/nato-tracks-large-scale-russian-air-activity-in-europe",
+   "archived": "2026-03-09"
+  },
+  {
+   "day": "2015-10-03",
+   "domain": "air",
+   "kind": "airspace",
+   "side_a": "Turkey",
+   "side_b": "Russia",
+   "place": "Hatay",
+   "lat": 35.9,
+   "lon": 36.0,
+   "title": "Russian Su-30 and Su-24 aircraft enter Turkish airspace in the Hatay region on 3 and 4 October despite repeated warnings; NATO protests",
+   "craft": [
+    {
+     "side": "Russia",
+     "type": "Su-30 and Su-24"
+    }
+   ],
+   "did": "entered Turkish airspace in the Hatay region despite repeated warnings",
+   "response": "Turkish F-16s intercepted them; NATO protested",
+   "outcome": "they left Turkish airspace; no engagement noted",
+   "stated_by": "NATO (North Atlantic Council)",
+   "stance": "record",
+   "url": "https://www.nato.int/cps/en/natohq/news_123392.htm",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20151005174740/http://www.nato.int/cps/en/natohq/news_123392.htm",
+    "year": true,
+    "found": [
+     "Su-30",
+     "Su-24",
+     "Hatay"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "Su-30 and Su-24",
+      "named": true,
+      "counted": true
+     }
+    ],
+    "hash": "602a6025347c5d09"
+   },
+   "archive": "https://web.archive.org/web/20151005174740/http://www.nato.int/cps/en/natohq/news_123392.htm",
+   "archived": "2015-10-05"
+  },
+  {
+   "day": "2015-11-24",
+   "domain": "air",
+   "kind": "airspace",
+   "side_a": "Turkey",
+   "side_b": "Russia",
+   "place": "Syria",
+   "lat": 35.9,
+   "lon": 36.0,
+   "title": "Turkish F-16s shoot down a Russian Su-24 that Turkey says entered its airspace over Hatay after ten warnings in five minutes; Russia says the jet never left Syria",
+   "craft": [
+    {
+     "side": "Russia",
+     "n": 1,
+     "type": "Su-24"
+    },
+    {
+     "side": "Turkey",
+     "n": 2,
+     "type": "F-16"
+    }
+   ],
+   "response": "Turkey warned it ten times, then shot it down",
+   "outcome": "the Su-24 was shot down; one pilot killed",
+   "stated_by": "NPR (Turkish military statement; Russia's denial)",
+   "stance": "reported",
+   "url": "https://www.npr.org/sections/thetwo-way/2015/11/24/457209382/turkey-says-it-has-shot-down-a-russian-warplane-near-border-with-syria",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20151124141932/http://www.npr.org/sections/thetwo-way/2015/11/24/457209382/turkey-says-it-has-shot-down-a-russian-warplane-near-border-with-syria",
+    "year": true,
+    "found": [
+     "Su-24",
+     "F-16",
+     "2",
+     "Syria"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "Su-24",
+      "named": true,
+      "counted": true
+     },
+     {
+      "type": "F-16",
+      "named": true,
+      "counted": true,
+      "count_url": "https://www.npr.org/sections/thetwo-way/2015/11/24/457209382/turkey-says-it-has-shot-down-a-russian-warplane-near-border-with-syria"
+     }
+    ],
+    "hash": "1af31b737a3162e8"
+   },
+   "archive": "https://web.archive.org/web/20151124141932/http://www.npr.org/sections/thetwo-way/2015/11/24/457209382/turkey-says-it-has-shot-down-a-russian-warplane-near-border-with-syria",
+   "archived": "2015-11-24"
+  },
+  {
+   "day": "2016-04-11",
+   "domain": "sea",
+   "kind": "unsafe",
+   "side_a": "United States",
+   "side_b": "Russia",
+   "place": "Baltic",
+   "lat": 55.5,
+   "lon": 19.0,
+   "title": "Two Russian SU-24 jets make 11 close-range, low-altitude passes near the destroyer USS Donald Cook in the Baltic Sea in a simulated attack profile",
+   "stated_by": "U.S. European Command",
+   "stance": "record",
+   "url": "https://www.eucom.mil/article/35359/u-s-navy-ship-encounters-aggressive-russian-aircraft-in-baltic-sea",
+   "craft": [
+    {
+     "side": "Russia",
+     "n": 2,
+     "type": "SU-24"
+    },
+    {
+     "side": "United States",
+     "n": 1,
+     "type": "destroyer (USS Donald Cook)"
+    }
+   ],
+   "did": "made 11 close-range, low-altitude passes near the destroyer USS Donald Cook in a simulated attack profile",
+   "response": "the ship suspended flight operations; its safety advisories went unanswered",
+   "outcome": "no engagement noted",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20221022124324/https://www.eucom.mil/article/35359/u-s-navy-ship-encounters-aggressive-russian-aircraft-in-baltic-sea",
+    "year": true,
+    "found": [
+     "SU-24",
+     "2",
+     "Donald Cook",
+     "Baltic"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "SU-24",
+      "named": true,
+      "counted": true,
+      "count_url": "https://www.eucom.mil/article/35359/u-s-navy-ship-encounters-aggressive-russian-aircraft-in-baltic-sea"
+     },
+     {
+      "type": "destroyer (USS Donald Cook)",
+      "named": true,
+      "counted": true
+     }
+    ],
+    "hash": "63df26f3c2094651"
+   },
+   "archive": "https://web.archive.org/web/20221022124324/https://www.eucom.mil/article/35359/u-s-navy-ship-encounters-aggressive-russian-aircraft-in-baltic-sea",
+   "archived": "2022-10-22"
+  },
+  {
+   "day": "2016-04-14",
+   "domain": "air",
+   "kind": "unsafe",
+   "side_a": "United States",
+   "side_b": "Russia",
+   "place": "Baltic",
+   "lat": 56.0,
+   "lon": 18.5,
+   "title": "A Russian Su-27 barrel-rolls over a U.S. RC-135 over the Baltic; EUCOM calls it unsafe and unprofessional; Russia says the flight met international rules",
+   "stated_by": "U.S. European Command (via RFE/RL)",
+   "stance": "reported",
+   "url": "https://www.rferl.org/a/us-russia-baltic-sea-close-call-military/27679463.html",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20170216025019/http://www.rferl.org/a/us-russia-baltic-sea-close-call-military/27679463.html",
+    "year": true,
+    "found": [
+     "Baltic",
+     "Su-27",
+     "RC-135"
+    ],
+    "missing": [],
+    "craft": [],
+    "hash": "c386388bd718f773"
+   },
+   "archive": "https://web.archive.org/web/20170216025019/http://www.rferl.org/a/us-russia-baltic-sea-close-call-military/27679463.html",
+   "archived": "2017-02-16"
+  },
+  {
+   "day": "2016-05-17",
+   "domain": "air",
+   "kind": "unsafe",
+   "side_a": "United States",
+   "side_b": "China",
+   "place": "South China Sea",
+   "lat": 19.0,
+   "lon": 112.5,
+   "title": "Two Chinese J-11s fly within about 50 feet of a U.S. Navy EP-3 east of Hainan; the Pentagon calls the intercept unsafe",
+   "craft": [
+    {
+     "side": "China",
+     "type": "J-11",
+     "n": 2
+    },
+    {
+     "side": "United States",
+     "type": "EP-3",
+     "n": 1
+    }
+   ],
+   "did": "flew within about 50 feet of a U.S. Navy EP-3 east of Hainan",
+   "response": "the EP-3 descended to avoid a collision",
+   "outcome": "no engagement noted; China said its pilots kept safe distances",
+   "stated_by": "U.S. Department of Defense (via USNI News)",
+   "stance": "record",
+   "url": "https://news.usni.org/2016/05/19/china-contests-pentagon-account-unsafe-intercept-u-s-navy-surveillance-plane-pla-fighters",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20160520120055/https://news.usni.org/2016/05/19/china-contests-pentagon-account-unsafe-intercept-u-s-navy-surveillance-plane-pla-fighters",
+    "year": true,
+    "found": [
+     "J-11",
+     "2",
+     "EP-3"
+    ],
+    "missing": [
+     "South China"
+    ],
+    "craft": [
+     {
+      "type": "J-11",
+      "named": true,
+      "counted": true,
+      "count_url": "https://news.usni.org/2016/05/19/china-contests-pentagon-account-unsafe-intercept-u-s-navy-surveillance-plane-pla-fighters"
+     },
+     {
+      "type": "EP-3",
+      "named": true,
+      "counted": true
+     }
+    ],
+    "hash": "2eb90005dd405379"
+   },
+   "archive": "https://web.archive.org/web/20160520120055/https://news.usni.org/2016/05/19/china-contests-pentagon-account-unsafe-intercept-u-s-navy-surveillance-plane-pla-fighters",
+   "archived": "2016-05-20"
+  },
+  {
+   "day": "2016-12-15",
+   "domain": "sea",
+   "kind": "seizure",
+   "side_a": "United States",
+   "side_b": "China",
+   "place": "South China Sea",
+   "lat": 15.3,
+   "lon": 119.4,
+   "title": "A Chinese navy ship seizes a U.S. Navy underwater glider being recovered by USNS Bowditch about 50 nautical miles northwest of Subic Bay",
+   "craft": [
+    {
+     "side": "China",
+     "type": "Dalang III-class ship (ASR-510)",
+     "n": 1
+    },
+    {
+     "side": "United States",
+     "type": "survey ship (USNS Bowditch)",
+     "n": 1
+    }
+   ],
+   "did": "seized an unmanned underwater glider being recovered by USNS Bowditch about 50 nautical miles northwest of Subic Bay",
+   "response": "the United States demanded its return",
+   "outcome": "craft seized; China later said it would hand it back",
+   "stated_by": "U.S. Department of Defense (via USNI News)",
+   "stance": "record",
+   "url": "https://news.usni.org/2016/12/16/breaking-chinese-seize-u-s-navy-unmanned-vehicle",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20161217160527/https://news.usni.org/2016/12/16/breaking-chinese-seize-u-s-navy-unmanned-vehicle",
+    "year": true,
+    "found": [
+     "ASR-510",
+     "Dalang",
+     "III",
+     "Bowditch",
+     "South China"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "Dalang III-class ship (ASR-510)",
+      "named": true,
+      "counted": true
+     },
+     {
+      "type": "survey ship (USNS Bowditch)",
+      "named": true,
+      "counted": true
+     }
+    ],
+    "hash": "bd4715b2a3659d80"
+   },
+   "archive": "https://web.archive.org/web/20161217160527/https://news.usni.org/2016/12/16/breaking-chinese-seize-u-s-navy-unmanned-vehicle",
+   "archived": "2016-12-17"
+  },
+  {
+   "day": "2017-05-17",
+   "domain": "air",
+   "kind": "unsafe",
+   "side_a": "United States",
+   "side_b": "China",
+   "place": "East China Sea",
+   "lat": 31.5,
+   "lon": 124.0,
+   "approx": true,
+   "title": "Two Chinese Su-30s intercept a U.S. Air Force WC-135 over the East China Sea, one flying inverted above it; U.S. Pacific Air Forces calls it unprofessional",
+   "craft": [
+    {
+     "side": "China",
+     "type": "Su-30",
+     "n": 2
+    },
+    {
+     "side": "United States",
+     "type": "WC-135 Constant Phoenix",
+     "n": 1
+    }
+   ],
+   "did": "intercepted a U.S. Air Force WC-135, one flying inverted above it",
+   "response": "",
+   "outcome": "no engagement noted; China said the U.S. account was inaccurate",
+   "stated_by": "U.S. Pacific Air Forces (via NPR)",
+   "stance": "record",
+   "url": "https://www.npr.org/sections/thetwo-way/2017/05/19/529107132/chinese-fighter-jets-buzz-u-s-air-force-plane-over-east-china-sea",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20170519173722/http://www.npr.org/sections/thetwo-way/2017/05/19/529107132/chinese-fighter-jets-buzz-u-s-air-force-plane-over-east-china-sea",
+    "year": true,
+    "found": [
+     "Su-30",
+     "2",
+     "WC-135",
+     "Constant",
+     "Phoenix",
+     "East China"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "Su-30",
+      "named": true,
+      "counted": true,
+      "count_url": "https://www.npr.org/sections/thetwo-way/2017/05/19/529107132/chinese-fighter-jets-buzz-u-s-air-force-plane-over-east-china-sea"
+     },
+     {
+      "type": "WC-135 Constant Phoenix",
+      "named": true,
+      "counted": true
+     }
+    ],
+    "hash": "bfe7a0768de0378b"
+   },
+   "archive": "https://web.archive.org/web/20170519173722/http://www.npr.org/sections/thetwo-way/2017/05/19/529107132/chinese-fighter-jets-buzz-u-s-air-force-plane-over-east-china-sea",
+   "archived": "2017-05-19"
+  },
+  {
+   "day": "2017-06-19",
+   "domain": "air",
+   "kind": "unsafe",
+   "side_a": "United States",
+   "side_b": "Russia",
+   "place": "Baltic",
+   "lat": 56.0,
+   "lon": 19.0,
+   "approx": true,
+   "title": "A Russian Su-27 intercepts a U.S. RC-135U over the Baltic Sea, coming within a few feet of its wing, in a manner U.S. European Command calls unsafe",
+   "craft": [
+    {
+     "side": "Russia",
+     "type": "Su-27",
+     "n": 1
+    },
+    {
+     "side": "United States",
+     "type": "RC-135U",
+     "n": 1
+    }
+   ],
+   "did": "intercepted a U.S. RC-135U, coming within a few feet of its wing",
+   "response": "",
+   "outcome": "no engagement noted",
+   "stated_by": "U.S. European Command (via Global News)",
+   "stance": "record",
+   "url": "https://globalnews.ca/news/3552800/u-s-russia-jet-intercept/",
+   "check": {
+    "ok": true,
+    "on": "2026-12-07",
+    "via": "https://globalnews.ca/news/3552800/u-s-russia-jet-intercept/",
+    "year": true,
+    "found": [
+     "Su-27",
+     "RC-135U",
+     "Baltic"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "Su-27",
+      "named": true,
+      "counted": true
+     },
+     {
+      "type": "RC-135U",
+      "named": true,
+      "counted": true
+     }
+    ],
+    "hash": "07a228437ca91e94"
+   }
+  },
+  {
+   "day": "2018-01-29",
+   "domain": "air",
+   "kind": "unsafe",
+   "side_a": "United States",
+   "side_b": "Russia",
+   "place": "Black Sea",
+   "lat": 43.5,
+   "lon": 34.0,
+   "title": "A Russian Su-27 closes to within five feet of a U.S. Navy EP-3 over the Black Sea and crosses its path for two hours and 40 minutes; Russia says it kept a safe distance",
+   "craft": [
+    {
+     "side": "Russia",
+     "n": 1,
+     "type": "Su-27"
+    },
+    {
+     "side": "United States",
+     "n": 1,
+     "type": "EP-3 Aries"
+    }
+   ],
+   "response": "",
+   "outcome": "no engagement noted",
+   "stated_by": "U.S. Naval Forces Europe, reported by USNI News",
+   "stance": "record",
+   "url": "https://news.usni.org/2018/01/31/new-video-shows-russian-fighter-within-5-feet-u-s-surveillance-plane",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20190724010355/https://news.usni.org/2018/01/31/new-video-shows-russian-fighter-within-5-feet-u-s-surveillance-plane",
+    "year": true,
+    "found": [
+     "Su-27",
+     "EP-3",
+     "Aries",
+     "Black"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "Su-27",
+      "named": true,
+      "counted": true
+     },
+     {
+      "type": "EP-3 Aries",
+      "named": true,
+      "counted": true
+     }
+    ],
+    "hash": "5647ba2f03fc221d"
+   },
+   "archive": "https://web.archive.org/web/20190724010355/https://news.usni.org/2018/01/31/new-video-shows-russian-fighter-within-5-feet-u-s-surveillance-plane",
+   "archived": "2019-07-24"
+  },
+  {
+   "day": "2018-09-30",
+   "domain": "sea",
+   "kind": "unsafe",
+   "side_a": "United States",
+   "side_b": "China",
+   "place": "Spratly",
+   "lat": 10.2,
+   "lon": 114.2,
+   "title": "A PLA Navy Luyang destroyer comes within 45 yards of the USS Decatur's bow near Gaven Reef; Pacific Fleet calls it unsafe; China says it warned the ship off",
+   "stated_by": "U.S. Pacific Fleet (via USNI News)",
+   "stance": "reported",
+   "url": "https://news.usni.org/2018/10/01/37006",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20181002015708/https://news.usni.org/2018/10/01/37006",
+    "year": true,
+    "found": [
+     "Spratly"
+    ],
+    "missing": [],
+    "craft": [],
+    "hash": "308d59bdd9ef0d46"
+   },
+   "archive": "https://web.archive.org/web/20181002015708/https://news.usni.org/2018/10/01/37006",
+   "archived": "2018-10-02"
+  },
+  {
+   "day": "2019-03-31",
+   "domain": "air",
+   "kind": "adiz",
+   "side_a": "Taiwan",
+   "side_b": "China",
+   "place": "Taiwan Strait",
+   "lat": 23.3,
+   "lon": 119.6,
+   "title": "Two Chinese J-11 fighters cross the Taiwan Strait median line and stay about 12 minutes on Taiwan's side; Taiwan scrambles jets and broadcasts warnings",
+   "craft": [
+    {
+     "side": "China",
+     "n": 2,
+     "type": "J-11"
+    }
+   ],
+   "did": "crossed the Taiwan Strait median line and stayed about 12 minutes on Taiwan's side",
+   "response": "Taiwan scrambled jets and broadcast warnings",
+   "outcome": "they turned back; no engagement noted",
+   "stated_by": "Taiwan Ministry of National Defense (via The Diplomat)",
+   "stance": "record",
+   "url": "https://thediplomat.com/2019/04/taipei-slams-provocative-chinese-air-force-fighters-cross-taiwan-strait-median-line/",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20190401120651/https://thediplomat.com/2019/04/taipei-slams-provocative-chinese-air-force-fighters-cross-taiwan-strait-median-line/",
+    "year": true,
+    "found": [
+     "J-11",
+     "2",
+     "Taiwan Strait"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "J-11",
+      "named": true,
+      "counted": true,
+      "count_url": "https://thediplomat.com/2019/04/taipei-slams-provocative-chinese-air-force-fighters-cross-taiwan-strait-median-line/"
+     }
+    ],
+    "hash": "b7df9ca56f3aa3a2"
+   },
+   "archive": "https://web.archive.org/web/20190401120651/https://thediplomat.com/2019/04/taipei-slams-provocative-chinese-air-force-fighters-cross-taiwan-strait-median-line/",
+   "archived": "2019-04-01"
+  },
+  {
+   "day": "2019-06-07",
+   "domain": "sea",
+   "kind": "unsafe",
+   "side_a": "United States",
+   "side_b": "Russia",
+   "place": "Philippine Sea",
+   "lat": 22.0,
+   "lon": 128.0,
+   "approx": true,
+   "title": "The Russian destroyer Admiral Vinogradov closes to 50 to 100 feet of the cruiser USS Chancellorsville in the Philippine Sea while it recovers a helicopter",
+   "craft": [
+    {
+     "side": "Russia",
+     "type": "destroyer (Admiral Vinogradov)",
+     "n": 1
+    },
+    {
+     "side": "United States",
+     "type": "cruiser (USS Chancellorsville)",
+     "n": 1
+    }
+   ],
+   "did": "closed to 50 to 100 feet of the cruiser USS Chancellorsville as it recovered a helicopter",
+   "response": "the Chancellorsville went all engines back full to avoid a collision",
+   "outcome": "collision avoided; Russia blamed the U.S. cruiser",
+   "stated_by": "U.S. Seventh Fleet (via USNI News)",
+   "stance": "record",
+   "url": "https://news.usni.org/2019/06/07/navy-russian-destroyer-put-u-s-cruiser-at-risk-with-unsafe-maneuver",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20190607150331/https://news.usni.org/2019/06/07/navy-russian-destroyer-put-u-s-cruiser-at-risk-with-unsafe-maneuver",
+    "year": true,
+    "found": [
+     "Admiral Vinogradov",
+     "Chancellorsville",
+     "Philippine"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "destroyer (Admiral Vinogradov)",
+      "named": true,
+      "counted": true
+     },
+     {
+      "type": "cruiser (USS Chancellorsville)",
+      "named": true,
+      "counted": true
+     }
+    ],
+    "hash": "21d1424a811b9b86"
+   },
+   "archive": "https://web.archive.org/web/20190607150331/https://news.usni.org/2019/06/07/navy-russian-destroyer-put-u-s-cruiser-at-risk-with-unsafe-maneuver",
+   "archived": "2019-06-07"
+  },
+  {
+   "day": "2019-07-23",
+   "domain": "air",
+   "kind": "airspace",
+   "side_a": "South Korea",
+   "side_b": "China/Russia",
+   "place": "Dokdo",
+   "lat": 37.24,
+   "lon": 131.87,
+   "title": "First China–Russia joint bomber patrol enters the KADIZ; South Korea says a Russian A-50 twice entered its airspace over Dokdo and fires warning shots; Russia denies it",
+   "stated_by": "Council on Foreign Relations",
+   "stance": "reported",
+   "url": "https://www.cfr.org/in-brief/south-korea-russia-air-incident-what-know",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20190724165422/https://www.cfr.org/in-brief/south-korea-russia-air-incident-what-know",
+    "year": true,
+    "found": [
+     "Dokdo",
+     "A-50"
+    ],
+    "missing": [],
+    "craft": [],
+    "hash": "4e6e91a5d877ab47"
+   },
+   "archive": "https://web.archive.org/web/20190724165422/https://www.cfr.org/in-brief/south-korea-russia-air-incident-what-know",
+   "archived": "2019-07-24"
+  },
+  {
+   "day": "2020-05-26",
+   "domain": "air",
+   "kind": "unsafe",
+   "side_a": "United States",
+   "side_b": "Russia",
+   "place": "Mediterranean",
+   "lat": 34.5,
+   "lon": 25.0,
+   "title": "Two Russian Su-35s fly on each wing of a U.S. Navy P-8A over the Mediterranean for about 65 minutes, the third unsafe intercept in two months",
+   "craft": [
+    {
+     "side": "Russia",
+     "n": 2,
+     "type": "Su-35"
+    },
+    {
+     "side": "United States",
+     "n": 1,
+     "type": "P-8A Poseidon"
+    }
+   ],
+   "response": "",
+   "outcome": "no engagement noted",
+   "stated_by": "U.S. Sixth Fleet",
+   "stance": "record",
+   "url": "https://www.c6f.navy.mil/Press-Room/News/Article/2198048/unsafe-unprofessional-interception-of-a-us-navy-p-8-by-russian-su-35s-over-the/",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20200527221024/https://www.c6f.navy.mil/Press-Room/News/Article/2198048/unsafe-unprofessional-interception-of-a-us-navy-p-8-by-russian-su-35s-over-the/",
+    "year": true,
+    "found": [
+     "Su-35",
+     "2",
+     "P-8A",
+     "Poseidon",
+     "Mediterranean"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "Su-35",
+      "named": true,
+      "counted": true,
+      "count_url": "https://www.c6f.navy.mil/Press-Room/News/Article/2198048/unsafe-unprofessional-interception-of-a-us-navy-p-8-by-russian-su-35s-over-the/"
+     },
+     {
+      "type": "P-8A Poseidon",
+      "named": true,
+      "counted": true
+     }
+    ],
+    "hash": "84aff8293da27395"
+   },
+   "archive": "https://web.archive.org/web/20200527221024/https://www.c6f.navy.mil/Press-Room/News/Article/2198048/unsafe-unprofessional-interception-of-a-us-navy-p-8-by-russian-su-35s-over-the/",
+   "archived": "2020-05-27"
+  },
+  {
+   "day": "2020-08-28",
+   "domain": "air",
+   "kind": "unsafe",
+   "side_a": "United States",
+   "side_b": "Russia",
+   "place": "Black Sea",
+   "lat": 43.5,
+   "lon": 34.0,
+   "title": "Two Russian Su-27s cross within 100 feet of a U.S. B-52's nose several times over the Black Sea, in afterburner; Russia says it met a target nearing its border",
+   "craft": [
+    {
+     "side": "Russia",
+     "n": 2,
+     "type": "Su-27"
+    },
+    {
+     "side": "United States",
+     "n": 1,
+     "type": "B-52"
+    }
+   ],
+   "response": "",
+   "outcome": "no engagement noted",
+   "stated_by": "U.S. European Command",
+   "stance": "record",
+   "url": "https://www.eucom.mil/article/40714/unsafe-unprofessional-intercept-of-us-bomber",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20200920231308/https://www.eucom.mil/article/40714/unsafe-unprofessional-intercept-of-us-bomber",
+    "year": true,
+    "found": [
+     "Su-27",
+     "2",
+     "B-52",
+     "Black"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "Su-27",
+      "named": true,
+      "counted": true,
+      "count_url": "https://www.eucom.mil/article/40714/unsafe-unprofessional-intercept-of-us-bomber"
+     },
+     {
+      "type": "B-52",
+      "named": true,
+      "counted": true
+     }
+    ],
+    "hash": "5e07fd7a16cc069d"
+   },
+   "archive": "https://web.archive.org/web/20200920231308/https://www.eucom.mil/article/40714/unsafe-unprofessional-intercept-of-us-bomber",
+   "archived": "2020-09-20"
+  },
+  {
+   "day": "2021-06-23",
+   "domain": "sea",
+   "kind": "unsafe",
+   "side_a": "United Kingdom",
+   "side_b": "Russia",
+   "place": "off Crimea",
+   "lat": 44.5,
+   "lon": 33.4,
+   "title": "Russia says a vessel fired warning shots and a warplane dropped bombs in the path of HMS Defender off Crimea; the UK says no shots were fired at the ship",
+   "craft": [
+    {
+     "side": "Russia",
+     "type": "vessel",
+     "n": 1
+    },
+    {
+     "side": "Russia",
+     "type": "warplane",
+     "n": 1
+    },
+    {
+     "side": "United Kingdom",
+     "type": "destroyer (HMS Defender)",
+     "n": 1
+    }
+   ],
+   "did": "fired warning shots and dropped bombs in the path of HMS Defender off Crimea, as Russia tells it",
+   "response": "the UK said no shots were fired at the ship, on innocent passage through Ukrainian waters",
+   "outcome": "no engagement noted",
+   "stated_by": "Russian Defence Ministry and UK Ministry of Defence (via NPR)",
+   "stance": "reported",
+   "url": "https://www.npr.org/2021/06/23/1009483766/russia-says-it-fired-warning-shots-at-a-british-warship-which-approached-crimea",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20210623174925/https://www.npr.org/2021/06/23/1009483766/russia-says-it-fired-warning-shots-at-a-british-warship-which-approached-crimea",
+    "year": true,
+    "found": [
+     "Defender",
+     "Crimea"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "vessel",
+      "named": true,
+      "counted": true,
+      "own_words": true
+     },
+     {
+      "type": "warplane",
+      "named": true,
+      "counted": true,
+      "own_words": true
+     },
+     {
+      "type": "destroyer (HMS Defender)",
+      "named": true,
+      "counted": true
+     }
+    ],
+    "hash": "9c0d34d9ae4076c5"
+   },
+   "archive": "https://web.archive.org/web/20210623174925/https://www.npr.org/2021/06/23/1009483766/russia-says-it-fired-warning-shots-at-a-british-warship-which-approached-crimea",
+   "archived": "2021-06-23"
+  },
+  {
+   "day": "2021-10-04",
+   "domain": "air",
+   "kind": "adiz",
+   "side_a": "Taiwan",
+   "side_b": "China",
+   "place": "Taiwan's ADIZ",
+   "lat": 22.0,
+   "lon": 119.6,
+   "title": "56 PLA aircraft enter Taiwan's southwest air defence identification zone in one day, a record at the time",
+   "craft": [
+    {
+     "side": "China",
+     "type": "PLA aircraft",
+     "n": 56
+    }
+   ],
+   "did": "entered Taiwan's southwest air defence identification zone in one day, a record at the time",
+   "response": "",
+   "outcome": "no engagement noted",
+   "stated_by": "Taiwan Ministry of National Defense (via CNA)",
+   "stance": "record",
+   "url": "https://www.globalsecurity.org/wmd/library/news/taiwan/2021/taiwan-211004-cna01.htm",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20211005150348/https://www.globalsecurity.org/wmd/library/news/taiwan/2021/taiwan-211004-cna01.htm",
+    "year": true,
+    "found": [
+     "56",
+     "Taiwan"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "PLA aircraft",
+      "named": true,
+      "counted": true,
+      "count_url": "https://www.globalsecurity.org/wmd/library/news/taiwan/2021/taiwan-211004-cna01.htm",
+      "own_words": false
+     }
+    ],
+    "hash": "028cadad5cd596bc"
+   },
+   "archive": "https://web.archive.org/web/20211005150348/https://www.globalsecurity.org/wmd/library/news/taiwan/2021/taiwan-211004-cna01.htm",
+   "archived": "2021-10-05"
+  },
+  {
+   "day": "2022-02-17",
+   "domain": "air",
+   "kind": "laser",
+   "side_a": "Australia",
+   "side_b": "China",
+   "place": "Arafura Sea",
+   "lat": -9.5,
+   "lon": 135.0,
+   "title": "A PLA Navy vessel sailing east through the Arafura Sea illuminates an Australian P-8A with a laser",
+   "craft": [
+    {
+     "side": "China",
+     "type": "PLA Navy vessel",
+     "n": 1
+    },
+    {
+     "side": "Australia",
+     "type": "P-8A Poseidon",
+     "n": 1
+    }
+   ],
+   "did": "aimed a laser at an Australian P-8A over the Arafura Sea",
+   "response": "Australia raised it with China through diplomatic and defence channels",
+   "outcome": "no engagement noted",
+   "stated_by": "Australian Department of Defence",
+   "stance": "record",
+   "url": "https://www.defence.gov.au/news-events/releases/2022-02-19/chinese-vessel-lasing-adf-aircraft",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20230311173557/https://www.defence.gov.au/news-events/releases/2022-02-19/chinese-vessel-lasing-adf-aircraft",
+    "year": true,
+    "found": [
+     "P-8A",
+     "Poseidon",
+     "Arafura"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "PLA Navy vessel",
+      "named": true,
+      "counted": true,
+      "own_words": false
+     },
+     {
+      "type": "P-8A Poseidon",
+      "named": true,
+      "counted": true
+     }
+    ],
+    "hash": "c251aab3aa94ff7b"
+   },
+   "archive": "https://web.archive.org/web/20230311173557/https://www.defence.gov.au/news-events/releases/2022-02-19/chinese-vessel-lasing-adf-aircraft",
+   "archived": "2023-03-11"
+  },
+  {
+   "day": "2022-05-24",
+   "domain": "air",
+   "kind": "intercept",
+   "side_a": "Japan",
+   "side_b": "China/Russia",
+   "place": "Sea of Japan",
+   "lat": 40.0,
+   "lon": 134.0,
+   "title": "Chinese H-6 bombers join Russian Tu-95 bombers over the Sea of Japan and fly on toward the East China Sea and the Pacific while Quad leaders meet in Tokyo",
+   "craft": [
+    {
+     "side": "China",
+     "type": "H-6 bombers",
+     "n": 2
+    },
+    {
+     "side": "Russia",
+     "type": "Tu-95 bombers",
+     "n": 2
+    }
+   ],
+   "did": "flew a joint patrol over the Sea of Japan toward the East China Sea while Quad leaders met in Tokyo",
+   "response": "Japan scrambled fighters and voiced grave concern",
+   "outcome": "no airspace entered; no engagement noted",
+   "stated_by": "Japan Ministry of Defense (via The Japan Times)",
+   "stance": "record",
+   "url": "https://www.japantimes.co.jp/news/2022/05/24/national/china-russia-bombers-japan",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20220524125659/https://www.japantimes.co.jp/news/2022/05/24/national/china-russia-bombers-japan/",
+    "year": true,
+    "found": [
+     "H-6",
+     "2",
+     "Tu-95",
+     "Sea of Japan"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "H-6 bombers",
+      "named": true,
+      "counted": true,
+      "count_url": "https://www.japantimes.co.jp/news/2022/05/24/national/china-russia-bombers-japan"
+     },
+     {
+      "type": "Tu-95 bombers",
+      "named": true,
+      "counted": true,
+      "count_url": "https://www.japantimes.co.jp/news/2022/05/24/national/china-russia-bombers-japan"
+     }
+    ],
+    "hash": "2974a025932a6b04"
+   },
+   "archive": "https://web.archive.org/web/20220524125659/https://www.japantimes.co.jp/news/2022/05/24/national/china-russia-bombers-japan/",
+   "archived": "2022-05-24"
+  },
+  {
+   "day": "2022-05-26",
+   "domain": "air",
+   "kind": "flares",
+   "side_a": "Australia",
+   "side_b": "China",
+   "place": "South China Sea",
+   "lat": 14.0,
+   "lon": 114.0,
+   "title": "A PLA J-16 releases flares and chaff in front of an RAAF P-8 over the South China Sea, some ingested by its engine; Defence calls it dangerous",
+   "stated_by": "Australian Department of Defence",
+   "stance": "record",
+   "url": "https://defence.gov.au/news-events/releases/2022-06-05/chinese-interception-p-8a-poseidon-26-may-2022",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20221229215339/https://www.defence.gov.au/news-events/releases/2022-06-05/chinese-interception-p-8a-poseidon-26-may-2022",
+    "year": true,
+    "found": [
+     "South China",
+     "J-16",
+     "P-8"
+    ],
+    "missing": [],
+    "craft": [],
+    "hash": "7802f0ef1b3eb950"
+   },
+   "archive": "https://web.archive.org/web/20221229215339/https://www.defence.gov.au/news-events/releases/2022-06-05/chinese-interception-p-8a-poseidon-26-may-2022",
+   "archived": "2022-12-29"
+  },
+  {
+   "day": "2022-08-04",
+   "domain": "air",
+   "kind": "missile",
+   "side_a": "Japan",
+   "side_b": "China",
+   "place": "Hateruma",
+   "lat": 23.6,
+   "lon": 123.6,
+   "title": "Of nine Chinese ballistic missiles fired in drills round Taiwan, five land in Japan's exclusive economic zone southwest of Hateruma, the first ever to do so",
+   "craft": [
+    {
+     "side": "China",
+     "type": "ballistic missiles",
+     "n": 9
+    }
+   ],
+   "did": "were fired in drills round Taiwan; 5 landed in Japan's exclusive economic zone southwest of Hateruma, the first ever",
+   "response": "Japan protested",
+   "outcome": "no engagement noted; China said it does not accept a Japanese zone there",
+   "stated_by": "Japan Ministry of Defense (via Al Jazeera)",
+   "stance": "record",
+   "url": "https://www.aljazeera.com/news/2022/8/4/chinese-missiles-suspected-of-landing-in-japans-economic-zone",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20220804153403/https://www.aljazeera.com/news/2022/8/4/chinese-missiles-suspected-of-landing-in-japans-economic-zone",
+    "year": true,
+    "found": [
+     "9",
+     "Hateruma"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "ballistic missiles",
+      "named": true,
+      "counted": true,
+      "count_url": "https://www.aljazeera.com/news/2022/8/4/chinese-missiles-suspected-of-landing-in-japans-economic-zone",
+      "own_words": true
+     }
+    ],
+    "hash": "97b0fdedcdb98217"
+   },
+   "archive": "https://web.archive.org/web/20220804153403/https://www.aljazeera.com/news/2022/8/4/chinese-missiles-suspected-of-landing-in-japans-economic-zone",
+   "archived": "2022-08-04"
+  },
+  {
+   "day": "2022-08-04",
+   "domain": "air",
+   "kind": "missile",
+   "side_a": "Taiwan",
+   "side_b": "China",
+   "place": "waters round Taiwan",
+   "lat": 23.7,
+   "lon": 121.0,
+   "title": "China fires ballistic missiles into waters round Taiwan in live-fire drills after the U.S. House Speaker's visit; some fly over Taiwan",
+   "craft": [
+    {
+     "side": "China",
+     "type": "ballistic missiles"
+    }
+   ],
+   "did": "were fired into the waters round Taiwan in live-fire drills; some flew over the island",
+   "response": "",
+   "outcome": "no engagement noted",
+   "stated_by": "The Diplomat (Taiwan's and Japan's defence ministries)",
+   "stance": "reported",
+   "url": "https://thediplomat.com/2022/08/chinas-live-fire-drills-near-taiwan-send-ballistic-missiles-into-japans-eez/",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20220804174647/https://thediplomat.com/2022/08/chinas-live-fire-drills-near-taiwan-send-ballistic-missiles-into-japans-eez/",
+    "year": true,
+    "found": [
+     "Taiwan"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "ballistic missiles",
+      "named": true,
+      "counted": true,
+      "own_words": true
+     }
+    ],
+    "hash": "0bbea6c06a44e597"
+   },
+   "archive": "https://web.archive.org/web/20220804174647/https://thediplomat.com/2022/08/chinas-live-fire-drills-near-taiwan-send-ballistic-missiles-into-japans-eez/",
+   "archived": "2022-08-04"
+  },
+  {
+   "day": "2022-09-29",
+   "domain": "air",
+   "kind": "unsafe",
+   "side_a": "United Kingdom",
+   "side_b": "Russia",
+   "place": "Black Sea",
+   "lat": 43.5,
+   "lon": 34.0,
+   "title": "One of two armed Russian Su-27s releases a missile near an unarmed RAF RC-135 Rivet Joint over the Black Sea; Russia called it a technical malfunction",
+   "craft": [
+    {
+     "side": "Russia",
+     "n": 2,
+     "type": "Su-27"
+    },
+    {
+     "side": "United Kingdom",
+     "n": 1,
+     "type": "RC-135 Rivet Joint"
+    }
+   ],
+   "response": "The UK protested to Russia's defence minister",
+   "outcome": "a missile was released; no hit",
+   "stated_by": "UK Defence Secretary, House of Commons (Hansard)",
+   "stance": "record",
+   "url": "https://hansard.parliament.uk/Commons/2022-10-20/debates/7B19A7E6-75C2-4590-B335-3652073DFF96/UkraineUpdate",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20221021165831/https://hansard.parliament.uk/commons/2022-10-20/debates/7B19A7E6-75C2-4590-B335-3652073DFF96/UkraineUpdate",
+    "year": true,
+    "found": [
+     "Su-27",
+     "2",
+     "RC-135",
+     "Rivet",
+     "Joint",
+     "Black"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "Su-27",
+      "named": true,
+      "counted": true,
+      "count_url": "https://hansard.parliament.uk/Commons/2022-10-20/debates/7B19A7E6-75C2-4590-B335-3652073DFF96/UkraineUpdate"
+     },
+     {
+      "type": "RC-135 Rivet Joint",
+      "named": true,
+      "counted": true
+     }
+    ],
+    "hash": "20394831cddaff9b"
+   },
+   "archive": "https://web.archive.org/web/20221021165831/https://hansard.parliament.uk/commons/2022-10-20/debates/7B19A7E6-75C2-4590-B335-3652073DFF96/UkraineUpdate",
+   "archived": "2022-10-21"
+  },
+  {
+   "day": "2022-12-21",
+   "domain": "air",
+   "kind": "unsafe",
+   "side_a": "United States",
+   "side_b": "China",
+   "place": "South China Sea",
+   "lat": 15.0,
+   "lon": 114.5,
+   "title": "A PLA Navy J-11 flies within 20 feet of a U.S. Air Force RC-135's nose, forcing it to take evasive action",
+   "stated_by": "U.S. Indo-Pacific Command",
+   "stance": "record",
+   "url": "https://www.pacom.mil/Media/News/News-Articles/Article/3256219/usindopacom-statement-on-unsafe-intercept-of-us-aircraft-over-south-china-sea/",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20260725104606/https://www.pacom.mil/Media/News/News-Articles/Article/3256219/usindopacom-statement-on-unsafe-intercept-of-us-aircraft-over-south-china-sea/",
+    "year": true,
+    "found": [
+     "South China",
+     "J-11",
+     "RC-135"
+    ],
+    "missing": [],
+    "craft": [],
+    "hash": "f2f1d6f259fad703"
+   },
+   "archive": "https://web.archive.org/web/20260725104606/https://www.pacom.mil/Media/News/News-Articles/Article/3256219/usindopacom-statement-on-unsafe-intercept-of-us-aircraft-over-south-china-sea/",
+   "archived": "2026-07-25"
+  },
+  {
+   "day": "2023-03-14",
+   "domain": "air",
+   "kind": "collision",
+   "side_a": "United States",
+   "side_b": "Russia",
+   "place": "Black Sea",
+   "lat": 44.0,
+   "lon": 32.5,
+   "title": "A Russian Su-27 strikes the propeller of a U.S. MQ-9 over the Black Sea after dumping fuel on it; the drone is brought down in international waters",
+   "stated_by": "U.S. European Command",
+   "stance": "record",
+   "url": "https://www.eucom.mil/pressrelease/42314/russi",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20230316145459/https://www.eucom.mil/pressrelease/42314/russi",
+    "year": true,
+    "found": [
+     "Black",
+     "Su-27",
+     "MQ-9"
+    ],
+    "missing": [],
+    "craft": [],
+    "hash": "b358577c5ca8e91e"
+   },
+   "archive": "https://web.archive.org/web/20230316145459/https://www.eucom.mil/pressrelease/42314/russi",
+   "archived": "2023-03-16"
+  },
+  {
+   "day": "2023-04-09",
+   "domain": "air",
+   "kind": "adiz",
+   "side_a": "Taiwan",
+   "side_b": "China",
+   "place": "Taiwan Strait",
+   "lat": 24.4,
+   "lon": 119.6,
+   "title": "70 Chinese aircraft and 11 naval ships are detected near Taiwan on the second day of drills after President Tsai met U.S. House Speaker McCarthy; 35 aircraft cross the median line",
+   "craft": [
+    {
+     "side": "China",
+     "n": 70,
+     "type": "aircraft"
+    },
+    {
+     "side": "China",
+     "n": 11,
+     "type": "naval ships"
+    }
+   ],
+   "did": "were detected near Taiwan on the second day of drills after President Tsai met U.S. House Speaker McCarthy; 35 aircraft crossed the median line",
+   "response": "",
+   "outcome": "no engagement noted",
+   "stated_by": "Taiwan Ministry of National Defense (via CNA)",
+   "stance": "record",
+   "url": "https://www.globalsecurity.org/wmd/library/news/taiwan/2023/taiwan-230409-cna01.htm",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20230426233712/https://www.globalsecurity.org/wmd/library/news/taiwan/2023/taiwan-230409-cna01.htm",
+    "year": true,
+    "found": [
+     "70",
+     "11",
+     "Taiwan Strait"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "aircraft",
+      "named": true,
+      "counted": true,
+      "count_url": "https://www.globalsecurity.org/wmd/library/news/taiwan/2023/taiwan-230409-cna01.htm",
+      "own_words": true
+     },
+     {
+      "type": "naval ships",
+      "named": true,
+      "counted": true,
+      "count_url": "https://www.globalsecurity.org/wmd/library/news/taiwan/2023/taiwan-230409-cna01.htm",
+      "own_words": true
+     }
+    ],
+    "hash": "6d6cb2e179e90ec0"
+   },
+   "archive": "https://web.archive.org/web/20230426233712/https://www.globalsecurity.org/wmd/library/news/taiwan/2023/taiwan-230409-cna01.htm",
+   "archived": "2023-04-26"
+  },
+  {
+   "day": "2023-05-26",
+   "domain": "air",
+   "kind": "unsafe",
+   "side_a": "United States",
+   "side_b": "China",
+   "place": "South China Sea",
+   "lat": 16.0,
+   "lon": 114.0,
+   "approx": true,
+   "title": "A PLA J-16 flies directly in front of the nose of a U.S. Air Force RC-135 over the South China Sea, forcing it through its wake turbulence",
+   "craft": [
+    {
+     "side": "China",
+     "type": "J-16",
+     "n": 1
+    },
+    {
+     "side": "United States",
+     "type": "RC-135",
+     "n": 1
+    }
+   ],
+   "did": "flew directly in front of the nose of a U.S. Air Force RC-135, forcing it through its wake turbulence",
+   "response": "",
+   "outcome": "no engagement noted",
+   "stated_by": "U.S. Indo-Pacific Command",
+   "stance": "record",
+   "url": "https://www.pacom.mil/Media/News/News-Articles/Article/3410337/usindopacom-statement-on-unprofessional-intercept-of-us-aircraft-over-south-chi/",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20260727175728/https://www.pacom.mil/Media/News/News-Articles/Article/3410337/usindopacom-statement-on-unprofessional-intercept-of-us-aircraft-over-south-chi/",
+    "year": true,
+    "found": [
+     "J-16",
+     "RC-135",
+     "South China"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "J-16",
+      "named": true,
+      "counted": true
+     },
+     {
+      "type": "RC-135",
+      "named": true,
+      "counted": true
+     }
+    ],
+    "hash": "d779fe1ac291f1f1"
+   },
+   "archive": "https://web.archive.org/web/20260727175728/https://www.pacom.mil/Media/News/News-Articles/Article/3410337/usindopacom-statement-on-unprofessional-intercept-of-us-aircraft-over-south-chi/",
+   "archived": "2026-07-27"
+  },
+  {
+   "day": "2023-06-03",
+   "domain": "sea",
+   "kind": "unsafe",
+   "side_a": "United States",
+   "side_b": "China",
+   "place": "Taiwan Strait",
+   "lat": 24.4,
+   "lon": 119.6,
+   "title": "A PLA Navy Luyang III destroyer crosses the USS Chung-Hoon's bow at 150 yards during a Taiwan Strait transit with HMCS Montreal; China blames the U.S.",
+   "stated_by": "U.S. Indo-Pacific Command",
+   "stance": "record",
+   "url": "https://www.pacom.mil/Media/News/News-Articles/Article/3415952/usindopacom-statement-on-unsafe-maritime-interaction/",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20260729151052/https://www.pacom.mil/Media/News/News-Articles/Article/3415952/usindopacom-statement-on-unsafe-maritime-interaction/",
+    "year": true,
+    "found": [
+     "Taiwan Strait"
+    ],
+    "missing": [],
+    "craft": [],
+    "hash": "4b129027d0e63863"
+   },
+   "archive": "https://web.archive.org/web/20260729151052/https://www.pacom.mil/Media/News/News-Articles/Article/3415952/usindopacom-statement-on-unsafe-maritime-interaction/",
+   "archived": "2026-07-29"
+  },
+  {
+   "day": "2023-07-23",
+   "domain": "air",
+   "kind": "flares",
+   "side_a": "United States",
+   "side_b": "Russia",
+   "place": "Syria",
+   "lat": 35.0,
+   "lon": 38.5,
+   "title": "A Russian jet releases flares from directly overhead a U.S. MQ-9 over Syria; one strikes it and severely damages its propeller",
+   "craft": [
+    {
+     "side": "Russia",
+     "type": "fighter",
+     "n": 1
+    },
+    {
+     "side": "United States",
+     "type": "MQ-9",
+     "n": 1
+    }
+   ],
+   "did": "released flares from directly above a U.S. MQ-9; one struck it and damaged its propeller",
+   "response": "the crew flew it back to base",
+   "outcome": "the MQ-9 was damaged and recovered",
+   "stated_by": "U.S. Air Forces Central",
+   "stance": "record",
+   "url": "https://www.afcent.af.mil/News/Article/3468819/russian-unprofessional-behavior-over-syria-25-july-2023/",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20231002220430/https://www.afcent.af.mil/News/Article/3468819/russian-unprofessional-behavior-over-syria-25-july-2023/",
+    "year": true,
+    "found": [
+     "MQ-9",
+     "Syria"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "fighter",
+      "named": true,
+      "counted": true,
+      "own_words": true
+     },
+     {
+      "type": "MQ-9",
+      "named": true,
+      "counted": true
+     }
+    ],
+    "hash": "f55f0c5cb55259c2"
+   },
+   "archive": "https://web.archive.org/web/20231002220430/https://www.afcent.af.mil/News/Article/3468819/russian-unprofessional-behavior-over-syria-25-july-2023/",
+   "archived": "2023-10-02"
+  },
+  {
+   "day": "2023-08-05",
+   "domain": "sea",
+   "kind": "water-cannon",
+   "side_a": "Philippines",
+   "side_b": "China",
+   "place": "Second Thomas Shoal",
+   "lat": 9.73,
+   "lon": 115.86,
+   "title": "A China Coast Guard ship blocks and fires water cannon at Philippine supply boats bound for the BRP Sierra Madre at Second Thomas Shoal",
+   "craft": [
+    {
+     "side": "China",
+     "type": "coast guard ship",
+     "n": 1
+    },
+    {
+     "side": "Philippines",
+     "type": "supply boats",
+     "n": 2
+    }
+   ],
+   "did": "blocked and fired water cannon at 2 Philippine supply boats bound for the BRP Sierra Madre",
+   "response": "the Philippine Coast Guard condemned it",
+   "outcome": "one boat turned back; no injuries reported",
+   "stated_by": "Philippine Coast Guard (via NPR)",
+   "stance": "record",
+   "url": "https://www.npr.org/2023/08/06/1192384562/philippines-condemns-chinese-coast-guard-water-cannon-boat-disputed-seas",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20230806090448/https://www.npr.org/2023/08/06/1192384562/philippines-condemns-chinese-coast-guard-water-cannon-boat-disputed-seas",
+    "year": true,
+    "found": [
+     "2",
+     "Second Thomas"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "coast guard ship",
+      "named": true,
+      "counted": true,
+      "own_words": true
+     },
+     {
+      "type": "supply boats",
+      "named": true,
+      "counted": true,
+      "count_url": "https://www.npr.org/2023/08/06/1192384562/philippines-condemns-chinese-coast-guard-water-cannon-boat-disputed-seas",
+      "own_words": true
+     }
+    ],
+    "hash": "4b90249ef26cb75f"
+   },
+   "archive": "https://web.archive.org/web/20230806090448/https://www.npr.org/2023/08/06/1192384562/philippines-condemns-chinese-coast-guard-water-cannon-boat-disputed-seas",
+   "archived": "2023-08-06"
+  },
+  {
+   "day": "2023-10-24",
+   "domain": "air",
+   "kind": "unsafe",
+   "side_a": "United States",
+   "side_b": "China",
+   "place": "South China Sea",
+   "lat": 14.0,
+   "lon": 114.0,
+   "approx": true,
+   "title": "A PLA J-11 closes at excessive speed on a U.S. B-52 at night over the South China Sea, flying below, in front of and within 10 feet of it",
+   "craft": [
+    {
+     "side": "China",
+     "type": "J-11",
+     "n": 1
+    },
+    {
+     "side": "United States",
+     "type": "B-52",
+     "n": 1
+    }
+   ],
+   "did": "closed at night on a U.S. B-52, flying below, in front of and within 10 feet of it",
+   "response": "",
+   "outcome": "no engagement noted",
+   "stated_by": "U.S. Indo-Pacific Command (via Pacific Air Forces)",
+   "stance": "record",
+   "url": "https://www.pacaf.af.mil/News/Article-Display/Article/3570519/unprofessional-intercept-of-us-b-52-over-south-china-sea/",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20231210050030/https://www.pacaf.af.mil/News/Article-Display/Article/3570519/unprofessional-intercept-of-us-b-52-over-south-china-sea/",
+    "year": true,
+    "found": [
+     "J-11",
+     "B-52",
+     "South China"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "J-11",
+      "named": true,
+      "counted": true
+     },
+     {
+      "type": "B-52",
+      "named": true,
+      "counted": true
+     }
+    ],
+    "hash": "db57b2697a3d96ca"
+   },
+   "archive": "https://web.archive.org/web/20231210050030/https://www.pacaf.af.mil/News/Article-Display/Article/3570519/unprofessional-intercept-of-us-b-52-over-south-china-sea/",
+   "archived": "2023-12-10"
+  },
+  {
+   "day": "2023-10-29",
+   "domain": "air",
+   "kind": "flares",
+   "side_a": "Canada",
+   "side_b": "China",
+   "place": "South China Sea",
+   "lat": 16.0,
+   "lon": 113.5,
+   "title": "Two PLA J-11s intercept a Canadian CH-148 Cyclone from HMCS Ottawa in the South China Sea; in a later encounter another J-11 launches flares directly in front of it",
+   "stated_by": "Canadian Armed Forces",
+   "stance": "record",
+   "url": "https://www.canada.ca/en/department-national-defence/news/2023/11/statement-from-the-canadian-armed-forces-regarding-unsafe-intercept-of-royal-canadian-air-force-helicopter.html",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20231103164051/https://www.canada.ca/en/department-national-defence/news/2023/11/statement-from-the-canadian-armed-forces-regarding-unsafe-intercept-of-royal-canadian-air-force-helicopter.html",
+    "year": true,
+    "found": [
+     "J-11",
+     "2",
+     "HMCS Ottawa",
+     "CH-148",
+     "Cyclone",
+     "South China"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "J-11",
+      "named": true,
+      "counted": true,
+      "count_url": "https://www.canada.ca/en/department-national-defence/news/2023/11/statement-from-the-canadian-armed-forces-regarding-unsafe-intercept-of-royal-canadian-air-force-helicopter.html"
+     },
+     {
+      "type": "CH-148 Cyclone (HMCS Ottawa)",
+      "named": true,
+      "counted": true
+     }
+    ],
+    "hash": "acce676a52a50991"
+   },
+   "approx": true,
+   "craft": [
+    {
+     "side": "China",
+     "n": 2,
+     "type": "J-11"
+    },
+    {
+     "side": "Canada",
+     "n": 1,
+     "type": "CH-148 Cyclone (HMCS Ottawa)"
+    }
+   ],
+   "did": "intercepted a Canadian CH-148 Cyclone from HMCS Ottawa; another J-11 later launched flares directly in front of it",
+   "response": "the helicopter pilot manoeuvred to avoid the flares",
+   "outcome": "no injuries or damage noted",
+   "archive": "https://web.archive.org/web/20231103164051/https://www.canada.ca/en/department-national-defence/news/2023/11/statement-from-the-canadian-armed-forces-regarding-unsafe-intercept-of-royal-canadian-air-force-helicopter.html",
+   "archived": "2023-11-03"
+  },
+  {
+   "day": "2023-11-14",
+   "domain": "sea",
+   "kind": "unsafe",
+   "side_a": "Australia",
+   "side_b": "China",
+   "place": "Japan's exclusive economic zone",
+   "lat": 29.0,
+   "lon": 125.0,
+   "approx": true,
+   "title": "A PLA Navy destroyer operates its hull-mounted sonar near HMAS Toowoomba while Australian divers clear nets from its propellers; the divers suffer minor injuries",
+   "craft": [
+    {
+     "side": "China",
+     "type": "destroyer (DDG-139)",
+     "n": 1
+    },
+    {
+     "side": "Australia",
+     "type": "frigate (HMAS Toowoomba)",
+     "n": 1
+    }
+   ],
+   "did": "ran its hull-mounted sonar near HMAS Toowoomba while Australian divers were in the water",
+   "response": "Australia called it unsafe and unprofessional",
+   "outcome": "divers' minor injuries; China called the claims untrue",
+   "stated_by": "Australian Minister for Defence",
+   "stance": "record",
+   "url": "https://www.minister.defence.gov.au/media-releases/2023-11-18/unsafe-and-unprofessional-interaction-pla-n",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20231118011023/https://www.minister.defence.gov.au/media-releases/2023-11-18/unsafe-and-unprofessional-interaction-pla-n",
+    "year": true,
+    "found": [
+     "DDG-139",
+     "Toowoomba"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "destroyer (DDG-139)",
+      "named": true,
+      "counted": true
+     },
+     {
+      "type": "frigate (HMAS Toowoomba)",
+      "named": true,
+      "counted": true
+     }
+    ],
+    "hash": "742d30b7acfb9309"
+   },
+   "archive": "https://web.archive.org/web/20231118011023/https://www.minister.defence.gov.au/media-releases/2023-11-18/unsafe-and-unprofessional-interaction-pla-n",
+   "archived": "2023-11-18"
+  },
+  {
+   "day": "2024-02-14",
+   "domain": "sea",
+   "kind": "waters",
+   "side_a": "Taiwan",
+   "side_b": "China",
+   "place": "Kinmen",
+   "lat": 24.45,
+   "lon": 118.3,
+   "title": "Two of four Chinese men die when their speedboat capsizes during a chase by Taiwan's coast guard off Kinmen; Taiwan says its coast guard did not err",
+   "craft": [
+    {
+     "side": "China",
+     "type": "speedboat (4 aboard)",
+     "n": 1
+    }
+   ],
+   "did": "capsized off Kinmen during a chase by Taiwan's coast guard",
+   "response": "",
+   "outcome": "2 of the 4 aboard died; Taiwan says its coast guard did not err, China disputes it",
+   "stated_by": "Taiwan Mainland Affairs Council (via CNA)",
+   "stance": "record",
+   "url": "https://www.globalsecurity.org/wmd/library/news/taiwan/2024/taiwan-240215-cna02.htm",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20240216122511/https://www.globalsecurity.org/wmd/library/news/taiwan/2024/taiwan-240215-cna02.htm",
+    "year": true,
+    "found": [
+     "Kinmen"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "speedboat (4 aboard)",
+      "named": true,
+      "counted": true,
+      "own_words": true
+     }
+    ],
+    "hash": "3b4172885adb691a"
+   },
+   "archive": "https://web.archive.org/web/20240216122511/https://www.globalsecurity.org/wmd/library/news/taiwan/2024/taiwan-240215-cna02.htm",
+   "archived": "2024-02-16"
+  },
+  {
+   "day": "2024-05-04",
+   "domain": "air",
+   "kind": "flares",
+   "side_a": "Australia",
+   "side_b": "China",
+   "place": "Yellow Sea",
+   "lat": 36.0,
+   "lon": 123.5,
+   "title": "A PLA Air Force fighter releases flares about 300 metres ahead of an Australian MH-60R from HMAS Hobart over the Yellow Sea",
+   "craft": [
+    {
+     "side": "China",
+     "type": "PLA Air Force fighter (J-10)",
+     "n": 1
+    },
+    {
+     "side": "Australia",
+     "type": "MH-60R Seahawk",
+     "n": 1
+    }
+   ],
+   "did": "released flares across the path of an Australian MH-60R from HMAS Hobart",
+   "response": "the helicopter took evasive action; Australia protested",
+   "outcome": "no injuries or damage",
+   "stated_by": "Australian Department of Defence (via The Aviationist)",
+   "stance": "record",
+   "url": "https://theaviationist.com/2024/05/08/chinese-j-10-intercept-of-mh-60r-helicopter/",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20240508095240/https://theaviationist.com/2024/05/08/chinese-j-10-intercept-of-mh-60r-helicopter/",
+    "year": true,
+    "found": [
+     "J-10",
+     "MH-60R",
+     "Seahawk",
+     "Yellow"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "PLA Air Force fighter (J-10)",
+      "named": true,
+      "counted": true
+     },
+     {
+      "type": "MH-60R Seahawk",
+      "named": true,
+      "counted": true
+     }
+    ],
+    "hash": "3ed1da0c2202444e"
+   },
+   "archive": "https://web.archive.org/web/20240508095240/https://theaviationist.com/2024/05/08/chinese-j-10-intercept-of-mh-60r-helicopter/",
+   "archived": "2024-05-08"
+  },
+  {
+   "day": "2024-05-24",
+   "domain": "air",
+   "kind": "adiz",
+   "side_a": "Taiwan",
+   "side_b": "China",
+   "place": "Taiwan's ADIZ",
+   "lat": 23.7,
+   "lon": 121.0,
+   "title": "62 PLA aircraft enter Taiwan's ADIZ on the second day of China's Joint Sword-2024A drills; 47 cross the median line",
+   "craft": [
+    {
+     "side": "China",
+     "n": 62,
+     "type": "PLA aircraft"
+    }
+   ],
+   "did": "entered Taiwan's air defence identification zone on the second day of the Joint Sword-2024A drills; 47 crossed the median line",
+   "response": "",
+   "outcome": "no engagement noted",
+   "stated_by": "Taiwan Ministry of National Defense (via The Aviationist)",
+   "stance": "record",
+   "url": "https://theaviationist.com/2024/05/24/adiz-second-day-of-chinas-punishment-drills/",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20240524183813/https://theaviationist.com/2024/05/24/adiz-second-day-of-chinas-punishment-drills/",
+    "year": true,
+    "found": [
+     "62",
+     "Taiwan"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "PLA aircraft",
+      "named": true,
+      "counted": true,
+      "count_url": "https://theaviationist.com/2024/05/24/adiz-second-day-of-chinas-punishment-drills/",
+      "own_words": true
+     }
+    ],
+    "hash": "25fd259228a6a603"
+   },
+   "archive": "https://web.archive.org/web/20240524183813/https://theaviationist.com/2024/05/24/adiz-second-day-of-chinas-punishment-drills/",
+   "archived": "2024-05-24"
+  },
+  {
+   "day": "2024-06-17",
+   "domain": "sea",
+   "kind": "collision",
+   "side_a": "Philippines",
+   "side_b": "China",
+   "place": "Second Thomas Shoal",
+   "lat": 9.73,
+   "lon": 115.86,
+   "title": "China Coast Guard rams and boards Philippine Navy boats on a resupply run to Second Thomas Shoal, seizing rifles; a sailor loses a thumb; China says it took control measures",
+   "stated_by": "CSIS Asia Maritime Transparency Initiative",
+   "stance": "reported",
+   "url": "https://amti.csis.org/shifting-tactics-at-second-thomas-shoal/",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20240905144411/https://amti.csis.org/shifting-tactics-at-second-thomas-shoal/",
+    "year": true,
+    "found": [
+     "Second Thomas"
+    ],
+    "missing": [],
+    "craft": [],
+    "hash": "f78deea1224e3ac1"
+   },
+   "archive": "https://web.archive.org/web/20240905144411/https://amti.csis.org/shifting-tactics-at-second-thomas-shoal/",
+   "archived": "2024-09-05"
+  },
+  {
+   "day": "2024-07-24",
+   "domain": "air",
+   "kind": "adiz",
+   "side_a": "United States",
+   "side_b": "China/Russia",
+   "place": "Alaska",
+   "lat": 60.0,
+   "lon": -165.0,
+   "title": "NORAD intercepts two Russian Tu-95s and two Chinese H-6s flying together in the Alaska ADIZ, the first joint flight near the U.S.",
+   "stated_by": "NORAD",
+   "stance": "record",
+   "url": "https://www.norad.mil/Newsroom/Press-Releases/Article/3849184",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20240918081339/https://www.norad.mil/Newsroom/Press-Releases/Article/3849184/",
+    "year": true,
+    "found": [
+     "Alaska",
+     "Tu-95",
+     "H-6"
+    ],
+    "missing": [],
+    "craft": [],
+    "hash": "dc906335df5fb247"
+   },
+   "archive": "https://web.archive.org/web/20240918081339/https://www.norad.mil/Newsroom/Press-Releases/Article/3849184/",
+   "archived": "2024-09-18"
+  },
+  {
+   "day": "2024-08-08",
+   "domain": "air",
+   "kind": "flares",
+   "side_a": "Philippines",
+   "side_b": "China",
+   "place": "Scarborough Shoal",
+   "lat": 15.15,
+   "lon": 117.76,
+   "title": "Two PLA Air Force aircraft drop flares in the path of a Philippine Air Force NC-212i on patrol over Scarborough Shoal",
+   "craft": [
+    {
+     "side": "China",
+     "type": "PLA Air Force aircraft",
+     "n": 2
+    },
+    {
+     "side": "Philippines",
+     "type": "NC-212i",
+     "n": 1
+    }
+   ],
+   "did": "dropped flares in the path of a Philippine Air Force NC-212i",
+   "response": "the Philippines protested",
+   "outcome": "all aboard unharmed",
+   "stated_by": "Armed Forces of the Philippines (via ABC News)",
+   "stance": "record",
+   "url": "https://abcnews.go.com/International/wireStory/philippine-military-chinese-air-force-jets-endangered-patrol-112734942",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20240810121822/https://abcnews.go.com/International/wireStory/philippine-military-chinese-air-force-jets-endangered-patrol-112734942",
+    "year": true,
+    "found": [
+     "2",
+     "NC-212i",
+     "Scarborough"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "PLA Air Force aircraft",
+      "named": true,
+      "counted": true,
+      "count_url": "https://abcnews.go.com/International/wireStory/philippine-military-chinese-air-force-jets-endangered-patrol-112734942",
+      "own_words": false
+     },
+     {
+      "type": "NC-212i",
+      "named": true,
+      "counted": true
+     }
+    ],
+    "hash": "b9e1c19b251e5708"
+   },
+   "archive": "https://web.archive.org/web/20240810121822/https://abcnews.go.com/International/wireStory/philippine-military-chinese-air-force-jets-endangered-patrol-112734942",
+   "archived": "2024-08-10"
+  },
+  {
+   "day": "2024-08-26",
+   "domain": "air",
+   "kind": "airspace",
+   "side_a": "Japan",
+   "side_b": "China",
+   "place": "East China Sea",
+   "lat": 32.0,
+   "lon": 128.4,
+   "title": "A PLA Y-9 intelligence aircraft enters Japan's airspace over the Danjo Islands for about two minutes, the first Chinese military aircraft Japan has confirmed doing so",
+   "stated_by": "Japan Ministry of Defense (via USNI News)",
+   "stance": "reported",
+   "url": "https://news.usni.org/2024/08/26/chinese-military-intelligence-plane-violates-japanese-airspace-says-mod",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20240826173823/https://news.usni.org/2024/08/26/chinese-military-intelligence-plane-violates-japanese-airspace-says-mod",
+    "year": true,
+    "found": [
+     "East China",
+     "Y-9"
+    ],
+    "missing": [],
+    "craft": [],
+    "hash": "a8a635822010cabc"
+   },
+   "archive": "https://web.archive.org/web/20240826173823/https://news.usni.org/2024/08/26/chinese-military-intelligence-plane-violates-japanese-airspace-says-mod",
+   "archived": "2024-08-26"
+  },
+  {
+   "day": "2024-09-18",
+   "domain": "sea",
+   "kind": "waters",
+   "side_a": "Japan",
+   "side_b": "China",
+   "place": "Yonaguni",
+   "lat": 24.45,
+   "lon": 123.4,
+   "title": "The carrier Liaoning and two destroyers pass between Yonaguni and Iriomote, the first Chinese carrier in Japan's contiguous zone",
+   "stated_by": "Japan Ministry of Defense (via VOA)",
+   "stance": "reported",
+   "url": "https://www.voanews.com/a/japan-says-chinese-carrier-entered-its-contiguous-waters-for-first-time/7788746.html",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20240918094740/https://www.voanews.com/a/japan-says-chinese-carrier-entered-its-contiguous-waters-for-first-time/7788746.html",
+    "year": true,
+    "found": [
+     "Yonaguni"
+    ],
+    "missing": [],
+    "craft": [],
+    "hash": "1edd013fce6e8e5f"
+   },
+   "archive": "https://web.archive.org/web/20240918094740/https://www.voanews.com/a/japan-says-chinese-carrier-entered-its-contiguous-waters-for-first-time/7788746.html",
+   "archived": "2024-09-18"
+  },
+  {
+   "day": "2024-09-23",
+   "domain": "air",
+   "kind": "unsafe",
+   "side_a": "United States",
+   "side_b": "Russia",
+   "place": "Alaska",
+   "lat": 60.0,
+   "lon": -165.0,
+   "title": "A Russian Su-35 escorting Tu-95s in the Alaska ADIZ cuts within 50 feet of a NORAD F-16's nose; NORAD's commander calls it unsafe and unprofessional",
+   "craft": [
+    {
+     "side": "Russia",
+     "n": 1,
+     "type": "Su-35"
+    },
+    {
+     "side": "United States",
+     "n": 1,
+     "type": "F-16"
+    }
+   ],
+   "response": "NORAD F-16s intercepted the Russian aircraft",
+   "outcome": "no engagement noted",
+   "stated_by": "NBC News (NORAD's statement and video)",
+   "stance": "reported",
+   "url": "https://www.nbcnews.com/news/us-news/us-military-slams-unsafe-russia-fighter-jet-maneuver-alaska-rcna173394",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://www.nbcnews.com/news/us-news/us-military-slams-unsafe-russia-fighter-jet-maneuver-alaska-rcna173394",
+    "year": true,
+    "found": [
+     "Su-35",
+     "F-16",
+     "Alaska"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "Su-35",
+      "named": true,
+      "counted": true
+     },
+     {
+      "type": "F-16",
+      "named": true,
+      "counted": true
+     }
+    ],
+    "hash": "94a489b4b6b688a9"
+   }
+  },
+  {
+   "day": "2024-09-23",
+   "domain": "air",
+   "kind": "airspace",
+   "side_a": "Japan",
+   "side_b": "Russia",
+   "place": "Rebun Island",
+   "lat": 45.6,
+   "lon": 141.0,
+   "title": "A Russian Il-38 enters Japanese airspace north of Rebun Island three times; Japanese fighters fire flares as a warning for the first time",
+   "craft": [
+    {
+     "side": "Russia",
+     "type": "Il-38",
+     "n": 1
+    },
+    {
+     "side": "Japan",
+     "type": "F-15 and F-35"
+    }
+   ],
+   "did": "entered Japanese airspace north of Rebun Island three times",
+   "response": "Japanese F-15s and F-35s warned it and fired flares, the first time Japan has",
+   "outcome": "it left; no engagement noted",
+   "stated_by": "Japan Ministry of Defense",
+   "stance": "record",
+   "url": "https://www.mod.go.jp/en/article/2024/09/25d6dc965c359eae4e893d36a8048bf7a29f2df4.html",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20241002092508/https://www.mod.go.jp/en/article/2024/09/25d6dc965c359eae4e893d36a8048bf7a29f2df4.html",
+    "year": true,
+    "found": [
+     "Il-38",
+     "F-15",
+     "F-35",
+     "Rebun"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "Il-38",
+      "named": true,
+      "counted": true
+     },
+     {
+      "type": "F-15 and F-35",
+      "named": true,
+      "counted": true
+     }
+    ],
+    "hash": "e90c34a0cf7737ed"
+   },
+   "archive": "https://web.archive.org/web/20241002092508/https://www.mod.go.jp/en/article/2024/09/25d6dc965c359eae4e893d36a8048bf7a29f2df4.html",
+   "archived": "2024-10-02"
+  },
+  {
+   "day": "2024-10-14",
+   "domain": "air",
+   "kind": "adiz",
+   "side_a": "Taiwan",
+   "side_b": "China",
+   "place": "Taiwan's ADIZ",
+   "lat": 23.7,
+   "lon": 121.0,
+   "title": "Taiwan detects a record 153 PLA aircraft round the island in 25 hours during China's Joint Sword-2024B drills",
+   "craft": [
+    {
+     "side": "China",
+     "type": "PLA aircraft",
+     "n": 153
+    }
+   ],
+   "did": "were detected round Taiwan in 25 hours during the Joint Sword-2024B drills, a record",
+   "response": "",
+   "outcome": "no engagement noted",
+   "stated_by": "Taiwan Ministry of National Defense (via NBC News)",
+   "stance": "record",
+   "url": "https://www.nbcnews.com/news/world/taiwan-says-chinese-military-sent-record-153-planes-island-war-games-rcna175424",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://www.nbcnews.com/news/world/taiwan-says-chinese-military-sent-record-153-planes-island-war-games-rcna175424",
+    "year": true,
+    "found": [
+     "153",
+     "Taiwan"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "PLA aircraft",
+      "named": true,
+      "counted": true,
+      "count_url": "https://www.nbcnews.com/news/world/taiwan-says-chinese-military-sent-record-153-planes-island-war-games-rcna175424",
+      "own_words": false
+     }
+    ],
+    "hash": "fd8488a0f5432e69"
+   }
+  },
+  {
+   "day": "2025-02-11",
+   "domain": "air",
+   "kind": "flares",
+   "side_a": "Australia",
+   "side_b": "China",
+   "place": "Paracel",
+   "lat": 16.5,
+   "lon": 111.8,
+   "title": "A PLA J-16 releases flares near an RAAF P-8 over the South China Sea; Australia calls it unsafe and unprofessional",
+   "stated_by": "Australian Department of Defence (via USNI News)",
+   "stance": "reported",
+   "url": "https://news.usni.org/2025/02/13/chinese-fighter-harrasses-australian-surviellance-aircraft-over-south-china-sea-officials-say",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20250213194506/https://news.usni.org/2025/02/13/chinese-fighter-harrasses-australian-surviellance-aircraft-over-south-china-sea-officials-say",
+    "year": true,
+    "found": [
+     "Paracel",
+     "J-16",
+     "P-8"
+    ],
+    "missing": [],
+    "craft": [],
+    "hash": "295983b90da96cb8"
+   },
+   "archive": "https://web.archive.org/web/20250213194506/https://news.usni.org/2025/02/13/chinese-fighter-harrasses-australian-surviellance-aircraft-over-south-china-sea-officials-say",
+   "archived": "2025-02-13"
+  },
+  {
+   "day": "2025-04-02",
+   "domain": "air",
+   "kind": "adiz",
+   "side_a": "Taiwan",
+   "side_b": "China",
+   "place": "Taiwan Strait",
+   "lat": 23.5,
+   "lon": 119.8,
+   "title": "Taiwan detects 59 Chinese warplanes and 23 navy ships round the island on the last day of China's drills",
+   "craft": [
+    {
+     "side": "China",
+     "n": 59,
+     "type": "warplanes"
+    },
+    {
+     "side": "China",
+     "n": 23,
+     "type": "navy ships"
+    }
+   ],
+   "did": "were detected round Taiwan on the last day of China's drills",
+   "response": "",
+   "outcome": "no engagement noted",
+   "stated_by": "Taiwan Ministry of National Defense (via Reuters, Taipei Times)",
+   "stance": "record",
+   "url": "https://www.taipeitimes.com/News/taiwan/archives/2025/04/03/2003834557",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20250403071031/https://www.taipeitimes.com/News/taiwan/archives/2025/04/03/2003834557",
+    "year": true,
+    "found": [
+     "59",
+     "23",
+     "Taiwan Strait"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "warplanes",
+      "named": true,
+      "counted": true,
+      "count_url": "https://www.taipeitimes.com/News/taiwan/archives/2025/04/03/2003834557",
+      "own_words": true
+     },
+     {
+      "type": "navy ships",
+      "named": true,
+      "counted": true,
+      "count_url": "https://www.taipeitimes.com/News/taiwan/archives/2025/04/03/2003834557",
+      "own_words": true
+     }
+    ],
+    "hash": "58356506abcec941"
+   },
+   "archive": "https://web.archive.org/web/20250403071031/https://www.taipeitimes.com/News/taiwan/archives/2025/04/03/2003834557",
+   "archived": "2025-04-03"
+  },
+  {
+   "day": "2025-05-13",
+   "domain": "air",
+   "kind": "airspace",
+   "side_a": "Estonia",
+   "side_b": "Russia",
+   "place": "Gulf of Finland",
+   "lat": 59.6,
+   "lon": 25.6,
+   "title": "A Russian Su-35 enters Estonian airspace for under a minute after Estonia's navy tries to inspect the sanctioned tanker Jaguar",
+   "craft": [
+    {
+     "side": "Russia",
+     "type": "Su-35",
+     "n": 1
+    }
+   ],
+   "did": "entered Estonian airspace for under a minute after Estonia's navy tried to inspect the sanctioned tanker Jaguar",
+   "response": "NATO jets were sent and Estonia summoned a Russian diplomat",
+   "outcome": "it left; no engagement noted",
+   "stated_by": "Estonian Defence Forces (via The Maritime Executive)",
+   "stance": "record",
+   "url": "https://maritime-executive.com/article/video-estonia-s-effort-to-stop-shadow-tanker-causes-international-incident",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20250514225854/https://maritime-executive.com/article/video-estonia-s-effort-to-stop-shadow-tanker-causes-international-incident",
+    "year": true,
+    "found": [
+     "Su-35",
+     "Gulf of Finland"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "Su-35",
+      "named": true,
+      "counted": true
+     }
+    ],
+    "hash": "9d9c8ecc75206063"
+   },
+   "archive": "https://web.archive.org/web/20250514225854/https://maritime-executive.com/article/video-estonia-s-effort-to-stop-shadow-tanker-causes-international-incident",
+   "archived": "2025-05-14"
+  },
+  {
+   "day": "2025-06-07",
+   "domain": "air",
+   "kind": "unsafe",
+   "side_a": "Japan",
+   "side_b": "China",
+   "place": "Pacific Ocean",
+   "lat": 24.0,
+   "lon": 137.0,
+   "approx": true,
+   "title": "A J-15 from the Chinese carrier Shandong closes to about 45 metres of a Japanese P-3C over the Pacific; the next day one crosses about 900 metres ahead of it",
+   "craft": [
+    {
+     "side": "China",
+     "type": "J-15 (from the carrier Shandong)",
+     "n": 1
+    },
+    {
+     "side": "Japan",
+     "type": "P-3C",
+     "n": 1
+    }
+   ],
+   "did": "closed to about 45 metres of a Japanese P-3C over the Pacific, and crossed about 900 metres ahead of it the next day",
+   "response": "Japan expressed serious concern to China",
+   "outcome": "no injuries or damage",
+   "stated_by": "Japan Ministry of Defense (via USNI News)",
+   "stance": "record",
+   "url": "https://news.usni.org/2025/06/12/chinese-j-15-fighters-make-unusual-maneuver-toward-japanese-surviellance-aircraft",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20250612221819/https://news.usni.org/2025/06/12/chinese-j-15-fighters-make-unusual-maneuver-toward-japanese-surviellance-aircraft",
+    "year": true,
+    "found": [
+     "Shandong",
+     "J-15",
+     "P-3C",
+     "Pacific"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "J-15 (from the carrier Shandong)",
+      "named": true,
+      "counted": true
+     },
+     {
+      "type": "P-3C",
+      "named": true,
+      "counted": true
+     }
+    ],
+    "hash": "c37f8451b17c51f9"
+   },
+   "archive": "https://web.archive.org/web/20250612221819/https://news.usni.org/2025/06/12/chinese-j-15-fighters-make-unusual-maneuver-toward-japanese-surviellance-aircraft",
+   "archived": "2025-06-12"
+  },
+  {
+   "day": "2025-09-10",
+   "domain": "air",
+   "kind": "airspace",
+   "side_a": "Poland",
+   "side_b": "Russia",
+   "place": "eastern Poland",
+   "lat": 51.5,
+   "lon": 23.5,
+   "title": "Russian drones cross into Poland during an overnight attack on Ukraine: 19 violations; Polish and NATO jets shoot down those judged a threat and Poland invokes Article 4",
+   "craft": [
+    {
+     "side": "Russia",
+     "n": null,
+     "type": "drones"
+    }
+   ],
+   "response": "Polish and allied jets shot the threatening drones down",
+   "outcome": "drones shot down; no casualties",
+   "stated_by": "NPR (Poland's Operational Command)",
+   "stance": "reported",
+   "url": "https://www.npr.org/2025/09/10/nx-s1-5537110/nato-shoots-down-russian-drones-over-poland",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20250910212011/https://www.npr.org/2025/09/10/nx-s1-5537110/nato-shoots-down-russian-drones-over-poland",
+    "year": true,
+    "found": [
+     "Poland"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "drones",
+      "named": true,
+      "counted": true,
+      "own_words": true
+     }
+    ],
+    "hash": "6c2343cdad1cf154"
+   },
+   "archive": "https://web.archive.org/web/20250910212011/https://www.npr.org/2025/09/10/nx-s1-5537110/nato-shoots-down-russian-drones-over-poland",
+   "archived": "2025-09-10"
+  },
+  {
+   "day": "2025-09-19",
+   "domain": "air",
+   "kind": "airspace",
+   "side_a": "Estonia",
+   "side_b": "Russia",
+   "place": "Gulf of Finland",
+   "lat": 59.8,
+   "lon": 26.4,
+   "title": "Three Russian MiG-31s enter Estonian airspace near Vaindloo island for 12 minutes, without flight plans or transponders; Estonia asks for NATO Article 4 talks; Russia denies it",
+   "craft": [
+    {
+     "side": "Russia",
+     "n": 3,
+     "type": "MiG-31"
+    }
+   ],
+   "response": "NATO fighters on Baltic air policing responded",
+   "outcome": "the jets left; no engagement noted",
+   "stated_by": "LRT (Estonian military statement)",
+   "stance": "reported",
+   "url": "https://www.lrt.lt/en/news-in-english/19/2686317/three-russian-jets-breached-estonian-airspace-for-12-minutes",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20250920213701/https://www.lrt.lt/en/news-in-english/19/2686317/three-russian-jets-breached-estonian-airspace-for-12-minutes",
+    "year": true,
+    "found": [
+     "MiG-31",
+     "3",
+     "Gulf of Finland"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "MiG-31",
+      "named": true,
+      "counted": true,
+      "count_url": "https://www.lrt.lt/en/news-in-english/19/2686317/three-russian-jets-breached-estonian-airspace-for-12-minutes"
+     }
+    ],
+    "hash": "544297c2d204b9a9"
+   },
+   "archive": "https://web.archive.org/web/20250920213701/https://www.lrt.lt/en/news-in-english/19/2686317/three-russian-jets-breached-estonian-airspace-for-12-minutes",
+   "archived": "2025-09-20"
+  },
+  {
+   "day": "2025-12-06",
+   "domain": "air",
+   "kind": "radar",
+   "side_a": "Japan",
+   "side_b": "China",
+   "place": "southeast of Okinawa",
+   "lat": 25.8,
+   "lon": 128.8,
+   "approx": true,
+   "title": "J-15s from the Chinese carrier Liaoning lock radar on Japanese F-15s twice southeast of Okinawa",
+   "craft": [
+    {
+     "side": "China",
+     "type": "J-15 (from the carrier Liaoning)"
+    },
+    {
+     "side": "Japan",
+     "type": "F-15"
+    }
+   ],
+   "did": "locked radar on Japanese F-15s twice southeast of Okinawa",
+   "response": "Japan protested",
+   "outcome": "no injuries or damage; China said the Japanese jets disturbed its drills",
+   "stated_by": "Japan Ministry of Defense (via USNI News)",
+   "stance": "record",
+   "url": "https://news.usni.org/2025/12/08/chinese-fighters-lock-radar-on-japanese-fighters-monitoring-plan-carrier-strike-group-in-philippine-sea",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20260115051216/https://news.usni.org/2025/12/08/chinese-fighters-lock-radar-on-japanese-fighters-monitoring-plan-carrier-strike-group-in-philippine-sea",
+    "year": true,
+    "found": [
+     "Liaoning",
+     "J-15",
+     "F-15",
+     "Okinawa"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "J-15 (from the carrier Liaoning)",
+      "named": true,
+      "counted": true
+     },
+     {
+      "type": "F-15",
+      "named": true,
+      "counted": true
+     }
+    ],
+    "hash": "5a31d789966c3a65"
+   },
+   "archive": "https://web.archive.org/web/20260115051216/https://news.usni.org/2025/12/08/chinese-fighters-lock-radar-on-japanese-fighters-monitoring-plan-carrier-strike-group-in-philippine-sea",
+   "archived": "2026-01-15"
+  },
+  {
+   "day": "2026-11-21",
+   "domain": "air",
+   "kind": "airspace",
+   "side_a": "Finland",
+   "side_b": "Russia",
+   "place": "Loviisa",
+   "lat": 60.35,
+   "lon": 26.25,
+   "title": "A Russian helicopter is suspected of entering Finnish airspace off Loviisa, possibly during rescue or monitoring of a cargo ship damaged in the Gulf of Finland",
+   "craft": [
+    {
+     "side": "Russia",
+     "n": 1,
+     "type": "helicopter"
+    }
+   ],
+   "response": "the Defence Forces and the Border Guard handled it with other authorities",
+   "outcome": "the Border Guard is investigating the suspected violation",
+   "stated_by": "Finland's Ministry of Defence (via Yle)",
+   "stance": "record",
+   "url": "https://yle.fi/uutiset/lyhyesti/74-20258277",
+   "check": {
+    "ok": true,
+    "on": "2026-12-06",
+    "via": "https://web.archive.org/web/20261121145459/https://yle.fi/uutiset/lyhyesti/74-20258277",
+    "year": true,
+    "found": [
+     "Loviisa"
+    ],
+    "missing": [],
+    "craft": [
+     {
+      "type": "helicopter",
+      "named": true,
+      "counted": true,
+      "own_words": false
+     }
+    ],
+    "hash": "21452510751735e8"
+   },
+   "archive": "https://web.archive.org/web/20261121145459/https://yle.fi/uutiset/lyhyesti/74-20258277",
+   "archived": "2026-11-21"
+  }
+ ],
+ "series": [
+  {
+   "area": "taiwan",
+   "label": "PLA aircraft in Taiwan's ADIZ",
+   "side_a": "Taiwan",
+   "side_b": "China",
+   "kind": "adiz",
+   "stated_by": "Taiwan Ministry of National Defense, counted by CSIS ChinaPower",
+   "url": "https://chinapower.csis.org/analysis/2022-adiz-violations-china-dials-up-pressure-on-taiwan/",
+   "values": {
+    "2021": 972,
+    "2022": 1737
+   }
+  },
+  {
+   "area": "japan",
+   "label": "Japan's fighter scrambles (all countries, fiscal year)",
+   "side_a": "Japan",
+   "side_b": "",
+   "kind": "intercept",
+   "stated_by": "Japan Joint Staff Office",
+   "url": "https://www.mod.go.jp/js/pdf/2025/p20250417_01e.pdf",
+   "values": {
+    "2015": 873,
+    "2016": 1168,
+    "2018": 999,
+    "2020": 725,
+    "2024": 704
+   },
+   "urls": {
+    "2015": "https://www.mod.go.jp/js/pdf/2016/p20160422_03.pdf",
+    "2016": "https://www.mod.go.jp/js/pdf/2017/p20170413_02.pdf",
+    "2018": "https://www.mod.go.jp/js/pdf/2019/p20190412_06.pdf",
+    "2020": "https://www.mod.go.jp/js/pdf/2021/p20210409_03.pdf",
+    "2024": "https://www.mod.go.jp/js/pdf/2025/p20250417_01e.pdf"
+   }
+  },
+  {
+   "area": "nato",
+   "label": "NATO intercepts of Russian military aircraft (at least)",
+   "side_a": "NATO",
+   "side_b": "Russia",
+   "kind": "intercept",
+   "stated_by": "NATO (Allied Air Command figures)",
+   "url": "https://www.nato.int/cps/en/natohq/news_221598.htm",
+   "values": {
+    "2014": 400,
+    "2023": 300
+   },
+   "urls": {
+    "2014": "https://www.upi.com/Top_News/World-News/2014/11/21/NATO-jets-scrambled-more-than-400-times-in-2014-due-to-Russia-aerial-provocations/6421416597452/",
+    "2023": "https://www.nato.int/cps/en/natohq/news_221598.htm"
+   },
+   "note": "Each figure as NATO stated it: more than 400 in 2014 (the Secretary General), well over 300 in 2023."
+  }
+ ],
+ "drills": [
+  {
+   "name": "Joint Sword-2024B",
+   "start": "2024-10-14",
+   "end": "2024-10-14",
+   "stated_by": "PLA Eastern Theater Command (via NBC News)",
+   "url": "https://www.nbcnews.com/news/world/taiwan-says-chinese-military-sent-record-153-planes-island-war-games-rcna175424"
+  }
+ ]
+}

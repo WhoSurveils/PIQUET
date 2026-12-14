@@ -1,0 +1,12 @@
+{
+  "name": "PROSE Issue Quality Benchmark (PIQB)",
+  "version": "2.0.0",
+  "scale": [1.0, 10.0],
+  "weights": {"fact":30,"number":20,"source":15,"map":15,"time":10,"editorial":5,"production":5},
+  "verdict_values": {"VERIFIED":1,"QUALIFIED":0.5,"FALSE":0,"MISLEADING":0,"UNSUPPORTED":0,"UNTESTED":0},
+  "risk_weights": {"critical":5,"major":3,"minor":1},
+  "release_minimum": 9.5,
+  "domain_minimum": 8.5,
+  "caps": {"incomplete":6.99,"critical_error":4.99,"material_error":7.99,"material_unverified":8.99},
+  "rules": ["Every printed material claim and meaningful visual encoding must be inventoried; repeated factual propositions use one canonical claim ID and all locations; distinct occurrences with distinct context or dates remain separate.","A verdict must concern the claim as printed, not its corrected version.","No source may be treated as evidence unless the specific record was retrieved and its scope and date checked; independent evidence must not simply repeat the same wire or statement.","All material unsupported claims block publication regardless of numerical score.","Every domain is required for standard PROSE; absence of material cartography is not automatically proof of map quality. Missing domain coverage earns zero credit.","An automated PASS is a recommendation for human editorial sign-off, not proof of exhaustive factual correctness."]
+}

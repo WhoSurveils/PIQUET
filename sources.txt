@@ -1,0 +1,438 @@
+# Tier 1 auto sources. One per line:  domain | Name | Country | Owner
+# Only the domain is required. Seeds are found from each site's own navigation.
+# Domains already in config.json are skipped. Lines starting with # are ignored.
+# English-language editions only for now (the lexicon is English).
+
+# ---- International organisations (their own newsrooms, for the Groups page)
+news.un.org | UN News | INT | intergovernmental
+nato.int | NATO | INT | intergovernmental
+iaea.org | IAEA | INT | intergovernmental
+
+# ---- Wires, agencies, international broadcasters
+upi.com | UPI | US | private
+efe.com | EFE | ES | state-owned
+english.kyodonews.net | Kyodo News | JP | cooperative
+bernama.com | Bernama | MY | state
+pna.gov.ph | Philippine News Agency | PH | government
+antaranews.com | Antara | ID | state
+aninews.in | ANI | IN | private
+interfax.com | Interfax | RU | private
+ukrinform.net | Ukrinform | UA | state
+en.irna.ir | IRNA | IR | state
+wam.ae | WAM | AE | state
+spa.gov.sa | Saudi Press Agency | SA | state
+qna.org.qa | Qatar News Agency | QA | state
+chinadaily.com.cn | China Daily | CN | state
+cgtn.com | CGTN | CN | state
+rt.com | RT | RU | state
+eng.belta.by | BelTA | BY | state
+armenpress.am | Armenpress | AM | state
+focustaiwan.tw | Focus Taiwan | TW | state-funded
+voanews.com | Voice of America | US | government-funded
+rferl.org | RFE/RL | CZ | government-funded
+rfa.org | Radio Free Asia | US | government-funded
+benarnews.org | BenarNews | US | government-funded
+
+# ---- United States: national
+nbcnews.com | NBC News | US | private
+cbsnews.com | CBS News | US | private
+cnn.com | CNN | US | private
+washingtonpost.com | Washington Post | US | private
+wsj.com | Wall Street Journal | US | private
+usatoday.com | USA Today | US | private
+latimes.com | Los Angeles Times | US | private
+axios.com | Axios | US | private
+newsweek.com | Newsweek | US | private
+time.com | TIME | US | private
+theatlantic.com | The Atlantic | US | private
+semafor.com | Semafor | US | private
+washingtonexaminer.com | Washington Examiner | US | private
+dailywire.com | Daily Wire | US | private
+nationalreview.com | National Review | US | private
+breitbart.com | Breitbart | US | private
+thefederalist.com | The Federalist | US | private
+dailycaller.com | Daily Caller | US | private
+theblaze.com | The Blaze | US | private
+newsmax.com | Newsmax | US | private
+zerohedge.com | ZeroHedge | US | private
+theintercept.com | The Intercept | US | nonprofit
+motherjones.com | Mother Jones | US | nonprofit
+huffpost.com | HuffPost | US | private
+vox.com | Vox | US | private
+thedailybeast.com | Daily Beast | US | private
+propublica.org | ProPublica | US | nonprofit
+reason.com | Reason | US | nonprofit
+rollcall.com | Roll Call | US | private
+federalnewsnetwork.com | Federal News Network | US | private
+govexec.com | Government Executive | US | private
+nextgov.com | Nextgov | US | private
+bostonglobe.com | Boston Globe | US | private
+chicagotribune.com | Chicago Tribune | US | private
+houstonchronicle.com | Houston Chronicle | US | private
+dallasnews.com | Dallas Morning News | US | private
+miamiherald.com | Miami Herald | US | private
+sfchronicle.com | San Francisco Chronicle | US | private
+seattletimes.com | Seattle Times | US | private
+denverpost.com | Denver Post | US | private
+startribune.com | Star Tribune | US | private
+inquirer.com | Philadelphia Inquirer | US | private
+texastribune.org | Texas Tribune | US | nonprofit
+fox7austin.com | Fox 7 Austin | US | private
+military.com | Military.com | US | private
+
+# ---- United States: Georgia / Atlanta
+ajc.com | Atlanta Journal-Constitution | US | private
+wsbtv.com | WSB-TV | US | private
+11alive.com | 11Alive | US | private
+fox5atlanta.com | FOX 5 Atlanta | US | private
+gpb.org | Georgia Public Broadcasting | US | public broadcaster
+gov.georgia.gov | Georgia Governor's Office | US | government
+
+# ---- United States: government
+state.gov | US State Department | US | government
+defense.gov | US Department of Defense | US | government
+whitehouse.gov | White House | US | government
+dhs.gov | US DHS | US | government
+ice.gov | US ICE / HSI | US | government
+home.treasury.gov | US Treasury | US | government
+sec.gov | US SEC | US | government
+fema.gov | FEMA | US | government
+secretservice.gov | US Secret Service | US | government
+dea.gov | DEA | US | government
+atf.gov | ATF | US | government
+usmarshals.gov | US Marshals | US | government
+cbp.gov | CBP | US | government
+
+# ---- Defense, security, OSINT, analysis
+defenseone.com | Defense One | US | private
+defensescoop.com | DefenseScoop | US | private
+stripes.com | Stars and Stripes | US | government-funded
+taskandpurpose.com | Task & Purpose | US | private
+warontherocks.com | War on the Rocks | US | private
+lawfaremedia.org | Lawfare | US | nonprofit
+justsecurity.org | Just Security | US | nonprofit
+foreignpolicy.com | Foreign Policy | US | private
+foreignaffairs.com | Foreign Affairs | US | nonprofit
+csis.org | CSIS | US | nonprofit
+understandingwar.org | Institute for the Study of War | US | nonprofit
+atlanticcouncil.org | Atlantic Council | US | nonprofit
+rand.org | RAND | US | nonprofit
+crisisgroup.org | International Crisis Group | BE | nonprofit
+# acleddata.com: not crawled (ACLED's EULA 3.3 bans crawling); its reports come from search headlines (analysis_search)
+bellingcat.com | Bellingcat | NL | nonprofit
+longwarjournal.org | Long War Journal | US | nonprofit
+criticalthreats.org | Critical Threats (AEI) | US | nonprofit
+ctc.westpoint.edu | CTC Sentinel (West Point) | US | government
+smallwarsjournal.com | Small Wars Journal | US | nonprofit
+hstoday.us | Homeland Security Today | US | private
+thediplomat.com | The Diplomat | US | private
+eastasiaforum.org | East Asia Forum | AU | nonprofit
+asiatimes.com | Asia Times | HK | private
+theconversation.com | The Conversation | AU | nonprofit
+oryxspioenkop.com | Oryx | NL | independent
+militaryland.net | Militaryland | CZ | independent
+# Checked 2026-11-22: robots allow all, no terms clause on automated reads. The Defense Post's RSS is off (/feed/ goes
+# home); its sitemaps are listed in robots.txt and read from there. MILMAG's English feed is /en/feed/.
+thedefensepost.com | The Defense Post | | private
+milmag.pl/en | MILMAG | PL | private
+
+# ---- Cyber
+cyberscoop.com | CyberScoop | US | private
+darkreading.com | Dark Reading | US | private
+securityweek.com | SecurityWeek | US | private
+krebsonsecurity.com | Krebs on Security | US | independent
+thehackernews.com | The Hacker News | IN | private
+ncsc.gov.uk | UK NCSC | UK | government
+
+# ---- Crime and justice
+themarshallproject.org | The Marshall Project | US | nonprofit
+courthousenews.com | Courthouse News | US | private
+lawandcrime.com | Law&Crime | US | private
+insightcrime.org | InSight Crime | CO | nonprofit
+occrp.org | OCCRP | NL | nonprofit
+icij.org | ICIJ | US | nonprofit
+europol.europa.eu | Europol | INT | intergovernmental
+interpol.int | INTERPOL | INT | intergovernmental
+nationalcrimeagency.gov.uk | UK National Crime Agency | UK | government
+
+# ---- Finance, energy, shipping
+marketwatch.com | MarketWatch | US | private
+barrons.com | Barron's | US | private
+fortune.com | Fortune | US | private
+businessinsider.com | Business Insider | US | private
+forbes.com | Forbes | US | private
+oilprice.com | OilPrice | US | private
+coindesk.com | CoinDesk | US | private
+economist.com | The Economist | UK | private
+ft.com | Financial Times | UK | private
+gcaptain.com | gCaptain | US | private
+maritime-executive.com | Maritime Executive | US | private
+splash247.com | Splash247 | SG | private
+hellenicshippingnews.com | Hellenic Shipping News | GR | private
+rigzone.com | Rigzone | US | private
+offshore-energy.biz | Offshore Energy | NL | private
+
+# ---- Religion
+christianitytoday.com | Christianity Today | US | nonprofit
+christianpost.com | Christian Post | US | private
+ncregister.com | National Catholic Register | US | private
+americamagazine.org | America Magazine | US | nonprofit
+ncronline.org | National Catholic Reporter | US | nonprofit
+aleteia.org | Aleteia | FR | private
+vaticannews.va | Vatican News | VA | state
+jta.org | JTA | US | nonprofit
+forward.com | The Forward | US | nonprofit
+jewishinsider.com | Jewish Insider | US | private
+baptistpress.com | Baptist Press | US | nonprofit
+persecution.org | International Christian Concern | US | nonprofit
+forum18.org | Forum 18 | NO | nonprofit
+ucanews.com | UCA News | TH | private
+uscirf.gov | USCIRF | US | government
+
+# ---- Health and disaster
+who.int | World Health Organization | INT | intergovernmental
+cidrap.umn.edu | CIDRAP | US | academic
+volcanodiscovery.com | VolcanoDiscovery | DE | private
+
+# ---- Canada, Mexico, Caribbean, Latin America
+theglobeandmail.com | Globe and Mail | CA | private
+nationalpost.com | National Post | CA | private
+ctvnews.ca | CTV News | CA | private
+globalnews.ca | Global News | CA | private
+thestar.com | Toronto Star | CA | private
+mexiconewsdaily.com | Mexico News Daily | MX | private
+borderreport.com | Border Report | US | private
+batimes.com.ar | Buenos Aires Times | AR | private
+riotimesonline.com | Rio Times | BR | private
+brazilian.report | The Brazilian Report | BR | private
+colombiaone.com | Colombia One | CO | private
+ticotimes.net | Tico Times | CR | private
+americasquarterly.org | Americas Quarterly | US | nonprofit
+havanatimes.org | Havana Times | CU | independent
+haitiantimes.com | Haitian Times | US | private
+jamaica-gleaner.com | Jamaica Gleaner | JM | private
+jamaicaobserver.com | Jamaica Observer | JM | private
+newsday.co.tt | Trinidad Newsday | TT | private
+
+# ---- United Kingdom and Ireland
+independent.co.uk | The Independent | UK | private
+telegraph.co.uk | The Telegraph | UK | private
+thetimes.com | The Times | UK | private
+dailymail.co.uk | Daily Mail | UK | private
+express.co.uk | Daily Express | UK | private
+mirror.co.uk | Daily Mirror | UK | private
+thesun.co.uk | The Sun | UK | private
+news.sky.com | Sky News | UK | private
+itv.com | ITV News | UK | private
+standard.co.uk | Evening Standard | UK | private
+gbnews.com | GB News | UK | private
+spectator.co.uk | The Spectator | UK | private
+newstatesman.com | New Statesman | UK | private
+thestar.co.uk | The Star (Sheffield) | UK | private
+belfasttelegraph.co.uk | Belfast Telegraph | UK | private
+heraldscotland.com | The Herald | UK | private
+irishtimes.com | Irish Times | IE | private
+rte.ie | RTÉ | IE | public broadcaster
+independent.ie | Irish Independent | IE | private
+
+# ---- Europe
+politico.eu | Politico Europe | BE | private
+euractiv.com | Euractiv | BE | private
+euobserver.com | EUobserver | BE | nonprofit
+brusselstimes.com | Brussels Times | BE | private
+nltimes.nl | NL Times | NL | private
+dutchnews.nl | DutchNews | NL | private
+swissinfo.ch | Swissinfo | CH | public broadcaster
+connexionfrance.com | The Connexion | FR | private
+english.elpais.com | El País English | ES | private
+theportugalnews.com | The Portugal News | PT | private
+thelocal.de | The Local Germany | DE | private
+thelocal.fr | The Local France | FR | private
+thelocal.it | The Local Italy | IT | private
+thelocal.es | The Local Spain | ES | private
+thelocal.se | The Local Sweden | SE | private
+thelocal.dk | The Local Denmark | DK | private
+thelocal.no | The Local Norway | NO | private
+thelocal.at | The Local Austria | AT | private
+thelocal.ch | The Local Switzerland | CH | private
+notesfrompoland.com | Notes from Poland | PL | private
+tvpworld.com | TVP World | PL | public broadcaster
+english.radio.cz | Radio Prague International | CZ | public broadcaster
+expats.cz | Expats.cz | CZ | private
+hungarytoday.hu | Hungary Today | HU | private
+balkaninsight.com | Balkan Insight | RS | nonprofit
+romania-insider.com | Romania Insider | RO | private
+novinite.com | Novinite | BG | private
+ekathimerini.com | Kathimerini | GR | private
+greekreporter.com | Greek Reporter | GR | private
+cyprus-mail.com | Cyprus Mail | CY | private
+timesofmalta.com | Times of Malta | MT | private
+yle.fi | Yle News | FI | public broadcaster
+news.err.ee | ERR News | EE | public broadcaster
+eng.lsm.lv | LSM | LV | public broadcaster
+newsinenglish.no | News in English | NO | private
+icelandreview.com | Iceland Review | IS | private
+highnorthnews.com | High North News | NO | nonprofit
+thebarentsobserver.com | Barents Observer | NO | independent
+
+# ---- Ukraine, Russia, Caucasus, Central Asia
+kyivpost.com | Kyiv Post | UA | private
+euromaidanpress.com | Euromaidan Press | UA | nonprofit
+english.nv.ua | New Voice of Ukraine | UA | private
+unian.info | UNIAN | UA | private
+theins.press | The Insider | LV | independent
+astanatimes.com | Astana Times | KZ | private
+timesca.com | Times of Central Asia | KZ | private
+eurasianet.org | Eurasianet | US | nonprofit
+civil.ge | Civil Georgia | GE | nonprofit
+oc-media.org | OC Media | GE | independent
+azernews.az | AzerNews | AZ | private
+
+# ---- Middle East and North Africa
+thenationalnews.com | The National | AE | state-linked
+gulfnews.com | Gulf News | AE | private
+khaleejtimes.com | Khaleej Times | AE | private
+arabnews.com | Arab News | SA | state-linked
+english.alarabiya.net | Al Arabiya | SA | state-linked
+english.aawsat.com | Asharq Al-Awsat | SA | state-linked
+middleeasteye.net | Middle East Eye | UK | private
+al-monitor.com | Al-Monitor | US | private
+newarab.com | The New Arab | UK | private
+thecradle.co | The Cradle | LB | independent
+jpost.com | Jerusalem Post | IL | private
+haaretz.com | Haaretz | IL | private
+ynetnews.com | Ynet News | IL | private
+i24news.tv | i24 News | IL | private
+israelhayom.com | Israel Hayom | IL | private
+jns.org | JNS | US | nonprofit
+english.wafa.ps | WAFA | PS | state
+naharnet.com | Naharnet | LB | private
+today.lorientlejour.com | L'Orient Today | LB | private
+english.enabbaladi.net | Enab Baladi | SY | independent
+rudaw.net/english | Rudaw | IQ | private
+kurdistan24.net | Kurdistan24 | IQ | private
+iranintl.com | Iran International | UK | private
+tehrantimes.com | Tehran Times | IR | state-linked
+dailysabah.com | Daily Sabah | TR | state-linked
+hurriyetdailynews.com | Hurriyet Daily News | TR | private
+turkiyetoday.com | Türkiye Today | TR | private
+english.ahram.org.eg | Ahram Online | EG | state
+egyptindependent.com | Egypt Independent | EG | private
+madamasr.com | Mada Masr | EG | independent
+jordantimes.com | Jordan Times | JO | private
+timesofoman.com | Times of Oman | OM | private
+gulf-times.com | Gulf Times | QA | private
+kuwaittimes.com | Kuwait Times | KW | private
+libyaobserver.ly | Libya Observer | LY | private
+libyaherald.com | Libya Herald | LY | private
+moroccoworldnews.com | Morocco World News | MA | private
+northafricapost.com | North Africa Post | MA | private
+
+# ---- Sub-Saharan Africa
+news24.com | News24 | ZA | private
+iol.co.za | IOL | ZA | private
+dailymaverick.co.za | Daily Maverick | ZA | private
+timeslive.co.za | TimesLIVE | ZA | private
+mg.co.za | Mail & Guardian | ZA | private
+nation.africa | Nation Africa | KE | private
+standardmedia.co.ke | The Standard | KE | private
+theeastafrican.co.ke | The EastAfrican | KE | private
+monitor.co.ug | Daily Monitor | UG | private
+newvision.co.ug | New Vision | UG | state-owned
+newtimes.co.rw | The New Times | RW | state-linked
+thecitizen.co.tz | The Citizen | TZ | private
+addisstandard.com | Addis Standard | ET | private
+hiiraan.com | Hiiraan Online | SO | private
+garoweonline.com | Garowe Online | SO | private
+sudantribune.com | Sudan Tribune | SD | independent
+dabangasudan.org | Radio Dabanga | SD | nonprofit
+radiotamazuj.org | Radio Tamazuj | SS | nonprofit
+punchng.com | Punch | NG | private
+vanguardngr.com | Vanguard | NG | private
+thecable.ng | TheCable | NG | private
+guardian.ng | The Guardian Nigeria | NG | private
+dailytrust.com | Daily Trust | NG | private
+channelstv.com | Channels TV | NG | private
+saharareporters.com | Sahara Reporters | NG | independent
+myjoyonline.com | MyJoyOnline | GH | private
+citinewsroom.com | Citi Newsroom | GH | private
+graphic.com.gh | Graphic Online | GH | state-owned
+theafricareport.com | The Africa Report | FR | private
+allafrica.com | AllAfrica | US | private
+zimlive.com | ZimLive | ZW | independent
+newzimbabwe.com | New Zimbabwe | ZW | private
+herald.co.zw | The Herald | ZW | state-owned
+lusakatimes.com | Lusaka Times | ZM | private
+clubofmozambique.com | Club of Mozambique | MZ | private
+namibian.com.na | The Namibian | NA | private
+mmegi.bw | Mmegi | BW | private
+
+# ---- South Asia
+indianexpress.com | Indian Express | IN | private
+hindustantimes.com | Hindustan Times | IN | private
+timesofindia.indiatimes.com | Times of India | IN | private
+ndtv.com | NDTV | IN | private
+thewire.in | The Wire (India) | IN | nonprofit
+scroll.in | Scroll | IN | private
+theprint.in | ThePrint | IN | private
+livemint.com | Mint | IN | private
+economictimes.indiatimes.com | Economic Times | IN | private
+deccanherald.com | Deccan Herald | IN | private
+thenews.com.pk | The News | PK | private
+tribune.com.pk | Express Tribune | PK | private
+geo.tv | Geo News | PK | private
+tolonews.com | TOLOnews | AF | private
+amu.tv | Amu TV | AF | independent
+pajhwok.com | Pajhwok | AF | private
+thedailystar.net | The Daily Star | BD | private
+tbsnews.net | The Business Standard | BD | private
+dhakatribune.com | Dhaka Tribune | BD | private
+kathmandupost.com | Kathmandu Post | NP | private
+dailymirror.lk | Daily Mirror | LK | private
+economynext.com | EconomyNext | LK | private
+
+# ---- East and Southeast Asia, Pacific
+koreaherald.com | Korea Herald | KR | private
+koreatimes.co.kr | Korea Times | KR | private
+nknews.org | NK News | KR | private
+japantoday.com | Japan Today | JP | private
+asia.nikkei.com | Nikkei Asia | JP | private
+taipeitimes.com | Taipei Times | TW | private
+hongkongfp.com | Hong Kong Free Press | HK | nonprofit
+straitstimes.com | Straits Times | SG | private
+thestar.com.my | The Star | MY | private
+malaymail.com | Malay Mail | MY | private
+thejakartapost.com | Jakarta Post | ID | private
+jakartaglobe.id | Jakarta Globe | ID | private
+inquirer.net | Philippine Daily Inquirer | PH | private
+philstar.com | Philstar | PH | private
+rappler.com | Rappler | PH | independent
+gmanetwork.com | GMA News | PH | private
+bangkokpost.com | Bangkok Post | TH | private
+nationthailand.com | The Nation Thailand | TH | private
+khmertimeskh.com | Khmer Times | KH | private
+e.vnexpress.net | VnExpress International | VN | private
+vietnamnews.vn | Viet Nam News | VN | state
+irrawaddy.com | The Irrawaddy | MM | independent
+frontiermyanmar.net | Frontier Myanmar | MM | independent
+smh.com.au | Sydney Morning Herald | AU | private
+theage.com.au | The Age | AU | private
+theaustralian.com.au | The Australian | AU | private
+sbs.com.au | SBS News | AU | public broadcaster
+9news.com.au | 9News | AU | private
+rnz.co.nz | RNZ | NZ | public broadcaster
+nzherald.co.nz | NZ Herald | NZ | private
+stuff.co.nz | Stuff | NZ | private
+postcourier.com.pg | Post-Courier | PG | private
+
+# Cyber security
+helpnetsecurity.com | Help Net Security | HR | private
+securityaffairs.com | Security Affairs | IT | private
+bankinfosecurity.com | BankInfoSecurity | US | private
+infosecurity-magazine.com | Infosecurity Magazine | UK | private
+scworld.com | SC Media | US | private
+cybersecuritydive.com | Cybersecurity Dive | US | private
+csoonline.com | CSO Online | US | private
+databreaches.net | DataBreaches.net | US | independent
+welivesecurity.com | WeLiveSecurity (ESET) | SK | private
+cisoseries.com | CISO Series | US | private

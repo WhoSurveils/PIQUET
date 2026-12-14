@@ -1,0 +1,331 @@
+{
+ "_about": "Official assessments copied by hand: each chapter's key findings as published (U.S. government works), with the page they are on, tied to the theaters and commands they cover. Add a report as another entry.",
+ "reports": [
+  {
+   "id": "uscc-2026",
+   "title": "U.S.-China Economic and Security Review Commission, 2026 Report to Congress: Executive Summary and Recommendations",
+   "short": "USCC 2026 Report to Congress",
+   "publisher": "U.S.-China Economic and Security Review Commission",
+   "kind": "official",
+   "kind_note": "a legislative branch commission (22 U.S.C. § 7002)",
+   "url": "https://www.uscc.gov/sites/default/files/2026-11/2026_Executive_Summary.pdf",
+   "published": "2026-11-18",
+   "current_as_of": "2026-10-08",
+   "copied": "2026-11-21",
+   "countries": [
+    "China",
+    "Taiwan",
+    "India",
+    "United States"
+   ],
+   "chapters": [
+    {
+     "n": 1,
+     "title": "U.S.-China Economic and Trade Relations",
+     "page": 16,
+     "theaters": [],
+     "commands": [
+      "indopacom"
+     ],
+     "findings": [
+      "China still has not lived up to its repeated promises to spur greater consumption. Continued malaise in the property market has kept domestic demand muted, contributing to excess supply in the manufacturing sector. An estimated 87 percent of Chinese urban households own property; with average home prices having declined 20–25 percent since their peak in 2021, the average Chinese household’s wealth has been reduced significantly.",
+      "Weak labor demand and technological displacement are pushing more workers into “flexible” employment in the “gig” economy, leading to lower and less stable earnings, limited career advancement, and weaker social protections. As of 2026, 320 million people worked flexible jobs, including workers from traditionally professional occupations, such as software engineers, financial analysts, and healthcare workers, placing constraints on China’s ability to boost consumption.",
+      "Beijing implicitly acknowledged the problem of excess production through its “anti-involution” campaign targeting harmful price competition, as Chinese companies repeatedly slash prices to unload surplus output. The campaign remains limited in 2026, however, and Beijing is unlikely to move more aggressively to curb supply; doing so would undercut exports, a core growth driver, and eliminate many firms’ sole pressure release valve, in addition to putting greater pressure on the labor market."
+     ]
+    },
+    {
+     "n": 2,
+     "title": "U.S.-China Security and Foreign Affairs",
+     "page": 19,
+     "theaters": [
+      "taiwan-scs",
+      "korea"
+     ],
+     "commands": [
+      "indopacom",
+      "cybercom"
+     ],
+     "findings": [
+      "China accelerated its bid to reshape the international order in 2026. Beijing pursued a coercive but controlled strategy, using its growing military, technological, economic, and diplomatic power to strengthen its position relative to the United States while managing the risk of a destabilizing confrontation. China’s actions before and after the Trump-Xi summits demonstrated that its version of “constructive strategic stability” does not mean constraining China’s broader competition with the United States.",
+      "Even as Beijing sought to manage its diplomatic relationship with Washington, it continued destabilizing activities aimed at the United States, including cyber operations targeting U.S. critical infrastructure, AI-enhanced influence campaigns aimed at the U.S. public, attempts to co-opt U.S. officials, and transnational repression on U.S. soil.",
+      "Xi Jinping concentrated military authority to a degree not seen since the Mao era through sweeping purges of the PLA’s senior leadership, placing greater weight on his personal judgment in decisions over whether and how to use force. Despite the upheaval, PLA modernization continued toward its 2027 readiness milestone for a Taiwan contingency."
+     ]
+    },
+    {
+     "n": 3,
+     "title": "China’s Other Front: India and the Future of U.S. Strategy in the Indo-Pacific",
+     "page": 22,
+     "theaters": [
+      "india-pakistan"
+     ],
+     "commands": [
+      "indopacom"
+     ],
+     "findings": [
+      "The unresolved border remains the central fault line in China-India relations. The 2020 Galwan Valley clashes marked a major turning point, making India less willing to separate the territorial dispute from its wider relationship with China. Although New Delhi and Beijing have gradually rebuilt ties since late 2024, strategic distrust remains high and India continues to view peace along the border as necessary for broader normalization.",
+      "China’s evolving military partnership with Pakistan has made a two-front contingency an increasingly critical concern for India. The May 2025 India-Pakistan conflict demonstrated how China could strengthen Pakistan during a crisis without Beijing entering the fighting directly, adding to India’s concerns about how a future conflict with Pakistan could develop.",
+      "China’s expanding naval and surveillance presence is beginning to erode India’s longstanding strategic advantages in the Indian Ocean and place additional demands on Indian forces. Beijing is building the infrastructure and logistical networks needed to sustain more persistent naval operations while Chinese naval, surveillance, and research vessels operate closer to India and critical sea lanes. China is also beginning to bring its South China Sea playbook to the Indian Ocean, invoking historic rights and renaming undersea features in ways that could lay the groundwork for more assertive activities and potential claims of jurisdiction."
+     ]
+    },
+    {
+     "n": 4,
+     "title": "China’s Predatory Diplomacy in Latin America: Broken Promises, Harmful Practices",
+     "page": 25,
+     "theaters": [
+      "colombia-venezuela",
+      "mexico-cartels",
+      "haiti"
+     ],
+     "commands": [
+      "southcom",
+      "northcom"
+     ],
+     "findings": [
+      "China has inconsistently delivered on promises to advance Latin American development, sovereignty, and security. Instead, its engagement has deepened regional dependence, constrained government autonomy, and aggravated governance challenges.",
+      "The United States is pushing back against some instances of Chinese influence, including by pressuring Beijing’s authoritarian partners in Venezuela, Cuba, and Nicaragua. China’s muted response, along with growing skepticism among new pro-U.S. leaders, may constrain its near-term agenda. Nevertheless, its subnational networks, critical infrastructure presence, and strength in technologies such as EVs and AI will continue to give it influence in the region.",
+      "Beijing’s trade ties have hindered Latin American industrialization and diversification. The region exports raw materials and imports finished goods, while People’s Republic of China (PRC) firms dominate higher-value refining. As exports to China have risen, regional manufacturing employment and value added have declined. China Shock 2.0 excess capacity exports threaten further economic harm to the region’s manufacturers, contributing to a record $46.9 billion regional trade deficit with Beijing last year and prompting some governments to raise trade barriers."
+     ]
+    },
+    {
+     "n": 5,
+     "title": "Active Intercept: China’s Efforts to Narrow U.S. Undersea Advantage",
+     "page": 28,
+     "theaters": [
+      "taiwan-scs"
+     ],
+     "commands": [
+      "indopacom"
+     ],
+     "findings": [
+      "China does not need to match the United States submarine-for-submarine to alter the military balance in the Indo-Pacific. China’s most immediate undersea objective is not destroying U.S. submarines but rather making them easier to detect. Even intermittent detection of U.S. submarines inside the first island chain could force changes in how they are routed and employed, increase the effort required to preserve stealth, and raise the risks of U.S. intervention in a Taiwan contingency.",
+      "China is developing a layered sensing architecture that could make strategically important waters less permissive for U.S. submarines. Satellites, autonomous systems, seabed sensors, and oceanographic mapping are expanding China’s ability to collect undersea data, but integrating these systems into a reliable operational picture remains a major challenge.",
+      "The PLA has a growing portfolio of uncrewed underwater vehicles (UUVs) that conduct a range of missions, but its ability to employ large numbers of them effectively remains unproven. UUVs already support oceanographic collection, sensing, and surveillance, while China is developing systems for mine warfare and other combat missions. If China overcomes persistent communications and coordination challenges, its manufacturing capacity could become an important advantage in fielding autonomous systems at scale."
+     ]
+    },
+    {
+     "n": 6,
+     "title": "The Price of Everything: China’s Bid to Reshape Global Commodities Markets",
+     "page": 31,
+     "theaters": [],
+     "commands": [
+      "indopacom"
+     ],
+     "findings": [
+      "China is moving to translate its physical presence in markets into an alternate network of price benchmarks and futures contracts to give it leverage in key commodities. China has the largest physical presence in commodities markets but has nowhere near commensurate influence or leverage over prices under the current system, partly due to the financialization of commodities markets and the critical role of the U.S. dollar as the dominant currency of exchange.",
+      "China is the world’s largest buyer, producer, importer, or refiner of many key commodities. Reliance on imported raw materials led China to take numerous measures to vertically integrate access and operations, including by purchasing the rights to overseas mines, building transport and logistics infrastructure to transport raw materials from overseas to China, and becoming a global leader in refining capacity.",
+      "Beijing is using its physical presence in markets to displace established price benchmarks. In 2022, China consolidated its market power by establishing CMRG to manage purchases of iron ore on behalf of the country’s steelmakers. China has since compelled sellers to shift to preferred pricing benchmarks."
+     ]
+    },
+    {
+     "n": 7,
+     "title": "Collect, Steal, Buy, Fuse, Monetize: How China Is Turning Data into Assets and Ammunition",
+     "page": 35,
+     "theaters": [],
+     "commands": [
+      "cybercom"
+     ],
+     "findings": [
+      "China acquires data illicitly through state operations as well as via a contracted “hackers-for-hire” ecosystem. This provides it with access to vast troves of information via cyber operations. Yet cyber theft is only one component of a far broader collection apparatus.",
+      "China’s legal and institutional architecture ensures state access to data held by any Chinese entity, while cross-border controls allow Beijing to retain high-value Chinese data domestically. Any data a Chinese company collects can be claimed and absorbed by the state, no matter how mundane their commercial purpose.",
+      "In 2020, China became the first country to designate data as a factor of production, alongside land, labor, capital, and technology, a deliberate decision that elevated data to a strategic national asset and an instrument of national power. It is perhaps the only country to have built an end-to-end, state-directed system to control, collect, aggregate, deploy, and exploit data."
+     ]
+    },
+    {
+     "n": 8,
+     "title": "Silicon to Sovereignty: China’s Bid to Control the AI Stack from Wafer to Weights, Part One",
+     "page": 37,
+     "theaters": [],
+     "commands": [
+      "cybercom"
+     ],
+     "findings": [
+      "The United States and allies hold decisive advantages at the top of the stack, and export controls are the principal tool slowing China (see Figure 9). Their continued effectiveness depends on closing loopholes and working closely with allies to prevent their erosion.",
+      "For more than two decades, Beijing has been pursuing self-sufficiency and global competitiveness across the entire semiconductor ecosystem and—more recently—the AI technology stack. U.S. and allied controls did not drive China’s indigenization efforts, but they have added urgency in recent years.",
+      "Although China has made some progress in achieving its goals, it has not yet closed the hardest chokepoints—including the most advanced capabilities in logic fabrication, memory, and semiconductor manufacturing equipment, as well as the Nvidia Compute Unified Device Architecture (CUDA) software moat— and likely will not for some time."
+     ]
+    },
+    {
+     "n": 9,
+     "title": "Taiwan: A Crucial Window for a Critical Partner",
+     "page": 39,
+     "theaters": [
+      "taiwan-scs"
+     ],
+     "commands": [
+      "indopacom"
+     ],
+     "findings": [
+      "The next 24 months will test Beijing’s belief that it can move Taiwan toward unification through coercion and political influence rather than force. This coercion strategy hinges on eventually having a conciliatory government in Taipei, but Taiwan’s public overwhelmingly favors the status quo, constraining how far any elected government can move toward Beijing. Even electoral outcomes in 2026 and 2028 that Beijing favors may fail to produce the political movement toward unification it expects. If China concludes its political strategy is failing, Beijing may turn to greater coercion to force progress on its terms, including through imposing a quarantine or blockade.",
+      "Taiwan is a first-order U.S. national security interest. A crisis in the Strait would threaten U.S. military power and economic security simultaneously.",
+      "Taiwan’s continued autonomy is critical to the military balance in the Western Pacific, and its security is closely tied to allied confidence in U.S. commitments. Taiwan’s geographic location denies the PLA a forward military position between Japan and the Philippines and complicates its access to the Western Pacific. Taiwan’s own surveillance, coastal defense, air defense, and maritime capabilities force the PLA to account for threats from the island, while U.S. and 40 allied forces elsewhere along the first island chain further constrain its operations. Chinese control of Taiwan would shift these advantages toward Beijing, extending PLA power in the Western Pacific."
+     ]
+    },
+    {
+     "n": 10,
+     "title": "Hong Kong: Enabler of China’s Global Finance and Technology Ambitions",
+     "page": 42,
+     "theaters": [],
+     "commands": [
+      "indopacom"
+     ],
+     "findings": [
+      "Beijing’s strong support has been the decisive factor behind Hong Kong’s financial improvements over the last year. Hong Kong led the world in IPOs in 2025, with a comparable level of activity in the first half of 2026—not as a revived global hub but as a venue of choice for mainland firms in Beijing’s priority sectors to access foreign capital. Mainland-controlled firms accounted for 96 percent of these IPOs by number, more than double the percentage from 2018.",
+      "The city’s leadership has aligned its development goals more closely with the Mainland, even following the CCP in issuing Hong Kong’s first-ever five-year plan. The government is diverting its resources toward supporting mainland ambitions for global expansion, technological dominance, and self-sufficiency even at the expense of its own fiscal health (see Figure 11). In turn, Hong Kong’s business community incentives are aligned with China’s agenda.",
+      "Hong Kong’s growing role in China’s export-oriented economy and a resurgence in the financial sector led by Chinese tech stock IPOs have contributed to strong GDP growth. Beijing’s cooptation of Hong Kong’s economic system is more insidious in some cases. China is using Hong Kong to raise foreign capital for firms that face U.S. restrictions and/or serve the PLA."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "uscc-china-russia-2026",
+   "title": "USCC, China-Russia Fact Sheet: A Short Primer on the Relationship",
+   "short": "USCC China-Russia Fact Sheet (Aug 2026)",
+   "publisher": "U.S.-China Economic and Security Review Commission",
+   "kind": "official",
+   "kind_note": "staff research of a legislative branch commission; posted to inform the public, not necessarily endorsed by the Commission",
+   "url": "https://www.uscc.gov/sites/default/files/2026-08/China_Russia_Fact_Sheet_A_Short_Primer_on_the_Relationship.pdf",
+   "published": "2026-08-20",
+   "copied": "2026-11-21",
+   "countries": [
+    "China",
+    "Russia"
+   ],
+   "chapters": [
+    {
+     "n": 1,
+     "title": "Key Takeaways",
+     "page": 1,
+     "theaters": [
+      "russia-ukraine",
+      "korea"
+     ],
+     "commands": [
+      "eucom",
+      "indopacom"
+     ],
+     "findings": [
+      "Since Russia’s full-scale invasion of Ukraine in 2022, China has become indispensable to Russia, giving Beijing growing leverage in one of the most consequential strategic partnerships threatening the United States and global stability. Rather than simply supporting Russia, Beijing is converting Moscow’s dependence into lasting military, technological, economic, and geopolitical advantages while avoiding the obligations of a formal alliance.",
+      "China has become the decisive external enabler of Russia’s war in Ukraine. China’s oil purchases help fund the Russian government. Dual-use goods from China and Hong Kong keep Russia’s weapons programs running despite Western export controls. China has also reportedly provided satellite imagery to support Russian strike targeting and trained Russian personnel on drone operations. China’s diplomatic backing provides Moscow cover to sustain its war in Ukraine.",
+      "China and Russia have built an increasingly sanctions-resistant financial and economic relationship that has reduced, but not eliminated, Western leverage. Expanding renminbi (RMB)-based trade, alternative payment infrastructure, and layered sanctions-evasion networks have cut Russia’s economic isolation while deepening its dependence on China.",
+      "The China-Russia partnership has become the central pillar of an emerging authoritarian alignment seeking to erode trust in U.S. alliances and partnerships, weaken U.S. influence, and reshape the international order.",
+      "Despite unprecedented cooperation, the relationship remains one of strategic alignment rather than mutual trust, and real limits persist. Persistent frictions—including Russia’s unease with junior-partner status, divergent nuclear doctrines, intelligence concerns, North Korea, and competing regional ambitions—constrain deeper integration without altering the partnership’s overall trajectory."
+     ],
+     "figures": [
+      {
+       "label": "China-Russia trade, 2024 (a record)",
+       "text": "$244.8 bn",
+       "page": 3
+      },
+      {
+       "label": "China's share of sanctioned technology entering Russia, 2026",
+       "text": "90%",
+       "page": 3
+      },
+      {
+       "label": "China's exports of CHPL items to Russia since 2022",
+       "text": "$10.3 bn",
+       "page": 3
+      },
+      {
+       "label": "Chinese and Hong Kong individuals and entities sanctioned by OFAC",
+       "text": "nearly 300",
+       "page": 4
+      },
+      {
+       "label": "placed on the Commerce entity list",
+       "text": "over 158",
+       "page": 4
+      },
+      {
+       "label": "Xi-Putin meetings since 2013",
+       "text": "more than 40",
+       "page": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "uscc-china-iran-2026",
+   "title": "USCC, China-Iran Fact Sheet: A Short Primer on the Relationship",
+   "short": "USCC China-Iran Fact Sheet (Mar 2026)",
+   "publisher": "U.S.-China Economic and Security Review Commission",
+   "kind": "official",
+   "kind_note": "staff research of a legislative branch commission; posted to inform the public, not necessarily endorsed by the Commission",
+   "url": "https://www.uscc.gov/sites/default/files/2026-03/China-Iran_Fact_Sheet_A_Short_Primer_on_the_Relationship.pdf",
+   "published": "2026-03-16",
+   "copied": "2026-11-21",
+   "countries": [
+    "China",
+    "Iran"
+   ],
+   "chapters": [
+    {
+     "n": 1,
+     "title": "Key Takeaways",
+     "page": 1,
+     "theaters": [
+      "iran",
+      "shipping",
+      "yemen-red-sea"
+     ],
+     "commands": [
+      "centcom"
+     ],
+     "findings": [
+      "Last year the Commission identified the relationship between China and Iran as part of an informal “Axis of Autocracy.” China helps Iran evade U.S. sanctions and maintain its destabilizing activities in the Middle East. Iran supplies China with relatively low-cost oil and is a partner in China’s efforts to undermine the U.S.-led global order, including through alternative multilateral organizations such as BRICS and the Shanghai Cooperation Organization (SCO).",
+      "Although Tehran has sought deeper strategic alignment, China has avoided formal defense commitments to Iran and is not likely to take significant action to support Iran beyond providing diplomatic support and dual-use supplies. Reports indicate that after U.S. strikes began, China allowed two state-owned Iranian vessels in a Chinese port to be loaded with sodium perchlorate, which is used in solid rocket fuel for missiles.",
+      "China is Iran’s largest trading partner and the primary buyer of Iranian oil. Chinese purchases account for roughly 90 percent of Iran’s exported oil, providing tens of billions of dollars in annual revenue that supports Iran’s government budget and military activities."
+     ],
+     "figures": [
+      {
+       "label": "China's share of Iran's exported oil",
+       "text": "roughly 90%",
+       "page": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "uscc-china-venezuela-2026",
+   "title": "USCC, China-Venezuela Fact Sheet: A Short Primer on the Relationship",
+   "short": "USCC China-Venezuela Fact Sheet (Jan 2026)",
+   "publisher": "U.S.-China Economic and Security Review Commission",
+   "kind": "official",
+   "kind_note": "staff research of a legislative branch commission; posted to inform the public, not necessarily endorsed by the Commission",
+   "url": "https://www.uscc.gov/sites/default/files/2026-01/China_Venezuela_Fact_Sheet_A_Short_Primer_0.pdf",
+   "published": "2026-01-13",
+   "copied": "2026-11-21",
+   "countries": [
+    "China",
+    "Venezuela"
+   ],
+   "chapters": [
+    {
+     "n": 1,
+     "title": "Key Takeaways",
+     "page": 1,
+     "theaters": [
+      "colombia-venezuela"
+     ],
+     "commands": [
+      "southcom"
+     ],
+     "findings": [
+      "Venezuela has been one of China’s closest partners in Latin America. China’s relationship with Venezuela grew rapidly after Hugo Chavez was elected in 1998. In 2023, the two countries elevated their relationship to an “all-weather strategic partnership,” a high-level diplomatic designation that signals long-term cooperation across politics, trade, energy, and other areas.",
+      "Beijing has developed deep economic ties with Venezuela over the past two decades. Chinese policy banks loaned more to Venezuela than any other Latin American country; at least $10 billion in Chinese bank loans is outstanding. China also purchases most of Venezuela’s oil, which accounts for over half of Venezuela’s fiscal revenue, despite U.S. sanctions.",
+      "Venezuela is the largest purchaser of Chinese military equipment in Latin America. China has also constructed and retains access to two satellite tracking stations within Venezuela. While the “all-weather” partnership reflects deep ties, it does not create formal security guarantees."
+     ],
+     "figures": [
+      {
+       "label": "Chinese bank loans to Venezuela outstanding",
+       "text": "at least $10 bn",
+       "page": 1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

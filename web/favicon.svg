@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1100" role="img" aria-label="Piquet">
+  <title>Piquet</title>
+  <!-- The P in its frame: white brackets left, red right, a red notch cut into the P. No background. -->
+  <g transform="translate(-78 -4)">
+    <path fill="#fff" d="M150 118H408V176H180V365H122V146Q122 118 150 118ZM122 740H180V932H408V990H150Q122 990 122 962Z"/>
+    <path fill="#E33A2C" d="M852 118H1107Q1135 118 1135 146V365H1077V176H852ZM1077 740H1135V962Q1135 990 1107 990H852V932H1077Z"/>
+    <path fill="#fff" fill-rule="evenodd" d="M375 290H755A185 185 0 0 1 755 660H510V828H375ZM375 400H760A75 75 0 0 1 760 550H575L375 685Z"/>
+    <path fill="#E33A2C" d="M375 478H592L375 625Z"/>
+  </g>
+</svg>

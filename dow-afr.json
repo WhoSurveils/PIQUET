@@ -1,0 +1,41 @@
+{
+  "_about": "The Department of War's Agency Financial Report, figures copied by hand 1:1 with the page each is on (the PDF's own page numbers). Add a new year's report as another entry in reports; the newest is shown.",
+  "reports": [
+    {
+      "fy": 2026,
+      "title": "Department of War, FY 2026 Agency Financial Report",
+      "publisher": "Department of War (Comptroller)",
+      "url": "https://comptroller.war.gov/Portals/45/Documents/afr/fy2026/DoW_FY26_Agency_Financial_Report.pdf",
+      "published": "2026-11-16",
+      "archive": "https://web.archive.org/web/20261117153903/https://comptroller.war.gov/Portals/45/Documents/afr/fy2026/DoW_FY26_Agency_Financial_Report.pdf",
+      "archived": "2026-11-17",
+      "copied": "2026-11-21",
+      "note": "Financial statements unaudited; the Department has not had an unmodified (clean) audit opinion.",
+      "figures": [
+        {"key": "dba", "label": "Discretionary budget authority", "value": 863.7, "unit": "bn", "page": 12, "where": "Figure 2, FY 2026 Discretionary Budget Authority",
+         "types": [["Operation and Maintenance", 334.0], ["Military Personnel", 196.1], ["Procurement", 165.9], ["Research, Development, Test, and Evaluation", 145.8],
+                   ["Military Construction", 17.9], ["Family Housing", 1.9], ["Revolving Funds", 2.1]],
+         "trend": [[2022, 776.6], [2023, 851.8], [2024, 909.7], [2025, 861.5], [2026, 863.7]], "trend_page": 12, "trend_where": "Figure 1, Trend in DoW Appropriations (DoW Budget Authority)"},
+        {"key": "approp", "label": "Appropriations reported (discretionary and mandatory)", "value": 1176.2, "unit": "bn", "page": 12, "where": "Figure 1, Trend in DoW Appropriations",
+         "trend": [[2022, 1019.5], [2023, 1240.7], [2024, 1194.2], [2025, 1312.1], [2026, 1176.2]]},
+        {"key": "tbr", "label": "Total budgetary resources", "value": 1927.3, "unit": "bn", "page": 17, "where": "Figure 3, Composition of DoW Total Budgetary Resources (unaudited)",
+         "trend": [[2022, 1464.8], [2023, 1841.6], [2024, 1713.3], [2025, 1896.2], [2026, 1927.3]]},
+        {"key": "netcost", "label": "Net cost of operations", "value": 1271.3, "unit": "bn", "page": 21, "where": "Figure 7, Summary of Net Cost of Operations (unaudited)",
+         "types": [["Department of the Navy", 259.2], ["Support Activities", 256.9], ["Department of the Air Force", 243.5], ["Department of the Army", 154.1],
+                   ["Military Retirement Fund", 77.1], ["Civil Works", 16.4]],
+         "trend": [[2022, 945.8], [2023, 1348.7], [2024, 1178.4], [2025, 1162.2], [2026, 1271.3]]},
+        {"key": "assets", "label": "Total assets", "value": 4866.3, "unit": "bn", "page": 18, "where": "Financial position table, Total Assets"},
+        {"key": "liab", "label": "Total liabilities", "value": 5161.4, "unit": "bn", "page": 20, "where": "Figure 6, Summary of Total Liabilities (95.9% Federal Employee and Veterans Benefits Payable)"},
+        {"key": "wftca", "label": "Working Families Tax Cut Act funds (multi-year, mandatory)", "value": 152.3, "unit": "bn", "page": 15, "where": "Working Families Tax Cut Act (P.L. 119-21), received in FY 2025"},
+        {"key": "navy_deploy", "label": "Navy overseas deployments", "value": 132, "unit": "", "page": 29, "where": "Department of the Navy, Key Performance Results",
+         "types": [["Aircraft carriers", 6], ["Destroyers", 45], ["Fast-attack submarines", 25]]},
+        {"key": "navy_hours", "label": "Navy flight hours", "value": 700295, "unit": "", "page": 29, "where": "Department of the Navy, Key Performance Results"},
+        {"key": "navy_days", "label": "Navy ship steaming days", "value": 25300, "unit": "", "q": "more than", "page": 29, "where": "Department of the Navy, Key Performance Results"},
+        {"key": "navy_new", "label": "Navy ships delivered", "value": 8, "unit": "", "page": 29, "where": "Department of the Navy, Key Performance Results",
+         "types": [["Virginia-class submarines (Massachusetts, Idaho)", 2], ["Arleigh Burke-class destroyers (Harvey C. Barnum Jr., Patrick Gallagher, Ted Stevens)", 3],
+                   ["John Lewis-class oilers (Lucy Stone, Sojourner Truth)", 2], ["Freedom-variant LCS (Cleveland)", 1]]},
+        {"key": "navy_build", "label": "Battle Force ships under construction", "value": 55, "unit": "", "page": 29, "where": "Department of the Navy, Key Performance Results"}
+      ]
+    }
+  ]
+}

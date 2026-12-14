@@ -1,0 +1,378 @@
+{
+  "about": "Armed forces personnel, copied by hand from the newest edition of each source, every figure with the page and words it rests on. Sources are ranked by tier (official: the country's own government; government: another government's published estimate; research; analyst; old: a series that has stopped). The figure shown for a measure is the highest tier among current ones (as_of within FORCES_CURRENT_DAYS), then the newest; the rest are listed beneath it as other counts. A figure past that age is not shown as current. value is a number, or [number, qualifier] where the source says about, nearly or up to. A service's row names its total in 'of'; a total no source publishes is left out, never added up. check: the page the monthly round looks at for a new edition (url), how often (every_days), the words a new edition would carry (match, a regular expression), and archive: true where the site refuses automated reads, so its newest Internet Archive copy is looked at instead. A total no source publishes is left out, never added up. page is the number printed on the page; pdf_page the PDF's own page where it differs. fetch: the document Fetch sources opens in headless Chrome (url; doc: the one link on that page to open; archive_url: what to read from the Internet Archive if Chrome gets nothing; mb: its size). find on a figure: the pattern Read fetched files looks for, [pattern, group, unit] where needed.",
+  "tiers": [
+    "official",
+    "government",
+    "research",
+    "analyst",
+    "old"
+  ],
+  "sources": {
+    "tw-mnd-ly-2025": {
+      "publisher": "Taiwan Ministry of National Defense",
+      "title": "Report to the Legislative Yuan on military manpower (13 November 2025)",
+      "tier": "official",
+      "via": "Taipei Times",
+      "via_title": "Military numbers rise to nearly 230,000, report says (13 November 2025, page 1)",
+      "url": "https://www.taipeitimes.com/News/front/archives/2025/11/13/2003847118",
+      "published": "2025-11-13",
+      "copied": "2026-11-22",
+      "note": "The ministry's report itself is not published; the Taipei Times quotes it.",
+      "check": {
+        "url": "https://www.taipeitimes.com/News/taiwan",
+        "every_days": 30,
+        "match": "(?i)(active|military|armed forces)[^.<]{0,40}(strength|personnel|numbers?|understrength)[^.<]{0,60}\\d{2,3},\\d{3}"
+      }
+    },
+    "us-cmpr-2025": {
+      "publisher": "U.S. Department of War",
+      "title": "Military and Security Developments Involving the People's Republic of China 2025 (Annual Report to Congress)",
+      "tier": "government",
+      "url": "https://media.defense.gov/2025/Dec/23/2003849070/-1/-1/1/ANNUAL-REPORT-TO-CONGRESS-MILITARY-AND-SECURITY-DEVELOPMENTS-INVOLVING-THE-PEOPLES-REPUBLIC-OF-CHINA-2025.PDF",
+      "archive": "https://web.archive.org/web/20261117103040/https://media.defense.gov/2025/Dec/23/2003849070/-1/-1/1/ANNUAL-REPORT-TO-CONGRESS-MILITARY-AND-SECURITY-DEVELOPMENTS-INVOLVING-THE-PEOPLES-REPUBLIC-OF-CHINA-2025.PDF",
+      "archived": "2026-11-17",
+      "published": "2025-12-23",
+      "copied": "2026-11-22",
+      "note": "Published every December; most of its figures are as of late 2024 or early 2025. media.defense.gov refuses automated reads, so the archived copy is read.",
+      "check": {
+        "url": "https://www.defense.gov/News/Releases/",
+        "every_days": 30,
+        "archive": true,
+        "match": "(?i)Military and Security Developments Involving the People.s Republic of China 20(2[6-9]|[3-9]\\d)"
+      },
+      "fetch": {
+        "url": "https://media.defense.gov/2025/Dec/23/2003849070/-1/-1/1/ANNUAL-REPORT-TO-CONGRESS-MILITARY-AND-SECURITY-DEVELOPMENTS-INVOLVING-THE-PEOPLES-REPUBLIC-OF-CHINA-2025.PDF",
+        "mb": 10
+      }
+    },
+    "tw-ndr-2025": {
+      "publisher": "Taiwan Ministry of National Defense",
+      "title": "ROC National Defense Report 2025 (English version)",
+      "tier": "government",
+      "url": "https://www.mnd.gov.tw/File/54548",
+      "archive": "https://web.archive.org/web/20260224124541/https://www.mnd.gov.tw/File/54548",
+      "archived": "2026-02-24",
+      "published": "2025-10-09",
+      "copied": "2026-11-22",
+      "note": "Every two years; this edition covers September 2023 to August 2025. Its figures for the PLA are Taiwan's estimate of another country's forces. mnd.gov.tw's robots allow only Googlebot, so the archived copy is read.",
+      "check": {
+        "url": "https://www.mnd.gov.tw/en/InformationServices/NDRList",
+        "every_days": 30,
+        "archive": true,
+        "match": "(?i)National Defense Report\\s*20(2[7-9]|[3-9]\\d)"
+      },
+      "fetch": {
+        "url": "https://www.mnd.gov.tw/File/54548",
+        "mb": 34
+      }
+    },
+    "jp-doj-2026": {
+      "publisher": "Japan Ministry of Defense",
+      "title": "Defense of Japan 2026 (令和8年版 防衛白書), reference section (資料編)",
+      "tier": "official",
+      "url": "https://www.mod.go.jp/j/press/wp/wp2026/pdf/R08shiryo.pdf",
+      "archive": "https://web.archive.org/web/20260804045116/https://www.mod.go.jp/j/press/wp/wp2026/pdf/R08shiryo.pdf",
+      "archived": "2026-08-04",
+      "published": "2026-08-04",
+      "copied": "2026-11-22",
+      "note": "Yearly, in July or August. mod.go.jp refuses automated reads, so the archived copy is read.",
+      "check": {
+        "url": "https://www.mod.go.jp/j/press/wp/index.html",
+        "every_days": 30,
+        "archive": true,
+        "match": "(?i)(令和9年版|wp2027|Defense of Japan 2027)"
+      },
+      "fetch": {
+        "url": "https://www.mod.go.jp/j/press/wp/index.html",
+        "doc": "wp20\\d\\d/pdf/R\\d\\dshiryo\\.pdf$",
+        "archive_url": "https://www.mod.go.jp/j/press/wp/wp2026/pdf/R08shiryo.pdf",
+        "mb": 25
+      }
+    },
+    "jp-doj-2026-en": {
+      "publisher": "Japan Ministry of Defense",
+      "title": "Defense of Japan 2026 (English edition), Fig. II-3-2-5",
+      "tier": "official",
+      "url": "https://www.mod.go.jp/j/press/wp/wp2026/pdf/DOJ2026_EN_Full.pdf",
+      "archive": "https://web.archive.org/web/20261027175917/https://www.mod.go.jp/j/press/wp/wp2026/pdf/DOJ2026_EN_Full.pdf",
+      "archived": "2026-10-27",
+      "published": "2026-10-27",
+      "copied": "2026-11-22",
+      "note": "The English edition of the yearly white paper; reserve numbers are those the laws set (authorized), not a head count.",
+      "check": {
+        "url": "https://www.mod.go.jp/en/publ/w_paper/index.html",
+        "every_days": 30,
+        "archive": true,
+        "match": "(?i)Defense of Japan 2027"
+      }
+    },
+    "ru-decree-2026-09": {
+      "publisher": "President of the Russian Federation",
+      "title": "Decree on the authorized strength of the Armed Forces (September 2026), as published on the official legal information portal",
+      "tier": "official",
+      "via": "TASS",
+      "via_title": "Putin sets personnel ceiling of Russian armed forces at over 2.44 million (29 September 2026)",
+      "url": "https://tass.com/defense/2194237",
+      "published": "2026-09-29",
+      "copied": "2026-11-22",
+      "note": "Authorized strength (positions), not a head count; the total includes civilian staff. publication.pravo.gov.ru and kremlin.ru could not be reached, so TASS's report of the decree is cited. tass.com refuses automated reads: its archived copy is checked.",
+      "check": {
+        "url": "https://tass.com/defense",
+        "every_days": 30,
+        "archive": true,
+        "match": "(?i)authorized strength of the Russian Armed Forces at [\\d,]+"
+      }
+    }
+  },
+  "countries": {
+    "Taiwan": [
+      {
+        "key": "personnel:active",
+        "label": "Active",
+        "value": [
+          230000,
+          "nearly"
+        ],
+        "as_of": "2025-11-13",
+        "source": "tw-mnd-ly-2025",
+        "where": "paragraph 1",
+        "says": "active strength has increased to nearly 230,000, about 10,000 more than in 2021; the military is 20.8 percent understrength this year to date"
+      },
+      {
+        "key": "personnel:active",
+        "label": "Active",
+        "value": [
+          170000,
+          "about"
+        ],
+        "as_of": "2025-12-23",
+        "source": "us-cmpr-2025",
+        "page": 44,
+        "pdf_page": 52,
+        "where": "Taiwan's armed forces, pages 44-45",
+        "says": "approximately 170,000 active-duty personnel and 1.5 million reserve personnel across all services",
+        "find": "approximately ([\\d,]+)\\s+(?:\\d+\\s+Annual Report[^\\n]*\\s+)?active-duty personnel"
+      },
+      {
+        "key": "personnel:reserve",
+        "label": "Reserve",
+        "value": [
+          1500000,
+          "about"
+        ],
+        "as_of": "2025-12-23",
+        "source": "us-cmpr-2025",
+        "page": 44,
+        "pdf_page": 52,
+        "where": "Taiwan's armed forces, pages 44-45",
+        "says": "approximately 170,000 active-duty personnel and 1.5 million reserve personnel across all services",
+        "find": [
+          "active-duty personnel and ([\\d.]+) million\\s+reserve",
+          1,
+          1000000
+        ]
+      }
+    ],
+    "China": [
+      {
+        "key": "personnel:active",
+        "label": "Active",
+        "total": true,
+        "value": null,
+        "as_of": "2025-10-09",
+        "source": "tw-ndr-2025",
+        "page": 28,
+        "where": "PLA force posture",
+        "says": "no total given; the five services' figures are listed (the Aerospace, Cyberspace and Information Support forces are not counted)"
+      },
+      {
+        "key": "personnel:pla_army",
+        "of": "personnel:active",
+        "label": "PLA Army",
+        "value": [
+          965000,
+          "about"
+        ],
+        "as_of": "2025-10-09",
+        "source": "tw-ndr-2025",
+        "page": 28,
+        "where": "Ground force",
+        "says": "The PLAA currently has approximately 965,000 personnel",
+        "find": "PLAA currently has approximately ([\\d,]+) personnel"
+      },
+      {
+        "key": "personnel:pla_navy",
+        "of": "personnel:active",
+        "label": "PLA Navy",
+        "value": [
+          260000,
+          "about"
+        ],
+        "as_of": "2025-10-09",
+        "source": "tw-ndr-2025",
+        "page": 29,
+        "where": "Navy",
+        "says": "The PLAN currently has approximately 260,000 personnel",
+        "find": "PLAN currently has approximately ([\\d,]+) personnel"
+      },
+      {
+        "key": "personnel:pla_air",
+        "of": "personnel:active",
+        "label": "PLA Air Force",
+        "value": [
+          395000,
+          "about"
+        ],
+        "as_of": "2025-10-09",
+        "source": "tw-ndr-2025",
+        "page": 29,
+        "where": "Air force",
+        "says": "The PLAAF currently has approximately 395,000 personnel",
+        "find": "PLAAF currently has approximately ([\\d,]+) personnel"
+      },
+      {
+        "key": "personnel:pla_rocket",
+        "of": "personnel:active",
+        "label": "PLA Rocket Force",
+        "value": [
+          120000,
+          "about"
+        ],
+        "as_of": "2025-10-09",
+        "source": "tw-ndr-2025",
+        "page": 29,
+        "where": "Rocket force",
+        "says": "The PLARF currently has approximately 120,000 personnel",
+        "find": "PLARF currently has approximately ([\\d,]+) personnel"
+      },
+      {
+        "key": "personnel:pla_logistic",
+        "of": "personnel:active",
+        "label": "PLA Joint Logistic Support Force",
+        "value": [
+          150000,
+          "about"
+        ],
+        "as_of": "2025-10-09",
+        "source": "tw-ndr-2025",
+        "page": 29,
+        "where": "Joint Logistic Support Force",
+        "says": "The PLAJLSF currently has approximately 150,000 personnel",
+        "find": "PLAJLSF currently has approximately ([\\d,]+) personnel"
+      },
+      {
+        "key": "personnel:paramilitary",
+        "label": "People's Armed Police",
+        "value": [
+          500000,
+          "about"
+        ],
+        "as_of": "2025-12-23",
+        "source": "us-cmpr-2025",
+        "page": 30,
+        "pdf_page": 38,
+        "where": "China's Paramilitary Forces, PAP Force Structure and Organization",
+        "says": "The PAP is a component of China's armed forces and an armed wing of the CCP with an estimated 500,000 personnel",
+        "find": "PAP[^.]{0,200}?estimated ([\\d,]+)\\s+personnel"
+      }
+    ],
+    "Japan": [
+      {
+        "key": "personnel:active",
+        "label": "Active",
+        "value": 217701,
+        "as_of": "2026-03-31",
+        "source": "jp-doj-2026",
+        "page": 247,
+        "where": "資料81 自衛官の定員と現員 (2026.3.31 現在), 現員 合計",
+        "says": "現員: 陸上自衛隊 129,176, 海上自衛隊 41,463, 航空自衛隊 42,324, 統合幕僚監部等 4,738, 合計 217,701 (定員 247,154, 充足率 88.1%)",
+        "find": [
+          "資料\\s*81[\\s\\S]*?現\\s*員\\s+([\\d,]+)\\s+([\\d,]+)\\s+([\\d,]+)\\s+([\\d,]+)\\s+([\\d,]+)",
+          5
+        ]
+      },
+      {
+        "key": "personnel:jgsdf",
+        "of": "personnel:active",
+        "label": "Ground Self-Defense Force",
+        "value": 129176,
+        "as_of": "2026-03-31",
+        "source": "jp-doj-2026",
+        "page": 247,
+        "where": "資料81, 現員, 陸上自衛隊",
+        "says": "陸上自衛隊 現員 129,176 (定員 149,403)",
+        "find": [
+          "資料\\s*81[\\s\\S]*?現\\s*員\\s+([\\d,]+)\\s+([\\d,]+)\\s+([\\d,]+)\\s+([\\d,]+)\\s+([\\d,]+)",
+          1
+        ]
+      },
+      {
+        "key": "personnel:jmsdf",
+        "of": "personnel:active",
+        "label": "Maritime Self-Defense Force",
+        "value": 41463,
+        "as_of": "2026-03-31",
+        "source": "jp-doj-2026",
+        "page": 247,
+        "where": "資料81, 現員, 海上自衛隊",
+        "says": "海上自衛隊 現員 41,463 (定員 45,462)",
+        "find": [
+          "資料\\s*81[\\s\\S]*?現\\s*員\\s+([\\d,]+)\\s+([\\d,]+)\\s+([\\d,]+)\\s+([\\d,]+)\\s+([\\d,]+)",
+          2
+        ]
+      },
+      {
+        "key": "personnel:jasdf",
+        "of": "personnel:active",
+        "label": "Air Self-Defense Force",
+        "value": 42324,
+        "as_of": "2026-03-31",
+        "source": "jp-doj-2026",
+        "page": 247,
+        "where": "資料81, 現員, 航空自衛隊",
+        "says": "航空自衛隊 現員 42,324 (定員 47,131)",
+        "find": [
+          "資料\\s*81[\\s\\S]*?現\\s*員\\s+([\\d,]+)\\s+([\\d,]+)\\s+([\\d,]+)\\s+([\\d,]+)\\s+([\\d,]+)",
+          3
+        ]
+      },
+      {
+        "key": "personnel:jjoint",
+        "of": "personnel:active",
+        "label": "Joint Staff and others",
+        "value": 4738,
+        "as_of": "2026-03-31",
+        "source": "jp-doj-2026",
+        "page": 247,
+        "where": "資料81, 現員, 統合幕僚監部等",
+        "says": "統合幕僚監部等 現員 4,738 (定員 5,158)",
+        "find": [
+          "資料\\s*81[\\s\\S]*?現\\s*員\\s+([\\d,]+)\\s+([\\d,]+)\\s+([\\d,]+)\\s+([\\d,]+)\\s+([\\d,]+)",
+          4
+        ]
+      },
+      {
+        "key": "personnel:reserve",
+        "label": "Reserve (authorized)",
+        "value": 55881,
+        "as_of": "2026-03-31",
+        "source": "jp-doj-2026-en",
+        "page": 279,
+        "pdf_page": 289,
+        "where": "Fig. II-3-2-5, Breakdown of Ministry of Defense Employees, etc. (As of March 31, 2026): Reserve Personnel 47,900 + Ready Reserve Personnel 7,981",
+        "says": "Reserve Personnel 47,900; Ready Reserve Personnel 7,981 (numbers specified in the laws and regulations); 55,881 together"
+      }
+    ],
+    "Russia": [
+      {
+        "key": "personnel:authorized",
+        "label": "Authorized servicemen",
+        "value": 1550500,
+        "as_of": "2026-09-29",
+        "source": "ru-decree-2026-09",
+        "where": "the decree's paragraph 1, as TASS quotes it",
+        "says": "to establish the authorized strength of the Russian Armed Forces at 2,441,630 personnel, including 1,550,500 service members"
+      }
+    ]
+  }
+}

@@ -1,0 +1,527 @@
+{
+  "_note": "Who owns each outlet Piquet reads, as shown on the Sources page. cite: the outlet's own site (the citation goes back to the outlet; not looked up), so checked stays empty until someone reads a page that states the ownership.",
+  "checked": "2026-11-22",
+  "_note_checked": "checked: the day the owner list was last written or changed (from the history of config.json, where it was kept until 27 November 2026); each cite's own checked stays empty until a page stating the ownership is read.",
+  "outlets": [
+    {
+      "name": "AP News",
+      "country": "US",
+      "owner": "private (cooperative)",
+      "cite": {
+        "url": "https://apnews.com/",
+        "title": "AP News",
+        "checked": ""
+      }
+    },
+    {
+      "name": "Reuters",
+      "country": "UK",
+      "owner": "private",
+      "cite": {
+        "url": "https://www.reuters.com/",
+        "title": "Reuters",
+        "checked": ""
+      }
+    },
+    {
+      "name": "BBC News",
+      "country": "UK",
+      "owner": "public broadcaster",
+      "cite": {
+        "url": "https://www.bbc.com/",
+        "title": "BBC News",
+        "checked": ""
+      }
+    },
+    {
+      "name": "NPR",
+      "country": "US",
+      "owner": "public broadcaster",
+      "cite": {
+        "url": "https://www.npr.org/",
+        "title": "NPR",
+        "checked": ""
+      }
+    },
+    {
+      "name": "The Guardian",
+      "country": "UK",
+      "owner": "private (trust)",
+      "cite": {
+        "url": "https://www.theguardian.com/",
+        "title": "The Guardian",
+        "checked": ""
+      }
+    },
+    {
+      "name": "New York Times",
+      "country": "US",
+      "owner": "private",
+      "cite": {
+        "url": "https://www.nytimes.com/",
+        "title": "New York Times",
+        "checked": ""
+      }
+    },
+    {
+      "name": "Fox News",
+      "country": "US",
+      "owner": "private",
+      "cite": {
+        "url": "https://www.foxnews.com/",
+        "title": "Fox News",
+        "checked": ""
+      }
+    },
+    {
+      "name": "New York Post",
+      "country": "US",
+      "owner": "private",
+      "cite": {
+        "url": "https://nypost.com/",
+        "title": "New York Post",
+        "checked": ""
+      }
+    },
+    {
+      "name": "Washington Times",
+      "country": "US",
+      "owner": "private",
+      "cite": {
+        "url": "https://www.washingtontimes.com/",
+        "title": "Washington Times",
+        "checked": ""
+      }
+    },
+    {
+      "name": "The Hill",
+      "country": "US",
+      "owner": "private",
+      "cite": {
+        "url": "https://thehill.com/",
+        "title": "The Hill",
+        "checked": ""
+      }
+    },
+    {
+      "name": "Politico",
+      "country": "US",
+      "owner": "private",
+      "cite": {
+        "url": "https://www.politico.com/",
+        "title": "Politico",
+        "checked": ""
+      }
+    },
+    {
+      "name": "CNBC",
+      "country": "US",
+      "owner": "private",
+      "cite": {
+        "url": "https://www.cnbc.com/",
+        "title": "CNBC",
+        "checked": ""
+      }
+    },
+    {
+      "name": "CBC News",
+      "country": "CA",
+      "owner": "public broadcaster",
+      "cite": {
+        "url": "https://www.cbc.ca/",
+        "title": "CBC News",
+        "checked": ""
+      }
+    },
+    {
+      "name": "DW",
+      "country": "DE",
+      "owner": "public broadcaster",
+      "cite": {
+        "url": "https://www.dw.com/",
+        "title": "DW",
+        "checked": ""
+      }
+    },
+    {
+      "name": "France 24",
+      "country": "FR",
+      "owner": "public broadcaster",
+      "cite": {
+        "url": "https://www.france24.com/",
+        "title": "France 24",
+        "checked": ""
+      }
+    },
+    {
+      "name": "Euronews",
+      "country": "FR",
+      "owner": "private",
+      "cite": {
+        "url": "https://www.euronews.com/",
+        "title": "Euronews",
+        "checked": ""
+      }
+    },
+    {
+      "name": "Al Jazeera",
+      "country": "QA",
+      "owner": "state-funded",
+      "cite": {
+        "url": "https://www.aljazeera.com/",
+        "title": "Al Jazeera",
+        "checked": ""
+      }
+    },
+    {
+      "name": "Times of Israel",
+      "country": "IL",
+      "owner": "private",
+      "cite": {
+        "url": "https://www.timesofisrael.com/",
+        "title": "Times of Israel",
+        "checked": ""
+      }
+    },
+    {
+      "name": "Anadolu Agency",
+      "country": "TR",
+      "owner": "state",
+      "cite": {
+        "url": "https://www.aa.com.tr/",
+        "title": "Anadolu Agency",
+        "checked": ""
+      }
+    },
+    {
+      "name": "Press TV",
+      "country": "IR",
+      "owner": "state",
+      "cite": {
+        "url": "https://www.presstv.ir/",
+        "title": "Press TV",
+        "checked": ""
+      }
+    },
+    {
+      "name": "Kyiv Independent",
+      "country": "UA",
+      "owner": "private",
+      "cite": {
+        "url": "https://kyivindependent.com/",
+        "title": "Kyiv Independent",
+        "checked": ""
+      }
+    },
+    {
+      "name": "Meduza",
+      "country": "LV",
+      "owner": "private (exile)",
+      "cite": {
+        "url": "https://meduza.io/",
+        "title": "Meduza",
+        "checked": ""
+      }
+    },
+    {
+      "name": "Moscow Times",
+      "country": "NL",
+      "owner": "private (exile)",
+      "cite": {
+        "url": "https://www.themoscowtimes.com/",
+        "title": "Moscow Times",
+        "checked": ""
+      }
+    },
+    {
+      "name": "TASS",
+      "country": "RU",
+      "owner": "state",
+      "cite": {
+        "url": "https://tass.com/",
+        "title": "TASS",
+        "checked": ""
+      }
+    },
+    {
+      "name": "Xinhua",
+      "country": "CN",
+      "owner": "state",
+      "cite": {
+        "url": "https://english.news.cn/",
+        "title": "Xinhua",
+        "checked": ""
+      }
+    },
+    {
+      "name": "Global Times",
+      "country": "CN",
+      "owner": "state",
+      "cite": {
+        "url": "https://www.globaltimes.cn/",
+        "title": "Global Times",
+        "checked": ""
+      }
+    },
+    {
+      "name": "South China Morning Post",
+      "country": "HK",
+      "owner": "private",
+      "cite": {
+        "url": "https://www.scmp.com/",
+        "title": "South China Morning Post",
+        "checked": ""
+      }
+    },
+    {
+      "name": "Japan Times",
+      "country": "JP",
+      "owner": "private",
+      "cite": {
+        "url": "https://www.japantimes.co.jp/",
+        "title": "Japan Times",
+        "checked": ""
+      }
+    },
+    {
+      "name": "Yonhap",
+      "country": "KR",
+      "owner": "state-funded",
+      "cite": {
+        "url": "https://en.yna.co.kr/",
+        "title": "Yonhap",
+        "checked": ""
+      }
+    },
+    {
+      "name": "The Hindu",
+      "country": "IN",
+      "owner": "private",
+      "cite": {
+        "url": "https://www.thehindu.com/",
+        "title": "The Hindu",
+        "checked": ""
+      }
+    },
+    {
+      "name": "Dawn",
+      "country": "PK",
+      "owner": "private",
+      "cite": {
+        "url": "https://www.dawn.com/",
+        "title": "Dawn",
+        "checked": ""
+      }
+    },
+    {
+      "name": "CNA",
+      "country": "SG",
+      "owner": "state-owned",
+      "cite": {
+        "url": "https://www.channelnewsasia.com/",
+        "title": "CNA",
+        "checked": ""
+      }
+    },
+    {
+      "name": "ABC Australia",
+      "country": "AU",
+      "owner": "public broadcaster",
+      "cite": {
+        "url": "https://www.abc.net.au/",
+        "title": "ABC Australia",
+        "checked": ""
+      }
+    },
+    {
+      "name": "Africanews",
+      "country": "FR",
+      "owner": "private",
+      "cite": {
+        "url": "https://www.africanews.com/",
+        "title": "Africanews",
+        "checked": ""
+      }
+    },
+    {
+      "name": "Premium Times",
+      "country": "NG",
+      "owner": "private",
+      "cite": {
+        "url": "https://www.premiumtimesng.com/",
+        "title": "Premium Times",
+        "checked": ""
+      }
+    },
+    {
+      "name": "MercoPress",
+      "country": "UY",
+      "owner": "private",
+      "cite": {
+        "url": "https://en.mercopress.com/",
+        "title": "MercoPress",
+        "checked": ""
+      }
+    },
+    {
+      "name": "UN News",
+      "country": "INT",
+      "owner": "intergovernmental",
+      "cite": {
+        "url": "https://news.un.org/",
+        "title": "UN News",
+        "checked": ""
+      }
+    },
+    {
+      "name": "Crisis Group",
+      "country": "INT",
+      "owner": "nonprofit",
+      "cite": {
+        "url": "https://crisisgroup.org/",
+        "title": "Crisis Group",
+        "checked": ""
+      }
+    },
+    {
+      "name": "ReliefWeb",
+      "country": "INT",
+      "owner": "intergovernmental",
+      "cite": {
+        "url": "https://reliefweb.int/",
+        "title": "ReliefWeb",
+        "checked": ""
+      }
+    },
+    {
+      "name": "Defense News",
+      "country": "US",
+      "owner": "private",
+      "cite": {
+        "url": "https://defensenews.com/",
+        "title": "Defense News",
+        "checked": ""
+      }
+    },
+    {
+      "name": "Breaking Defense",
+      "country": "US",
+      "owner": "private",
+      "cite": {
+        "url": "https://breakingdefense.com/",
+        "title": "Breaking Defense",
+        "checked": ""
+      }
+    },
+    {
+      "name": "The War Zone",
+      "country": "US",
+      "owner": "private",
+      "cite": {
+        "url": "https://www.twz.com/",
+        "title": "The War Zone",
+        "checked": ""
+      }
+    },
+    {
+      "name": "Religion News Service",
+      "country": "US",
+      "owner": "nonprofit",
+      "cite": {
+        "url": "https://religionnews.com/",
+        "title": "Religion News Service",
+        "checked": ""
+      }
+    },
+    {
+      "name": "Crux",
+      "country": "US",
+      "owner": "private",
+      "cite": {
+        "url": "https://cruxnow.com/",
+        "title": "Crux",
+        "checked": ""
+      }
+    },
+    {
+      "name": "Catholic News Agency",
+      "country": "US",
+      "owner": "private (EWTN)",
+      "cite": {
+        "url": "https://www.ewtnnews.com/",
+        "title": "Catholic News Agency",
+        "checked": ""
+      }
+    },
+    {
+      "name": "The Record",
+      "country": "US",
+      "owner": "private",
+      "cite": {
+        "url": "https://therecord.media/",
+        "title": "The Record",
+        "checked": ""
+      }
+    },
+    {
+      "name": "BleepingComputer",
+      "country": "US",
+      "owner": "private",
+      "cite": {
+        "url": "https://www.bleepingcomputer.com/",
+        "title": "BleepingComputer",
+        "checked": ""
+      }
+    },
+    {
+      "name": "US DOJ",
+      "country": "US",
+      "owner": "government",
+      "cite": {
+        "url": "https://www.justice.gov/",
+        "title": "US DOJ",
+        "checked": ""
+      }
+    },
+    {
+      "name": "FBI",
+      "country": "US",
+      "owner": "government",
+      "cite": {
+        "url": "https://www.fbi.gov/",
+        "title": "FBI",
+        "checked": ""
+      }
+    },
+    {
+      "name": "CISA",
+      "country": "US",
+      "owner": "government",
+      "cite": {
+        "url": "https://www.cisa.gov/",
+        "title": "CISA",
+        "checked": ""
+      }
+    },
+    {
+      "name": "Federal Reserve",
+      "country": "US",
+      "owner": "government",
+      "cite": {
+        "url": "https://www.federalreserve.gov/",
+        "title": "Federal Reserve",
+        "checked": ""
+      }
+    },
+    {
+      "name": "Qatar News Agency",
+      "country": "QA",
+      "owner": "state",
+      "cite": {
+        "url": "https://qna.org.qa/",
+        "title": "Qatar News Agency",
+        "checked": ""
+      }
+    }
+  ]
+}

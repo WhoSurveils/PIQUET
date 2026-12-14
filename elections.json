@@ -1,0 +1,364 @@
+{
+ "_note": "Seats not up in each general election, as AP's results maps list them (\"No election\" seats). Senate (S) and governors (G) by state and party; US is AP's count of seats not up. Edit when a seat changes hands between elections.",
+ "checked": "2026-11-04",
+ "_note_checked": "checked: the day its seats were last written or changed (from the file's history).",
+ "not_up": {
+  "2026": {
+   "S": {
+    "count": {
+     "Dem": 34,
+     "GOP": 31
+    },
+    "states": {
+     "AK": {
+      "GOP": [
+       "Lisa Murkowski"
+      ]
+     },
+     "AL": {
+      "GOP": [
+       "Katie Britt"
+      ]
+     },
+     "AR": {
+      "GOP": [
+       "John Boozman"
+      ]
+     },
+     "AZ": {
+      "Dem": [
+       "Ruben Gallego",
+       "Mark Kelly"
+      ]
+     },
+     "CA": {
+      "Dem": [
+       "Adam Schiff",
+       "Alex Padilla"
+      ]
+     },
+     "CO": {
+      "Dem": [
+       "Michael Bennet"
+      ]
+     },
+     "CT": {
+      "Dem": [
+       "Chris Murphy",
+       "Richard Blumenthal"
+      ]
+     },
+     "DE": {
+      "Dem": [
+       "Lisa Blunt Rochester"
+      ]
+     },
+     "FL": {
+      "GOP": [
+       "Rick Scott"
+      ]
+     },
+     "GA": {
+      "Dem": [
+       "Raphael Warnock"
+      ]
+     },
+     "HI": {
+      "Dem": [
+       "Mazie Hirono",
+       "Brian Schatz"
+      ]
+     },
+     "IA": {
+      "GOP": [
+       "Chuck Grassley"
+      ]
+     },
+     "ID": {
+      "GOP": [
+       "Mike Crapo"
+      ]
+     },
+     "IL": {
+      "Dem": [
+       "Tammy Duckworth"
+      ]
+     },
+     "IN": {
+      "GOP": [
+       "Jim Banks",
+       "Todd Young"
+      ]
+     },
+     "KS": {
+      "GOP": [
+       "Jerry Moran"
+      ]
+     },
+     "KY": {
+      "GOP": [
+       "Rand Paul"
+      ]
+     },
+     "LA": {
+      "GOP": [
+       "John Kennedy"
+      ]
+     },
+     "MA": {
+      "Dem": [
+       "Elizabeth Warren"
+      ]
+     },
+     "MD": {
+      "Dem": [
+       "Angela Alsobrooks",
+       "Chris Van Hollen"
+      ]
+     },
+     "ME": {
+      "Dem": [
+       "Angus King"
+      ]
+     },
+     "MI": {
+      "Dem": [
+       "Elissa Slotkin"
+      ]
+     },
+     "MN": {
+      "Dem": [
+       "Amy Klobuchar"
+      ]
+     },
+     "MO": {
+      "GOP": [
+       "Josh Hawley",
+       "Eric Schmitt"
+      ]
+     },
+     "MS": {
+      "GOP": [
+       "Roger Wicker"
+      ]
+     },
+     "MT": {
+      "GOP": [
+       "Tim Sheehy"
+      ]
+     },
+     "NC": {
+      "GOP": [
+       "Ted Budd"
+      ]
+     },
+     "ND": {
+      "GOP": [
+       "Kevin Cramer",
+       "John Hoeven"
+      ]
+     },
+     "NE": {
+      "GOP": [
+       "Deb Fischer"
+      ]
+     },
+     "NH": {
+      "Dem": [
+       "Maggie Hassan"
+      ]
+     },
+     "NJ": {
+      "Dem": [
+       "Andy Kim"
+      ]
+     },
+     "NM": {
+      "Dem": [
+       "Martin Heinrich"
+      ]
+     },
+     "NV": {
+      "Dem": [
+       "Jacky Rosen",
+       "Catherine Cortez Masto"
+      ]
+     },
+     "NY": {
+      "Dem": [
+       "Kirsten Gillibrand",
+       "Charles Schumer"
+      ]
+     },
+     "OH": {
+      "GOP": [
+       "Bernie Moreno"
+      ]
+     },
+     "OK": {
+      "GOP": [
+       "James Lankford"
+      ]
+     },
+     "OR": {
+      "Dem": [
+       "Ron Wyden"
+      ]
+     },
+     "PA": {
+      "Dem": [
+       "John Fetterman"
+      ],
+      "GOP": [
+       "Dave McCormick"
+      ]
+     },
+     "RI": {
+      "Dem": [
+       "Sheldon Whitehouse"
+      ]
+     },
+     "SC": {
+      "GOP": [
+       "Tim Scott"
+      ]
+     },
+     "SD": {
+      "GOP": [
+       "John Thune"
+      ]
+     },
+     "TN": {
+      "GOP": [
+       "Marsha Blackburn"
+      ]
+     },
+     "TX": {
+      "GOP": [
+       "Ted Cruz"
+      ]
+     },
+     "UT": {
+      "GOP": [
+       "John Curtis",
+       "Mike Lee"
+      ]
+     },
+     "VA": {
+      "Dem": [
+       "Tim Kaine"
+      ]
+     },
+     "VT": {
+      "Dem": [
+       "Bernie Sanders",
+       "Peter Welch"
+      ]
+     },
+     "WA": {
+      "Dem": [
+       "Maria Cantwell",
+       "Patty Murray"
+      ]
+     },
+     "WI": {
+      "Dem": [
+       "Tammy Baldwin"
+      ],
+      "GOP": [
+       "Ron Johnson"
+      ]
+     },
+     "WV": {
+      "GOP": [
+       "Jim Justice"
+      ]
+     },
+     "WY": {
+      "GOP": [
+       "John Barrasso"
+      ]
+     }
+    }
+   },
+   "G": {
+    "count": {
+     "Dem": 6,
+     "GOP": 8
+    },
+    "states": {
+     "DE": {
+      "Dem": [
+       "Matt Meyer"
+      ]
+     },
+     "IN": {
+      "GOP": [
+       "Mike Braun"
+      ]
+     },
+     "KY": {
+      "Dem": [
+       "Andy Beshear"
+      ]
+     },
+     "LA": {
+      "GOP": [
+       "Jeff Landry"
+      ]
+     },
+     "MO": {
+      "GOP": [
+       "Mike Kehoe"
+      ]
+     },
+     "MS": {
+      "GOP": [
+       "Tate Reeves"
+      ]
+     },
+     "MT": {
+      "GOP": [
+       "Greg Gianforte"
+      ]
+     },
+     "NC": {
+      "Dem": [
+       "Josh Stein"
+      ]
+     },
+     "ND": {
+      "GOP": [
+       "Kelly Armstrong"
+      ]
+     },
+     "NJ": {
+      "Dem": [
+       "Mikie Sherrill"
+      ]
+     },
+     "UT": {
+      "GOP": [
+       "Spencer Cox"
+      ]
+     },
+     "VA": {
+      "Dem": [
+       "Abigail Spanberger"
+      ]
+     },
+     "WA": {
+      "Dem": [
+       "Bob Ferguson"
+      ]
+     },
+     "WV": {
+      "GOP": [
+       "Patrick Morrisey"
+      ]
+     }
+    }
+   }
+  }
+ }
+}

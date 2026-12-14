@@ -1,0 +1,336 @@
+{
+ "about": "Orders and deliveries, kept by hand. Each programme lists what its sources say (facts: ordered, delivered to date, framework, expected, held) and its shipments (events), each with the source's own words ('says', in its language) and an English gloss ('en') where the source is not in English. 'same' marks a report of a shipment already listed. A shipment with no count is null, never guessed. A source's checked is the day its figures were last read and copied in. Official sources first, then press; a paywalled source is linked only for what its open part shows. 'holding' names the holdings.json row the programme feeds; 'sipri' finds SIPRI's deal for it.",
+ "sources": {
+  "mon-k2": {
+   "checked": "2026-11-17",
+   "publisher": "Ministry of National Defence (Poland)",
+   "title": "Czołgi K2",
+   "url": "https://www.gov.pl/web/obrona-narodowa/czolgi-k2",
+   "archive": "https://web.archive.org/web/20260917155204/https://www.gov.pl/web/obrona-narodowa/czolgi-k2",
+   "archived": "2026-09-17",
+   "kind": "official",
+   "lang": "pl",
+   "note": "gov.pl refuses connections from here; read from the Wayback Machine's copy."
+  },
+  "mon-m1a1": {
+   "checked": "2026-11-17",
+   "publisher": "Ministry of National Defence (Poland)",
+   "title": "Czołgi ABRAMS M1A1",
+   "url": "https://www.gov.pl/web/obrona-narodowa/abrams-m1a1",
+   "archive": "https://web.archive.org/web/20250805063603/https://www.gov.pl/web/obrona-narodowa/abrams-m1a1",
+   "archived": "2025-08-05",
+   "kind": "official",
+   "lang": "pl",
+   "note": "gov.pl refuses connections from here; read from the Wayback Machine's copy."
+  },
+  "janes-k2-ec2": {
+   "checked": "2026-11-17",
+   "publisher": "Janes",
+   "title": "Poland receives first K2 MBTs under second executive contract",
+   "url": "https://www.janes.com/defence-intelligence-insights/defence-news/defence/poland-receives-first-k2-mbts-under-second-executive-contract",
+   "published": "2026-08-28",
+   "kind": "press",
+   "paywall": true,
+   "lang": "en",
+   "note": "Partly behind a subscription; figures from its open part."
+  },
+  "pr-abrams-35": {
+   "checked": "2026-11-17",
+   "publisher": "Polskie Radio (PAP)",
+   "title": "Poland receives 35 more US Abrams tanks: defence minister",
+   "url": "https://www.polskieradio.pl/395/7784/artykul/3733870,poland-receives-35-more-us-abrams-tanks-defence-minister",
+   "published": "2026-09-21",
+   "kind": "press",
+   "lang": "en"
+  },
+  "militarnyi-k2-2026": {
+   "checked": "2026-11-17",
+   "publisher": "Militarnyi",
+   "title": "Poland Received the Last Shipment of K2 Tanks and K9 Self-Propelled Guns in 2026",
+   "url": "https://militarnyi.com/en/news/poland-last-shipment-k2-tanks-k9-guns-2026/",
+   "published": "2026-11-10",
+   "kind": "press",
+   "lang": "en"
+  }
+ },
+ "countries": {
+  "Poland": {
+   "programmes": [
+    {
+     "id": "k2-frame",
+     "label": "K2 framework agreement",
+     "type": "K2 / K2PL",
+     "holding": "tanks:k2",
+     "supplier": "South Korea",
+     "maker": "Hyundai Rotem",
+     "signed": "2022-07-27",
+     "framework": 1000,
+     "facts": [
+      {
+       "what": "framework",
+       "n": 1000,
+       "date": "2022-07-27",
+       "src": "mon-k2",
+       "says": "pozyskanie łącznie 1000 czołgów K2 i jego spolonizowanej wersji rozwojowej K2PL",
+       "en": "acquiring a total of 1,000 K2 tanks and its Polonised version K2PL"
+      }
+     ],
+     "events": []
+    },
+    {
+     "id": "k2-ec1",
+     "label": "K2, first executive contract",
+     "type": "K2 (K2GF)",
+     "holding": "tanks:k2",
+     "supplier": "South Korea",
+     "maker": "Hyundai Rotem",
+     "signed": "2022-08",
+     "ordered": 180,
+     "value": "US$3.37 bn net",
+     "due": "2022-2025",
+     "sipri": {
+      "supplier": "South Korea",
+      "weapon": "K-2 Black Panther",
+      "ordered": 2022
+     },
+     "facts": [
+      {
+       "what": "ordered",
+       "n": 180,
+       "date": "2022-08",
+       "src": "mon-k2",
+       "says": "dostawa 180 czołgów K2 w latach 2022-2025",
+       "en": "delivery of 180 K2 tanks in 2022-2025"
+      },
+      {
+       "what": "delivered",
+       "n": 180,
+       "date": "2025-11-13",
+       "src": "mon-k2",
+       "says": "13 listopada 2025 roku do Polski trafiła ostatnia partia 20 czołgów ze 180 zamówionych",
+       "en": "on 13 November 2025 the last batch of 20 of the 180 ordered tanks reached Poland"
+      },
+      {
+       "what": "delivered",
+       "n": 180,
+       "date": "2025-11",
+       "src": "militarnyi-k2-2026",
+       "says": "completed delivery of all 180 K2 tanks under the first agreement with South Korea"
+      }
+     ],
+     "events": [
+      {
+       "date": "2025-11-13",
+       "n": 20,
+       "src": "mon-k2",
+       "says": "ostatnia partia 20 czołgów ze 180 zamówionych",
+       "en": "the last batch of 20 of the 180 ordered"
+      }
+     ]
+    },
+    {
+     "id": "k2-ec2",
+     "label": "K2, second executive contract",
+     "type": "K2GF and K2PL",
+     "holding": "tanks:k2",
+     "supplier": "South Korea",
+     "maker": "Hyundai Rotem",
+     "signed": "2025-08",
+     "ordered": 180,
+     "value": "US$6.5 bn",
+     "due": "2026-2030",
+     "split": [
+      {
+       "type": "K2GF",
+       "n": 116,
+       "due": "2026-2027"
+      },
+      {
+       "type": "K2PL",
+       "n": 64,
+       "due": "2028-2030",
+       "note": "61 assembled at Bumar-Łabędy, the first 3 built in South Korea"
+      }
+     ],
+     "sipri": {
+      "supplier": "South Korea",
+      "weapon": "K-2",
+      "ordered": 2025
+     },
+     "facts": [
+      {
+       "what": "ordered",
+       "n": 180,
+       "date": "2025-08",
+       "src": "mon-k2",
+       "says": "dostawa 180 czołgów K2 w latach 2026-2030, spośród których 116, w dotychczasowej konfiguracji K2GF, zostanie dostarczonych w latach 2026-2027, a 64, w konfiguracji K2PL, w latach 2028-2030",
+       "en": "180 K2 tanks in 2026-2030: 116 K2GF in 2026-2027 and 64 K2PL in 2028-2030"
+      },
+      {
+       "what": "ordered",
+       "n": 180,
+       "date": "2025-08-01",
+       "src": "janes-k2-ec2",
+       "says": "The USD6.5 billion contract is for 180 tanks to be delivered between 2026 and 2030"
+      },
+      {
+       "what": "ordered",
+       "n": 180,
+       "date": "2025-08",
+       "src": "militarnyi-k2-2026",
+       "says": "in August 2025, Warsaw signed a second implementation contract to purchase 180 K2 Black Panther tanks."
+      }
+     ],
+     "events": [
+      {
+       "date": "2026-08-24",
+       "n": 28,
+       "src": "janes-k2-ec2",
+       "says": "Poland received the first shipment of 28 K2GF Black Panther main battle tanks (MBTs) under the second executive contract"
+      },
+      {
+       "date": "2026-08",
+       "n": 28,
+       "src": "militarnyi-k2-2026",
+       "says": "In August 2026, Poland received the first 28 K2 Black Panther tanks under the second contract.",
+       "same": "2026-08-24"
+      },
+      {
+       "date": "2026-11",
+       "n": null,
+       "src": "militarnyi-k2-2026",
+       "says": "Several dozen units of equipment were delivered to the country. The Polish side did not specify the exact number.",
+       "note": "K2 tanks and K9 guns together; no K2 count given"
+      }
+     ]
+    },
+    {
+     "id": "abrams-m1a1",
+     "label": "M1A1 Abrams (ex-US Army)",
+     "type": "M1A1 Abrams",
+     "holding": "tanks:abrams",
+     "supplier": "United States",
+     "signed": "2022",
+     "ordered": 116,
+     "value": "about US$1.4 bn net",
+     "due": "2023-2024",
+     "sipri": {
+      "supplier": "United States",
+      "weapon": "M-1A1 Abrams",
+      "ordered": 2022
+     },
+     "facts": [
+      {
+       "what": "ordered",
+       "n": 116,
+       "date": "2022",
+       "src": "mon-m1a1",
+       "says": "Przedmiotem umowy zawartej ze stroną amerykańską była dostawa 116 czołgów M1A1 ABRAMS",
+       "en": "the contract with the US side was for 116 M1A1 Abrams tanks"
+      },
+      {
+       "what": "delivered",
+       "n": 116,
+       "date": "2024-06",
+       "src": "mon-m1a1",
+       "says": "Dostawy 116 czołgów M1A1 Abrams dla Wojska Polskiego zostały zakończone. Ostatnia transza została zrealizowana w czerwcu 2024 r.",
+       "en": "deliveries of 116 M1A1 Abrams are complete; the last tranche came in June 2024"
+      },
+      {
+       "what": "held",
+       "n": 116,
+       "date": "2026-09-21",
+       "src": "pr-abrams-35",
+       "says": "Poland has another 116 older M1A1 Abrams tanks, previously used by the US military."
+      },
+      {
+       "what": "exporter reported",
+       "n": 30,
+       "date": "2023",
+       "src": "osce-us-2023",
+       "says": "I. Battle tanks  Poland  30  None  M1A1",
+       "en": "the United States reported exporting 30 M1A1 battle tanks to Poland in calendar year 2023 (Poland's MoD counts 40 received in 2023: 14 in June, 26 in November)"
+      }
+     ],
+     "events": [
+      {
+       "date": "2023-06-28",
+       "n": 14,
+       "src": "mon-m1a1",
+       "says": "28 czerwca 2023 r. dokonano odbioru pierwszej partii złożonej z 14 czołgów M1A1",
+       "en": "28 June 2023: the first batch of 14 M1A1 tanks accepted"
+      },
+      {
+       "date": "2023-11-21",
+       "n": 26,
+       "src": "mon-m1a1",
+       "says": "21 listopada 2023 r. [...] wpłynął statek z 26 czołgami M1A1 ABRAMS",
+       "en": "21 November 2023: a ship arrived with 26 M1A1 Abrams"
+      },
+      {
+       "date": "2024-01-06",
+       "n": 29,
+       "src": "mon-m1a1",
+       "says": "6 stycznia br. do Polski przybył trzeci transport składający się z 29 czołgów M1A1",
+       "en": "6 January (2024): a third transport of 29 M1A1 tanks arrived"
+      },
+      {
+       "date": "2024-06",
+       "n": 47,
+       "src": "mon-m1a1",
+       "says": "Ostatnia transza została zrealizowana w czerwcu 2024 r. i obejmowała dostawę 47 czołgów",
+       "en": "the last tranche, June 2024, delivered 47 tanks"
+      }
+     ]
+    },
+    {
+     "id": "abrams-sepv3",
+     "label": "M1A2 SEPv3 Abrams",
+     "type": "M1A2 SEPv3 Abrams",
+     "holding": "tanks:abrams",
+     "supplier": "United States",
+     "signed": "2022",
+     "ordered": 250,
+     "value": "about US$4.75 bn",
+     "due": "to end-2026",
+     "sipri": {
+      "supplier": "United States",
+      "weapon": "M-1A2 SEPv-3 Abrams",
+      "ordered": 2022
+     },
+     "facts": [
+      {
+       "what": "ordered",
+       "n": 250,
+       "date": "2022",
+       "src": "pr-abrams-35",
+       "says": "In 2022, Poland ordered 250 M1A2 SEPv3 Abrams tanks from the US under a contract worth around USD 4.75 billion"
+      },
+      {
+       "what": "delivered",
+       "n": 217,
+       "date": "2026-09-21",
+       "src": "pr-abrams-35",
+       "says": "So far, 217 of the 250 M1A2 SEPv3 tanks have been delivered."
+      },
+      {
+       "what": "expected",
+       "n": 33,
+       "date": "2026-12",
+       "src": "pr-abrams-35",
+       "says": "The remaining 33 tanks are expected to arrive by the end of this year"
+      }
+     ],
+     "events": [
+      {
+       "date": "2026-09-21",
+       "n": 35,
+       "src": "pr-abrams-35",
+       "says": "Poland has received another 35 US-made M1A2 SEPv3 Abrams tanks, Defence Minister"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

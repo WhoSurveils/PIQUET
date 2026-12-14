@@ -1,0 +1,90 @@
+{
+  "_note": "Territories whose status a map must state when it marks them: a box (lon0, lat0, lon1, lat1) around each, the status as the cited UN document gives it, and that document. PROSE's map check flags a page that marks a place inside a box without saying its status.",
+  "checked": "2026-11-27",
+  "territories": [
+    {
+      "name": "Crimea",
+      "box": [
+        32.4,
+        44.3,
+        36.7,
+        46.3
+      ],
+      "status": "occupied by Russia; annexation not recognised by the UN General Assembly",
+      "src": "UN General Assembly resolution 68/262 (2014)",
+      "url": "https://undocs.org/A/RES/68/262"
+    },
+    {
+      "name": "Donetsk, Luhansk, Zaporizhzhia and Kherson (occupied parts)",
+      "box": [
+        32.5,
+        46.0,
+        40.3,
+        50.1
+      ],
+      "status": "partly occupied by Russia; the 2022 annexation declared invalid by the UN General Assembly",
+      "src": "UN General Assembly resolution ES-11/4 (2022)",
+      "url": "https://undocs.org/A/RES/ES-11/4"
+    },
+    {
+      "name": "Golan Heights",
+      "box": [
+        35.6,
+        32.6,
+        35.95,
+        33.35
+      ],
+      "status": "occupied by Israel; annexation held null by the UN Security Council",
+      "src": "UN Security Council resolution 497 (1981)",
+      "url": "https://undocs.org/S/RES/497(1981)"
+    },
+    {
+      "name": "West Bank and East Jerusalem",
+      "box": [
+        34.9,
+        31.3,
+        35.6,
+        32.6
+      ],
+      "status": "occupied Palestinian territory",
+      "src": "UN Security Council resolution 2334 (2016)",
+      "url": "https://undocs.org/S/RES/2334(2016)"
+    },
+    {
+      "name": "Western Sahara",
+      "box": [
+        -17.2,
+        20.7,
+        -8.6,
+        27.7
+      ],
+      "status": "a Non-Self-Governing Territory on the UN list",
+      "src": "UN list of Non-Self-Governing Territories",
+      "url": "https://www.un.org/dppa/decolonization/en/nsgt"
+    },
+    {
+      "name": "Kashmir",
+      "box": [
+        73.0,
+        32.2,
+        80.5,
+        37.1
+      ],
+      "status": "disputed between India and Pakistan (and China in part)",
+      "src": "UN Security Council resolution 47 (1948)",
+      "url": "https://undocs.org/S/RES/47(1948)"
+    },
+    {
+      "name": "Northern Cyprus",
+      "box": [
+        32.6,
+        35.0,
+        34.6,
+        35.7
+      ],
+      "status": "under Turkish Cypriot administration; its declared state held invalid by the UN Security Council",
+      "src": "UN Security Council resolution 541 (1983)",
+      "url": "https://undocs.org/S/RES/541(1983)"
+    }
+  ]
+}

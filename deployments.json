@@ -1,0 +1,767 @@
+{
+ "_note": "What the War Room's deployment map looks for in the news besides national forces. groups: mercenary and armed groups, each with the names the news uses for it and the country behind it, if any. carriers: aircraft carriers and helicopter carriers of other navies, by the names the news uses (U.S. ships come from USNI's Fleet Tracker). actors: leaders and institutions the news names for a country's forces. places: where USNI's Fleet Tracker headings and home ports are, as [lat, lon]. Edit freely. un_missions: each UN mission's acronym as the UN's open data gives it, the country the War Room places it in and its name; a mission missing here is listed under the UN figures as not placed. The official counts and crew sizes are in deployment-counts.json.",
+ "checked": "2026-11-25",
+ "_note_checked": "checked: the day its lists were last written or changed (from the file's history).",
+ "groups": [
+  {
+   "name": "Wagner Group",
+   "terms": [
+    "Wagner Group",
+    "Wagner mercenar*",
+    "Wagner fighters",
+    "Wagner forces",
+    "Wagner troops"
+   ],
+   "country": "Russia",
+   "kind": "mercenary"
+  },
+  {
+   "name": "Africa Corps",
+   "terms": [
+    "Africa Corps",
+    "Russian Africa Corps",
+    "Afrika Korps"
+   ],
+   "country": "Russia",
+   "kind": "mercenary"
+  },
+  {
+   "name": "Rapid Support Forces",
+   "terms": [
+    "Rapid Support Forces",
+    "RSF"
+   ],
+   "country": "Sudan",
+   "kind": "armed group"
+  },
+  {
+   "name": "Hezbollah",
+   "terms": [
+    "Hezbollah"
+   ],
+   "country": "Lebanon",
+   "kind": "armed group"
+  },
+  {
+   "name": "Houthis",
+   "terms": [
+    "Houthi*",
+    "Ansar Allah"
+   ],
+   "country": "Yemen",
+   "kind": "armed group"
+  },
+  {
+   "name": "Hamas",
+   "terms": [
+    "Hamas",
+    "Qassam Brigades"
+   ],
+   "country": "Palestinian Territories",
+   "kind": "armed group"
+  },
+  {
+   "name": "IRGC",
+   "terms": [
+    "IRGC",
+    "Revolutionary Guard*",
+    "Quds Force"
+   ],
+   "country": "Iran",
+   "kind": "military"
+  },
+  {
+   "name": "M23",
+   "terms": [
+    "M23",
+    "AFC/M23"
+   ],
+   "country": "DR Congo",
+   "kind": "armed group"
+  },
+  {
+   "name": "Islamic State",
+   "terms": [
+    "Islamic State",
+    "ISIS",
+    "ISIL",
+    "IS-K",
+    "ISWAP"
+   ],
+   "country": "",
+   "kind": "armed group"
+  },
+  {
+   "name": "al-Shabaab",
+   "terms": [
+    "al-Shabaab",
+    "al Shabaab"
+   ],
+   "country": "Somalia",
+   "kind": "armed group"
+  },
+  {
+   "name": "JNIM",
+   "terms": [
+    "JNIM",
+    "Jama'at Nusrat al-Islam wal-Muslimin"
+   ],
+   "country": "",
+   "kind": "armed group"
+  },
+  {
+   "name": "Vectus Global",
+   "terms": [
+    "Vectus Global"
+   ],
+   "country": "United States",
+   "kind": "mercenary"
+  },
+  {
+   "name": "SADAT",
+   "terms": [
+    "SADAT"
+   ],
+   "country": "Turkey",
+   "kind": "mercenary"
+  },
+  {
+   "name": "Popular Mobilization Forces",
+   "terms": [
+    "Popular Mobilization Forces",
+    "PMF",
+    "Hashd al-Shaabi"
+   ],
+   "country": "Iraq",
+   "kind": "armed group"
+  },
+  {
+   "name": "Syrian Democratic Forces",
+   "terms": [
+    "Syrian Democratic Forces",
+    "SDF"
+   ],
+   "country": "Syria",
+   "kind": "armed group"
+  },
+  {
+   "name": "Gangs (Viv Ansanm)",
+   "terms": [
+    "Viv Ansanm"
+   ],
+   "country": "Haiti",
+   "kind": "armed group"
+  },
+  {
+   "name": "Gang Suppression Force",
+   "terms": [
+    "Gang Suppression Force",
+    "Multinational Security Support"
+   ],
+   "country": "Haiti",
+   "kind": "military"
+  },
+  {
+   "name": "UN peacekeepers",
+   "terms": [
+    "peacekeeper*",
+    "blue helmets",
+    "UNIFIL",
+    "MONUSCO",
+    "UNMISS",
+    "MINUSCA"
+   ],
+   "country": "",
+   "kind": "peacekeeping"
+  }
+ ],
+ "carriers": [
+  {
+   "name": "Shandong",
+   "terms": [
+    "Shandong carrier",
+    "carrier Shandong",
+    "aircraft carrier Shandong"
+   ],
+   "country": "China"
+  },
+  {
+   "name": "Liaoning",
+   "terms": [
+    "Liaoning carrier",
+    "carrier Liaoning",
+    "aircraft carrier Liaoning"
+   ],
+   "country": "China"
+  },
+  {
+   "name": "Fujian",
+   "terms": [
+    "Fujian carrier",
+    "carrier Fujian",
+    "aircraft carrier Fujian"
+   ],
+   "country": "China"
+  },
+  {
+   "name": "HMS Queen Elizabeth",
+   "terms": [
+    "HMS Queen Elizabeth"
+   ],
+   "country": "United Kingdom"
+  },
+  {
+   "name": "HMS Prince of Wales",
+   "terms": [
+    "HMS Prince of Wales"
+   ],
+   "country": "United Kingdom"
+  },
+  {
+   "name": "Charles de Gaulle",
+   "terms": [
+    "Charles de Gaulle carrier",
+    "carrier Charles de Gaulle",
+    "aircraft carrier Charles de Gaulle"
+   ],
+   "country": "France"
+  },
+  {
+   "name": "INS Vikrant",
+   "terms": [
+    "INS Vikrant"
+   ],
+   "country": "India"
+  },
+  {
+   "name": "INS Vikramaditya",
+   "terms": [
+    "INS Vikramaditya"
+   ],
+   "country": "India"
+  },
+  {
+   "name": "Cavour",
+   "terms": [
+    "carrier Cavour",
+    "aircraft carrier Cavour",
+    "ITS Cavour"
+   ],
+   "country": "Italy"
+  },
+  {
+   "name": "Juan Carlos I",
+   "terms": [
+    "Juan Carlos I"
+   ],
+   "country": "Spain"
+  },
+  {
+   "name": "Admiral Kuznetsov",
+   "terms": [
+    "Admiral Kuznetsov"
+   ],
+   "country": "Russia"
+  },
+  {
+   "name": "TCG Anadolu",
+   "terms": [
+    "TCG Anadolu"
+   ],
+   "country": "Turkey"
+  },
+  {
+   "name": "JS Kaga",
+   "terms": [
+    "JS Kaga"
+   ],
+   "country": "Japan"
+  },
+  {
+   "name": "JS Izumo",
+   "terms": [
+    "JS Izumo"
+   ],
+   "country": "Japan"
+  }
+ ],
+ "places": {
+  "Eastern Pacific": [
+   15,
+   -115
+  ],
+  "Western Pacific": [
+   18,
+   140
+  ],
+  "Eastern Mediterranean": [
+   34,
+   30
+  ],
+  "Western Mediterranean": [
+   39,
+   4
+  ],
+  "Central Mediterranean": [
+   35,
+   17
+  ],
+  "Western Atlantic": [
+   35,
+   -70
+  ],
+  "Eastern Atlantic": [
+   40,
+   -20
+  ],
+  "North Atlantic": [
+   50,
+   -35
+  ],
+  "Caribbean": [
+   15,
+   -75
+  ],
+  "North Arabian Sea": [
+   21,
+   63
+  ],
+  "Gulf of Oman": [
+   24.6,
+   58.6
+  ],
+  "Persian Gulf": [
+   27.2,
+   51.3
+  ],
+  "Middle East": [
+   24,
+   54
+  ],
+  "Mideast": [
+   24,
+   54
+  ],
+  "Baltic Sea": [
+   56.3,
+   19
+  ],
+  "North Sea": [
+   56,
+   3
+  ],
+  "Norwegian Sea": [
+   68,
+   3
+  ],
+  "Indian Ocean": [
+   -5,
+   75
+  ],
+  "South China Sea": [
+   13,
+   114
+  ],
+  "Philippine Sea": [
+   20,
+   131
+  ],
+  "East China Sea": [
+   29,
+   125.5
+  ],
+  "Sea of Japan": [
+   40,
+   134.5
+  ],
+  "Norfolk": [
+   36.95,
+   -76.33
+  ],
+  "San Diego": [
+   32.7,
+   -117.2
+  ],
+  "Yokosuka": [
+   35.29,
+   139.67
+  ],
+  "Sasebo": [
+   33.16,
+   129.72
+  ],
+  "Pearl Harbor": [
+   21.35,
+   -157.95
+  ],
+  "Bremerton": [
+   47.56,
+   -122.63
+  ],
+  "Everett": [
+   47.98,
+   -122.22
+  ],
+  "Mayport": [
+   30.39,
+   -81.42
+  ],
+  "Guam": [
+   13.44,
+   144.66
+  ],
+  "Bahrain": [
+   26.2,
+   50.6
+  ],
+  "Rota": [
+   36.62,
+   -6.35
+  ],
+  "Souda Bay": [
+   35.49,
+   24.12
+  ],
+  "Japan": [
+   35.5,
+   136.5
+  ],
+  "Puget Sound": [
+   47.6,
+   -122.5
+  ],
+  "Hawaii": [
+   21.3,
+   -157.9
+  ],
+  "Pacific": [
+   15,
+   -150
+  ],
+  "Atlantic": [
+   32,
+   -50
+  ],
+  "Red Sea": [
+   20.5,
+   38.4
+  ],
+  "Arabian Sea": [
+   15,
+   63
+  ],
+  "Mediterranean Sea": [
+   34.3,
+   18
+  ],
+  "Pacific Ocean": [
+   15,
+   -150
+  ],
+  "Atlantic Ocean": [
+   32,
+   -50
+  ],
+  "Kursk": [
+   51.7,
+   36.2
+  ],
+  "Belgorod": [
+   50.6,
+   36.6
+  ],
+  "Donbas": [
+   48.3,
+   38.0
+  ],
+  "Zaporizhzhia": [
+   47.8,
+   35.2
+  ],
+  "Kherson": [
+   46.6,
+   32.6
+  ],
+  "Kharkiv": [
+   50.0,
+   36.2
+  ],
+  "Crimea": [
+   45.0,
+   34.1
+  ],
+  "Kaliningrad": [
+   54.7,
+   20.5
+  ],
+  "Gaza": [
+   31.4,
+   34.4
+  ],
+  "Gaza Strip": [
+   31.4,
+   34.4
+  ],
+  "West Bank": [
+   31.95,
+   35.3
+  ],
+  "Golan Heights": [
+   33.0,
+   35.8
+  ],
+  "Diego Garcia": [
+   -7.3,
+   72.4
+  ],
+  "Okinawa": [
+   26.3,
+   127.8
+  ],
+  "Sinai": [
+   29.5,
+   33.8
+  ],
+  "Baltic": [
+   57,
+   22
+  ],
+  "Baltic region": [
+   57,
+   22
+  ],
+  "Suwalki Gap": [
+   54.1,
+   23.0
+  ],
+  "Djibouti": [
+   11.6,
+   43.1
+  ],
+  "Singapore": [
+   1.35,
+   103.8
+  ],
+  "Greenland": [
+   72,
+   -40
+  ],
+  "Puerto Rico": [
+   18.2,
+   -66.5
+  ],
+  "Bahamas": [
+   24.6,
+   -77.8
+  ],
+  "Ghana": [
+   7.9,
+   -1.0
+  ],
+  "Dominican Republic": [
+   18.9,
+   -70.2
+  ],
+  "Cote Divoire": [
+   7.5,
+   -5.5
+  ],
+  "Côte d'Ivoire": [
+   7.5,
+   -5.5
+  ],
+  "New Zealand": [
+   -41,
+   174
+  ],
+  "Botswana": [
+   -22.3,
+   24.7
+  ],
+  "Marshall Islands": [
+   7.1,
+   171.2
+  ],
+  "British Indian Ocean Territory": [
+   -7.3,
+   72.4
+  ],
+  "Virgin Islands, U.s.": [
+   18.34,
+   -64.9
+  ],
+  "Georgia": [
+   42.3,
+   43.4
+  ],
+  "Bosnia and Herzegovina": [
+   44.2,
+   17.9
+  ],
+  "Macedonia": [
+   41.6,
+   21.7
+  ],
+  "Congo (brazzaville)": [
+   -0.7,
+   15.2
+  ],
+  "Swaziland": [
+   -26.5,
+   31.5
+  ],
+  "Gibraltar": [
+   36.14,
+   -5.35
+  ],
+  "British Atlantic Ocean Territory": [
+   -7.9,
+   -14.4
+  ],
+  "Micronesia, Federated States of": [
+   6.9,
+   158.2
+  ],
+  "Wake Island": [
+   19.3,
+   166.6
+  ],
+  "Netherlands Antilles": [
+   12.2,
+   -69.0
+  ],
+  "Northern Mariana Islands": [
+   15.2,
+   145.7
+  ],
+  "Western Sahara": [
+   24.5,
+   -13.0
+  ],
+  "Kosovo": [
+   42.6,
+   20.9
+  ]
+ },
+ "actors": {
+  "Trump": "United States",
+  "Pentagon": "United States",
+  "Hegseth": "United States",
+  "CENTCOM": "United States",
+  "U.S. Central Command": "United States",
+  "Putin": "Russia",
+  "Kremlin": "Russia",
+  "Moscow": "Russia",
+  "Xi": "China",
+  "Xi Jinping": "China",
+  "Beijing": "China",
+  "PLA": "China",
+  "People's Liberation Army": "China",
+  "Netanyahu": "Israel",
+  "IDF": "Israel",
+  "Zelensky": "Ukraine",
+  "Kyiv": "Ukraine",
+  "Erdogan": "Turkey",
+  "Ankara": "Turkey",
+  "Macron": "France",
+  "Paris": "France",
+  "Starmer": "United Kingdom",
+  "London": "United Kingdom",
+  "Modi": "India",
+  "New Delhi": "India",
+  "Kim Jong Un": "North Korea",
+  "Pyongyang": "North Korea",
+  "Tehran": "Iran",
+  "Khamenei": "Iran",
+  "Seoul": "South Korea",
+  "Tokyo": "Japan",
+  "Berlin": "Germany",
+  "Warsaw": "Poland"
+ },
+ "un_missions": {
+  "MINURSO": [
+   "Western Sahara",
+   "UN Mission for the Referendum in Western Sahara"
+  ],
+  "MINUSCA": [
+   "Central African Republic",
+   "UN Multidimensional Integrated Stabilization Mission in the Central African Republic"
+  ],
+  "MONUSCO": [
+   "DR Congo",
+   "UN Organization Stabilization Mission in the DR Congo"
+  ],
+  "UNDOF": [
+   "Syria",
+   "UN Disengagement Observer Force (Golan)"
+  ],
+  "UNFICYP": [
+   "Cyprus",
+   "UN Peacekeeping Force in Cyprus"
+  ],
+  "UNIFIL": [
+   "Lebanon",
+   "UN Interim Force in Lebanon"
+  ],
+  "UNISFA": [
+   "Sudan",
+   "UN Interim Security Force for Abyei"
+  ],
+  "UNMIK": [
+   "Kosovo",
+   "UN Interim Administration Mission in Kosovo"
+  ],
+  "UNMISS": [
+   "South Sudan",
+   "UN Mission in South Sudan"
+  ],
+  "UNMOGIP": [
+   "India",
+   "UN Military Observer Group in India and Pakistan (Kashmir)"
+  ],
+  "UNTSO": [
+   "Israel",
+   "UN Truce Supervision Organization"
+  ],
+  "UNTMIS": [
+   "Iraq",
+   "UN Transition Mission in Iraq"
+  ],
+  "UNSMIL": [
+   "Libya",
+   "UN Support Mission in Libya"
+  ],
+  "UNVMC": [
+   "Colombia",
+   "UN Verification Mission in Colombia"
+  ],
+  "UNSOS": [
+   "Somalia",
+   "UN Support Office in Somalia"
+  ],
+  "UNSOM": [
+   "Somalia",
+   "UN Assistance Mission in Somalia"
+  ],
+  "BINUH": [
+   "Haiti",
+   "UN Integrated Office in Haiti"
+  ],
+  "UNOWAS": [
+   "Senegal",
+   "UN Office for West Africa and the Sahel"
+  ],
+  "UNAMA": [
+   "Afghanistan",
+   "UN Assistance Mission in Afghanistan"
+  ],
+  "UNAMI": [
+   "Iraq",
+   "UN Assistance Mission for Iraq"
+  ],
+  "UNMHA": [
+   "Yemen",
+   "UN Mission to support the Hudaydah Agreement"
+  ]
+ }
+}

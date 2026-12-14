@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Piquet">
+<meta name="theme-color" content="#0B0E14">
+<title>Piquet</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<script src="/js/theme.js"></script>
+<link rel="stylesheet" href="/css/piquet.css">
+</head>
+<body>
+<a href="#" class="skiplink" id="skiplink">Skip to main content</a>
+<div class="app">
+<aside class="side" id="side" aria-label="Navigation">
+  <div class="brandrow"><a class="brand" href="#brief"><img src="/favicon.svg" alt=""><div><b>PIQUET</b><small>KEEP WATCH.</small></div></a><button type="button" class="iprep" data-iprep hidden></button></div>
+  <nav id="nav" aria-label="Views"></nav>
+  <div class="sidectl"><button type="button" class="ghost small" id="sidecolbtn">«</button><div class="seg small navmodes" role="group" aria-label="Menu"><button type="button" data-navmode="side">Side</button><button type="button" data-navmode="top">Top</button></div></div>
+  <div class="sidefoot" id="sidefoot">
+    <div class="kv"><span><span class="livedot" id="live"></span><span id="smode">Starting</span></span><b id="sgb">–</b></div>
+    <div class="meter" title="Data downloaded this month against the cap"><i id="sbar" style="width:0"></i></div>
+    <div class="kv"><span>On disk</span><b id="sdisk">–</b></div>
+    <div class="row" style="justify-content:space-between"><span id="ver" class="ver" title="Installed version">…</span><button class="ghost small" id="selfupd" title="Get the newest version from GitHub"><span id="updic"></span>Update</button></div>
+    <div class="row sideacts"><button type="button" class="ghost small" id="sidetour" hidden>Tour</button><button type="button" class="ghost small" id="sideout" hidden>Sign out</button></div>
+  </div>
+</aside>
+<div class="scrim" id="sidescrim"></div>
+<div class="maincol">
+<aside id="arrpanel" hidden aria-label="Arrange page"></aside>
+<div id="arrbar" hidden role="toolbar" aria-label="Arrange tools"></div><div id="arrmenu" class="edmenu" hidden></div><div id="arrpop" class="arrpop" hidden role="dialog" aria-label="Options"></div><input type="file" id="arrpick" accept="image/*" hidden>
+<header class="top">
+  <div class="bar">
+    <button class="iconbtn ghost" id="menubtn" aria-label="Menu"></button><button type="button" class="iprep intop" data-iprep hidden></button>
+    <button type="button" class="navback" id="navback" hidden>← Back</button><div class="crumb"><span id="crumbg">Monitor</span><b id="crumb">Brief</b></div><span class="prescrumb" id="prescrumb" hidden></span>
+    <button type="button" class="barpill stop" id="standbypill" data-sys="resume" hidden title="Piquet is stopped: nothing is pulled, built or pushed, and phone requests go unanswered, until you resume it. Updates and reboots keep it stopped. Press to resume.">Stopped · Resume</button>
+    <button type="button" class="barpill" id="pausepill" data-act="unpause" hidden title="Pulls are paused: nothing is pulled or searched. Briefs, alerts and phone requests still go out, built from what is stored. Press to resume pulls.">Paused · Resume pulls</button>
+    <label class="gsearch"><span id="gsic"></span><input type="search" id="gq" placeholder="Search events, places, outlets…" aria-label="Search events"></label>
+    <span class="hclock hcbar" role="timer" aria-label="Time and date"><span class="hct"></span><span class="hcd"></span></span>
+    <span class="spacer"></span>
+    <nav class="tray" id="tray" aria-label="At a glance"></nav>
+    <button class="status ghost" id="stbtn" title="Live activity: what is running, with every request and reply" aria-haspopup="dialog" aria-controls="actdrawer"><span id="stx">Loading</span></button>
+    <button id="arrbtn" class="ghost" aria-pressed="false" title="Arrange this page">Arrange</button>
+    <div class="updmenu">
+      <button id="updbtn" aria-expanded="false" aria-controls="updmenu" title="Pull new reports now"><span id="refic"></span><span class="lbl">Refresh</span></button>
+      <div class="menu" id="updmenu">
+        <div class="mlabel">Pull now</div>
+        <button data-task="all">Refresh everything</button>
+        <button data-bp="1">Baseline plan…</button>
+        <button data-task="tier1">Crawl core sources</button>
+        <button data-task="gdelt">Pull GDELT</button>
+        <button data-task="wire">Pull The Wire</button>
+        <button data-task="cip">Pull the S2 CIP</button>
+        <button data-task="official">Pull official feeds</button>
+        <button data-task="ao">Pull my AO</button>
+        <button data-task="modules">Refresh my pages</button>
+        <button data-task="social">Read social accounts</button>
+        <button data-task="shows">Read shows</button>
+        <button data-task="tier2">Crawl discovered sources</button>
+        <button data-task="promote">Check new domains</button>
+        <div class="topic-row"><input type="search" id="tq" placeholder="Crawl a topic: Taiwan, PLA" aria-label="Topic words"><button id="tgo">Go</button></div>
+        <label class="small muted" style="padding:2px 6px"><input type="checkbox" id="tw"> Keep watching this topic</label>
+      </div>
+    </div>
+    <button class="iconbtn ghost" id="repbtn" title="Save and export a report" aria-label="Reports"></button>
+    <button class="iconbtn ghost" id="modebtn" title="Switch dark or light" aria-label="Switch dark or light"></button>
+    <button class="iconbtn ghost" id="killbtn" data-sys="kill" title="Force quit Piquet" aria-label="Force quit Piquet"></button>
+    <div class="updmenu">
+      <button class="iconbtn ghost" id="powbtn" title="Restart or stop" aria-label="Power" aria-expanded="false" aria-controls="powmenu"></button>
+      <div class="menu" id="powmenu">
+        <div class="mlabel">Program</div>
+        <button data-sys="restart">Restart Piquet</button>
+        <button data-sys="stop">Stop Piquet…</button>
+        <div class="mlabel">Data</div>
+        <button data-sys="purge">Purge old data now</button>
+        <button data-sys="sweep">Clean sweep…</button>
+        <button data-sys="system">Open Settings</button>
+      </div>
+    </div>
+    <button type="button" class="whobtn ghost" id="whobtn" hidden title="Devices on now" aria-label="Devices on now"><span id="whoic"></span><b id="whon">0</b></button>
+    <button type="button" class="busyic" id="busyic" data-act="activity" hidden><img src="/loader.webp" alt=""></button>
+    <button type="button" class="iconbtn ghost" id="gsbtn" aria-label="Search" aria-expanded="false"></button>
+    <button type="button" class="iconbtn ghost" id="morebtn" aria-label="More" aria-expanded="false"></button>
+    <span class="barbreak" aria-hidden="true"></span>
+  </div>
+</header>
+<div class="standbybar pausebar" id="pausebar" hidden><span><b>Pulls are paused.</b> Nothing is pulled or searched. Briefs, alerts and phone requests still go out, built from what is stored.</span><span class="spacer"></span><button data-act="activity">Live activity</button><button data-act="unpause">Resume pulls</button></div>
+<div class="standbybar" id="standbybar" hidden><span><b>Piquet is stopped.</b> Nothing is pulled, built or pushed, and phone requests go unanswered, until you resume it. Updates and reboots keep it stopped.</span><span class="spacer"></span><button data-sys="resume">Resume</button></div>
+
+<div class="offbar" id="offbar" role="status" hidden><span class="offt"></span><span class="spacer"></span><button type="button" class="small" onclick="poll()">Try again</button></div>
+<main id="main">
+  <div class="pgload" id="pgload" hidden role="status" aria-label="Loading"><div class="pgloadin"><img src="/loader.webp" alt=""><b class="ldp" id="pgloadp">0%</b><small class="ldt" id="pgloadt"></small></div></div>
+  <section class="view" id="v-overview">
+    <div class="vhead vtabs" id="hubhead"><div><h1 id="hubh1">HUB</h1><div class="tabstrip hubtabs" id="hubtabs" role="tablist" aria-label="HUB" hidden></div></div></div>
+    <section class="hubbrief hubev" id="hubbrief"><div class="hubbrh"><b>Brief</b> <span class="muted small" id="hubbriefs"></span></div><div id="v-brief" class="hubbrb"></div></section>
+    <div class="kpis hubev" id="okpi"></div>
+    <div class="ovlay hubev" id="ovlay"><div class="ovmain" id="ovmain"><div class="ovh" role="heading" aria-level="2">Events</div>
+    <div class="toolbar">
+      <input type="search" id="q" placeholder="Search places, people, outlets, words" aria-label="Search events">
+      <div class="seg" id="lvlseg" role="group" aria-label="Precedence">
+        <button data-l="3" class="on">All</button><button data-l="2">Priority+</button><button data-l="1">Immediate+</button><button data-l="0">Flash</button>
+      </div>
+      <select id="sort" aria-label="Sort">
+        <option value="score">Top</option><option value="mine">For me first</option><option value="rising">Rising</option>
+        <option value="new">Newest</option><option value="src">Most sources</option>
+      </select>
+      <button id="mine" aria-pressed="false" title="Only events that match your location, priorities or regions">For me</button>
+      <button id="mf" class="ghost" aria-expanded="false">More filters</button>
+    </div>
+    <div class="morefilters" id="mfp">
+      <label>Window <select id="hours"><option value="6">6 hours</option><option value="12">12 hours</option><option value="24" selected>24 hours</option><option value="36">36 hours</option></select></label>
+      <label>Region <select id="reg"><option value="">All regions</option></select></label>
+      <label>Sources <select id="mins"><option value="1">Any</option><option value="2" selected>2 or more</option><option value="3">3 or more</option><option value="5">5 or more</option><option value="10">10 or more</option></select></label>
+      <label>Topic <select id="top"><option value="">All topics</option></select></label>
+      <label>Group <select id="grp"><option value="">All groups</option></select></label>
+      <label><input type="checkbox" id="wonly"> Carried by The Wire</label>
+      <label><input type="checkbox" id="mysrc1"> Only my sources</label>
+      <div style="flex-basis:100%"><div class="small muted" style="margin-bottom:4px">Categories</div><div class="chips" id="cats"></div></div>
+      <div style="flex-basis:100%" id="wt"></div>
+    </div>
+    <div class="count" id="ocount"></div>
+    <div id="ofsum" aria-live="polite"></div>
+    <div class="grid" id="ogrid"></div>
+    </div><aside class="ovside" id="ovside"><section class="ovcard"><div class="ovh" role="heading" aria-level="2">Hot topics</div><div class="hotstrip hotcol" id="ohot" aria-label="Hot topics"></div></section>
+      <section class="ovcard" id="ovcal"></section></aside></div>
+    <div class="hubcip" id="v-cip" hidden></div>
+  </section>
+
+  <section class="view" id="v-war"></section>
+  <section class="view" id="v-commands"></section>
+  <section class="view" id="v-groups"></section>
+  <section class="view" id="v-handoffs"></section>
+  <section class="view" id="v-traces"></section>
+  <section class="view" id="v-mod"></section>
+  <section class="view" id="v-social"></section>
+  <section class="view" id="v-shows"></section>
+  <section class="view" id="v-radio"></section>
+  <section class="view" id="v-noaccess"></section>
+  <section class="view" id="v-wire"><div class="vhead"><div><h1>The Wire</h1></div></div><div id="wire"></div></section>
+
+  <section class="view" id="v-sources">
+    <div class="vhead"><div><h1>Sources</h1></div><span class="spacer"></span><button type="button" id="sadd" class="primary">Add a source</button><button type="button" id="mlopen">Map layers</button><button type="button" id="sexport">Export sources.txt</button><button type="button" id="simport">Import</button><input type="file" id="simportf" accept=".txt,text/plain" hidden></div>
+    <div class="dashg">
+    <section class="dcard" data-arr="src-glance" data-arrl="At a glance"><header class="dhead"><h3>At a glance</h3></header><div class="dbody"><div class="kpis dglance" id="skpi"></div><div id="shealth"></div></div></section>
+    <section class="dcard" data-arr="src-tables" data-arrl="Tables"><div class="tabstrip srctabs" id="srctabs" role="tablist" aria-label="Tables">
+      <button type="button" role="tab" data-srctab="list" class="cur">Sources <span class="muted" id="srcn-list"></span></button><button type="button" role="tab" data-srctab="mine">Your sources <span class="muted" id="srcn-mine"></span></button>
+      <button type="button" role="tab" data-srctab="out">Outside services <span class="muted" id="srcn-out"></span></button><button type="button" role="tab" data-srctab="adv" hidden>Advisor <span class="muted" id="srcn-adv"></span></button></div>
+    <div data-srcpane="list">
+    <div class="toolbar">
+      <input type="search" id="sq" placeholder="Filter sources" aria-label="Filter sources">
+      <select id="stier" aria-label="Tier"><option value="">All tiers</option><option value="1">Core</option><option value="2">Discovered</option><option value="3">GDELT</option></select>
+      <select id="schrome" aria-label="Chrome"><option value="">Any</option><option value="need">Needs Chrome</option><option value="on">Chrome on</option></select>
+      <div id="sfsum" aria-live="polite"></div>
+    </div>
+    <div class="tbl srcgrid"><table class="rec csv"><thead><tr>
+      <th data-k="name">Source</th><th data-k="state">Status</th><th data-k="lean">Lean</th><th data-k="tier">Tier</th><th data-k="country">Country</th>
+      <th data-k="day" class="num">24h</th><th data-k="week" class="num">Week</th><th data-k="rate" class="num">Success</th><th data-k="at">Last run</th><th>Actions</th>
+    </tr></thead><tbody id="stb"></tbody></table></div></div>
+    <div data-srcpane="mine" hidden><div class="tbl srcgrid"><table class="rec csv"><thead><tr><th>Source</th><th>Kind</th><th>Status</th><th class="num">24h</th><th>Last run</th><th>Actions</th></tr></thead><tbody id="smine"></tbody></table></div></div>
+    <div data-srcpane="out" hidden>
+    <div id="sinvsum" class="small"></div>
+    <div class="tbl srcgrid"><table class="rec csv"><thead><tr>
+      <th>Service</th><th>How</th><th>When</th><th>Terms</th><th>Last</th><th class="num">Requests</th><th class="num">Data</th>
+    </tr></thead><tbody id="sinv"></tbody></table></div></div>
+    <div data-srcpane="adv" hidden><div id="sadv"></div></div>
+    </section>
+    </div>
+  </section>
+  <section class="view" id="v-log">
+    <div class="vhead"><div><h1>Log</h1></div>
+      <span class="spacer"></span><div class="seg" id="lgwin"></div></div>
+    <div class="tabstrip cards" id="lgtabs"><button type="button" data-lgtab="glance">At a glance</button><button type="button" data-lgtab="rows">Activity</button><button type="button" data-lgtab="pulls">Pulls <span class="count" id="lgnpull" hidden></span></button><button type="button" data-lgtab="errs">What went wrong <span class="count" id="lgnerr" hidden></span></button><button type="button" data-lgtab="slow">Slowest requests</button></div>
+    <div data-lgpane="glance"><div id="lgsum"></div></div>
+    <div data-lgpane="pulls" hidden><div id="lgpulls"></div></div>
+    <div data-lgpane="errs" hidden><div id="lgerrs"></div></div>
+    <div data-lgpane="slow" hidden><div id="lgslow"></div></div>
+    <div data-lgpane="rows" hidden>
+    <div class="toolbar">
+      <input type="search" id="lgq" placeholder="Search messages and errors" aria-label="Search the log">
+      <select id="lgkind" aria-label="Kind"></select>
+      <select id="lgname" aria-label="Name"><option value="">Any name</option></select>
+      <div class="seg" id="lgst"></div>
+      <label class="small" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="lgcon"> Console lines</label>
+      <button class="ghost" id="lgcopy" title="Copy the rows shown, to paste into a message">Copy shown</button>
+      <button class="ghost" id="lgreload">Reload</button>
+    </div>
+    <div id="lgfilt" class="small muted" style="margin:-4px 0 8px"></div>
+    <div id="lglist"></div>
+    </div>
+  </section>
+  <section class="view" id="v-tests">
+    <div class="vhead"><div><h1>Tests</h1></div><span class="spacer"></span><button type="button" id="tsmode" class="primary">Turn test mode on</button><button type="button" id="tsrun">Run a test</button><button type="button" id="ckrun">Run Piquet's checks</button></div>
+    <div class="kpis" id="tskpi"></div>
+    <h2 data-open>Tests</h2>
+    <div id="tslist"></div>
+    <h2 data-open>Piquet's checks</h2>
+    <div id="cklist"></div>
+    <h2 data-open>PROSE before printing</h2>
+    <div class="row"><button type="button" id="ppcheck">Check editions</button><button type="button" id="pprebuild">Rebuild and draw every edition</button><span class="small muted" id="ppstate"></span></div>
+    <div id="pplist"></div>
+    <h2 data-open>PROSE claims</h2>
+    <div class="row"><input id="clpage" type="number" min="1" placeholder="Book page" style="width:7em"><input id="clq" type="search" placeholder="Search figures"><select id="clstate"><option value="">Every status</option></select><button type="button" id="clgo">Show</button><button type="button" id="cltrace">Trace to sources</button><span class="small muted" id="cltstate"></span></div>
+    <div id="cllist"></div>
+    <h2 data-open>Audit quarantine</h2>
+    <div id="qtlist"></div>
+    <h2 data-open>Hand-kept files</h2>
+    <div class="row"><button type="button" id="hfcheck">Check files</button></div>
+    <div id="hflist"></div>
+    <h2 data-open>Tab map</h2>
+    <div id="tabmap"></div>
+    <h2 data-open>Evidence store</h2>
+    <div class="row"><button type="button" id="evcheck">Check store</button><span class="small muted" id="evstate"></span></div>
+    <div id="evlist"></div>
+    <div class="row"><button type="button" id="cpgo">Clean-instance proof</button><span class="small muted" id="cpstate"></span></div>
+    <div id="cplist"></div>
+    <h2 data-open>Forces sources</h2>
+    <div class="row"><button type="button" id="fsfetch">Fetch sources</button><button type="button" id="fsread">Read fetched files</button><button type="button" id="fsimp">Import a saved file</button><input type="file" id="fsimpf" accept=".pdf,.html,.htm,.mhtml,.mht,.txt,application/pdf,text/html,text/plain" hidden><span class="small muted" id="fsstate"></span></div>
+    <div id="fslist"></div>
+    <h2 data-open>Strike counts</h2>
+    <div class="row"><button type="button" id="srimp">Import a saved report</button><button type="button" id="sraudit">Check the ledger</button><input type="file" id="srimpf" accept=".pdf,.html,.htm,.mhtml,.mht,.txt,.csv,application/pdf,text/html,text/plain,text/csv" hidden><span class="small muted" id="srstate"></span></div>
+    <div id="srlist"></div>
+    <h2 data-open>Acceptance</h2>
+    <div class="row"><button type="button" id="acall">Check what is held</button><select id="acshow" aria-label="Show packs"><option value="">Every pack</option><option value="open">With something open</option><option value="defect">With a defect</option></select><span class="small muted" id="acstate"></span></div>
+    <div id="aclist"></div>
+  </section>
+  <section class="view" id="v-devices">
+    <div class="vhead"><div><h1>Devices</h1></div><span class="spacer"></span><div class="seg" id="dvwin"></div></div>
+    <div class="tabstrip cards" id="dvtabs"><button type="button" data-dvtab="conn">Connections <span class="count dvbadge2" hidden></span></button><button type="button" data-dvtab="access">Access</button><button type="button" data-dvtab="screens">Screens and kiosks</button></div>
+    <div data-dvpane="conn"><div id="dvreq"></div><div id="lgconn" hidden></div></div>
+    <div data-dvpane="access" hidden><div class="tabstrip acctabs" id="acctabs" role="tablist" aria-label="Access">
+      <button type="button" role="tab" data-acctab="key">Access key</button><button type="button" role="tab" data-acctab="devs">Devices</button><button type="button" role="tab" data-acctab="guest">Guest access</button><button type="button" role="tab" data-acctab="profiles">Profiles</button><button type="button" role="tab" data-acctab="welcome">Welcome page</button><button type="button" role="tab" data-acctab="agents">Agents</button></div>
+      <div data-accpane="key"><div id="accessbox"></div></div>
+      <div data-accpane="devs" hidden><div id="accdevs"></div></div>
+      <div data-accpane="guest" hidden><div id="accguest"></div></div>
+      <div data-accpane="profiles" hidden><div id="accprofs"></div></div>
+      <div data-accpane="welcome" hidden><div id="dvwelcome"></div></div>
+      <div data-accpane="agents" hidden><div id="dvagents"></div></div></div>
+    <div data-dvpane="screens" hidden><div id="dvscreens"></div><div id="dvviews"></div><div id="dvkiosk"></div></div>
+  </section>
+  <section class="view" id="v-view"></section>
+  <section class="view" id="v-briefshow"></section>
+  <section class="view" id="v-dossiers"></section>
+  <section class="view" id="v-pubs"></section>
+  <section class="view" id="v-maps"></section>
+  <section class="view" id="v-graphics"></section>
+  <section class="view" id="v-library"></section>
+  <section class="view" id="v-system"></section>
+  <section class="view" id="v-settings">
+    <div class="vhead"><div><h1>Settings</h1></div><span class="spacer"></span><button class="ghost" id="tourbtn" type="button">Setup and tour</button></div>
+    <div class="tabstrip" id="settabs" role="tablist"></div>
+    <div id="setbody"></div>
+    <div class="savebar"><span class="small muted spacer" id="setmsg"></span><button id="setreset" type="button">Discard changes</button><button class="primary" id="setsave">Save settings</button></div>
+  </section>
+</main>
+</div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-label="Details">
+  <div class="dhead"><button class="ghost" id="dclose" aria-label="Close">✕ Close</button><span class="spacer"></span><span id="dtools" class="row"></span></div>
+  <div class="dbody" id="dbody"></div>
+</aside>
+
+<div class="scrim" id="actscrim"></div>
+<aside class="drawer actdrawer" id="actdrawer" aria-hidden="true" role="dialog" aria-labelledby="acth">
+  <div class="dhead"><b class="acth" id="acth">Live activity</b><span class="spacer"></span>
+    <label class="small muted actlivel" title="Off holds the list still while you read it"><input type="checkbox" id="actlive" checked> Live</label>
+    <button class="ghost" id="actclose" aria-label="Close">✕ Close</button></div>
+  <div class="dbody" id="actbody">
+    <div class="actnow" id="actnow"></div>
+    <div class="acttools">
+      <div class="tabs" id="acttabs" role="tablist"><button data-only="" class="on">All</button><button data-only="http">Requests</button><button data-only="fail">Failures</button><button data-only="steps">Steps and console</button></div>
+      <input type="search" id="actq" placeholder="Filter: gdelt, 429, cyber…" aria-label="Filter the activity">
+    </div>
+    <p class="small faint" id="actmeta"></p>
+    <div class="actlist" id="actlist"></div>
+  </div>
+</aside>
+
+<dialog id="acdlg" aria-labelledby="acdlgh">
+  <div class="dlg-h"><h2 id="acdlgh">Hand check</h2></div>
+  <div class="dlg-b"><fieldset><legend class="small">What happened</legend>
+    <label><input type="radio" name="acr" value="pass" checked> Passed</label>
+    <label><input type="radio" name="acr" value="defect"> Defect</label>
+    <label><input type="radio" name="acr" value="unavailable"> Source unavailable</label></fieldset>
+    <label class="small" for="acnote">What you saw, on which device</label><textarea id="acnote" rows="3" style="width:100%"></textarea>
+    <p class="small err" id="acerr" role="alert"></p></div>
+  <div class="dlg-f"><button type="button" class="ghost" id="acx">Cancel</button><span class="spacer"></span><button type="button" class="primary" id="acok">Keep</button></div>
+</dialog>
+
+<dialog id="tourdlg" class="tourfull" aria-label="Piquet setup">
+  <div class="tourwrap">
+    <nav class="tourrail" aria-label="Setup steps"><div class="tourbrand"><img src="/favicon.svg" alt=""><b>PIQUET</b><small>SETUP</small></div><div id="tourrail"></div></nav>
+    <section class="tourmain">
+      <button type="button" id="tourpick" class="tourpick" aria-expanded="false">Steps</button>
+      <div class="dlg-h"><div><small class="tourpart" id="tourpart"></small><h2 id="tourh">Welcome</h2></div><span class="spacer"></span><span class="tourdots" id="tourdots" aria-hidden="true"></span></div>
+      <div class="dlg-b" id="tourbody"></div>
+      <div class="dlg-f"><button class="ghost" id="tourskip">Close</button><span class="spacer"></span><button id="tourback">Back</button><button class="primary" id="tournext">Next</button></div>
+    </section>
+  </div>
+</dialog>
+
+<dialog id="repdlg" aria-label="Reports">
+  <div class="dlg-h"><h2>Save and export a report</h2><span class="spacer"></span><button class="ghost" data-close>✕</button></div>
+  <div class="dlg-b" id="repbody"></div>
+  <div class="dlg-f"><span class="small muted spacer" id="repmsg"></span><button id="reppush">Save and send to phone</button><button id="repemail">Save and email</button><button class="primary" id="repsave">Save</button></div>
+</dialog>
+
+<dialog id="sndlg" aria-label="Send to phone">
+  <div class="dlg-h"><h2 id="snh">Send to phone</h2><span class="spacer"></span><button class="ghost" data-close>✕</button></div>
+  <div class="dlg-b" id="snb"></div>
+  <div class="dlg-f"><span class="small muted spacer" id="snmsg"></span><button data-close>Cancel</button><button class="primary" id="sngo">Send</button></div>
+</dialog>
+
+<dialog id="dmdlg" aria-label="Send a message">
+  <div class="dlg-h"><h2>Send a message</h2><span class="spacer"></span><button class="ghost" data-close>✕</button></div>
+  <div class="dlg-b" id="dmb"></div>
+  <div class="dlg-f"><span class="small muted spacer" id="dmmsg"></span><button data-close>Cancel</button><button class="primary" id="dmgo" disabled>Send</button></div>
+</dialog>
+
+<dialog id="oddlg" aria-label="Discover news outlets">
+  <div class="dlg-h"><h2>Discover news outlets</h2><span class="spacer"></span><button class="ghost" data-close>✕</button></div>
+  <div class="dlg-b" id="odb"></div>
+  <div class="dlg-f"><span class="spacer"></span><button data-close>Skip</button><button class="primary" id="odgo">Add selected</button></div>
+</dialog>
+
+<div id="jobbar" class="jobbar" role="status" aria-live="polite" hidden></div>
+
+<dialog id="iprdlg" aria-label="IP reputation">
+  <div class="dlg-h"><h2 id="iprh">IP reputation (estimate)</h2><span class="spacer"></span><button class="ghost" data-close>✕</button></div>
+  <div class="dlg-b" id="iprb"></div>
+  <div class="dlg-f"><span class="small muted spacer" id="iprmsg"></span><button class="danger" id="iprpause" hidden>Pause pulls</button><button class="primary" data-close>Close</button></div>
+</dialog>
+
+<dialog id="cfmdlg" aria-label="Confirm">
+  <div class="dlg-h"><h2 id="cfmh">Are you sure?</h2><span class="spacer"></span><button class="ghost" data-close>✕</button></div>
+  <div class="dlg-b" id="cfmb"></div>
+  <div class="dlg-f"><span class="small muted spacer" id="cfmmsg"></span><button data-close>Cancel</button><button class="danger solid" id="cfmgo">Confirm</button></div>
+</dialog>
+
+<dialog id="swdlg" class="swdlg" aria-label="Stack Watch">
+  <div class="dlg-h"><h2 id="swdh">Stack Watch</h2><span class="spacer"></span><button class="ghost" data-close>✕</button></div>
+  <div class="dlg-b" id="swdb"></div>
+  <div class="dlg-f"><span class="small muted spacer" id="swdmsg"></span><button data-close>Cancel</button><button class="primary" id="swdgo">Save</button></div>
+</dialog>
+
+<dialog id="bpdlg" aria-label="Baseline plan">
+  <div class="dlg-h"><h2>Baseline plan</h2><span class="spacer"></span><button class="ghost" data-close>✕</button></div>
+  <div class="dlg-b" id="bpb"></div>
+  <div class="dlg-f"><span class="small muted spacer" id="bpmsg"></span><button data-close>Close</button><button id="bpresume" hidden>Go on</button><button class="danger" id="bpstop" hidden>Stop</button><button class="primary" id="bpgo">Start</button></div>
+</dialog>
+
+<dialog id="askdlg" aria-label="Data this will use">
+  <div class="dlg-h"><h2 id="askh">Data this will use</h2><span class="spacer"></span><button class="ghost" data-close>✕</button></div>
+  <div class="dlg-b" id="askb"></div>
+  <div class="dlg-f"><span class="small muted spacer" id="askmsg"></span><button data-close>Cancel</button><button class="primary" id="askgo">Run</button></div>
+</dialog>
+<dialog id="qsdlg" aria-label="New dossier">
+  <div class="dlg-h"><h2 id="qsh">New dossier</h2><span class="spacer"></span><span class="tourdots" id="qsdots"></span></div>
+  <div class="dlg-b" id="qsb"></div>
+  <div class="dlg-f"><button class="ghost" id="qsfull">Full editor instead</button><button class="ghost" id="qsguide">Walk me through it</button><span class="spacer"></span><span class="small muted" id="qsmsg"></span><button id="qsback">Back</button><button class="primary" id="qsnext">Next</button></div>
+</dialog>
+
+<dialog id="dgdlg" aria-label="Dossier tutorial">
+  <div class="dlg-h"><h2 id="dgh">Your dossier</h2><span class="spacer"></span><span class="tourdots" id="dgdots"></span></div>
+  <div class="dlg-b" id="dgb"></div>
+  <div class="dlg-f"><button class="ghost" id="dgskip">Skip tutorial</button><span class="spacer"></span><span class="small muted" id="dgmsg"></span><button id="dgback">Back</button><button class="primary" id="dgnext">Next</button></div>
+</dialog>
+
+<dialog id="trdlg" aria-label="Trace a story">
+  <div class="dlg-h"><h2 id="trh">Trace a story</h2><span class="spacer"></span><span class="tourdots" id="trdots"></span></div>
+  <div class="dlg-b" id="trb"></div>
+  <div class="dlg-f"><button class="ghost" data-close>Cancel</button><span class="spacer"></span><span class="small muted" id="trmsg"></span><button id="trback">Back</button><button class="primary" id="trnext">Next</button></div>
+</dialog>
+
+<dialog id="bddlg" class="bdfull" aria-label="Cork board"><div class="bdwrap" id="bdwrap">
+  <div class="bdtop"><b id="bdname">Cork board</b><span class="small" id="bdstate"></span><span class="spacer"></span>
+    <select id="bdstyle" aria-label="Style"><option value="clean">Clean</option><option value="sketch">Sketch</option></select>
+    <button type="button" class="small" id="bdundo" disabled>Undo</button><button type="button" class="small" id="bdredo" disabled>Redo</button><button type="button" class="small" id="bdhist">History</button><button type="button" class="small ghost" data-edkeys>Keys</button>
+    <button type="button" class="small" id="bdzout" aria-label="Zoom out">−</button><button type="button" class="small" id="bdzin" aria-label="Zoom in">+</button><button type="button" class="small" id="bdfit">Fit all</button>
+    <span class="bdfrnav"><button type="button" class="small" id="bdfprev" aria-label="Previous frame">‹</button><span class="small" id="bdfr">Frames</span><button type="button" class="small" id="bdfnext" aria-label="Next frame">›</button></span>
+    <button type="button" class="small" id="bdhost">Host</button><button type="button" class="small" id="bdimp">Import</button><button type="button" class="small" id="bdexp">Export</button><button type="button" class="small" id="bdsidebtn">Add</button><button type="button" class="small" id="bdnavbtn" aria-pressed="false" aria-controls="bdnav">Objects</button><button type="button" class="small primary" id="bdx">Done</button></div>
+  <div class="bdtools" id="bdtools"></div>
+  <div class="bdstage"><canvas id="bdcan" tabindex="0" aria-label="Board"></canvas><textarea id="bdedit" class="bdedit" aria-label="Text"></textarea><canvas id="bdmini" class="bdmini" width="180" height="120" aria-label="Minimap"></canvas>
+    <div class="bdpop" id="bdpop" hidden></div></div>
+  <aside class="bdside" id="bdside"></aside>
+  <aside class="bdnav" id="bdnav" aria-label="Objects on the board"></aside>
+  <div class="bdprops" id="bdprops"></div>
+</div></dialog>
+
+<dialog id="prdlg" aria-label="Profile">
+  <div class="dlg-h"><h2 id="prh">Profile</h2><span class="spacer"></span><button class="ghost" data-close>✕</button></div>
+  <div class="dlg-b" id="prb"></div>
+  <div class="dlg-f"><button class="ghost" data-close>Cancel</button><span class="spacer"></span><span class="small muted" id="prmsg"></span><button class="primary" id="prsave">Save</button></div>
+</dialog>
+
+<dialog id="magdlg" aria-label="New magazine">
+  <div class="dlg-h"><h2>New magazine</h2><span class="spacer"></span><button class="ghost" data-close>✕</button></div>
+  <div class="dlg-b" id="magb"></div>
+  <div class="dlg-f"><span class="small muted spacer" id="magmsg"></span><button class="primary" id="maggo">Make magazine</button></div>
+</dialog>
+
+<dialog id="whdlg" aria-label="Publish on Wormhole">
+  <div class="dlg-h"><h2 id="whh">Publish on Wormhole</h2><span class="spacer"></span><button class="ghost" data-close>✕</button></div>
+  <div class="dlg-b" id="whb"></div>
+  <div class="dlg-f"><span class="small muted spacer" id="whmsg"></span><button class="primary" id="whgo">Publish and send the code</button></div>
+</dialog>
+
+<dialog id="mrdlg" aria-label="Make report">
+  <div class="dlg-h"><h2 id="mrh">Make report</h2><span class="spacer"></span><button class="ghost" data-close>✕</button></div>
+  <div class="dlg-b" id="mrb"></div>
+  <div class="dlg-f"><span class="small muted spacer" id="mrmsg"></span><button class="primary" id="mrgo">Make report</button></div>
+</dialog>
+
+<dialog id="wrdlg" aria-label="Write a spread">
+  <div class="dlg-h"><h2 id="wrh">Write a spread</h2><span class="spacer"></span><button class="ghost" data-close>✕</button></div>
+  <div class="dlg-b" id="wrb"></div>
+  <div class="dlg-f"><span class="small muted spacer" id="wrmsg"></span><button id="wralt" hidden></button><button class="primary" id="wrgo">Crawl</button></div>
+</dialog>
+
+<dialog id="wrwin" class="wrwin" aria-label="Writer">
+  <div class="dlg-h"><h2 id="wrwh">Writer</h2><span class="spacer"></span><button class="primary small" id="wrsend">Send</button><button class="ghost" data-close>✕</button></div>
+  <div class="tabstrip wrmob" id="wrmob"></div>
+  <div class="wrgrid"><div class="wrdoc" id="wrdoc"></div><aside class="wrside"><div class="tabstrip" id="wrtabs"></div><div id="wrsrc"></div></aside></div>
+</dialog>
+
+<dialog id="chromedlg" aria-label="Chrome needed">
+  <div class="dlg-h"><h2 id="chromeh">These sites need Chrome</h2><span class="spacer"></span><button class="ghost" data-close>✕</button></div>
+  <div class="dlg-b" id="chromeb"></div>
+  <div class="dlg-f" id="chromef"></div>
+</dialog>
+
+<dialog class="laycustom" id="edstudio" aria-label="Editorial mode"><div class="edw" id="edw">
+  <header class="edtop"><img class="edbrand" src="/favicon.svg" alt=""><b class="edname" id="edname"></b><span class="small" id="edsize"></span><span class="small" id="edmsg"></span><button type="button" id="edcut" hidden></button>
+    <span class="edsep"></span><button type="button" id="edundo" disabled aria-label="Undo"><span class="edic">↶</span><span class="edlab"> Undo</span></button><button type="button" id="edredo" disabled aria-label="Redo"><span class="edic">↷</span><span class="edlab"> Redo</span></button>
+    <span class="spacer"></span>
+    <div class="edfindw"><input type="search" id="edfind" placeholder="Find  /" aria-label="Find a tool or setting" autocomplete="off"><div class="edfindr" id="edfindr" hidden role="listbox"></div></div>
+    <button type="button" class="primary" id="edupdate" disabled>Update<span class="edlong"> editorial</span></button>
+    <div class="edmorew"><button type="button" id="edmore" aria-label="More" aria-haspopup="true" aria-expanded="false">⋯</button>
+      <div class="edmorem" id="edmorem" hidden role="menu">
+        <label class="small lc"><input type="checkbox" id="edlive"> Live</label>
+        <div class="seg" id="eddrop" role="group" aria-label="Dropped on another block"><button type="button" data-drop="swap" class="on">Swap</button><button type="button" data-drop="shift">Move along</button></div>
+        <button type="button" id="edaddp">Add page</button>
+        <button type="button" id="edread">Read</button>
+        <button type="button" id="edcalc">Calculate size</button>
+        <button type="button" id="edrevert" disabled>Revert</button>
+        <button type="button" id="edsrcs" aria-pressed="true">Sources column</button>
+        <button type="button" id="edkeysbtn" class="edkeysbtn">Shortcuts <kbd>?</kbd></button>
+      </div></div>
+    <button type="button" class="primary" id="eddone">Done</button></header>
+  <nav class="edrail" id="edrail" aria-label="Tools"></nav>
+  <div class="edctx" id="edctx" role="toolbar" aria-label="Selected block" hidden></div>
+  <aside class="edl"><div class="edlh"><b id="edlt"></b><button type="button" class="ghost" id="edlx" aria-label="Close">✕</button></div><div class="dlg-b" id="edpanel"></div></aside>
+  <div class="edc"><iframe id="edframe" title="Editorial pages" sandbox="allow-scripts"></iframe><div class="edcatch" id="edcatch" hidden></div><div class="edmenu" id="edmenu" hidden></div><input type="file" id="edpick" accept="image/*" multiple hidden></div>
+  <aside class="edrt" id="edr"></aside><div class="edfoot" id="edfoot"><nav class="edstrip" id="edstrip" aria-label="Pages"></nav><div class="edfootc"><button type="button" id="edback" aria-label="Back a page">‹</button><b class="edwhere" id="edwhere" aria-live="polite"></b><button type="button" id="ednext" aria-label="On a page">›</button><div class="edzoom" role="group" aria-label="Zoom"><button type="button" id="edzout" aria-label="Zoom out">−</button><input type="range" id="edzr" min="100" max="400" step="5" value="100" aria-label="Zoom"><button type="button" id="edzfit" title="Fit the page">Fit</button><button type="button" id="edzin" aria-label="Zoom in">+</button></div><div class="seg edviews" id="edviews" role="group" aria-label="View"><button type="button" data-edv="focus" aria-pressed="false">Page</button><button type="button" data-edv="book" aria-pressed="false">Spreads</button><button type="button" data-edv="all" aria-pressed="false">Grid view</button></div></div></div><div class="edpop" id="edpop" hidden></div>
+  <div class="edsheet" id="edsheet" hidden></div><nav class="edbot" id="edbot" aria-label="Editor"></nav>
+</div></dialog>
+<dialog id="chdlg" class="fulldlg" aria-label="How the headline changed, and figures as they appeared"><div class="dlg-h"><h2 id="chh">How the headline changed, and figures as they appeared</h2><span class="spacer"></span><select id="chpick" aria-label="Original report"></select></div>
+  <div class="chbar"><button type="button" id="chplay">Play</button><select id="chspeed" aria-label="Speed"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select><input type="range" id="chs" min="0" max="0" value="0" aria-label="Step"><span class="small" id="chn"></span></div>
+  <div class="chbody"><div class="chtop" id="chtop"></div><div class="chstep" id="chstep"></div><div class="chtext mkpage" id="chtext"></div></div></dialog>
+<dialog id="cgdlg" class="fulldlg" aria-label="Citations"><div class="dlg-h"><h2 id="cgh">Citations</h2><span class="spacer"></span><button class="ghost" data-close>✕</button></div><div class="cgbody" id="cgb"></div></dialog>
+<dialog id="trbdlg" aria-label="Run the baseline again"><div class="dlg-h"><h2>Run the baseline again</h2><span class="spacer"></span><button class="ghost" data-close>✕</button></div><div class="dlg-b" id="trbb"></div><div class="dlg-f"><span class="small muted spacer" id="trbmsg"></span><button class="primary" id="trbgo">Search again</button></div></dialog>
+<dialog id="fpdlg" class="fulldlg" aria-label="Fingerprint"><div class="dlg-h"><h2 id="fph">Fingerprint</h2><span class="spacer"></span><button class="ghost" data-close>✕</button></div><div class="dlg-b fpcard" id="fpb"></div></dialog>
+<dialog id="tredlg" aria-label="Edit trace"><div class="dlg-h"><h2>Edit trace</h2><span class="spacer"></span><button class="ghost" data-close>✕</button></div><div class="dlg-b" id="treb"></div></dialog>
+<dialog id="tldlg" class="fulldlg" aria-label="Timeline"><div class="dlg-h"><h2 id="tlh">Timeline</h2><span class="spacer"></span><button type="button" id="tlplay">Pause</button><select id="tlspeed" aria-label="Speed"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></div><div class="tlbody" id="tlb"></div></dialog>
+<dialog id="mkdlg" class="fulldlg" aria-label="Original, marked by every source"><div class="dlg-h"><h2 id="mkh">Original</h2><span class="spacer"></span><select id="mkpick" aria-label="Original report"></select></div><div class="mkbar" id="mkbar"></div><div class="mkbook" id="mkbook"></div><div class="mknote" id="mknote"></div></dialog>
+<dialog id="cutdlg" aria-label="What does not fit"><div class="dlg-h"><button type="button" class="ghost dlgback" id="cutback">← Back</button><h2>Does not fit</h2><span class="spacer"></span></div><div class="dlg-b" id="cutb"></div><div class="dlg-f"><span class="spacer"></span><button type="button" id="cutlater">Not now</button></div></dialog>
+<dialog id="pickdlg" aria-label="Pick from a source"><div id="pickb"></div></dialog>
+<dialog id="edkeysdlg" aria-label="Shortcuts"><div class="dlg-h"><h2>Shortcuts</h2><span class="spacer"></span><button type="button" class="ghost" id="edkeysx" aria-label="Close">✕</button></div><div class="dlg-b" id="edkeysb"></div></dialog>
+<dialog id="edlivedlg" aria-label="Live preview"><div class="dlg-h"><h2>Live preview</h2></div><div class="dlg-b"><div class="row edlivech"><button type="button" data-live="1">Live: redraw as I edit</button><button type="button" data-live="0">Redraw on Update editorial</button></div></div></dialog>
+<div class="edfly2" id="edfly2" hidden></div>
+<dialog id="backdlg" aria-label="Layout history"><div class="dlg-h"><h2>Dossier layouts</h2><span class="spacer"></span><button type="button" class="ghost" id="backx" aria-label="Close">✕</button></div><div class="dlg-b" id="backb"></div><div class="dlg-f"><span class="small muted" id="backm"></span><span class="spacer"></span><button type="button" class="primary" id="backgo">Put back</button></div></dialog>
+<dialog class="laycustom" id="readdlg" aria-label="Read"><div class="rdw"><div class="ls-bar"><b>Read</b><span class="small muted" id="readmsg"></span><span class="spacer"></span><button type="button" class="primary" id="readdone">Done</button></div><iframe id="readframe" title="The issue, side by side" sandbox="allow-scripts"></iframe></div></dialog>
+<dialog id="codedlg" aria-label="How this was made"><div class="dlg-h"><h2>How this was made</h2><span class="spacer"></span><button type="button" class="ghost" id="codex" aria-label="Close">✕</button></div>
+  <div class="dlg-b"><input type="search" id="codeq" placeholder="Find a part, a site or a setting" aria-label="Find in the code map" style="width:100%;margin-bottom:8px"><div id="codeb"></div></div></dialog>
+<dialog id="srcadddlg" aria-label="Add a source"><div class="dlg-h"><h2>Add a source</h2><span class="spacer"></span><button type="button" class="ghost" id="sax" aria-label="Close">✕</button></div>
+  <div class="dlg-b"><div class="form"><label>Address<input type="url" id="saurl" placeholder="https://example.com"></label>
+    <label>Kind<select id="sakind"><option value="auto">Auto</option><option value="site">Website or feed</option><option value="social">Social account</option><option value="show">Show or podcast</option><option value="map">Map layer (ArcGIS)</option></select></label>
+    <label>Name<input type="text" id="saname"></label><label id="safeedl">Feed<input type="url" id="safeed" placeholder="https://example.com/feed"></label><label id="salabl">Label<select id="salab"></select></label></div>
+  <div class="row" style="margin-top:8px"><button type="button" id="satest">Test it</button><button type="button" id="sago" class="primary">Add</button><span class="small muted" id="samsg"></span></div><div id="sares"></div></div></dialog>
+<dialog id="mldlg" class="mldlg" aria-label="Map layers"><div class="dlg-h"><h2>Map layers</h2><span class="spacer"></span><button type="button" class="ghost" id="mlx" aria-label="Close">✕</button></div>
+  <div class="dlg-b"><div id="mlhave"></div>
+    <h3>Add</h3>
+    <div class="tabstrip" id="mltabs"><button type="button" data-mlt="s2" class="cur">S2 Underground</button><button type="button" data-mlt="url">ArcGIS address</button><button type="button" data-mlt="kml">KML / KMZ</button></div>
+    <div id="mls2"></div>
+    <div id="mlurl" hidden><div class="row"><input type="url" id="mladdr" placeholder="A layer, service, web map or Hub address" aria-label="ArcGIS address" style="flex:1"><button type="button" id="mlfind">Find layers</button></div></div>
+    <div id="mlkml" hidden><div class="row"><button type="button" id="mlpickf">Pick a .kml or .kmz file</button><input type="file" id="mlfile" accept=".kml,.kmz,application/vnd.google-earth.kml+xml,application/vnd.google-earth.kmz" hidden></div>
+      <div class="row"><input type="url" id="mlkaddr" placeholder="Or a .kml or .kmz address" aria-label="KML or KMZ address" style="flex:1"><button type="button" id="mlkgo">Add</button></div></div>
+    <div id="mlpick"></div><span class="small muted" id="mlmsg"></span></div></dialog>
+<dialog id="depdlg" aria-label="Where the count comes from"><div class="dlg-h"><h2 id="deph">Forces</h2><span class="spacer"></span><button type="button" class="ghost" id="depx" aria-label="Close">✕</button></div><div class="dlg-b" id="depb"></div></dialog>
+<dialog id="usedlg" aria-label="Usage"><div class="dlg-h"><h2>Usage</h2><span class="spacer"></span><button type="button" class="ghost" id="usex" aria-label="Close">✕</button></div><div class="dlg-b" id="useb"></div></dialog>
+<dialog id="testdlg" aria-label="Run a test"><div class="dlg-h"><h2>Run a test</h2><span class="spacer"></span><button type="button" id="tsclose">Close</button></div><div class="dlg-b"><div id="tsb"></div><div class="row" style="margin-top:10px"><button type="button" class="primary" id="tsgo">Start test</button></div></div></dialog>
+<div id="testbar" role="status" hidden></div>
+<dialog id="postdlg" aria-label="Post"><div class="dlg-h"><h2 id="posth">Post</h2><span class="spacer"></span><button type="button" id="postclose">Close</button></div><div class="dlg-b"><div id="postb"></div><div class="row" style="margin-top:10px"><button type="button" class="primary" id="postgo">Post</button><span class="small muted" id="postmsg"></span></div></div></dialog>
+<dialog id="cipdlg" aria-label="Cipher">
+  <div class="dlg-h"><h2>Your cipher</h2><span class="spacer"></span><button class="ghost" data-close>✕</button></div>
+  <div class="dlg-b" id="cipb"></div>
+  <div class="dlg-f"><button class="primary" data-close>Done</button></div>
+</dialog>
+
+<div class="overlay" id="overlay"><div><img src="/logo.svg" alt=""><h1 id="ovh">PIQUET</h1><p class="muted" id="ovp"></p></div></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="sr" id="a11ylive" aria-live="polite"></div><div class="sr" id="a11yalert" role="alert"></div>
+<div class="updov" id="updov" hidden role="status"><img src="/loader.webp" alt=""><b id="updovh">Updating</b></div>
+<button type="button" class="boot" id="boot" aria-label="Enter Piquet"><img src="/boot-still.webp" alt="Piquet"><b id="bootgo">Press Enter</b></button>
+
+<!-- The page's code, a file for each part, in this order: each uses what the ones before it define. -->
+<script src="/js/app.js"></script>
+<script src="/js/chips.js"></script>
+<script src="/js/dash.js"></script>
+<script src="/js/tabdash.js"></script>
+<script src="/js/a11y.js"></script>
+<script src="/js/edit.js"></script>
+<script src="/js/objnav.js"></script>
+<script src="/js/access.js"></script>
+<script src="/js/brief.js"></script>
+<script src="/js/feeds.js"></script>
+<script src="/js/cip.js"></script>
+<script src="/js/warroom.js"></script>
+<script src="/js/signals.js"></script>
+<script src="/js/editions.js"></script>
+<script src="/js/pages.js"></script>
+<script src="/js/log.js"></script>
+<script src="/js/devices.js"></script>
+<script src="/js/screens.js"></script>
+<script src="/js/views.js"></script>
+<script src="/js/tests.js"></script>
+<script src="/js/settings.js"></script>
+<script src="/js/bots.js"></script>
+<script src="/js/controls.js"></script>
+<script src="/js/console.js"></script>
+<script src="/js/dossiers.js"></script>
+<script src="/js/traces.js"></script>
+<script src="/js/fingerprints.js"></script>
+<script src="/js/tour.js"></script>
+<script src="/js/editorial.js"></script>
+<script src="/js/report.js"></script>
+<script src="/js/writer.js"></script>
+<script src="/js/popouts.js"></script>
+<script src="/js/counts.js"></script>
+<script src="/js/sidebars.js"></script>
+<script src="/js/board.js"></script>
+<script src="/js/presence.js"></script>
+<script src="/js/fit.js"></script>
+<script src="/js/phone.js"></script>
+<script src="/js/maps.js"></script>
+<script src="/js/sats.js"></script>
+<script src="/js/mapstudio.js"></script>
+<script src="/js/mapdraw.js"></script>
+<script src="/js/mapexport.js"></script>
+<script src="/js/graphics.js"></script>
+<script src="/js/encyclopedia.js"></script>
+<script src="/js/library.js"></script>
+<script src="/js/browse.js"></script>
+<script src="/js/proseissue.js"></script>
+<script src="/js/prosefind.js"></script>
+<script src="/js/sympick.js"></script>
+<script src="/js/prosestudio.js"></script>
+<script src="/js/turnover.js"></script>
+<script src="/js/stack.js"></script>
+<script src="/js/displays.js"></script>
+<script src="/js/briefshow.js"></script>
+<script src="/js/sleep.js"></script>
+<script src="/js/start.js"></script>
+</body>
+</html>

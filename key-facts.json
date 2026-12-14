@@ -1,0 +1,86 @@
+{
+  "_note": "What each free key's service states about its limits and lifetime, with the page that states it (src). days: how long a key lasts when it expires. Shown on the Free keys cards.",
+  "checked": "2026-11-23",
+  "_note_checked": "checked: the day the limits were last written or changed (from the history of the code they were kept in until 27 November 2026).",
+  "keys": {
+    "apidata": {
+      "limits": "1,000 requests an hour per key, shared by every api.data.gov service",
+      "src": "https://api.data.gov/docs/developer-manual/",
+      "life": "Does not expire",
+      "checked": ""
+    },
+    "courtlistener": {
+      "limits": "5 requests a minute, 50 an hour, 125 a day",
+      "src": "https://www.courtlistener.com/help/api/rest/",
+      "life": "Lasts until you reset it on your profile page",
+      "checked": ""
+    },
+    "companies_house": {
+      "limits": "600 requests every 5 minutes",
+      "src": "https://developer-specs.company-information.service.gov.uk/guides/rateLimiting",
+      "life": "Does not expire",
+      "checked": ""
+    },
+    "sam": {
+      "limits": "10 requests a day with a personal key and no SAM role; 1,000 a day with a role or a system account",
+      "src": "https://open.gsa.gov/api/entity-api/",
+      "life": "90 days, then a new key from your SAM.gov account",
+      "days": 90,
+      "checked": ""
+    },
+    "dol": {
+      "limits": "Not published; Piquet sends at most one request every 2 seconds and 500 a day",
+      "src": "https://dataportal.dol.gov/",
+      "life": "Not published",
+      "checked": ""
+    },
+    "edgar": {
+      "limits": "10 requests a second, with your name and email in each request",
+      "src": "https://www.sec.gov/os/accessing-edgar-data",
+      "life": "No key",
+      "checked": ""
+    },
+    "opensanctions": {
+      "limits": "Counted in credits: 2,000 free on sign-up, one per search; free non-commercial access on request",
+      "src": "https://www.opensanctions.org/api/",
+      "life": "Credits last a year",
+      "checked": ""
+    },
+    "ucdp": {
+      "limits": "5,000 requests a day; failed requests count too",
+      "src": "https://ucdp.uu.se/apidocs/",
+      "life": "Lasts until UCDP revokes it",
+      "checked": ""
+    },
+    "abuseipdb": {
+      "limits": "1,000 checks a day on the free plan; Piquet asks once a day",
+      "src": "https://docs.abuseipdb.com/",
+      "life": "Does not expire",
+      "checked": ""
+    },
+    "firms": {
+      "limits": "5,000 requests every 10 minutes (a long request counts as several)",
+      "src": "https://firms.modaps.eosdis.nasa.gov/api/map_key/",
+      "life": "Does not expire",
+      "checked": ""
+    },
+    "acled": {
+      "limits": "Not published; ACLED's paging requests do not count against its limits. Piquet reads once a week, one request every 3 seconds, at most 60 a day",
+      "src": "https://acleddata.com/api-documentation/getting-started",
+      "life": "Login token 24 hours, refresh token 14 days (Piquet renews both itself)",
+      "checked": ""
+    },
+    "kaggle": {
+      "limits": "Not published; Piquet sends one request a day for the dataset's description, one more when its file changed, at most 40 a day",
+      "src": "https://www.kaggle.com/docs/api",
+      "life": "A legacy key lasts until you expire it; a new token until it expires or you revoke it",
+      "checked": ""
+    },
+    "dvids": {
+      "limits": "Not published; Piquet sends at most one request every 2 seconds and 1,000 a day",
+      "src": "https://api.dvidshub.net/docs",
+      "life": "Not published",
+      "checked": ""
+    }
+  }
+}

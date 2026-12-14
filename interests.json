@@ -1,0 +1,393 @@
+{
+  "_note": "Outlets and words behind the Religion, Sports and Politics picks. Each source needs a name and a domain; country, owner and feed are optional (the feed is found on its own when left out). \"chrome\": true marks a site that refuses plain requests, so picking it asks about Chrome. Outlets already in sources.txt or config.json are not crawled twice: the pick only tags them. Words follow lexicon.json: a trailing * matches word endings. \"shared\" lists words many faiths or many sports use alike (archbishop, diocese, playoffs): they help find stories, but a story counts for a pick only when it also names one of that pick's own words, or comes from its own outlets. \"aka\" lists other names an outlet goes by in news searches. \"today\" is what a dossier following the faith shows for the day: \"rss\" (any feed, today's item), \"usccb\" (the Catholic liturgical day and its readings), \"hebcal\" (the Hebrew date and its holidays), \"sefaria\" (the week's Torah portion and daily study) or \"hijri\" (the Islamic date and holy days). Edit freely.",
+
+  "religion": {
+    "shared": ["archbishop*", "archdiocese*", "diocese*", "bishop*", "cardinal*", "pope", "popes", "pontiff", "papal", "canonization", "canonized",
+               "pastor*", "priest*", "church", "churches", "cathedral*", "parish*", "clergy", "saint", "saints", "patriarch*", "synod*",
+               "monk*", "nun", "nuns", "temple", "temples", "seminar*", "pilgrim*", "faithful", "congregation*", "worship*", "missionar*"],
+    "general": [
+      {"name": "Religion News Service", "domain": "religionnews.com", "country": "US", "owner": "nonprofit", "feed": "https://religionnews.com/feed/"},
+      {"name": "Religion Unplugged", "domain": "religionunplugged.com", "country": "US", "owner": "nonprofit", "feed": "https://religionunplugged.com/news?format=rss"}
+    ],
+    "faiths": {
+      "catholic": {"name": "Catholic",
+        "terms": ["Catholic*", "Vatican", "Holy See", "pope", "pontiff", "papal", "Pope Leo", "archbishop*", "archdiocese*", "diocese*", "USCCB", "Jesuit*", "canonization", "beatif*", "Catholic Church"],
+        "local": ["Catholic", "diocese", "parish", "archdiocese"],
+        "today": [{"kind": "usccb", "name": "Mass readings", "url": "https://bible.usccb.org/readings.rss"},
+                  {"kind": "rss_day", "name": "Saint of the day", "url": "https://www.vaticannews.va/en/saints.rss.xml"}],
+        "sources": [
+          {"name": "Vatican News", "domain": "vaticannews.va", "country": "VA", "owner": "the Holy See", "feed": "https://www.vaticannews.va/en.rss.xml"},
+          {"name": "Catholic News Agency", "domain": "ewtnnews.com", "aka": ["EWTN News", "EWTN Vatican", "EWTN Global Catholic Network", "Catholic News Agency (CNA)", "catholicnewsagency.com"], "feed": "https://www.ewtnnews.com/rss", "country": "US", "owner": "private (EWTN)"},
+          {"name": "Crux", "domain": "cruxnow.com", "feed": "https://cruxnow.com/feed/", "country": "US", "owner": "private"},
+          {"name": "OSV News", "domain": "osvnews.com", "country": "US", "owner": "private (Our Sunday Visitor)", "feed": "https://www.osvnews.com/feed/", "aka": ["Catholic News Service", "CNS"]},
+          {"name": "The Pillar", "domain": "pillarcatholic.com", "country": "US", "owner": "private", "feed": "https://www.pillarcatholic.com/feed"},
+          {"name": "National Catholic Reporter", "domain": "ncronline.org", "country": "US", "owner": "nonprofit", "feed": "https://www.ncronline.org/rss.xml"},
+          {"name": "National Catholic Register", "domain": "ncregister.com", "country": "US", "owner": "private (EWTN)", "feed": "https://www.ncregister.com/feeds/general-news.xml"},
+          {"name": "America Magazine", "domain": "americamagazine.org", "country": "US", "owner": "Jesuit", "feed": "https://www.americamagazine.org/feed/"},
+          {"name": "Aleteia", "domain": "aleteia.org", "country": "FR", "owner": "private", "feed": "https://aleteia.org/feed/"},
+          {"name": "Catholic World Report", "domain": "catholicworldreport.com", "country": "US", "owner": "private (Ignatius Press)", "feed": "https://www.catholicworldreport.com/feed/"},
+          {"name": "The Good Newsroom", "domain": "thegoodnewsroom.org", "country": "US", "owner": "Archdiocese of New York", "diocese": "New York", "feed": "https://thegoodnewsroom.org/feed/"},
+          {"name": "The Tablet", "domain": "thetablet.org", "country": "US", "owner": "Diocese of Brooklyn", "diocese": "Brooklyn", "feed": "https://thetablet.org/feed/"},
+          {"name": "Angelus", "domain": "angelusnews.com", "country": "US", "owner": "Archdiocese of Los Angeles", "diocese": "Los Angeles", "feed": "https://angelusnews.com/feed"},
+          {"name": "Catholic Review", "domain": "catholicreview.org", "country": "US", "owner": "Archdiocese of Baltimore", "diocese": "Baltimore", "feed": "https://catholicreview.org/feed/"},
+          {"name": "CatholicPhilly", "domain": "catholicphilly.com", "country": "US", "owner": "Archdiocese of Philadelphia", "diocese": "Philadelphia", "feed": "https://catholicphilly.com/feed/"},
+          {"name": "The Catholic Spirit", "domain": "thecatholicspirit.com", "country": "US", "owner": "Archdiocese of Saint Paul and Minneapolis", "diocese": "Saint Paul and Minneapolis", "feed": "https://www.thecatholicspirit.com/feed/"},
+          {"name": "Denver Catholic", "domain": "denvercatholic.org", "country": "US", "owner": "Archdiocese of Denver", "diocese": "Denver", "feed": "https://www.denvercatholic.org/blog-feed.xml"},
+          {"name": "The Catholic Sun", "domain": "catholicsun.org", "country": "US", "owner": "Diocese of Phoenix", "diocese": "Phoenix", "feed": "https://www.catholicsun.org/feed/"},
+          {"name": "The Catholic Telegraph", "domain": "thecatholictelegraph.com", "country": "US", "owner": "Archdiocese of Cincinnati", "diocese": "Cincinnati", "feed": "https://thecatholictelegraph.com/feed/"},
+          {"name": "Arkansas Catholic", "domain": "arkansas-catholic.org", "country": "US", "owner": "Diocese of Little Rock", "diocese": "Little Rock", "feed": "https://arkansas-catholic.org/feed/"},
+          {"name": "The Texas Catholic", "domain": "texascatholic.com", "country": "US", "owner": "Diocese of Dallas", "diocese": "Dallas", "feed": "https://texascatholic.com/feed/"}
+        ]},
+      "protestant": {"name": "Protestant and evangelical",
+        "terms": ["evangelical*", "Southern Baptist*", "Baptist church*", "United Methodist", "Methodist church*", "Lutheran Church", "ELCA", "Missouri Synod", "Presbyterian Church", "PCUSA", "Episcopal Church", "Anglican*", "Church of England", "Archbishop of Canterbury", "Pentecostal*", "Assemblies of God", "megachurch*", "Protestant*", "pastor*"],
+        "local": ["church", "pastor", "Baptist", "Methodist", "evangelical"],
+        "today": [{"kind": "rss", "name": "Verse of the day", "url": "https://www.biblegateway.com/votd/get/?format=atom&version=NIV"},
+                  {"kind": "rss", "name": "Our Daily Bread", "url": "https://odb.org/feed/"}],
+        "sources": [
+          {"name": "Christianity Today", "domain": "christianitytoday.com", "country": "US", "owner": "nonprofit", "feed": "https://www.christianitytoday.com/feed/"},
+          {"name": "Baptist Press", "domain": "baptistpress.com", "country": "US", "owner": "Southern Baptist Convention"},
+          {"name": "The Christian Post", "domain": "christianpost.com", "country": "US", "owner": "private"},
+          {"name": "WORLD", "domain": "wng.org", "country": "US", "owner": "nonprofit"},
+          {"name": "Christian Daily International", "domain": "christiandaily.com", "country": "US", "owner": "private", "feed": "https://www.christiandaily.com/rss.xml"},
+          {"name": "Premier Christian News", "domain": "premierchristian.news", "country": "UK", "owner": "private"},
+          {"name": "Church Times", "domain": "churchtimes.co.uk", "country": "UK", "owner": "private"},
+          {"name": "Episcopal News Service", "domain": "episcopalnewsservice.org", "country": "US", "owner": "The Episcopal Church", "feed": "https://episcopalnewsservice.org/feed/"},
+          {"name": "Reporter", "domain": "reporter.lcms.org", "country": "US", "owner": "Lutheran Church–Missouri Synod", "feed": "https://reporter.lcms.org/feed/"}
+        ]},
+      "baptist": {
+        "name": "Baptist",
+        "terms": ["Baptist*", "Southern Baptist*", "SBC", "Southern Baptist Convention", "Cooperative Baptist", "American Baptist", "National Baptist", "International Mission Board", "North American Mission Board", "Lifeway", "ERLC", "Baptist church*"],
+        "local": ["Baptist", "First Baptist", "Baptist church"],
+        "today": [{"kind": "rss", "name": "Verse of the day", "url": "https://www.biblegateway.com/votd/get/?format=atom&version=NIV"}, {"kind": "rss", "name": "Our Daily Bread", "url": "https://odb.org/feed/"}],
+        "sources": [
+          {"name": "Baptist Press", "domain": "baptistpress.com", "country": "US", "owner": "Southern Baptist Convention"},
+          {"name": "Baptist News Global", "domain": "baptistnews.com", "country": "US", "owner": "nonprofit", "feed": "https://baptistnews.com/feed/"},
+          {"name": "The Alabama Baptist", "domain": "thealabamabaptist.org", "country": "US", "owner": "Alabama Baptist State Convention", "feed": "https://thealabamabaptist.org/feed/"},
+          {"name": "Biblical Recorder", "domain": "brnow.org", "country": "US", "owner": "Baptist State Convention of North Carolina", "feed": "https://www.brnow.org/news/feed/"},
+          {"name": "Baptist Standard", "domain": "baptiststandard.com", "country": "US", "owner": "nonprofit (Texas)", "feed": "https://baptiststandard.com/feed/"},
+          {"name": "Word&Way", "domain": "wordandway.org", "country": "US", "owner": "nonprofit", "feed": "https://wordandway.org/feed/"}
+        ]
+      },
+      "orthodox": {"name": "Eastern Orthodox",
+        "terms": ["Orthodox Church", "Eastern Orthodox", "Orthodox Christian*", "Ecumenical Patriarch*", "Patriarch Kirill", "Patriarch Bartholomew", "Moscow Patriarchate", "Russian Orthodox", "Ukrainian Orthodox", "Greek Orthodox", "Serbian Orthodox", "Coptic*", "Antiochian"],
+        "local": ["Orthodox church", "Greek Orthodox", "Coptic"],
+        "sources": [
+          {"name": "Orthodox Times", "domain": "orthodoxtimes.com", "country": "GR", "owner": "private", "feed": "https://orthodoxtimes.com/feed/"},
+          {"name": "OrthoChristian", "domain": "orthochristian.com", "country": "RU", "owner": "Sretensky Monastery", "feed": "https://orthochristian.com/xml/rss.xml"},
+          {"name": "Public Orthodoxy", "domain": "publicorthodoxy.org", "country": "US", "owner": "Fordham University", "feed": "https://publicorthodoxy.org/feed/"},
+          {"name": "Orthodox Church in America", "domain": "oca.org", "country": "US", "owner": "Orthodox Church in America", "feed": "https://www.oca.org/news/feed"}
+        ]},
+      "lds": {"name": "Latter-day Saints",
+        "terms": ["Latter-day Saint*", "LDS Church", "Mormon*", "Church of Jesus Christ of Latter-day Saints", "First Presidency", "Quorum of the Twelve"],
+        "local": ["Latter-day Saints", "LDS", "Mormon"],
+        "sources": [
+          {"name": "Church News", "domain": "thechurchnews.com", "country": "US", "owner": "Deseret News (church-owned)", "feed": "https://www.thechurchnews.com/rss/latest.rss"},
+          {"name": "Deseret News", "domain": "deseret.com", "country": "US", "owner": "private (church-owned)", "feed": "https://www.deseret.com/rss/faith.rss"},
+          {"name": "Church Newsroom", "domain": "newsroom.churchofjesuschrist.org", "country": "US", "owner": "The Church of Jesus Christ of Latter-day Saints", "feed": "https://newsroom.churchofjesuschrist.org/rss"}
+        ]},
+      "jewish": {"name": "Jewish",
+        "terms": ["Jewish", "Jews", "Judaism", "synagogue*", "rabbi*", "antisemit*", "anti-Semit*", "Hanukkah", "Yom Kippur", "Rosh Hashanah", "Passover", "Hasidic", "Chabad", "Torah", "kosher"],
+        "local": ["Jewish", "synagogue", "rabbi"],
+        "today": [{"kind": "hebcal", "name": "Hebrew date"}, {"kind": "sefaria", "name": "Study"}],
+        "sources": [
+          {"name": "JTA", "domain": "jta.org", "country": "US", "owner": "nonprofit (70 Faces Media)", "feed": "https://www.jta.org/feed"},
+          {"name": "The Forward", "domain": "forward.com", "country": "US", "owner": "nonprofit", "feed": "https://forward.com/feed/"},
+          {"name": "Jewish Insider", "domain": "jewishinsider.com", "country": "US", "owner": "private", "feed": "https://jewishinsider.com/feed/"},
+          {"name": "Jewish News Syndicate", "domain": "jns.org", "country": "US", "owner": "nonprofit", "feed": "https://www.jns.org/index.rss"},
+          {"name": "The Jewish Chronicle", "domain": "thejc.com", "country": "UK", "owner": "private", "feed": "https://www.thejc.com/rss"},
+          {"name": "Tablet", "domain": "tabletmag.com", "country": "US", "owner": "nonprofit"},
+          {"name": "Jerusalem Post", "domain": "jpost.com", "country": "IL", "owner": "private", "feed": "https://www.jpost.com/rss/rssfeedsfrontpage.aspx"},
+          {"name": "Times of Israel", "domain": "timesofisrael.com", "feed": "https://www.timesofisrael.com/feed/"},
+          {"name": "eJewishPhilanthropy", "domain": "ejewishphilanthropy.com", "country": "US", "owner": "private", "feed": "https://ejewishphilanthropy.com/feed/"},
+          {"name": "Jewish Journal", "domain": "jewishjournal.com", "country": "US", "owner": "private", "feed": "https://jewishjournal.com/feed/"}
+        ]},
+      "muslim": {"name": "Muslim",
+        "terms": ["Muslim*", "Islam", "Islamic", "mosque*", "imam*", "Ramadan", "Eid al-Fitr", "Eid al-Adha", "hajj", "Quran", "Koran", "halal", "Islamophobi*", "mufti"],
+        "local": ["Muslim", "mosque", "Islamic center"],
+        "today": [{"kind": "hijri", "name": "Islamic date"}],
+        "sources": [
+          {"name": "5Pillars", "domain": "5pillarsuk.com", "country": "UK", "owner": "private", "feed": "https://5pillarsuk.com/feed/"},
+          {"name": "The Muslim News", "domain": "muslimnews.co.uk", "country": "UK", "owner": "private"},
+          {"name": "MuslimMatters", "domain": "muslimmatters.org", "country": "US", "owner": "nonprofit", "feed": "https://muslimmatters.org/feed/"},
+          {"name": "IslamiCity", "domain": "islamicity.org", "country": "US", "owner": "nonprofit"}
+        ]},
+      "hindu": {"name": "Hindu",
+        "terms": ["Hindus", "Hinduism", "Hindu temple*", "Hindu festival*", "Hindu nationalis*", "Hindutva", "Diwali", "Navratri", "Ram Mandir", "Kumbh Mela", "ISKCON", "Sanatan Dharma", "Ganesh Chaturthi", "Durga Puja", "Janmashtami"],
+        "local": ["Hindu", "Hindu temple", "Diwali"],
+        "sources": [
+          {"name": "Hinduism Today", "domain": "hinduismtoday.com", "country": "US", "owner": "Himalayan Academy", "feed": "https://www.hinduismtoday.com/rss.xml"},
+          {"name": "Organiser", "domain": "organiser.org", "country": "IN", "owner": "private (RSS-affiliated)", "feed": "https://organiser.org/feed/"},
+          {"name": "Hindu American Foundation", "domain": "hinduamerican.org", "country": "US", "owner": "nonprofit", "feed": "https://www.hinduamerican.org/feed/"}
+        ]},
+      "buddhist": {"name": "Buddhist",
+        "terms": ["Buddhis*", "Buddha", "Dalai Lama", "Buddhist monk*", "Theravada", "Vesak", "Zen Buddhis*", "Tibetan Buddhis*"],
+        "local": ["Buddhist", "Buddhist temple"],
+        "sources": [
+          {"name": "Lion's Roar", "domain": "lionsroar.com", "country": "US", "owner": "nonprofit", "feed": "https://www.lionsroar.com/feed/"},
+          {"name": "Tricycle", "domain": "tricycle.org", "country": "US", "owner": "nonprofit", "feed": "https://tricycle.org/feed/"},
+          {"name": "Buddhistdoor Global", "domain": "buddhistdoor.net", "country": "HK", "owner": "nonprofit"}
+        ]},
+      "sikh": {"name": "Sikh",
+        "terms": ["Sikh*", "gurdwara*", "Khalsa", "Golden Temple", "Akal Takht", "Vaisakhi", "Khalistan*", "SGPC"],
+        "local": ["Sikh", "gurdwara"],
+        "sources": [
+          {"name": "SikhNet", "domain": "sikhnet.com", "country": "US", "owner": "nonprofit"},
+          {"name": "Sikh Coalition", "domain": "sikhcoalition.org", "country": "US", "owner": "nonprofit", "feed": "https://www.sikhcoalition.org/feed/"}
+        ]},
+      "freedom": {"name": "Religious freedom and persecution",
+        "terms": ["religious freedom", "religious liberty", "freedom of religion", "persecution of Christians", "persecuted Christians", "Christian persecution", "anti-Christian", "blasphemy", "USCIRF", "church attack*", "church burn*", "mosque attack*", "synagogue attack*", "Uyghur*", "Falun Gong", "Rohingya"],
+        "local": ["religious freedom", "religious liberty"],
+        "sources": [
+          {"name": "Forum 18", "domain": "forum18.org", "country": "NO", "owner": "nonprofit", "feed": "https://www.forum18.org/syndication/forum18.xml"},
+          {"name": "International Christian Concern", "domain": "persecution.org", "country": "US", "owner": "nonprofit", "feed": "https://persecution.org/feed/"},
+          {"name": "Bitter Winter", "domain": "bitterwinter.org", "country": "IT", "owner": "nonprofit (CESNUR)", "feed": "https://bitterwinter.org/feed/"},
+          {"name": "Christian Solidarity Worldwide", "domain": "csw.org.uk", "country": "GB", "owner": "nonprofit", "feed": "https://www.csw.org.uk/feed/"}
+        ]}
+    }
+  },
+
+  "sports": {
+    "shared": ["playoff*", "championship*", "champion*", "World Cup", "Olympic*", "draft", "coach*", "MVP", "All-Star*", "title game",
+               "final", "finals", "semifinal*", "league", "season", "tournament*", "stadium*", "rookie*", "trade deadline", "free agen*"],
+    "_note": "National is your country's leagues (the American ones by default); International is world competitions and foreign leagues. Each source says which it serves.",
+    "general": [
+      {"name": "ESPN", "domain": "espn.com", "country": "US", "owner": "private (Disney)", "scope": ["national", "international"], "chrome": true},
+      {"name": "CBS Sports", "domain": "cbssports.com", "country": "US", "owner": "private (Paramount)", "scope": ["national"], "feed": "https://www.cbssports.com/rss/headlines/"},
+      {"name": "Yahoo Sports", "domain": "sports.yahoo.com", "country": "US", "owner": "private", "scope": ["national"], "feed": "https://sports.yahoo.com/rss/"},
+      {"name": "NBC Sports", "domain": "nbcsports.com", "country": "US", "owner": "private (Comcast)", "scope": ["national"]},
+      {"name": "Fox Sports", "domain": "foxsports.com", "country": "US", "owner": "private (Fox)", "scope": ["national"]},
+      {"name": "Sporting News", "domain": "sportingnews.com", "country": "US", "owner": "private", "scope": ["national", "international"], "feed": "https://www.sportingnews.com/us/rss"},
+      {"name": "Sky Sports", "domain": "skysports.com", "country": "UK", "owner": "private (Comcast)", "scope": ["international"], "feed": "https://www.skysports.com/rss/12040"}
+    ],
+    "sports": {
+      "football": {"name": "American football",
+        "national": ["NFL", "Super Bowl", "quarterback*", "touchdown*", "college football", "College Football Playoff", "Heisman", "SEC football", "Big Ten football", "NFL draft"],
+        "international": ["NFL London", "NFL Munich", "NFL International", "CFL", "Grey Cup", "European League of Football"],
+        "local": ["football"],
+        "sources": [
+          {"name": "Pro Football Talk", "domain": "profootballtalk.nbcsports.com", "country": "US", "owner": "private (Comcast)", "scope": ["national"], "feed": "https://www.nbcsports.com/nfl/profootballtalk.atom"},
+          {"name": "NFL.com", "domain": "nfl.com", "country": "US", "owner": "the NFL", "scope": ["national", "international"]},
+          {"name": "247Sports", "domain": "247sports.com", "country": "US", "owner": "private", "scope": ["national"]},
+          {"name": "On3", "domain": "on3.com", "country": "US", "owner": "private", "scope": ["national"]}
+        ]},
+      "basketball": {"name": "Basketball",
+        "national": ["NBA", "WNBA", "March Madness", "Final Four", "college basketball", "NBA draft", "NBA Finals"],
+        "international": ["FIBA", "EuroLeague", "EuroBasket", "Olympic basketball", "Basketball World Cup"],
+        "local": ["basketball"],
+        "sources": [
+          {"name": "NBA.com", "domain": "nba.com", "country": "US", "owner": "the NBA", "scope": ["national"], "chrome": true},
+          {"name": "Eurohoops", "domain": "eurohoops.net", "country": "GR", "owner": "private", "scope": ["international"]}
+        ]},
+      "baseball": {"name": "Baseball",
+        "national": ["MLB", "Major League Baseball", "World Series", "home run*", "pitcher*", "MLB playoffs", "Cy Young"],
+        "international": ["World Baseball Classic", "Nippon Professional Baseball", "KBO", "Caribbean Series"],
+        "local": ["baseball"],
+        "sources": [
+          {"name": "MLB.com", "domain": "mlb.com", "country": "US", "owner": "MLB", "scope": ["national"], "feed": "https://www.mlb.com/feeds/news/rss.xml"},
+          {"name": "MLB Trade Rumors", "domain": "mlbtraderumors.com", "country": "US", "owner": "private", "scope": ["national"]},
+          {"name": "Baseball America", "domain": "baseballamerica.com", "country": "US", "owner": "private", "scope": ["national", "international"]}
+        ]},
+      "hockey": {"name": "Hockey",
+        "national": ["NHL", "Stanley Cup", "AHL", "NHL draft"],
+        "international": ["IIHF", "KHL", "World Juniors", "Olympic hockey", "4 Nations Face-Off", "Ice Hockey World Championship"],
+        "local": ["hockey"],
+        "sources": [
+          {"name": "NHL.com", "domain": "nhl.com", "country": "US", "owner": "the NHL", "scope": ["national"]},
+          {"name": "Daily Faceoff", "domain": "dailyfaceoff.com", "country": "US", "owner": "private", "scope": ["national"]},
+          {"name": "IIHF", "domain": "iihf.com", "country": "CH", "owner": "governing body", "scope": ["international"]}
+        ]},
+      "soccer": {"name": "Soccer",
+        "national": ["MLS", "Major League Soccer", "USMNT", "USWNT", "NWSL", "U.S. Soccer", "Leagues Cup", "U.S. Open Cup"],
+        "international": ["Premier League", "Champions League", "Europa League", "World Cup", "FIFA", "UEFA", "La Liga", "Serie A", "Bundesliga", "Ligue 1", "Copa America", "Club World Cup", "Ballon d'Or"],
+        "local": ["soccer"],
+        "sources": [
+          {"name": "MLSsoccer.com", "domain": "mlssoccer.com", "country": "US", "owner": "MLS", "scope": ["national"]},
+          {"name": "World Soccer Talk", "domain": "worldsoccertalk.com", "country": "US", "owner": "private", "scope": ["national", "international"]},
+          {"name": "Goal", "domain": "goal.com", "country": "UK", "owner": "private", "scope": ["international"]},
+          {"name": "Football Italia", "domain": "football-italia.net", "country": "IT", "owner": "private", "scope": ["international"]}
+        ]},
+      "college": {"name": "College sports",
+        "national": ["NCAA", "college football", "college basketball", "transfer portal", "NIL deal*", "name, image and likeness", "conference realignment", "College World Series"],
+        "international": [],
+        "local": ["college", "university athletics"],
+        "sources": [
+          {"name": "NCAA.com", "domain": "ncaa.com", "country": "US", "owner": "the NCAA", "scope": ["national"]},
+          {"name": "On3", "domain": "on3.com", "country": "US", "owner": "private", "scope": ["national"]},
+          {"name": "247Sports", "domain": "247sports.com", "country": "US", "owner": "private", "scope": ["national"]}
+        ]},
+      "golf": {"name": "Golf",
+        "national": ["PGA Tour", "LPGA", "U.S. Open golf", "Masters Tournament", "Augusta National", "PGA Championship"],
+        "international": ["DP World Tour", "LIV Golf", "Ryder Cup", "Open Championship", "Solheim Cup", "Presidents Cup"],
+        "local": ["golf"],
+        "sources": [
+          {"name": "Golf Channel", "domain": "golfchannel.com", "country": "US", "owner": "private (Comcast)", "scope": ["national", "international"]},
+          {"name": "Golf Digest", "domain": "golfdigest.com", "country": "US", "owner": "private", "scope": ["national"]},
+          {"name": "PGA Tour", "domain": "pgatour.com", "country": "US", "owner": "the PGA Tour", "scope": ["national"]},
+          {"name": "Golf Monthly", "domain": "golf-monthly.co.uk", "country": "UK", "owner": "private", "scope": ["international"]}
+        ]},
+      "tennis": {"name": "Tennis",
+        "national": ["US Open tennis", "USTA"],
+        "international": ["ATP", "WTA", "Wimbledon", "Roland Garros", "French Open", "Australian Open", "Davis Cup", "Billie Jean King Cup", "Grand Slam tennis"],
+        "local": ["tennis"],
+        "sources": [
+          {"name": "Tennis.com", "domain": "tennis.com", "country": "US", "owner": "private", "scope": ["national", "international"]},
+          {"name": "ATP Tour", "domain": "atptour.com", "country": "UK", "owner": "the ATP", "scope": ["international"]},
+          {"name": "WTA", "domain": "wtatennis.com", "country": "US", "owner": "the WTA", "scope": ["international"]}
+        ]},
+      "motorsport": {"name": "Motorsport",
+        "national": ["NASCAR", "IndyCar", "Indy 500", "Indianapolis 500", "Daytona 500", "Cup Series"],
+        "international": ["Formula 1", "Formula One", "F1", "Grand Prix", "MotoGP", "Le Mans", "World Endurance Championship", "Formula E", "World Rally Championship"],
+        "local": ["racing", "speedway"],
+        "sources": [
+          {"name": "RACER", "domain": "racer.com", "country": "US", "owner": "private", "scope": ["national", "international"]},
+          {"name": "NASCAR.com", "domain": "nascar.com", "country": "US", "owner": "NASCAR", "scope": ["national"]},
+          {"name": "Motorsport.com", "domain": "motorsport.com", "country": "UK", "owner": "private", "scope": ["international"]},
+          {"name": "Autosport", "domain": "autosport.com", "country": "UK", "owner": "private", "scope": ["international"]},
+          {"name": "The Race", "domain": "the-race.com", "country": "UK", "owner": "private", "scope": ["international"]},
+          {"name": "Formula1.com", "domain": "formula1.com", "country": "UK", "owner": "Formula One Group", "scope": ["international"]}
+        ]},
+      "combat": {"name": "Boxing and MMA",
+        "national": ["UFC", "PFL", "mixed martial arts"],
+        "international": ["boxing", "heavyweight title", "title fight", "world champion boxer", "ONE Championship", "undisputed champion"],
+        "local": ["boxing", "MMA"],
+        "sources": [
+          {"name": "MMA Fighting", "domain": "mmafighting.com", "country": "US", "owner": "private (Vox Media)", "scope": ["national", "international"]},
+          {"name": "Sherdog", "domain": "sherdog.com", "country": "US", "owner": "private", "scope": ["national", "international"]},
+          {"name": "BoxingScene", "domain": "boxingscene.com", "country": "US", "owner": "private", "scope": ["international"]},
+          {"name": "Bad Left Hook", "domain": "badlefthook.com", "country": "US", "owner": "private (Vox Media)", "scope": ["international"]},
+          {"name": "The Ring", "domain": "ringmagazine.com", "country": "US", "owner": "private", "scope": ["international"]}
+        ]},
+      "olympics": {"name": "Olympics",
+        "national": ["Team USA", "USOPC", "LA28", "Los Angeles 2028"],
+        "international": ["Olympic*", "IOC", "Paralympic*", "Winter Olympics", "Summer Olympics"],
+        "local": ["Olympian"],
+        "sources": [
+          {"name": "Team USA", "domain": "teamusa.com", "country": "US", "owner": "USOPC", "scope": ["national"]},
+          {"name": "Olympics.com", "domain": "olympics.com", "country": "CH", "owner": "the IOC", "scope": ["international"], "chrome": true}
+        ]},
+      "cricket": {"name": "Cricket",
+        "national": ["Major League Cricket", "USA Cricket"],
+        "international": ["cricket", "Test match", "IPL", "Ashes", "T20 World Cup", "ODI", "ICC Champions Trophy", "ICC World Test Championship"],
+        "local": ["cricket"],
+        "sources": [
+          {"name": "ESPNcricinfo", "domain": "espncricinfo.com", "country": "IN", "owner": "private (Disney)", "scope": ["international"], "feed": "https://www.espncricinfo.com/rss/content/story/feeds/0.xml"},
+          {"name": "Cricbuzz", "domain": "cricbuzz.com", "country": "IN", "owner": "private", "scope": ["international"]},
+          {"name": "Wisden", "domain": "wisden.com", "country": "UK", "owner": "private", "scope": ["international"]}
+        ]},
+      "rugby": {"name": "Rugby",
+        "national": ["Major League Rugby", "USA Rugby", "USA Eagles"],
+        "international": ["rugby", "Six Nations", "Rugby Championship", "Rugby World Cup", "Super Rugby", "All Blacks", "Springboks", "Wallabies"],
+        "local": ["rugby"],
+        "sources": [
+          {"name": "RugbyPass", "domain": "rugbypass.com", "country": "NZ", "owner": "private", "scope": ["international"]},
+          {"name": "Planet Rugby", "domain": "planetrugby.com", "country": "UK", "owner": "private", "scope": ["international"]},
+          {"name": "World Rugby", "domain": "world.rugby", "country": "IE", "owner": "governing body", "scope": ["international"]}
+        ]},
+      "cycling": {"name": "Cycling",
+        "national": ["USA Cycling", "Unbound Gravel"],
+        "international": ["Tour de France", "Giro d'Italia", "Vuelta a Espana", "UCI", "cycling", "Paris-Roubaix", "Tour de France Femmes"],
+        "local": ["cycling", "bike race"],
+        "sources": [
+          {"name": "Cyclingnews", "domain": "cyclingnews.com", "country": "UK", "owner": "private", "scope": ["national", "international"]},
+          {"name": "Escape Collective", "domain": "escapecollective.com", "country": "US", "owner": "private", "scope": ["international"]},
+          {"name": "Cycling Weekly", "domain": "cyclingweekly.com", "country": "UK", "owner": "private", "scope": ["international"]}
+        ]},
+      "athletics": {"name": "Track and running",
+        "national": ["USATF", "Boston Marathon", "New York City Marathon", "Chicago Marathon", "NCAA track"],
+        "international": ["Diamond League", "World Athletics", "world record", "marathon", "World Athletics Championships"],
+        "local": ["marathon", "track and field"],
+        "sources": [
+          {"name": "LetsRun", "domain": "letsrun.com", "country": "US", "owner": "private", "scope": ["national", "international"]},
+          {"name": "Citius Mag", "domain": "citiusmag.com", "country": "US", "owner": "private", "scope": ["national", "international"]},
+          {"name": "Runner's World", "domain": "runnersworld.com", "country": "US", "owner": "private (Hearst)", "scope": ["national"]}
+        ]}
+    }
+  },
+
+  "politics": {
+    "_note": "Leans follow common media-bias ratings and are a guide to perspective, not a verdict on accuracy. An outlet in two lists counts for the first.",
+    "leans": {
+      "libertarian": {"name": "Libertarian", "about": "Small government, civil liberties, free markets",
+        "sources": [
+          {"name": "Reason", "domain": "reason.com", "country": "US", "owner": "nonprofit"},
+          {"name": "Cato Institute", "domain": "cato.org", "country": "US", "owner": "think tank"},
+          {"name": "Foundation for Economic Education", "domain": "fee.org", "country": "US", "owner": "nonprofit"},
+          {"name": "Mises Institute", "domain": "mises.org", "country": "US", "owner": "nonprofit"},
+          {"name": "Antiwar.com", "domain": "antiwar.com", "country": "US", "owner": "nonprofit", "feed": "https://original.antiwar.com/feed/"},
+          {"name": "The Libertarian Institute", "domain": "libertarianinstitute.org", "country": "US", "owner": "nonprofit", "feed": "https://libertarianinstitute.org/feed/"}
+        ]},
+      "republican": {"name": "Republican and conservative", "about": "Right-leaning outlets",
+        "sources": [
+          {"name": "Fox News", "domain": "foxnews.com"},
+          {"name": "New York Post", "domain": "nypost.com"},
+          {"name": "Washington Times", "domain": "washingtontimes.com"},
+          {"name": "Washington Examiner", "domain": "washingtonexaminer.com", "country": "US", "owner": "private"},
+          {"name": "National Review", "domain": "nationalreview.com", "country": "US", "owner": "nonprofit"},
+          {"name": "The Daily Wire", "domain": "dailywire.com", "country": "US", "owner": "private", "feed": "https://www.dailywire.com/feeds/rss.xml"},
+          {"name": "The Federalist", "domain": "thefederalist.com", "country": "US", "owner": "private"},
+          {"name": "Daily Caller", "domain": "dailycaller.com", "country": "US", "owner": "private"},
+          {"name": "Breitbart", "domain": "breitbart.com", "country": "US", "owner": "private"},
+          {"name": "The Blaze", "domain": "theblaze.com", "country": "US", "owner": "private"},
+          {"name": "Newsmax", "domain": "newsmax.com", "country": "US", "owner": "private", "feed": "https://www.newsmax.com/rss/Newsfront/16/"},
+          {"name": "Townhall", "domain": "townhall.com", "country": "US", "owner": "private (Salem Media)"},
+          {"name": "Washington Free Beacon", "domain": "freebeacon.com", "country": "US", "owner": "private"},
+          {"name": "The American Conservative", "domain": "theamericanconservative.com", "country": "US", "owner": "nonprofit"},
+          {"name": "RedState", "domain": "redstate.com", "country": "US", "owner": "private (Salem Media)"}
+        ]},
+      "independent": {"name": "Independent and center", "about": "Wires, centrist and cross-partisan outlets",
+        "sources": [
+          {"name": "AP News", "domain": "apnews.com"},
+          {"name": "Reuters", "domain": "reuters.com"},
+          {"name": "The Hill", "domain": "thehill.com"},
+          {"name": "NewsNation", "domain": "newsnationnow.com", "country": "US", "owner": "private (Nexstar)"},
+          {"name": "RealClearPolitics", "domain": "realclearpolitics.com", "country": "US", "owner": "private", "feed": "https://www.realclearpolitics.com/index.xml"},
+          {"name": "Axios", "domain": "axios.com", "country": "US", "owner": "private", "feed": "https://api.axios.com/feed/"},
+          {"name": "The Dispatch", "domain": "thedispatch.com", "country": "US", "owner": "private"},
+          {"name": "Newsweek", "domain": "newsweek.com", "country": "US", "owner": "private"},
+          {"name": "Christian Science Monitor", "domain": "csmonitor.com", "country": "US", "owner": "nonprofit (church-owned)", "feed": "https://rss.csmonitor.com/feeds/usa"},
+          {"name": "The Free Press", "domain": "thefp.com", "country": "US", "owner": "private"},
+          {"name": "Semafor", "domain": "semafor.com", "country": "US", "owner": "private"},
+          {"name": "Roll Call", "domain": "rollcall.com", "country": "US", "owner": "private"},
+          {"name": "Tangle", "domain": "readtangle.com", "country": "US", "owner": "private"}
+        ]},
+      "democrat": {"name": "Democrat and progressive", "about": "Left-leaning outlets",
+        "sources": [
+          {"name": "New York Times", "domain": "nytimes.com"},
+          {"name": "The Guardian", "domain": "theguardian.com"},
+          {"name": "CNN", "domain": "cnn.com", "country": "US", "owner": "private (Warner Bros. Discovery)"},
+          {"name": "MS NOW (MSNBC)", "domain": "msnbc.com", "country": "US", "owner": "private"},
+          {"name": "Washington Post", "domain": "washingtonpost.com", "country": "US", "owner": "private"},
+          {"name": "NBC News", "domain": "nbcnews.com", "country": "US", "owner": "private (Comcast)"},
+          {"name": "HuffPost", "domain": "huffpost.com", "country": "US", "owner": "private", "feed": "https://www.huffpost.com/section/politics/feed"},
+          {"name": "Vox", "domain": "vox.com", "country": "US", "owner": "private (Vox Media)"},
+          {"name": "The Atlantic", "domain": "theatlantic.com", "country": "US", "owner": "private"},
+          {"name": "The Nation", "domain": "thenation.com", "country": "US", "owner": "private", "feed": "https://www.thenation.com/feed/?post_type=article"},
+          {"name": "Mother Jones", "domain": "motherjones.com", "country": "US", "owner": "nonprofit"},
+          {"name": "Slate", "domain": "slate.com", "country": "US", "owner": "private", "feed": "https://slate.com/feeds/all.rss"},
+          {"name": "The Daily Beast", "domain": "thedailybeast.com", "country": "US", "owner": "private"},
+          {"name": "Talking Points Memo", "domain": "talkingpointsmemo.com", "country": "US", "owner": "private"},
+          {"name": "The New Republic", "domain": "newrepublic.com", "country": "US", "owner": "private"},
+          {"name": "Democracy Now!", "domain": "democracynow.org", "country": "US", "owner": "nonprofit", "feed": "https://www.democracynow.org/democracynow.rss"},
+          {"name": "The Intercept", "domain": "theintercept.com", "country": "US", "owner": "nonprofit"},
+          {"name": "Common Dreams", "domain": "commondreams.org", "country": "US", "owner": "nonprofit"}
+        ]}
+    },
+    "desks": {
+      "house": {"name": "U.S. House", "terms": ["House of Representatives", "House Speaker", "Speaker of the House", "House Republicans", "House Democrats", "House GOP", "House floor", "House vote*", "House passed", "House passes", "House committee", "House Oversight", "House Judiciary", "House Appropriations", "House Rules Committee", "congressman", "congresswoman", "Rep."],
+        "feeds": ["https://thehill.com/homenews/house/feed/", "https://www.congress.gov/rss/house-floor-today.xml"]},
+      "senate": {"name": "U.S. Senate", "terms": ["U.S. Senate", "Senate floor", "Senate vote*", "Senate passed", "Senate passes", "Senate Majority Leader", "Senate Minority Leader", "Senate Republicans", "Senate Democrats", "Senate GOP", "filibuster", "cloture", "confirmation hearing", "confirmed by the Senate", "Senate Judiciary", "Senate Armed Services", "Senate Foreign Relations", "senator*", "Sen."],
+        "feeds": ["https://thehill.com/homenews/senate/feed/", "https://www.congress.gov/rss/senate-floor-today.xml"]},
+      "white_house": {"name": "White House", "terms": ["White House", "Oval Office", "executive order*", "presidential memorandum", "press secretary", "West Wing", "Cabinet", "the administration"],
+        "feeds": ["https://thehill.com/homenews/administration/feed/"]},
+      "scotus": {"name": "Supreme Court", "terms": ["Supreme Court", "justices", "SCOTUS", "Chief Justice", "oral argument*", "certiorari", "emergency docket", "shadow docket"]},
+      "courts": {"name": "Federal courts", "terms": ["federal judge", "district judge", "appeals court", "circuit court", "Court of Appeals", "U.S. District Court", "federal court", "injunction"]},
+      "agencies": {"name": "Agencies", "terms": ["Department of", "Justice Department", "State Department", "Pentagon", "Treasury", "Federal Reserve", "FBI", "DOJ", "DHS", "EPA", "IRS", "FDA", "CDC", "FCC", "FTC", "inspector general"]},
+      "statehouse": {"name": "Statehouses", "terms": ["legislature", "General Assembly", "statehouse", "state house", "state senate", "state lawmakers", "state legislat*", "special session"]},
+      "governors": {"name": "Governors", "terms": ["governor*", "Gov.", "gubernatorial"]},
+      "campaigns": {"name": "Campaigns", "terms": ["campaign*", "candidate*", "primary", "super PAC", "fundrais*", "polls show", "poll finds", "nominee", "midterm*", "ballot measure*",
+                                            "debate", "debates", "Senate race", "House race", "governor's race", "congressional district", "incumbent*", "challenger*",
+                                            "endorse*", "concede*", "running mate", "election night", "projected winner", "reelection", "re-election"],
+                    "feeds": ["https://thehill.com/homenews/campaign/feed/", "https://rollcall.com/section/campaigns/feed/"]}
+    }
+  }
+}

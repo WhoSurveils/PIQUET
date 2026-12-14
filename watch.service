@@ -1,0 +1,27 @@
+[Unit]
+Description=Piquet (installed as watch): local intel picture
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/opt/watch
+ExecStart=/usr/bin/python3 /opt/watch/intel.py run
+Restart=on-failure
+RestartSec=15
+Environment=PYTHONUNBUFFERED=1
+Nice=5
+# Light hardening. Files Piquet writes (settings, the access key, the mail login) are readable
+# by its own user only, its temporary files are its own, and a stop also ends Chrome.
+# ProtectSystem, ProtectHome, NoNewPrivileges and the ProtectKernel options are left out on
+# purpose: they would also bind the passwordless sudo that Install for me and Update use.
+UMask=0077
+PrivateTmp=yes
+KillMode=mixed
+TimeoutStopSec=30
+# Under memory pressure the kernel ends Piquet before the system's own services.
+OOMScoreAdjust=300
+
+[Install]
+WantedBy=multi-user.target

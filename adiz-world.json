@@ -1,0 +1,759 @@
+{
+ "about": "ADIZ zones copied by hand from each country's own official publication: its AIP (Aeronautical Information Publication) or its government's own text. Boundary points are kept exactly as printed (boundary) and as longitude and latitude (rings). Where a boundary follows a coast or a baseline, it is drawn straight between the points and the zone says so (approx). Zones looked for and not found in an official source Piquet can read are listed under not_found. Copy again when a source changes.",
+ "copied": "2026-11-14",
+ "zones": [
+  {
+   "id": "kadiz",
+   "name": "Korea ADIZ (KADIZ)",
+   "claimant": "South Korea",
+   "countries": [
+    "South Korea"
+   ],
+   "rings": [
+    [
+     [
+      123.5,
+      39.0
+     ],
+     [
+      133.0,
+      39.0
+     ],
+     [
+      133.0,
+      37.28333
+     ],
+     [
+      130.5,
+      36.0
+     ],
+     [
+      129.8,
+      35.21667
+     ],
+     [
+      129.15,
+      34.71667
+     ],
+     [
+      128.86667,
+      34.28333
+     ],
+     [
+      127.5,
+      32.5
+     ],
+     [
+      126.83333,
+      32.5
+     ],
+     [
+      125.41667,
+      30.0
+     ],
+     [
+      124.0,
+      30.0
+     ],
+     [
+      124.0,
+      37.0
+     ],
+     [
+      123.5,
+      39.0
+     ]
+    ]
+   ],
+   "holes": 0,
+   "alt": "From the surface to unlimited (SFC / UNL), as the AIP gives them",
+   "hours": "Not stated in the AIP's table",
+   "boundary": "3900N 12330E - 3900N 13300E- 3717N 13300E - 3600N 13030E- 3513N 12948E - 3443N 12909E- 3417N 12852E - 3230N 12730E- 3230N 12650E - 3000N 12525E- 3000N 12400E - 3700N 12400E- 3900N 12330E",
+   "law": "AIP Korea, ENR 5.2, 2 Air Defence Identification Zone (edition of 12 November 2026)",
+   "law_url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-12/html/eAIP/KR-ENR-5.2-en-GB.html",
+   "rules": [
+    {
+     "text": "A flight plan submitted to the Minister of Defense before the flight (2.1.1)",
+     "refs": [
+      {
+       "sec": "ENR 5.2 2.1.1",
+       "url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-12/html/eAIP/KR-ENR-5.2-en-GB.html"
+      }
+     ]
+    },
+    {
+     "text": "Two-way air-ground radio communications and a continuous listening watch while in the KADIZ (2.1.3)",
+     "refs": [
+      {
+       "sec": "ENR 5.2 2.1.3",
+       "url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-12/html/eAIP/KR-ENR-5.2-en-GB.html"
+      }
+     ]
+    },
+    {
+     "text": "Position reports to the Minister of Defense every 30 minutes in the KADIZ, and the time, point and altitude of entry 15 to 30 minutes before entering from outside controlled airspace (2.2.1)",
+     "refs": [
+      {
+       "sec": "ENR 5.2 2.2.1",
+       "url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-12/html/eAIP/KR-ENR-5.2-en-GB.html"
+      }
+     ]
+    }
+   ],
+   "authority": "Responsible authority, as the AIP names it: Air Operations Branch Joint Chiefs of Staff",
+   "sources": [
+    {
+     "name": "AIP Korea (Korea Office of Civil Aviation), ENR 5.2, edition of 12 November 2026",
+     "url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-12/html/eAIP/KR-ENR-5.2-en-GB.html"
+    }
+   ],
+   "approx": []
+  },
+  {
+   "id": "jadiz",
+   "name": "Japan ADIZ",
+   "claimant": "Japan",
+   "countries": [
+    "Japan"
+   ],
+   "rings": [
+    [
+     [
+      138.74639,
+      45.75194
+     ],
+     [
+      132.99722,
+      40.66917
+     ],
+     [
+      132.99722,
+      37.28611
+     ],
+     [
+      130.4975,
+      36.00306
+     ],
+     [
+      129.79778,
+      35.21972
+     ],
+     [
+      126.99806,
+      33.00333
+     ],
+     [
+      124.99806,
+      33.00333
+     ],
+     [
+      124.99833,
+      30.00361
+     ],
+     [
+      122.99833,
+      28.00389
+     ],
+     [
+      122.99861,
+      24.70806
+     ],
+     [
+      122.99861,
+      24.20333
+     ],
+     [
+      122.99861,
+      23.00417
+     ],
+     [
+      131.99778,
+      23.00444
+     ],
+     [
+      131.9975,
+      30.00361
+     ],
+     [
+      134.99722,
+      30.00361
+     ],
+     [
+      140.34694,
+      31.67028
+     ],
+     [
+      143.23,
+      33.17028
+     ],
+     [
+      144.34639,
+      35.22
+     ],
+     [
+      144.91278,
+      40.21944
+     ],
+     [
+      146.37917,
+      42.78583
+     ],
+     [
+      145.72917,
+      43.26917
+     ],
+     [
+      145.8625,
+      43.33583
+     ],
+     [
+      145.83,
+      43.38611
+     ],
+     [
+      145.80417,
+      43.43583
+     ],
+     [
+      145.57917,
+      43.4025
+     ],
+     [
+      145.3625,
+      43.5025
+     ],
+     [
+      145.3125,
+      44.0525
+     ],
+     [
+      145.74583,
+      44.43583
+     ],
+     [
+      145.74556,
+      45.75222
+     ],
+     [
+      138.74639,
+      45.75194
+     ]
+    ],
+    [
+     [
+      140.99611,
+      44.00222
+     ],
+     [
+      139.57972,
+      43.0025
+     ],
+     [
+      139.49667,
+      39.33611
+     ],
+     [
+      138.99667,
+      38.46944
+     ],
+     [
+      134.99722,
+      36.00306
+     ],
+     [
+      132.99722,
+      35.83639
+     ],
+     [
+      129.99778,
+      34.00333
+     ],
+     [
+      128.49778,
+      32.67
+     ],
+     [
+      129.71444,
+      30.72028
+     ],
+     [
+      128.43139,
+      27.93722
+     ],
+     [
+      128.27467,
+      27.98124
+     ],
+     [
+      128.11393,
+      28.01224
+     ],
+     [
+      127.95067,
+      28.03056
+     ],
+     [
+      127.7862,
+      28.03607
+     ],
+     [
+      127.62182,
+      28.02871
+     ],
+     [
+      127.45885,
+      28.00855
+     ],
+     [
+      127.29857,
+      27.97574
+     ],
+     [
+      127.14226,
+      27.93055
+     ],
+     [
+      126.99116,
+      27.87333
+     ],
+     [
+      126.84645,
+      27.80454
+     ],
+     [
+      126.70926,
+      27.72473
+     ],
+     [
+      126.58067,
+      27.63452
+     ],
+     [
+      126.46165,
+      27.53463
+     ],
+     [
+      126.35312,
+      27.42584
+     ],
+     [
+      126.25589,
+      27.309
+     ],
+     [
+      126.17069,
+      27.18503
+     ],
+     [
+      126.09814,
+      27.05489
+     ],
+     [
+      126.03875,
+      26.91959
+     ],
+     [
+      125.99294,
+      26.78018
+     ],
+     [
+      125.961,
+      26.63773
+     ],
+     [
+      125.94312,
+      26.49334
+     ],
+     [
+      125.9394,
+      26.34809
+     ],
+     [
+      125.94981,
+      26.20311
+     ],
+     [
+      125.97421,
+      26.0595
+     ],
+     [
+      126.01237,
+      25.91832
+     ],
+     [
+      126.06395,
+      25.78066
+     ],
+     [
+      126.12853,
+      25.64754
+     ],
+     [
+      126.20557,
+      25.51996
+     ],
+     [
+      126.29446,
+      25.39886
+     ],
+     [
+      126.39452,
+      25.28515
+     ],
+     [
+      126.50496,
+      25.17968
+     ],
+     [
+      126.62495,
+      25.08322
+     ],
+     [
+      126.75359,
+      24.99648
+     ],
+     [
+      126.8899,
+      24.9201
+     ],
+     [
+      127.03288,
+      24.85465
+     ],
+     [
+      127.18146,
+      24.8006
+     ],
+     [
+      127.33456,
+      24.75835
+     ],
+     [
+      127.49104,
+      24.72821
+     ],
+     [
+      127.64977,
+      24.7104
+     ],
+     [
+      127.80958,
+      24.70505
+     ],
+     [
+      127.96931,
+      24.7122
+     ],
+     [
+      128.12779,
+      24.73179
+     ],
+     [
+      128.28385,
+      24.76369
+     ],
+     [
+      128.43637,
+      24.80767
+     ],
+     [
+      128.58421,
+      24.86338
+     ],
+     [
+      128.72629,
+      24.93044
+     ],
+     [
+      128.86156,
+      25.00835
+     ],
+     [
+      128.98901,
+      25.09653
+     ],
+     [
+      129.10768,
+      25.19434
+     ],
+     [
+      129.21668,
+      25.30105
+     ],
+     [
+      129.31517,
+      25.41587
+     ],
+     [
+      129.4024,
+      25.53796
+     ],
+     [
+      129.47768,
+      25.6664
+     ],
+     [
+      129.54041,
+      25.80024
+     ],
+     [
+      129.59009,
+      25.93847
+     ],
+     [
+      129.62628,
+      26.08006
+     ],
+     [
+      129.64868,
+      26.22394
+     ],
+     [
+      129.65705,
+      26.36903
+     ],
+     [
+      129.65129,
+      26.51421
+     ],
+     [
+      129.63139,
+      26.6584
+     ],
+     [
+      129.59743,
+      26.80048
+     ],
+     [
+      129.54964,
+      26.93936
+     ],
+     [
+      129.48833,
+      27.07398
+     ],
+     [
+      129.41444,
+      27.20389
+     ],
+     [
+      131.08111,
+      30.00361
+     ],
+     [
+      133.99722,
+      33.00333
+     ],
+     [
+      135.99722,
+      33.00333
+     ],
+     [
+      140.99667,
+      35.00333
+     ],
+     [
+      142.49639,
+      39.33611
+     ],
+     [
+      142.49639,
+      41.00278
+     ],
+     [
+      143.99611,
+      42.33583
+     ],
+     [
+      143.99611,
+      43.0025
+     ],
+     [
+      142.99611,
+      44.0025
+     ],
+     [
+      140.99611,
+      44.00222
+     ]
+    ]
+   ],
+   "holes": 1,
+   "alt": "Not stated in the directive",
+   "hours": "Not stated in the directive",
+   "boundary": "Outer line, points (1) to (30): 45.7519N 138.7464E; 40.6692N 132.9972E; 37.2861N 132.9972E; 36.0031N 130.4975E; 35.2197N 129.7978E; 33.0033N 126.9981E; 33.0033N 124.9981E; 30.0036N 124.9983E; 28.0039N 122.9983E; 24.7081N 122.9986E; 24.2033N 122.9986E; 23.0042N 122.9986E; 23.0044N 131.9978E; 30.0036N 131.9975E; 30.0036N 134.9972E; 31.6703N 140.3469E; 33.1703N 143.2300E; 35.2200N 144.3464E; 40.2194N 144.9128E; 42.7858N 146.3792E; 43.2692N 145.7292E; 43.3358N 145.8625E; 43.3861N 145.8300E; 43.4358N 145.8042E; 43.4025N 145.5792E; 43.5025N 145.3625E; 44.0525N 145.3125E; 44.4358N 145.7458E; 45.7522N 145.7456E; 45.7519N 138.7464E. Inner line, points (1) to (21), with points (10) to (11) joined by a 100 NM arc round 26°22′14″N 127°47′53″E: 44.0022N 140.9961E; 43.0025N 139.5797E; 39.3361N 139.4967E; 38.4694N 138.9967E; 36.0031N 134.9972E; 35.8364N 132.9972E; 34.0033N 129.9978E; 32.6700N 128.4978E; 30.7203N 129.7144E; 27.9372N 128.4314E; 27.2039N 129.4144E; 30.0036N 131.0811E; 33.0033N 133.9972E; 33.0033N 135.9972E; 35.0033N 140.9967E; 39.3361N 142.4964E; 41.0028N 142.4964E; 42.3358N 143.9961E; 43.0025N 143.9961E; 44.0025N 142.9961E; 44.0022N 140.9961E. The zone is the airspace inside the outer line less that inside the inner line (Article 2).",
+   "law": "Japan Ministry of Defense Directive No. 36 (29 August 1969, as amended), on flight procedures in the ADIZ, Article 2",
+   "law_url": "http://www.clearing.mod.go.jp/kunrei_data/a_fd/1969/ax19690829_00036_000.pdf",
+   "rules": [
+    {
+     "text": "When filing a flight plan, the captain tells the Air Defense Control Group if flying under visual rules in the ADIZ, and the planned point and time of entry from outside (Article 3)",
+     "refs": [
+      {
+       "sec": "Article 3",
+       "url": "http://www.clearing.mod.go.jp/kunrei_data/a_fd/1969/ax19690829_00036_000.pdf"
+      }
+     ]
+    },
+    {
+     "text": "Position reports to the Air Defense Control Group within 30 minutes of starting to fly in the ADIZ and at least every 30 minutes after, with the position expected 30 minutes later (Article 4)",
+     "refs": [
+      {
+       "sec": "Article 4",
+       "url": "http://www.clearing.mod.go.jp/kunrei_data/a_fd/1969/ax19690829_00036_000.pdf"
+      }
+     ]
+    },
+    {
+     "text": "These are the procedures for Self-Defense Force aircraft; civil aircraft follow Japan's AIP (ENR 1.12), which needs a sign-in Piquet does not have",
+     "refs": [
+      {
+       "sec": "Article 1",
+       "url": "http://www.clearing.mod.go.jp/kunrei_data/a_fd/1969/ax19690829_00036_000.pdf"
+      }
+     ]
+    }
+   ],
+   "authority": "Air Defense Control Group (防空管制群), Japan Air Self-Defense Force, as the directive names it",
+   "sources": [
+    {
+     "name": "Japan Ministry of Defense, Directive No. 36 (1969, as amended; the PDF of 9 July 2021)",
+     "url": "http://www.clearing.mod.go.jp/kunrei_data/a_fd/1969/ax19690829_00036_000.pdf"
+    }
+   ],
+   "approx": [
+    "Between outer points (10) and (11) the line follows 14 NM outside Yonaguni's territorial-sea baseline; drawn straight here.",
+    "Between outer points (24) and (25), and (26) and (27), the line follows 3 NM off Hokkaido's coast; drawn straight here.",
+    "The inner line's 100 NM arc is worked out from its centre and radius, every 5 degrees."
+   ]
+  },
+  {
+   "id": "twadiz",
+   "name": "Taiwan ADIZ",
+   "claimant": "Taiwan",
+   "countries": [
+    "Taiwan"
+   ],
+   "rings": [
+    [
+     [
+      117.5,
+      21.0
+     ],
+     [
+      121.5,
+      21.0
+     ],
+     [
+      123.0,
+      22.5
+     ],
+     [
+      123.0,
+      29.0
+     ],
+     [
+      117.5,
+      29.0
+     ],
+     [
+      117.5,
+      21.0
+     ]
+    ]
+   ],
+   "holes": 0,
+   "alt": "From the surface to unlimited (SFC / UNL), as the AIP gives them",
+   "hours": "Continuous (H24)",
+   "boundary": "210000N 1173000E - 210000N 1213000E - 223000N 1230000E - 290000N 1230000E - 290000N 1173000E - 210000N 1173000E",
+   "law": "Taiwan AIP (Civil Aeronautics Administration), ENR 5.2, Taiwan ADIZ (AIRAC AMDT 05-26, 29 October 2026)",
+   "law_url": "https://ais.caa.gov.tw/eaip/AIRAC%20AIP%20AMDT%2005-26_2026_10_29/eAIP/RC-ENR%205.2-en-GB.html",
+   "rules": [
+    {
+     "text": "The procedures for flights in the ADIZ are in the AIP's ENR 1.12, which the ENR 5.2 table points to",
+     "refs": [
+      {
+       "sec": "ENR 1.12",
+       "url": "https://ais.caa.gov.tw/eaip/AIRAC%20AIP%20AMDT%2005-26_2026_10_29/eAIP/RC-ENR%201.12-en-GB.html"
+      }
+     ]
+    }
+   ],
+   "authority": "Not named in the AIP's ADIZ row",
+   "sources": [
+    {
+     "name": "Taiwan AIP, ENR 5.2, AIRAC AMDT 05-26 (29 October 2026)",
+     "url": "https://ais.caa.gov.tw/eaip/AIRAC%20AIP%20AMDT%2005-26_2026_10_29/eAIP/RC-ENR%205.2-en-GB.html"
+    }
+   ],
+   "approx": []
+  }
+ ],
+ "not_found": [
+  {
+   "claimant": "China",
+   "name": "East China Sea ADIZ (declared 23 November 2013)",
+   "why": "The Ministry of National Defense's statement and its coordinates were not found on a Chinese government site Piquet could read (the ministry's and the embassy's pages tried held no coordinates; copies elsewhere are secondary). Not drawn until they are."
+  },
+  {
+   "claimant": "India",
+   "name": "India's ADIZs",
+   "why": "India's eAIP refuses automated reads (403)."
+  },
+  {
+   "claimant": "Iceland",
+   "name": "Iceland",
+   "why": "Iceland's AIP (ENR 5.2) has no ADIZ defined; none drawn."
+  }
+ ],
+ "defence_about": "Who watches a zone, from NORAD's own region pages. norad.mil refuses automated reads, so each was read from the Internet Archive's copy (allowed by the user on 2026-11-14); archived is the copy's date, and the text can be older than the copy (a page that still names Elmendorf Air Force Base was written before it became Joint Base Elmendorf-Richardson in 2010). Quotes are word for word.",
+ "defence": [
+  {
+   "zones": [
+    "Alaska ADIZ"
+   ],
+   "region": "Alaskan NORAD Region (ANR)",
+   "hq": "Joint Base Elmendorf-Richardson, Alaska",
+   "watch": "\"ANR provides an ongoing capability to detect, validate, and warn of any aircraft and/or cruise missile threat in its area of operations\"; \"maintaining surveillance of Canadian and U.S. airspace ... 24 hours a day, seven days a week.\"",
+   "equipment": [
+    "Alaskan Radar System long- and short-range radars, kept watching by the Air National Guard's 176th Air Defense Squadron",
+    "Aircraft under ANR's operational control for daily air sovereignty; the 611th Air Operations Center (11th Air Force and Canadian Forces)"
+   ],
+   "page": "https://www.norad.mil/About-NORAD/Alaskan-NORAD-Region/",
+   "archived": "20261031190100",
+   "archive_url": "https://web.archive.org/web/20261031190100/https://www.norad.mil/About-NORAD/Alaskan-NORAD-Region/",
+   "text_older": ""
+  },
+  {
+   "zones": [
+    "Contiguous U.S. ADIZ"
+   ],
+   "region": "Continental U.S. NORAD Region (CONR)",
+   "hq": "Tyndall Air Force Base, Florida (with First Air Force, Air Forces Northern)",
+   "watch": "\"provides airspace surveillance and control and directs air sovereignty activities for the continental United States\"; two defense sectors: the Western (Joint Base Lewis-McChord, Wash.) and the Eastern (Rome, N.Y.).",
+   "equipment": [
+    "F-15 Eagle and F-16 Fighting Falcon, \"CONR's primary weapons systems\"",
+    "10 aligned Air National Guard fighter wings (First Air Force), more as needed"
+   ],
+   "page": "https://www.norad.mil/About-NORAD/Continental-US-NORAD-Region/",
+   "archived": "20261025190857",
+   "archive_url": "https://web.archive.org/web/20261025190857/https://www.norad.mil/About-NORAD/Continental-US-NORAD-Region/",
+   "text_older": "Its text still names Elmendorf Air Force Base for ANR, so it was written before 2010."
+  },
+  {
+   "zones": [
+    "Canada ADIZ",
+    "Canada ADIZ Pacific Coast"
+   ],
+   "region": "Canadian NORAD Region (CANR)",
+   "hq": "1 Canadian Air Division, Winnipeg, Manitoba",
+   "watch": "\"to provide aerospace surveillance, identification, control and warning for the defense of Canada and North America\", \"identifying and tracking all aircraft entering Canadian airspace\".",
+   "equipment": [
+    "CF-18 Hornet fighters \"on continuous alert to respond to any potential aerial threat\""
+   ],
+   "page": "https://www.norad.mil/About-NORAD/Canadian-NORAD-Region/",
+   "archived": "20261025190905",
+   "archive_url": "https://web.archive.org/web/20261025190905/https://www.norad.mil/About-NORAD/Canadian-NORAD-Region/",
+   "text_older": "Its text still names Elmendorf Air Force Base for ANR, so it was written before 2010."
+  }
+ ]
+}

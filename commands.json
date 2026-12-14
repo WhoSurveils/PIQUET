@@ -1,0 +1,133 @@
+{
+  "_note": "The U.S. combatant commands, for the Commands page. Areas follow the Unified Command Plan map as published by the Department of Defense (Israel moved to CENTCOM in 2021, Greenland to NORTHCOM in 2025). Countries are named as the War Room names them; aliases maps other spellings (DMDC's sheet, the map outlines, the news) to those names. Seas are matched inside a place's name, so 'Eastern Mediterranean' is in the Mediterranean. Edits made under Manage commands live in Piquet's settings and are laid over this file.",
+  "checked": "2026-11-06",
+  "_note_checked": "checked: the day its commands were last written or changed (from the file's history).",
+  "commands": [
+    {
+      "id": "centcom", "box": [18, 6, 82, 50], "name": "U.S. Central Command", "short": "CENTCOM", "kind": "area", "color": "#C2873A",
+      "hq": "MacDill Air Force Base, Tampa, Florida",
+      "names": ["U.S. Central Command", "US Central Command", "United States Central Command", "CENTCOM", "USCENTCOM"],
+      "countries": ["Afghanistan", "Bahrain", "Egypt", "Iran", "Iraq", "Israel", "Jordan", "Kazakhstan", "Kuwait", "Kyrgyzstan", "Lebanon", "Oman",
+                    "Pakistan", "Palestinian Territories", "Qatar", "Saudi Arabia", "Syria", "Tajikistan", "Turkmenistan", "United Arab Emirates",
+                    "Uzbekistan", "Yemen"],
+      "seas": ["Persian Gulf", "Arabian Gulf", "Gulf of Oman", "Strait of Hormuz", "Arabian Sea", "Red Sea", "Gulf of Aden", "Bab el-Mandeb",
+               "Suez Canal", "Gulf of Aqaba", "Middle East"],
+      "wikidata": "Q1476046", "feed": "https://www.centcom.mil/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=808&max=20", "dvids": "USCENTCOM"
+    },
+    {
+      "id": "eucom", "box": [-28, 30, 62, 72], "name": "U.S. European Command", "short": "EUCOM", "kind": "area", "color": "#3A6FC2",
+      "hq": "Patch Barracks, Stuttgart, Germany",
+      "names": ["U.S. European Command", "US European Command", "United States European Command", "EUCOM", "USEUCOM"],
+      "countries": ["Albania", "Andorra", "Armenia", "Austria", "Azerbaijan", "Belarus", "Belgium", "Bosnia and Herzegovina", "Bulgaria", "Croatia",
+                    "Cyprus", "Czech Republic", "Denmark", "Estonia", "Faroe Islands", "Finland", "France", "Georgia", "Germany", "Gibraltar", "Greece",
+                    "Guernsey", "Hungary", "Iceland", "Ireland", "Isle of Man", "Italy", "Jersey", "Kosovo", "Latvia", "Liechtenstein", "Lithuania",
+                    "Luxembourg", "Malta", "Moldova", "Monaco", "Montenegro", "Netherlands", "North Macedonia", "Northern Cyprus", "Norway", "Poland",
+                    "Portugal", "Romania", "Russia", "San Marino", "Serbia", "Slovakia", "Slovenia", "Spain", "Sweden", "Switzerland", "Turkey",
+                    "Ukraine", "United Kingdom", "Vatican City", "Aland Islands"],
+      "seas": ["Mediterranean", "Black Sea", "Baltic Sea", "North Sea", "Norwegian Sea", "Barents Sea", "Adriatic", "Aegean", "Eastern Atlantic",
+               "North Atlantic", "Sea of Azov", "Bosporus", "Dardanelles", "Europe"],
+      "wikidata": "Q510610", "feed": null, "dvids": "USEUCOM"
+    },
+    {
+      "id": "africom", "box": [-26, -38, 60, 38], "name": "U.S. Africa Command", "short": "AFRICOM", "kind": "area", "color": "#B5543C",
+      "hq": "Kelley Barracks, Stuttgart, Germany",
+      "names": ["U.S. Africa Command", "US Africa Command", "United States Africa Command", "AFRICOM", "USAFRICOM"],
+      "countries": ["Algeria", "Angola", "Benin", "Botswana", "Burkina Faso", "Burundi", "Cabo Verde", "Cameroon", "Central African Republic", "Chad",
+                    "Comoros", "DR Congo", "Djibouti", "Equatorial Guinea", "Eritrea", "Eswatini", "Ethiopia", "Gabon", "Gambia", "Ghana", "Guinea",
+                    "Guinea-Bissau", "Ivory Coast", "Kenya", "Lesotho", "Liberia", "Libya", "Madagascar", "Malawi", "Mali", "Mauritania", "Mauritius",
+                    "Morocco", "Mozambique", "Namibia", "Niger", "Nigeria", "Republic of the Congo", "Rwanda", "Saint Helena", "Sao Tome and Principe",
+                    "Senegal", "Seychelles", "Sierra Leone", "Somalia", "Somaliland", "South Africa", "South Sudan", "Sudan", "Tanzania", "Togo",
+                    "Tunisia", "Uganda", "Western Sahara", "Zambia", "Zimbabwe"],
+      "seas": ["Gulf of Guinea", "Mozambique Channel", "Horn of Africa", "Sahel", "Africa"],
+      "wikidata": "Q664743", "feed": null, "dvids": "USAFRICOM"
+    },
+    {
+      "id": "indopacom", "box": [60, -48, 180, 56], "name": "U.S. Indo-Pacific Command", "short": "INDOPACOM", "kind": "area", "color": "#2E9A8A",
+      "hq": "Camp H. M. Smith, Hawaii",
+      "names": ["U.S. Indo-Pacific Command", "US Indo-Pacific Command", "United States Indo-Pacific Command", "INDOPACOM", "USINDOPACOM", "Pacific Command", "PACOM"],
+      "countries": ["American Samoa", "Australia", "Bangladesh", "Bhutan", "British Indian Ocean Territory", "Brunei", "Cambodia", "China", "Cook Islands",
+                    "Fiji", "French Polynesia", "Guam", "Hong Kong", "India", "Indonesia", "Japan", "Kiribati", "Laos", "Macao", "Malaysia", "Maldives",
+                    "Marshall Islands", "Micronesia", "Mongolia", "Myanmar", "Nauru", "Nepal", "New Caledonia", "New Zealand", "Niue", "North Korea",
+                    "Northern Mariana Islands", "Palau", "Papua New Guinea", "Philippines", "Samoa", "Singapore", "Solomon Islands", "South Korea",
+                    "Sri Lanka", "Taiwan", "Thailand", "Timor-Leste", "Tonga", "Tuvalu", "Vanuatu", "Vietnam", "Wake Island", "Wallis and Futuna",
+                    "Norfolk Island", "Pitcairn Islands", "Ashmore and Cartier Islands", "Indian Ocean Territories", "Heard Island and McDonald Islands",
+                    "French Southern and Antarctic Lands", "Siachen Glacier"],
+      "seas": ["Pacific Ocean", "Western Pacific", "Philippine Sea", "South China Sea", "East China Sea", "Sea of Japan", "East Sea", "Yellow Sea",
+               "Taiwan Strait", "Indian Ocean", "Bay of Bengal", "Andaman Sea", "Gulf of Thailand", "Strait of Malacca", "Coral Sea", "Okinawa",
+               "Hawaii", "Diego Garcia", "Korean Peninsula", "Indo-Pacific", "Asia-Pacific"],
+      "wikidata": "Q1410469", "feed": null, "dvids": "USPACOM"
+    },
+    {
+      "id": "northcom", "box": [-170, 8, -48, 76], "name": "U.S. Northern Command", "short": "NORTHCOM", "kind": "area", "color": "#6A5BB5",
+      "hq": "Peterson Space Force Base, Colorado",
+      "names": ["U.S. Northern Command", "US Northern Command", "United States Northern Command", "NORTHCOM", "USNORTHCOM", "NORAD"],
+      "countries": ["United States", "Canada", "Mexico", "Bahamas", "Cuba", "Puerto Rico", "U.S. Virgin Islands", "British Virgin Islands",
+                    "Turks and Caicos Islands", "Bermuda", "Saint Pierre and Miquelon", "Greenland"],
+      "seas": ["Western Atlantic", "Gulf of Mexico", "Gulf of America", "Gulf of Alaska", "Bering Sea", "Alaska", "Arctic", "Eastern Pacific"],
+      "wikidata": "Q980409", "feed": null, "dvids": "USNORTHCOM"
+    },
+    {
+      "id": "southcom", "box": [-95, -56, -28, 26], "name": "U.S. Southern Command", "short": "SOUTHCOM", "kind": "area", "color": "#3F9A4C",
+      "hq": "Doral, Florida",
+      "names": ["U.S. Southern Command", "US Southern Command", "United States Southern Command", "SOUTHCOM", "USSOUTHCOM"],
+      "countries": ["Anguilla", "Antigua and Barbuda", "Argentina", "Aruba", "Barbados", "Belize", "Bolivia", "Brazil", "Cayman Islands", "Chile",
+                    "Colombia", "Costa Rica", "Curacao", "Dominica", "Dominican Republic", "Ecuador", "El Salvador", "Falkland Islands", "Grenada",
+                    "Guatemala", "Guyana", "Haiti", "Honduras", "Jamaica", "Montserrat", "Netherlands Antilles", "Nicaragua", "Panama", "Paraguay",
+                    "Peru", "Saint Barthelemy", "Saint Kitts and Nevis", "Saint Lucia", "Saint Martin", "Saint Vincent and the Grenadines",
+                    "Sint Maarten", "South Georgia and the South Sandwich Islands", "Suriname", "Trinidad and Tobago", "Uruguay", "Venezuela"],
+      "seas": ["Caribbean", "Panama Canal", "Latin America", "South America", "Central America"],
+      "wikidata": "Q1755608", "feed": null, "dvids": "USSOUTHCOM"
+    },
+    {
+      "id": "socom", "name": "U.S. Special Operations Command", "short": "SOCOM", "kind": "functional", "color": "#4A5568",
+      "hq": "MacDill Air Force Base, Tampa, Florida",
+      "names": ["U.S. Special Operations Command", "US Special Operations Command", "United States Special Operations Command", "SOCOM", "USSOCOM"],
+      "countries": [], "seas": [], "wikidata": "Q1067064", "feed": null, "dvids": "USSOCOM"
+    },
+    {
+      "id": "stratcom", "name": "U.S. Strategic Command", "short": "STRATCOM", "kind": "functional", "color": "#4A5568",
+      "hq": "Offutt Air Force Base, Nebraska",
+      "names": ["U.S. Strategic Command", "US Strategic Command", "United States Strategic Command", "STRATCOM", "USSTRATCOM"],
+      "countries": [], "seas": [], "wikidata": "Q1753390", "feed": null, "dvids": "USSTRATCOM"
+    },
+    {
+      "id": "cybercom", "name": "U.S. Cyber Command", "short": "CYBERCOM", "kind": "functional", "color": "#4A5568",
+      "hq": "Fort George G. Meade, Maryland",
+      "names": ["U.S. Cyber Command", "US Cyber Command", "United States Cyber Command", "CYBERCOM", "USCYBERCOM"],
+      "countries": [], "seas": [], "wikidata": "Q1783579", "feed": null, "dvids": "USCYBERCOM"
+    },
+    {
+      "id": "transcom", "name": "U.S. Transportation Command", "short": "TRANSCOM", "kind": "functional", "color": "#4A5568",
+      "hq": "Scott Air Force Base, Illinois",
+      "names": ["U.S. Transportation Command", "US Transportation Command", "United States Transportation Command", "TRANSCOM", "USTRANSCOM"],
+      "countries": [], "seas": [], "wikidata": "Q1499989", "feed": null, "dvids": "USTRANSCOM"
+    },
+    {
+      "id": "spacecom", "name": "U.S. Space Command", "short": "SPACECOM", "kind": "functional", "color": "#4A5568",
+      "hq": "Peterson Space Force Base, Colorado (moving to Redstone Arsenal, Huntsville, Alabama)",
+      "names": ["U.S. Space Command", "US Space Command", "United States Space Command", "SPACECOM", "USSPACECOM"],
+      "countries": [], "seas": [], "wikidata": "Q7892209", "feed": null, "dvids": "USSPACECOM"
+    }
+  ],
+  "aliases": {
+    "Georgia (country)": "Georgia", "Bosnia": "Bosnia and Herzegovina", "Bosnia and Herz.": "Bosnia and Herzegovina", "Czechia": "Czech Republic",
+    "Macedonia": "North Macedonia", "N. Cyprus": "Northern Cyprus", "Faeroe Is.": "Faroe Islands", "Vatican": "Vatican City", "Åland": "Aland Islands",
+    "Palestine": "Palestinian Territories", "Gaza": "Palestinian Territories", "West Bank": "Palestinian Territories",
+    "Cote Divoire": "Ivory Coast", "Côte d'Ivoire": "Ivory Coast", "Cote d'Ivoire": "Ivory Coast", "Dem. Rep. Congo": "DR Congo",
+    "Democratic Republic of the Congo": "DR Congo", "Congo": "Republic of the Congo", "Congo (brazzaville)": "Republic of the Congo",
+    "Central African Rep.": "Central African Republic", "Eq. Guinea": "Equatorial Guinea", "eSwatini": "Eswatini", "Swaziland": "Eswatini",
+    "S. Sudan": "South Sudan", "W. Sahara": "Western Sahara", "São Tomé and Principe": "Sao Tome and Principe", "Cape Verde": "Cabo Verde",
+    "British Atlantic Ocean Territory": "Saint Helena", "Ascension Island": "Saint Helena",
+    "Br. Indian Ocean Ter.": "British Indian Ocean Territory", "Marshall Is.": "Marshall Islands", "Micronesia, Federated States of": "Micronesia",
+    "N. Mariana Is.": "Northern Mariana Islands", "Solomon Is.": "Solomon Islands", "Cook Is.": "Cook Islands", "Fr. Polynesia": "French Polynesia",
+    "Wallis and Futuna Is.": "Wallis and Futuna", "Pitcairn Is.": "Pitcairn Islands", "Ashmore and Cartier Is.": "Ashmore and Cartier Islands",
+    "Indian Ocean Ter.": "Indian Ocean Territories", "Heard I. and McDonald Is.": "Heard Island and McDonald Islands",
+    "Fr. S. Antarctic Lands": "French Southern and Antarctic Lands", "Burma": "Myanmar", "East Timor": "Timor-Leste", "Macau": "Macao",
+    "United States of America": "United States", "USA": "United States", "U.S. Virgin Is.": "U.S. Virgin Islands", "Virgin Islands, U.s.": "U.S. Virgin Islands",
+    "British Virgin Is.": "British Virgin Islands", "Turks and Caicos Is.": "Turks and Caicos Islands", "St. Pierre and Miquelon": "Saint Pierre and Miquelon",
+    "Antigua and Barb.": "Antigua and Barbuda", "Cayman Is.": "Cayman Islands", "Curaçao": "Curacao", "Dominican Rep.": "Dominican Republic",
+    "Falkland Is.": "Falkland Islands", "St-Barthélemy": "Saint Barthelemy", "St. Kitts and Nevis": "Saint Kitts and Nevis", "St-Martin": "Saint Martin",
+    "St. Vin. and Gren.": "Saint Vincent and the Grenadines", "S. Geo. and the Is.": "South Georgia and the South Sandwich Islands",
+    "Türkiye": "Turkey", "Turkiye": "Turkey", "UK": "United Kingdom", "Britain": "United Kingdom", "Great Britain": "United Kingdom"
+  }
+}
