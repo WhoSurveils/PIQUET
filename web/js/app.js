@@ -635,7 +635,8 @@ function winTabs(body, sel, key, at = body) {
   // A card menu: small cards that wrap, never folded into a picker (fit.js leaves .cards alone).
   const strip = document.createElement("div"); strip.className = "tabstrip wptabs cards"; strip.setAttribute("aria-label", "Sections");
   const show = t => { keep.forEach(x => { x.hidden = x.dataset.tab !== t; }); strip.querySelectorAll("button").forEach(b => b.classList.toggle("cur", b.dataset.wt === t)); WINTAB[key] = t; body.scrollTop = 0; if (typeof fitSoon === "function") fitSoon(); };
-  strip.innerHTML = keep.map(x => `<button type="button" data-wt="${esc(x.dataset.tab)}">${esc(x.dataset.tab)}</button>`).join("");
+  const holds = x => [...new Set([...x.querySelectorAll("h3, h4")].filter(h => !h.closest(".tabstrip, dialog")).map(label))].filter(l => l !== x.dataset.tab).slice(0, 4).join(" · ");
+  strip.innerHTML = keep.map(x => `<button type="button" data-wt="${esc(x.dataset.tab)}" data-cmh="${esc(holds(x))}">${esc(x.dataset.tab)}</button>`).join("");
   strip.querySelectorAll("button").forEach(b => b.onclick = () => show(b.dataset.wt));
   at.before(strip);
   show(keep.some(x => x.dataset.tab === WINTAB[key]) ? WINTAB[key] : keep[0].dataset.tab);

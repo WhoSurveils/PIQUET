@@ -82,7 +82,7 @@ function renderPolitics(d) {
           <input type="text" id="polflag" placeholder="Add a flag and press Enter" maxlength="80" style="max-width:240px"></div></div>
     </div>`, (c.national ? 1 : 0) + c.states.length + c.kinds.length + c.topics.length + c.leans.length + c.desks.length + c.flags.length + (c.words ? 1 : 0))}`;
   const home = d.events.filter(e => e.pol.us !== false), abroad = d.events.filter(e => e.pol.us === false), world = POLTAB === "oconus", shown = world ? abroad : home;
-  h += `<div class="tabstrip cards">${[["conus", "CONUS", home.length], ["oconus", "OCONUS", abroad.length], ["elections", "Elections", ""]].map(([k, t, n]) => `<button type="button" data-poltab="${k}" class="${POLTAB === k ? "cur" : ""}">${t}${n !== "" ? ` <span class="muted">${n}</span>` : ""}</button>`).join("")}</div>` + winOpen();
+  h += `<div class="tabstrip cards nocm">${[["conus", "CONUS", home.length], ["oconus", "OCONUS", abroad.length], ["elections", "Elections", ""]].map(([k, t, n]) => `<button type="button" data-poltab="${k}" class="${POLTAB === k ? "cur" : ""}">${t}${n !== "" ? ` <span class="muted">${n}</span>` : ""}</button>`).join("")}</div>` + winOpen();
   if (POLTAB === "elections") { $("#v-mod").innerHTML = h + `<div id="elexbox" class="elbox"><p class="small muted">Loading results…</p></div>` + winClose(); fixWin(); polBind(); elexDraw(); return; }
   if (!world && !c.national && !c.states.length) h += `<div class="empty">Pick National, a state, or both to start.</div>`;
   const docs = world ? [] : d.docs || [];

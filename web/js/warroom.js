@@ -640,7 +640,7 @@ function dashHtml(id, line, pages) {
   const body = (l, h) => { const t = `<h3>${esc(l)}</h3>`, x = h.trimStart(); return x.startsWith(t) ? x.slice(t.length) : h; };
   const tabs = TH_TABS.filter(t => pages.some(p => thTabOf(p[0]) === t[0])), cur = tabs.some(t => t[0] === THTAB[id]) ? THTAB[id] : (tabs[0] || [""])[0];
   return `<div class="thdash" data-thdash="${esc(id)}" data-thcur="${esc(cur)}">${line}
-    ${tabs.length > 1 ? `<div class="tabstrip thtabs" role="tablist" aria-label="Sections">${tabs.map(([k, l]) => `<button type="button" role="tab" data-thtab="${k}" aria-selected="${k === cur}" class="${k === cur ? "cur" : ""}">${esc(l)}</button>`).join("")}</div>` : ""}
+    ${tabs.length > 1 ? `<div class="tabstrip thtabs cards" role="tablist" aria-label="Sections">${tabs.map(([k, l]) => `<button type="button" role="tab" data-thtab="${k}" data-cmh="${esc(pages.filter(p => thTabOf(p[0]) === k).map(p => p[1]).join(" · "))}" aria-selected="${k === cur}" class="${k === cur ? "cur" : ""}">${esc(l)}</button>`).join("")}</div>` : ""}
     ${dashGrid([...tabs.map(([t]) => { const ps = pages.filter(p => thTabOf(p[0]) === t), counted = ps.filter(p => p[2]);
       return `<div class="thglance" style="--dw:12" data-thgrp="${t}"${t === cur ? "" : " hidden"}>${tabSlim(counted.length ? counted.map(p => ({ v: p[2], l: p[1] })) : [{ v: n(ps.length), l: ps.length === 1 ? "card" : "cards" }])}</div>`; }),
       ...pages.map(([k, l, c, h]) => dashCard({ key: "th-" + k, title: l, srcs: c ? String(c) : null, w: TH_WIDE.has(k) || thTabOf(k) === "map" ? 12 : 6, cls: "thpg", attrs: `data-thpage="${k}" data-thgrp="${thTabOf(k)}"${thTabOf(k) === cur ? "" : " hidden"}`, body: body(l, h) }))], "thgrid")}</div>`;

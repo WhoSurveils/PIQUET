@@ -1,6 +1,6 @@
 # Piquet code map
 
-Made by `python3 intel.py codemap` from the code itself (59d01b1). Each section is a `# ====` header in intel.py or a file in piquet/.
+Made by `python3 intel.py codemap` from the code itself (02aebb6). Each section is a `# ====` header in intel.py or a file in piquet/.
 
 ## settings and shared state
 

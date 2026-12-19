@@ -174,7 +174,7 @@
   <section class="view" id="v-log">
     <div class="vhead"><div><h1>Log</h1></div>
       <span class="spacer"></span><div class="seg" id="lgwin"></div></div>
-    <div class="tabstrip cards" id="lgtabs"><button type="button" data-lgtab="glance">At a glance</button><button type="button" data-lgtab="rows">Activity</button><button type="button" data-lgtab="pulls">Pulls <span class="count" id="lgnpull" hidden></span></button><button type="button" data-lgtab="errs">What went wrong <span class="count" id="lgnerr" hidden></span></button><button type="button" data-lgtab="slow">Slowest requests</button></div>
+    <div class="tabstrip cards" id="lgtabs"><button type="button" data-lgtab="glance" data-cmh="The day's figures">At a glance</button><button type="button" data-lgtab="rows" data-cmh="Every log row, searchable">Activity</button><button type="button" data-lgtab="pulls" data-cmh="Each pull and how it went">Pulls <span class="count" id="lgnpull" hidden></span></button><button type="button" data-lgtab="errs" data-cmh="Failures and errors">What went wrong <span class="count" id="lgnerr" hidden></span></button><button type="button" data-lgtab="slow" data-cmh="The requests that took longest">Slowest requests</button></div>
     <div data-lgpane="glance"><div id="lgsum"></div></div>
     <div data-lgpane="pulls" hidden><div id="lgpulls"></div></div>
     <div data-lgpane="errs" hidden><div id="lgerrs"></div></div>
@@ -230,7 +230,7 @@
   </section>
   <section class="view" id="v-devices">
     <div class="vhead"><div><h1>Devices</h1></div><span class="spacer"></span><div class="seg" id="dvwin"></div></div>
-    <div class="tabstrip cards" id="dvtabs"><button type="button" data-dvtab="conn">Connections <span class="count dvbadge2" hidden></span></button><button type="button" data-dvtab="access">Access</button><button type="button" data-dvtab="screens">Screens and kiosks</button></div>
+    <div class="tabstrip cards" id="dvtabs"><button type="button" data-dvtab="conn" data-cmh="Who is asking, who came, blocked and banned">Connections <span class="count dvbadge2" hidden></span></button><button type="button" data-dvtab="access" data-cmh="Access key, devices, guest access, profiles, welcome page, agents">Access</button><button type="button" data-dvtab="screens" data-cmh="Screens and kiosk links">Screens and kiosks</button></div>
     <div data-dvpane="conn"><div id="dvreq"></div><div id="lgconn" hidden></div></div>
     <div data-dvpane="access" hidden><div class="tabstrip acctabs" id="acctabs" role="tablist" aria-label="Access">
       <button type="button" role="tab" data-acctab="key">Access key</button><button type="button" role="tab" data-acctab="devs">Devices</button><button type="button" role="tab" data-acctab="guest">Guest access</button><button type="button" role="tab" data-acctab="profiles">Profiles</button><button type="button" role="tab" data-acctab="welcome">Welcome page</button><button type="button" role="tab" data-acctab="agents">Agents</button></div>

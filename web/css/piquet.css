@@ -2818,6 +2818,20 @@ dialog.cardpop .cntcard { border: 0; padding: 0; background: none; }
 .tabstrip.cards > button.cur, .tabstrip.cards > button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
 .tabstrip.cards > button .count, .tabstrip.cards > button .muted { color: inherit; opacity: .8; }
 .wpop > .tabstrip.cards { margin: 8px 12px 0; }
+/* A card menu on its grid: Settings-sized cards, each its name and what it holds; what sits under the row put away.
+   With a section open the row is one line again, ← Sections first. */
+.tabstrip.cards > .cmback { display: none; }
+.tabstrip.cards[data-cm]:not(.cmland) > .cmback { display: inline-flex; font-weight: 650; color: var(--accent); background: var(--panel); }
+.tabstrip.cards > button > .cmh { display: none; }
+.tabstrip.cards.cmland { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; overflow: visible; position: static; }
+.tabstrip.cards.cmland > button { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: left; padding: 14px 16px; min-height: 92px;
+  white-space: normal; min-width: 0; height: auto; font: 650 17px/1.25 var(--din); color: var(--text); background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 6%, var(--panel)), var(--panel) 60%); border-color: var(--line); border-radius: var(--r); }
+.tabstrip.cards.cmland > button.cur, .tabstrip.cards.cmland > button[aria-selected="true"] { background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 6%, var(--panel)), var(--panel) 60%); border-color: var(--line); color: var(--text); }
+.tabstrip.cards.cmland > button:hover, .tabstrip.cards.cmland > button:focus-visible { border-color: var(--accent); }
+.tabstrip.cards.cmland > button > .cmh { display: block; width: 100%; font-size: 13px; font-weight: 400; line-height: 1.4; color: var(--muted); overflow-wrap: anywhere; }
+.tabstrip.cards.cmland > button .count { opacity: 1; color: var(--muted); }
+.cmhide { display: none !important; }
+@media (max-width: 640px) { .tabstrip.cards.cmland { grid-template-columns: 1fr; } }
 
 /* Strikes (2026-11-23): unique strikes by level, the bars over time (all reported behind, corroborated in front), the list. */
 .skseries { display: flex; align-items: flex-end; gap: 2px; height: 120px; margin: 4px 0 18px; overflow-x: auto; }

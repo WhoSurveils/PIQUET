@@ -6,7 +6,7 @@
 //   that fit stay tables.
 const FIT = { raf: 0 }, FIT_PICK = false;
 function fitTabs(strip) {
-  if (strip.classList.contains("cards")) { const p = strip.previousElementSibling; if (p && p.classList.contains("tabpick")) p.hidden = true; strip.classList.remove("picked"); tabsOne(strip); return; }
+  if (strip.classList.contains("cards")) { const p = strip.previousElementSibling; if (p && p.classList.contains("tabpick")) p.hidden = true; strip.classList.remove("picked"); tabsOne(strip); cmApply(strip); return; }
   const btns = [...strip.querySelectorAll(":scope > button")];
   let pick = strip.previousElementSibling;
   if (!(pick && pick.classList.contains("tabpick"))) pick = null;
@@ -92,6 +92,29 @@ function fitAll() {
 // the window's own resize never fires for those.
 const fitRO = window.ResizeObserver ? new ResizeObserver(() => fitSoon()) : null, fitSeen = new WeakSet();
 function fitWatch(el) { if (fitRO && el && !fitSeen.has(el)) { fitSeen.add(el); fitRO.observe(el); } }
+// A card menu: a row of three or more section cards opens first as a grid, each card its name and what it holds,
+// with what sits under the row put away. A card picked opens its section, the row back to one line with
+// ← Sections to return to the grid. The pick is kept per page address while the app is open.
+const CMPICK = new Set();
+function cmKey(s) {
+  const b = s.querySelector(":scope > button:not(.cmback)"), a = b ? [...b.attributes].map(x => x.name).find(x => x.startsWith("data-") && x !== "data-cmh") : "";
+  return location.hash.split("/")[0] + "|" + (s.id || a || "");
+}
+function cmApply(s) {
+  if (s.classList.contains("nocm") || s.querySelectorAll(":scope > button:not(.cmback)").length < 3) return;
+  if (!s.dataset.cm) {
+    s.dataset.cm = "1";
+    s.addEventListener("click", e => { const b = e.target.closest("button"); if (!b || b.parentElement !== s || b.classList.contains("cmback")) return; CMPICK.add(cmKey(s)); cmApply(s); }, true);
+    const back = document.createElement("button"); back.type = "button"; back.className = "cmback"; back.textContent = "← Sections";
+    back.onclick = e => { e.stopPropagation(); CMPICK.delete(cmKey(s)); cmApply(s); const sc = s.closest(".wpbody, .fwscroll"); if (sc) sc.scrollTop = 0; };
+    s.prepend(back);
+  }
+  s.querySelectorAll(":scope > button[data-cmh]").forEach(b => { if (!b.querySelector(":scope > .cmh") && b.dataset.cmh) { const h = document.createElement("span"); h.className = "cmh"; h.textContent = b.dataset.cmh; b.appendChild(h); } });
+  const land = !CMPICK.has(cmKey(s));
+  s.classList.toggle("cmland", land);
+  s.setAttribute("aria-label", s.getAttribute("aria-label") || "Sections");
+  for (let x = s.nextElementSibling; x; x = x.nextElementSibling) x.classList.toggle("cmhide", land);
+}
 function fitSoon() { if (!FIT.raf) FIT.raf = requestAnimationFrame(fitAll); }
 new MutationObserver(muts => { if (muts.some(m => !(m.target.classList && m.target.classList.contains("tabpick")))) fitSoon(); })
   .observe(document.body, { childList: true, subtree: true });

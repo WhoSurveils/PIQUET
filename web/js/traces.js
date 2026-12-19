@@ -205,7 +205,8 @@ function prTabs() { const w = $("#v-traces > .fwscroll"); if (!w) return; const 
   if (ps.length < 2) return; w.classList.add("prtabbed"); const name = p => p.querySelector(":scope > h2").firstChild.textContent.trim();
   if (!ps.some(p => name(p) === PR.tab)) PR.tab = name(ps.find(p => name(p) === "News") || ps[0]);
   const strip = document.createElement("div"); strip.className = "tabstrip prtabs cards";
-  strip.innerHTML = ps.map(p => `<button type="button" data-prtab="${esc(name(p))}" class="${name(p) === PR.tab ? "cur" : ""}">${esc(name(p))}</button>`).join("");
+  const holds = p => [...p.querySelectorAll("h3, summary > b")].map(h => h.textContent.replace(/\s+/g, " ").trim()).filter(Boolean).slice(0, 4).join(" · ");
+  strip.innerHTML = ps.map(p => `<button type="button" data-prtab="${esc(name(p))}" data-cmh="${esc(holds(p))}" class="${name(p) === PR.tab ? "cur" : ""}">${esc(name(p))}</button>`).join("");
   w.prepend(strip); ps.forEach(p => p.classList.toggle("on", name(p) === PR.tab));
   strip.onclick = e => { const b = e.target.closest("[data-prtab]"); if (!b) return; PR.tab = b.dataset.prtab; strip.querySelectorAll("button").forEach(x => x.classList.toggle("cur", x === b)); ps.forEach(p => p.classList.toggle("on", name(p) === PR.tab)); }; }
 async function openProfile(id) {
@@ -687,6 +688,9 @@ $("#mkdlg").addEventListener("close", () => { clearInterval(MK.play); MK.play = 
 addEventListener("resize", () => { if ($("#mkdlg").open && MK.d) { mkPaginate(); mkDraw(); } });
 function renderTrace() {
   const v = TR.v, t = v.trace, st = v.stats, o = v.origin;
+  const TR_HOLDS = { Overview: "Figures, likely origin, first report, most credited", Timeline: "Reports by the hour, the day's heat map, every report in order",
+    Citations: "Who credits whom", Spread: "Where it was reported, by country", Changes: "How the headline changed, figures as they appeared",
+    Reports: "Every report, with a filter", "PROSE Reports": "Pages built from the trace", Notes: "Editor and analyst notes", "Cork board": "The trace's cork board" };
   const TABS = ["Overview", "Timeline", "Citations", "Spread", "Changes", "Reports", "PROSE Reports", "Notes", "Cork board"];
   const t0 = st.first, t1 = Math.max(st.latest || t0, t0 + 60);
   const meta = `Words: ${t.words.join(", ")} (${t.need === 1 ? "any one" : `${t.need} or more`}). ${t.frame_text}. ` + (t.status === "active" ? `${t.wait ? `Not searched yet: ${t.wait.why}${t.wait.at ? ` Around ${new Date(t.wait.at * 1000).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}.` : ""}` : `Last run ${ago(t.last_run)}`}, ends after ${t.quiet ? `${t.quiet} quiet day${t.quiet === 1 ? "" : "s"}` : "you end it"}. About ${st.est_mb} MB a run.${t.gdelt_held ? " GDELT turned the last search away; it searches again next run." : ""}` : (t.end_reason || "") + (t.ended ? ` ${ago(t.ended)}.` : ""));
@@ -702,7 +706,7 @@ function renderTrace() {
     ${st.reports && !(TR.tab === "Changes" && TR.chg) ? `<div class="trslider"><button type="button" class="small" id="trplay" aria-label="Play the story from the first report">${TR.play ? "Pause" : "Play"}</button>
       <input type="range" id="trT" min="${Math.floor(t0)}" max="${Math.ceil(t1)}" step="60" value="${Math.round(TR.T)}" aria-label="Show the story as of">
       ${speedSel("trspeed", TR.speed)}<span class="small"><b id="trTl">${esc(trTime(TR.T))}</b> <span class="muted" id="trTn"></span></span></div>` : ""}
-    <div class="tabstrip cards">${TABS.map(x => `<button type="button" data-trtab="${x}" class="${TR.tab === x ? "cur" : ""}">${x}</button>`).join("")}</div>
+    <div class="tabstrip cards">${TABS.map(x => `<button type="button" data-trtab="${x}" data-cmh="${TR_HOLDS[x] || ""}" class="${TR.tab === x ? "cur" : ""}">${x}</button>`).join("")}</div>
     <div id="trbody"></div>`;
   $$("#v-traces [data-trtab]").forEach(b => b.onclick = () => { if (b.dataset.trtab === "Cork board") { boardOpen("t:" + t.id, t.title); return; } TR.back = null; TR.tab = b.dataset.trtab; if (TR.tab !== "Changes") rlStop(); if (TR.tab === "Changes") TR.chg = null; renderTrace(); if (TR.tab === "Timeline") tlOpen(); if (TR.tab === "Changes") chOpen(); });
   if ($("#trgoback")) $("#trgoback").onclick = trGoBack;

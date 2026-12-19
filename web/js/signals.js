@@ -162,7 +162,7 @@ async function ecAreaDraw(el, id, year) {
   const list = `<div class="list">${recs.slice(0, 40).map(r => `<div class="li${r.danger ? " bad" : ""}"><div class="lt">${a(r.url, r.title || r.kind_name)}</div>
     <div class="lm">${esc(r.day)} · <b>${esc(r.kind_name)}</b>${r.count ? ` (${n(r.count)})` : ""} · ${flagRow([r.side_a], 1)}${esc(r.side_a)} and ${flagRow(r.side_b.split("/"), 2)}${esc(r.side_b)}${r.place ? ` · ${esc(r.place)}` : ""} · ${esc(r.stance_name)}: ${esc(r.stated_by)}</div></div>`).join("") || `<p class="small muted">None kept${year ? ` for ${year}` : ""}.</p>`}</div>
     ${recs.length > 40 ? `<p class="small muted">${n(recs.length - 40)} more.</p>` : ""}`;
-  el.innerHTML = `${areas.length > 1 ? `<div class="tabstrip cards">${areas.map(x => `<button type="button" data-ecpick="${esc(x.id)}" class="${x.id === id ? "cur" : ""}">${esc(x.name)}</button>`).join("")}</div>` : ""}
+  el.innerHTML = `${areas.length > 1 ? `<div class="tabstrip cards nocm">${areas.map(x => `<button type="button" data-ecpick="${esc(x.id)}" class="${x.id === id ? "cur" : ""}">${esc(x.name)}</button>`).join("")}</div>` : ""}
     <h4>${esc(v.area.name)} since ${v.since}</h4>${tl}${series}
     <div class="ecmap">${v.map || ""}</div>${sides}
     <h4>${year ? `${year}` : "Every record"} <span class="muted">${n(recs.length)}</span>${year ? ` <button type="button" class="btn small" data-ecyear="">All years</button>` : ""}</h4>${list}`;

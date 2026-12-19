@@ -12839,6 +12839,21 @@ class SeasonsAndCardMenus(unittest.TestCase):
         self.assertIn('lgTab("rows");', lg)
         for f in ("traces.js", "pages.js"):
             self.assertIn('tabstrip cards', open(os.path.join(HERE, "web", "js", f), encoding="utf-8").read(), f)
+        # a row of three or more opens as a grid of cards, each its name and what it holds; ← Sections goes back
+        self.assertIn("cmApply(strip)", fit)
+        self.assertIn('back.textContent = "← Sections"', fit)
+        self.assertIn('.length < 3) return;', fit)
+        css = open(os.path.join(HERE, "web", "css", "piquet.css"), encoding="utf-8").read()
+        for s_ in (".tabstrip.cards.cmland {", ".cmhide { display: none !important; }"):
+            self.assertIn(s_, css)
+        self.assertIn('data-cmh="${esc(holds(x))}"', app)
+        self.assertEqual(idx.count('data-cmh="'), 8)                         # Log and Devices
+        wr = open(os.path.join(HERE, "web", "js", "warroom.js"), encoding="utf-8").read()
+        self.assertIn('class="tabstrip thtabs cards"', wr)
+        tr = open(os.path.join(HERE, "web", "js", "traces.js"), encoding="utf-8").read()
+        self.assertIn('data-cmh="${TR_HOLDS[x] || ""}"', tr)
+        for f in ("signals.js", "pages.js"):                                 # a picker and a scope row stay chips
+            self.assertIn('tabstrip cards nocm', open(os.path.join(HERE, "web", "js", f), encoding="utf-8").read(), f)
         ds = open(os.path.join(HERE, "web", "js", "dossiers.js"), encoding="utf-8").read()
         self.assertIn('class="chips dsjump"', ds)                            # every card on show; the row jumps 
         self.assertIn('class="dcard dpane"', ds)
@@ -22799,7 +22814,7 @@ class ShowOnAScreen(unittest.TestCase):
         self.assertIn("data-dvkha", dv)
         self.assertIn("if (a.kiosk === undefined) a = { ...a, kiosk: ACC ? ACC.kiosk : undefined };", acc)
         self.assertIn("a.lock, a.kiosk || null, a.screen || null]", acc)
-        self.assertIn('data-dvtab="screens">Screens and kiosks', self.src("web", "index.html"))
+        self.assertIn('data-dvtab="screens" data-cmh="Screens and kiosk links">Screens and kiosks', self.src("web", "index.html"))
 
     def test_the_tour_says_how(self):
         t = self.src("web", "js", "tour.js")
