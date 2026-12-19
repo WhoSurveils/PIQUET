@@ -15,7 +15,15 @@ const PXS_TOUCH = matchMedia("(pointer: coarse)").matches;
 const pxs$ = s => document.querySelector("#pxstudio " + s);
 const PXS_TOOLS = [["hand", "Hand", "H"], ["sel", "Select", "V"], ["text", "Text", "T"], ["box", "Box", "B"], ["callout", "Callout", ""], ["arrow", "Arrow", "A"], ["line", "Line", "L"],
   ["circle", "Circle", "O"], ["symbol", "Symbol", "S"], ["picture", "Picture", "P"]];
-const PXS_ICO = { hand: "✋", sel: "➚", text: "T", box: "▭", callout: "💬", arrow: "➜", line: "╱", circle: "◯", symbol: "✈", picture: "🖼" };
+// The tools' icons, drawn for Piquet as in the other Studio modes.
+const PXS_ICO = { hand: "M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11V4a1.5 1.5 0 0 1 3 0v7M14 11V5.5a1.5 1.5 0 0 1 3 0V13M17 8.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L5 14a1.5 1.5 0 0 1 2.5-1.7L8 13",
+  sel: "M5 3l13 8-6 1.5 3.5 6.5-2.5 1.3-3.5-6.5L5 18z", text: "M5 6V4h14v2M12 4v16M9 20h6", box: "M4 6h16v12H4z", callout: "M4 5h16v10H10l-4 4v-4H4z",
+  arrow: "M4 20 19 5M10 5h9v9", line: "M4 20 20 4", circle: "M12 4a8 8 0 1 1 0 16 8 8 0 0 1 0-16", symbol: "M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z",
+  picture: "M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.5 8.5h.01", page: "M6 3h9l4 4v14H6zM14 3v5h5M12 11v6M9 14h6",
+  findings: "M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14M16 16l4.5 4.5M11 8v4M11 14.5h.01" };
+const PXS_HELP = { hand: "<b>Drag</b> to move around the page | <b>Space</b> held does the same with any tool", sel: "<b>Click</b> to select | <b>Drag</b> to move | <b>Enter</b> types in place | <b>Right-click</b> for more",
+  text: "<b>Click</b> where the words go", box: "<b>Drag</b> a corner to the opposite corner", callout: "<b>Drag</b> the box, then the pointer", arrow: "<b>Click</b> the start, then the end",
+  line: "<b>Click</b> the start, then the end", circle: "<b>Drag</b> from the centre out", symbol: "<b>Click</b> to place the symbol in hand | Symbols & Icons picks another", picture: "<b>Click</b> where the picture goes" };
 const PXS_KEYS = [["H, V, T, B, A, L, O, S, P", "Hand, Select, Text, Box, Arrow, Line, Circle, Symbol, Picture"], ["Space (held)", "Hand while held"], ["Arrow keys", "Nudge what is selected (Shift: ten times as far)"],
   ["Delete", "Delete what is selected"], ["Ctrl+D", "Duplicate"], ["[ and ]", "Send back one, bring forward one (Shift: to the back, to the front)"],
   ["Enter", "Type the selected text in place"], ["Escape", "Pick what holds it, then nothing"], ["+ and −", "Zoom"], ["Page Up, Page Down", "The page before, the page after"]];
@@ -24,7 +32,7 @@ function pxsDlg() {
   let d = document.getElementById("pxstudio");
   if (d) return d;
   d = document.createElement("dialog"); d.id = "pxstudio"; d.className = "laycustom"; d.setAttribute("aria-label", "PROSE Editor");
-  d.innerHTML = `<div class="edw edleft pxsw">
+  d.innerHTML = `<nav class="stfmenu pxsmbar" id="pxsmbar" aria-label="Menus">${["File", "Edit", "Object", "Page", "View", "Help"].map(n => `<button type="button" data-pxsmb="${n}" aria-haspopup="menu">${n}</button>`).join("")}</nav><div class="edw edleft pxsw">
     <header class="edtop"><button type="button" id="pxscancel">Cancel</button><img class="edbrand" src="/favicon.svg" alt=""><b class="edname" id="pxsname">PROSE Editor</b><span class="small" id="pxsst"></span><span class="small" id="pxsmsg" aria-live="polite"></span>
       <span class="edsep"></span><button type="button" id="pxsundo" aria-label="Undo"><span class="edic">↶</span><span class="edlab"> Undo</span></button><button type="button" id="pxsredo" aria-label="Redo"><span class="edic">↷</span><span class="edlab"> Redo</span></button>
       <select id="pxspgsel" class="pxsphone" data-keep aria-label="Page"></select>
@@ -45,10 +53,26 @@ function pxsDlg() {
     <div class="edc pxsc" id="pxsc"><div class="pxscan" id="pxscan"><div class="pxspage" id="pxspage"></div><div class="pxssel" id="pxssel" hidden></div><div class="pxsguides" id="pxsguides"></div></div><div class="pxscmp" id="pxscmpv" hidden></div></div>
     <aside class="edrt pxsinsp" id="pxsinsp"></aside>
     <nav class="edbot" id="pxsbot" aria-label="Editor"><button type="button" data-pxsbot="pages">Pages</button><button type="button" data-pxsbot="fit">Fit</button><button type="button" data-pxsbot="insp">Inspect</button></nav>
-  </div><dialog id="pxsdlg" aria-label="PROSE Editor"></dialog>`;
+  </div><div class="stfhelp" id="pxshelp"></div><footer class="stfstatus" id="pxsstatus"></footer><dialog id="pxsdlg" aria-label="PROSE Editor"></dialog>`;
   document.body.appendChild(d);
   pxsWire(d);
+  d.querySelector("#pxsmbar").addEventListener("click", e => { const b = e.target.closest("[data-pxsmb]"); if (!b) return; const r = b.getBoundingClientRect(); stMenu(r.left, r.bottom + 2, pxsMenus()[b.dataset.pxsmb](), b); });
   return d;
+}
+// The help bar's line for the tool in hand, and the menus: each item presses a button the editor already has.
+function pxsChrome() { pxsStatus(); pxsGridShow(); const h = pxs$("#pxshelp"); if (!h) return; h.hidden = !STF.help; h.innerHTML = PXS_HELP[PXS.tool] || ""; }
+function pxsMenus() {
+  const click = id => () => { const b = pxs$(id); if (b && !b.disabled) b.click(); }, key = (k, o = {}) => () => pxs$("#pxsc").dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, ...o }));
+  const tool = k => () => { const b = pxs$(`[data-pxstool="${k}"]`); if (b) b.click(); };
+  return {
+    File: () => [{ label: "Save", run: click("#pxssave") }, { label: "Save and score", run: click("#pxsscore") }, "-", { label: "Compare with the generated page", run: click("#pxscmp") }, { label: "Findings", run: click("#pxsfind") }, "-", { label: "Close", run: click("#pxscancel") }],
+    Edit: () => [{ label: "Undo", key: "Ctrl Z", run: click("#pxsundo") }, { label: "Redo", key: "Ctrl Y", run: click("#pxsredo") }, "-", { label: "Duplicate", key: "Ctrl D", run: key("d", { ctrlKey: true }) }, { label: "Delete", key: "Del", run: key("Delete") }],
+    Page: () => [{ label: "New page", run: click("#pxsnewp") }, { label: "Revert this page", run: click("#pxsrevp") }, { label: "Revert all", run: click("#pxsreva") }],
+    View: () => [{ label: "Zoom in", key: "+", run: click("#pxszi") }, { label: "Zoom out", key: "−", run: click("#pxszo") }, { label: "Fit the page", run: click("#pxszfit") }, "-",
+      ...PXS_TOOLS.map(([k, l, kk]) => ({ label: l + " tool", key: kk, run: tool(k) })), "-", { label: (STF.help ? "Hide" : "Show") + " the help bar", run: () => { stHelpToggle(); pxsChrome(); } }, "-",
+      ...[["smart", "Smart guides"], ["page", "Snap to page"], ["grid", "Snap to grid"]].map(([k, l]) => ({ label: l + (PXS_SNAP[k] ? "  ✓" : ""), run: () => pxsSnapSet(k) }))],
+    Object: () => [...PXS_ALIGN.map(([k, l]) => ({ label: l + " to the page", run: () => pxsAlign(k) })), "-", { label: "Bring to front", key: "Shift ]", run: key("]", { shiftKey: true }) }, { label: "Bring forward", key: "]", run: key("]") }, { label: "Send backward", key: "[", run: key("[") }, { label: "Send to back", key: "Shift [", run: key("[", { shiftKey: true }) }],
+    Help: () => [{ label: "Shortcuts", key: "?", run: click("#pxskeys") }, { label: "Learn the Studio", run: () => { click("#pxscancel")(); openTour(false, { learn: true }); } }] };
 }
 
 // ---------------------------------------------------------------- opening, loading and drawing
@@ -132,7 +156,7 @@ function pxsZoom(z, cx, cy) {
   const fit = Math.max(.15, Math.min((c.clientWidth - 40) / W, (c.clientHeight - 40) / H));
   let rel = null;
   if (cx != null) { const r = p.getBoundingClientRect(); if (r.width) rel = [(cx - r.left) / r.width, (cy - r.top) / r.height]; }
-  PXS.zoom = z; const k = z || fit; PXS.k = k;
+  PXS.zoom = z; const k = z || fit; PXS.k = k; pxsStatus(); pxsGridShow();
   p.style.width = `${W * k}px`; p.style.height = `${H * k}px`;
   if (rel) { const r = p.getBoundingClientRect(); c.scrollLeft += r.left + rel[0] * r.width - cx; c.scrollTop += r.top + rel[1] * r.height - cy; }
   pxs$("#pxszfit").textContent = z ? `${Math.round(k * 100)}%` : "Fit";
@@ -140,9 +164,11 @@ function pxsZoom(z, cx, cy) {
 }
 const PXS_ZMAX = 6;
 function pxsRail() {
-  pxs$("#pxsrail").innerHTML = PXS_TOOLS.map(([k, l, key]) => `<button type="button" data-pxstool="${k}"${PXS.tool === k ? ' class="on"' : ""} aria-pressed="${PXS.tool === k}" title="${l}${key ? ` (${key})` : ""}"><span class="pxsico">${PXS_ICO[k]}</span><span>${l}</span></button>`).join("")
-    + `<i></i><button type="button" data-pxstool="page" title="New page"><span class="pxsico">＋</span><span>Page</span></button>`;
+  pxs$("#pxsrail").innerHTML = PXS_TOOLS.map(([k, l, key]) => `<button type="button" data-pxstool="${k}"${PXS.tool === k ? ' class="on"' : ""} aria-pressed="${PXS.tool === k}" title="${l}${key ? ` (${key})` : ""}"><span class="pxsico">${stIc(PXS_ICO[k])}</span><span>${l}</span></button>`).join("")
+    + `<i></i><button type="button" data-pxstool="page" title="New page"><span class="pxsico">${stIc(PXS_ICO.page)}</span><span>Page</span></button>`
+    + `<button type="button" data-pxstool="findings"${PXS.findOn ? ' class="on"' : ""} aria-pressed="${!!PXS.findOn}" title="Findings on this page"><span class="pxsico">${stIc(PXS_ICO.findings)}</span><span>Findings</span></button>`;
   const c = pxs$("#pxsc"); if (c) c.dataset.tool = PXS.tool;
+  pxsChrome();
 }
 function pxsPages() {
   const v = PXS.v; if (!v) return;
@@ -262,9 +288,9 @@ async function pxsNudge(dx, dy) {
 
 // ---------------------------------------------------------------- dragging, resizing, turning, snapping
 function pxsSnaps(skip) {
-  const xs = [36, PXS.cat.page.w / 2, PXS.cat.page.w - 36], ys = [46, PXS.cat.page.h / 2, PXS.cat.page.h - 64];
+  const xs = PXS_SNAP.page ? [36, PXS.cat.page.w / 2, PXS.cat.page.w - 36] : [], ys = PXS_SNAP.page ? [46, PXS.cat.page.h / 2, PXS.cat.page.h - 64] : [];
   let k = 0;
-  for (const e of PXS.svg.querySelectorAll("[data-pq]")) {
+  if (PXS_SNAP.smart) for (const e of PXS.svg.querySelectorAll("[data-pq]")) {
     if (e === skip || skip.contains(e) || e.contains(skip) || e.closest("svg svg") !== null && e.closest("svg svg") !== PXS.svg) continue;
     if (++k > 500) break;
     const r = pxsPageBox(e); if (r.w > PXS.cat.page.w * .9 || (!r.w && !r.h)) continue;
@@ -275,8 +301,10 @@ function pxsSnaps(skip) {
 function pxsSnap(r, S, tol = 5) {
   let bx = 0, by = 0, gx = null, gy = null, best = tol + 1;
   for (const v of [r.x, r.x + r.w / 2, r.x + r.w]) for (const s of S.xs) if (Math.abs(s - v) < best) { best = Math.abs(s - v); bx = s - v; gx = s; }
+  if (PXS_SNAP.grid) { const g = Math.round(r.x / PXS_GRID) * PXS_GRID; if (Math.abs(g - r.x) < best) { best = Math.abs(g - r.x); bx = g - r.x; gx = null; } }
   best = tol + 1;
   for (const v of [r.y, r.y + r.h / 2, r.y + r.h]) for (const s of S.ys) if (Math.abs(s - v) < best) { best = Math.abs(s - v); by = s - v; gy = s; }
+  if (PXS_SNAP.grid) { const g = Math.round(r.y / PXS_GRID) * PXS_GRID; if (Math.abs(g - r.y) < best) { best = Math.abs(g - r.y); by = g - r.y; gy = null; } }
   return { bx, by, gx, gy };
 }
 function pxsGuides(gx, gy) {
@@ -552,7 +580,7 @@ async function pxsPlace(e) {
   const x = Math.round((e.clientX - root.left) / k), y = Math.round((e.clientY - root.top) / k);
   const tool = PXS.tool, fill = PXS.fill || "";
   let p = { x, y };
-  if (tool === "symbol") p = { x, y, s: 40, sym: PXS.sym, fill: fill || "#16191D", name: (PXS.symData || {}).name || "", svg: (PXS.symData || {}).nato ? PXS.symData.svg : undefined };
+  if (tool === "symbol") p = { x, y, s: 40, sym: PXS.sym, fill: fill || "#16191D", name: (PXS.symData || {}).name || "", svg: (PXS.symData || {}).raw ? String(PXS.symData.svg || "").replace(/<image\b[^>]*\/>/g, "") : undefined };
   else if (tool === "text") p = { x, y: y - 18, size: 18, text: "Text", fill };
   else if (tool === "arrow") {
     if (!PXS.astart) { PXS.astart = { x, y }; pxsAStart(); pxsMsg("Tap where it ends"); return; }
@@ -583,7 +611,7 @@ async function pxsPicPick() {
 // map, on its place). With the picker pinned open, each pick arms the next tap and the picker stays.
 async function pxsSymPick() {
   const arm = x => { PXS.sym = x.id; PXS.symData = x; PXS.tool = "symbol"; pxsRail(); pxsMsg(`Tap the page where the ${x.name || "symbol"} goes`); };
-  const p = await symPick({ title: "Symbol", selected: PXS.sym, onPick: arm });
+  const p = await symPick({ title: "Symbols & Icons", selected: PXS.sym, onPick: arm, noPics: true });
   if (!p) { if (SP.pinned) { SP.pinned = false; } PXS.tool = "sel"; pxsRail(); return; }
   arm(p);
 }
@@ -599,8 +627,50 @@ function pxsCtx() {
     ${n.parentNode && n.parentNode !== PXS.svg && n.parentNode.closest("[data-pq]") !== PXS.svg ? `<button type="button" data-pxsa="parent">Pick what holds it</button>` : ""}
     ${n.tagName.toLowerCase() === "text" ? `<button type="button" data-pxsa="type">Type</button>` : ""}`;
 }
+// Findings on this page, beside it: a tap selects the element; Decide opens the findings window at that finding, where
+// decisions are signed as before.
+async function pxsFindPane(box) {
+  if (!PXS.f || PXS.f.bid !== PXS.bid || Date.now() - PXS.f.at > 60000) {
+    box.innerHTML = loaderHtml();
+    try { PXS.f = { bid: PXS.bid, at: Date.now(), d: await api(`/api/prose/findings?id=${encodeURIComponent(PXS.bid)}`) }; } catch (e) { box.innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
+  }
+  if (!PXS.findOn) return;
+  const all = PXS.f.d.findings || [], here = all.filter(x => x.page === PXS.no), open = here.filter(x => !x.disposition);
+  box.innerHTML = `<h3>Findings on this page</h3><p class="small muted">${n(open.length)} to decide · ${n(here.length - open.length)} decided · ${n(all.length)} in the issue</p>
+    ${here.length ? here.map(x => { const el = (x.els && x.els[0]) || x.el || 0;
+      return `<div class="pxsfind"><span class="pxv pxv-${esc((x.verdict || "").toLowerCase())}">${esc(x.verdict || "")}</span>${x.disposition ? ` <span class="small muted">${esc(String(x.disposition).replace(/_/g, " "))}</span>` : ""}
+        <p class="small">${esc(String(x.claim || ""))}</p><div class="row small">${el ? `<button type="button" class="small" data-pxsfsel="${+el}">Select it</button>` : ""}<button type="button" class="small primary" data-pxsfdec="${esc(x.fp)}">Decide…</button></div></div>`; }).join("")
+      : `<p class="small muted">None on this page.</p>`}`;
+}
+// Align to the page (its margins and centre line) and the quick actions, under the selected item's settings.
+const PXS_ALIGN = [["l", "Align left", "M4 3v18M8 7h12v4H8zM8 14h7v4H8z"], ["c", "Align centre", "M12 3v18M6 7h12v4H6zM8.5 14h7v4h-7z"], ["r", "Align right", "M20 3v18M4 7h12v4H4zM9 14h7v4H9z"],
+  ["t", "Align top", "M3 4h18M7 8h4v12H7zM14 8h4v7h-4z"], ["m", "Align middle", "M3 12h18M7 6h4v12H7zM14 8.5h4v7h-4z"], ["b", "Align bottom", "M3 20h18M7 4h4v12H7zM14 9h4v7h-4z"]];
+function pxsAlignHtml() {
+  return `<h4>Align to the page</h4><div class="row pxsalign">${PXS_ALIGN.map(([k, l, d]) => `<button type="button" class="small ghost" data-pxsalign="${k}" title="${l}" aria-label="${l}">${stIc(d)}</button>`).join("")}</div>
+    <h4>Quick actions</h4><div class="pxsqa">${[["dup", "Duplicate"], ["front", "Bring to front"], ["back", "Send to back"], ["parent", "Select what holds it"], ["del", "Delete"]].map(([k, l]) => `<button type="button" class="small" data-pxsqa="${k}">${l}</button>`).join("")}</div>`;
+}
+async function pxsAlign(k) {
+  const n = pxsNode(PXS.el); if (!n) return;
+  const r = pxsPageBox(n), W = PXS.cat.page.w, H = PXS.cat.page.h, L = 36, R = W - 36, T = 46, B = H - 64;
+  const dx = k === "l" ? L - r.x : k === "c" ? W / 2 - (r.x + r.w / 2) : k === "r" ? R - (r.x + r.w) : 0;
+  const dy = k === "t" ? T - r.y : k === "m" ? H / 2 - (r.y + r.h / 2) : k === "b" ? B - (r.y + r.h) : 0;
+  if (Math.abs(dx) < .05 && Math.abs(dy) < .05) { pxsMsg("Already there"); return; }
+  await pxsCommit(pxsMoveOf(n, dx * PXS.k, dy * PXS.k));
+}
+// What a move snaps to, each turned on or off in the status bar and kept on this device: other items (smart guides),
+// the page's margins and centre, and an 8-point grid.
+const PXS_SNAP = (() => { try { return Object.assign({ smart: true, page: true, grid: false }, JSON.parse(localStorage.getItem("pqprose-snap") || "{}")); } catch (_) { return { smart: true, page: true, grid: false }; } })();
+const PXS_GRID = 8;
+function pxsSnapSet(k) { PXS_SNAP[k] = !PXS_SNAP[k]; try { localStorage.setItem("pqprose-snap", JSON.stringify(PXS_SNAP)); } catch (_) {} pxsStatus(); pxsGridShow(); }
+function pxsStatus() {
+  const b = pxs$("#pxsstatus"); if (!b) return;
+  b.innerHTML = `<span class="small">${PXS.k ? Math.round(PXS.k * 100) + "%" : ""}</span><span class="small muted">${esc((PXS_TOOLS.find(t => t[0] === PXS.tool) || [, ""])[1])}</span><span class="spacer"></span>`
+    + [["smart", "Smart guides"], ["page", "Snap to page"], ["grid", "Snap to grid"]].map(([k, l]) => `<button type="button" class="small${PXS_SNAP[k] ? " on" : ""}" data-pxssnap="${k}" aria-pressed="${PXS_SNAP[k]}">${l}</button>`).join("");
+}
+function pxsGridShow() { const pg = pxs$("#pxspage"); if (pg) { pg.classList.toggle("pxsgridon", PXS_SNAP.grid); pg.style.setProperty("--pxsg", (PXS_GRID * (PXS.k || 1)) + "px"); } }
 function pxsInspect() {
   const box = pxs$("#pxsinsp"), n = pxsNode(PXS.el), v = PXS.v; if (!v) return;
+  if (PXS.findOn) { pxsFindPane(box); return; }
   const pg = v.pages.find(p => p.no === PXS.no) || {};
   const draft = pg.unsourced ? `<div class="pxsdraftbox"><b>DRAFT</b><p class="small">A figure on this page has no source.</p>
       <label class="lw">Why it goes out without a source<input id="pxsovr" placeholder="It prints on the page"></label><button type="button" class="small" id="pxsovrgo">User Draft Override</button></div>` : "";
@@ -613,6 +683,7 @@ function pxsInspect() {
     for (const k of ["x", "y", "width", "height", "cx", "cy", "r", "rx", "ry", "x1", "y1", "x2", "y2"]) if (sch.includes(k) && n.hasAttribute(k)) body += num(k, k === "width" ? "Width" : k === "height" ? "Height" : k.toUpperCase(), a(k));
     if (sch.includes("font-size")) body += num("font-size", "Text size", parseFloat(a("font-size") || getComputedStyle(n).fontSize) || "", ".5");
     body += `</div>`;
+    body += pxsAlignHtml();
     if (t === "text") body += `<label class="lw">Text<textarea data-pxsp="text" rows="3" maxlength="600">${esc(n.textContent)}</textarea></label>
       <div class="row small"><button type="button" class="small" data-pxsp-b="font-weight" data-v="${a("font-weight") === "bold" || +a("font-weight") >= 700 ? "400" : "700"}">${a("font-weight") === "bold" || +a("font-weight") >= 700 ? "Not bold" : "Bold"}</button>
       ${["start", "middle", "end"].map(x => `<button type="button" class="small" data-pxsp-b="text-anchor" data-v="${x}" aria-pressed="${(a("text-anchor") || "start") === x}">${{ start: "Left", middle: "Centre", end: "Right" }[x]}</button>`).join("")}</div>`;
@@ -752,7 +823,12 @@ function pxsWire(d) {
   addEventListener("resize", () => { if (d.open) pxsZoom(PXS.zoom); });
   d.addEventListener("click", async e => {
     const t = e.target;
-    const tool = t.closest("[data-pxstool]"); if (tool) { const k = tool.dataset.pxstool; if (k === "page") return pxsNewPage(); if (k === "symbol") return pxsSymPick(); if (k === "picture") return pxsPicPick(); if (k === "arrow") return pxsArrowPick(); PXS.tool = k; pxsRail(); if (k !== "sel" && k !== "hand") pxsMsg("Tap the page where it goes"); return; }
+    const al = t.closest("[data-pxsalign]"); if (al) { pxsAlign(al.dataset.pxsalign); return; }
+    const qa = t.closest("[data-pxsqa]"); if (qa) { pxsAct(qa.dataset.pxsqa); return; }
+    const sn = t.closest("[data-pxssnap]"); if (sn) { pxsSnapSet(sn.dataset.pxssnap); return; }
+    const fs = t.closest("[data-pxsfsel]"); if (fs) { pxsSelect(+fs.dataset.pxsfsel); return; }
+    const fd = t.closest("[data-pxsfdec]"); if (fd) { PF.ret = { bid: PXS.bid, fp: fd.dataset.pxsfdec }; if (!await pxsClose()) PF.ret = null; return; }
+    const tool = t.closest("[data-pxstool]"); if (tool) { const k = tool.dataset.pxstool; if (k === "findings") { PXS.findOn = !PXS.findOn; pxsRail(); pxsInspect(); return; } if (k === "page") return pxsNewPage(); if (k === "symbol") return pxsSymPick(); if (k === "picture") return pxsPicPick(); if (k === "arrow") return pxsArrowPick(); PXS.tool = k; pxsRail(); if (k !== "sel" && k !== "hand") pxsMsg("Tap the page where it goes"); return; }
     const pg = t.closest("[data-pxspg]"); if (pg) { PXS.no = +pg.dataset.pxspg; PXS.el = 0; PXS.mapi = -1; d.querySelector(".edw").classList.remove("pxs-pages"); d.querySelectorAll("[data-pxsbot]").forEach(x => x.classList.remove("on")); return pxsLoad(false); }
     const mv = t.closest("[data-pxspmv]"); if (mv) { const [no, dd] = mv.dataset.pxspmv.split("|").map(Number), pos = PXS.v.pages.findIndex(p => p.no === no); return pxsOp("page-move", { key: no, to: pos + dd }); }
     const du = t.closest("[data-pxspdup]"); if (du) { const r = await pxsSend("/api/prose/op", { op: "page-dup", from: +du.dataset.pxspdup, after: +du.dataset.pxspdup }, false); if (r) { PXS.no = r.edit.key; await pxsLoad(false); } return; }

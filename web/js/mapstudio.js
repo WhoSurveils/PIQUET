@@ -32,7 +32,7 @@ async function loadMaps() {
       <a class="msthumb" href="#maps=${esc(m.id)}" aria-label="Open ${esc(m.title)}">${m.thumb ? `<img src="/api/maps/thumb?id=${esc(m.id)}&v=${Math.round(m.updated || 0)}" alt="" loading="lazy">` : `<span>${ICON.map}</span>`}</a>
       <div class="mscb"><a class="lt" href="#maps=${esc(m.id)}">${esc(m.title)}</a>${starBtn("map", m.id, m.title, true)}
         <div class="lm">${esc(d.papers[m.paper] || m.paper)} · ${m.crop ? "cropped" : "not cropped yet"} · ${n(m.n)} mark${m.n === 1 ? "" : "s"}${m.pages ? ` · book of ${n(m.pages)} pages` : ""} · ${n(m.kb)} KB</div><div class="lm">Saved ${posted(m.updated)}</div>
-        <div class="row small"><button type="button" class="small" data-msopen="${esc(m.id)}">Open</button><button type="button" class="small" data-msren="${esc(m.id)}" data-mst="${esc(m.title)}">Rename</button><button type="button" class="small" data-msdup="${esc(m.id)}">Duplicate</button>${dpBtn({ kind: "map", ref: m.id, title: m.title })}<span class="spacer"></span><button type="button" class="small danger" data-msdel="${esc(m.id)}" data-mst="${esc(m.title)}">Delete</button></div></div></div>`;
+        <div class="row small"><button type="button" class="small" data-msopen="${esc(m.id)}">Open in Studio</button><button type="button" class="small" data-msren="${esc(m.id)}" data-mst="${esc(m.title)}">Rename</button><button type="button" class="small" data-msdup="${esc(m.id)}">Duplicate</button>${dpBtn({ kind: "map", ref: m.id, title: m.title })}<span class="spacer"></span><button type="button" class="small danger" data-msdel="${esc(m.id)}" data-mst="${esc(m.title)}">Delete</button></div></div></div>`;
   const M = d.maps;
   $("#v-maps").innerHTML = `<div class="vhead"><div><h1>Maps</h1></div><span class="spacer"></span>${M.length ? `<button type="button" id="msbrowse">Open a map…</button>` : ""}<button type="button" class="primary" id="msnew">New map</button></div>
     <div class="msl">${dashGrid([
@@ -59,8 +59,97 @@ document.addEventListener("click", async e => {
 });
 
 // ---- the editor
+// The drawing tools' icons, drawn for Piquet.
+const MS_TOOL_IC = {
+  select: "M5 3l13 8-6 1.5 3.5 6.5-2.5 1.3-3.5-6.5L5 18z", pen: "M3 21c3-1 6-3 8-6l7-11 3 2-7 11c-2 3-5 4-8 5M15 6l3 2",
+  line: "M4 20 20 4", arrow: "M4 20 19 5M10 5h9v9", area: "M4 8l6-4 10 4-2 10-10 2z", rect: "M4 6h16v12H4z", circle: "M12 4a8 8 0 1 1 0 16 8 8 0 0 1 0-16",
+  nogo: "M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18M5.6 5.6l12.8 12.8", front: "M3 16c4-6 7 2 11-4s5-2 7-4M6 13l1 3M11 13l1 3M16 9l1 3",
+  satpatch: "M4 4h7v7H4zM13 13h7v7h-7zM13 4l7 7M4 13l7 7", marker: "M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 7.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4",
+  sym: "M4 6h16v12H4zM4 6l16 12M20 6 4 18", flag: "M5 21V4M5 4h12l-2 4 2 4H5", text: "M5 6V4h14v2M12 4v16M9 20h6", pic: "M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.5 8.5h.01",
+  erase: "M8 20h12M4 15l9-9 6 6-8 8H8z", base: "M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14" };
+// The help bar's line for each tool.
+const MS_HELP = { select: "<b>Click</b> an item to select it | <b>Drag</b> to move it | <b>Shift+Click</b> another to add | <b>Right-click</b> for more",
+  pen: "<b>Drag</b> to draw freehand", line: "<b>Click</b> each point | <b>Double-click</b> to finish", arrow: "<b>Click</b> the start, then the end | <b>Drag</b> its middle to bend it",
+  area: "<b>Click</b> each corner | <b>Click</b> the first to close", rect: "<b>Drag</b> a corner to the opposite corner", circle: "<b>Drag</b> from the centre out",
+  nogo: "<b>Click</b> each corner of the zone | <b>Click</b> the first to close", front: "<b>Click</b> along the line | <b>Double-click</b> to finish",
+  satpatch: "<b>Drag</b> over the area for its satellite view", marker: "<b>Click</b> to place", sym: "<b>Click</b> to place the symbol in hand | Symbols & Icons picks another",
+  flag: "<b>Click</b> to place the flag", text: "<b>Click</b> where the words go", pic: "<b>Click</b> where the picture goes", erase: "<b>Click</b> an item to remove it" };
+function msToolHelp() { stHelp(MS.mode === "locked" ? (MS_HELP[MD.tool] || "") : "<b>Drag</b> the map and the crop box to the area | <b>Use this area</b> to start drawing"); const n = $("#mstooln"); if (n) n.textContent = (MD_TOOLS.find(t => t[0] === MD.tool) || [, ""])[1]; }
+// The menu bar: File, Edit, Object, Select, View, Window, Map, Help. Each item runs what its button does.
+function msMenus() {
+  const click = sel => () => { const b = $(sel); if (b && !b.disabled) b.click(); }, sel = () => MD.sel && mdGet(MD.sel), tool = k => () => { const b = $(`#v-maps [data-mdtool="${k}"]`); if (b && !b.disabled) b.click(); };
+  const dock = k => () => { const f = $("#v-maps .stf"); if (f && f.stDock) f.stDock(k); };
+  return {
+    File: () => [{ label: "New map", run: () => { location.hash = "#maps=new"; } }, { label: "Open…", run: () => { location.hash = "#studio"; setTimeout(() => stPalette(), 50); } }, "-",
+      { label: "Save", key: "Ctrl S", run: click("#mssave") }, { label: "History", run: click("#mshist") }, "-",
+      { label: "Export", sub: [["pdf", "Print (PDF)"], ["png", "Picture (PNG)"], ["gpx", "GPX (GPS)"], ["kml", "KML (Google Earth)"], ["atak", "ATAK data package"]].map(([k, l]) => ({ label: l, run: click(`[data-mxexp="${k}"]`) })) },
+      { label: "Send…", run: click("#mssend") }, "-", { label: "Close", run: () => { location.hash = "#studio"; } }],
+    Edit: () => [{ label: "Undo", key: "Ctrl Z", run: click("#mdundo") }, { label: "Redo", key: "Ctrl Y", run: click("#mdredo") }, "-",
+      { label: "Duplicate", key: "Ctrl D", off: !sel(), run: () => { const it = sel(); if (it) toast(MD_NAV.dup(it.id)); } },
+      { label: "Delete", key: "Del", off: !sel(), run: () => { const it = sel(); if (it) toast(MD_NAV.remove(it.id)); } }],
+    Object: () => { const it = sel(); return [{ label: "Bring to front", off: !it, run: () => toast(MD_NAV.order(it.id, "front")) }, { label: "Send to back", off: !it, run: () => toast(MD_NAV.order(it.id, "back")) }, "-",
+      { label: it && it.lock ? "Unlock" : "Lock", off: !it, run: () => toast(MD_NAV.lock(it.id, !it.lock)) }]; },
+    Select: () => [{ label: "Select tool", key: "V", run: tool("select") }, { label: "Deselect", key: "Esc", run: () => { MD.sel = null; mdSync(); } }, { label: "Find an item…", run: dock("layers") }],
+    View: () => [{ label: "Zoom in", run: click('[data-mszoom="1"]') }, { label: "Zoom out", run: click('[data-mszoom="-1"]') }, { label: "Fit the page", run: click('[data-mszoom="0"]') }, "-",
+      { label: (STF.help ? "Hide" : "Show") + " the help bar", run: stHelpToggle }, { label: "Keys…", run: () => { const k = document.querySelector("[data-edkeys]"); if (k) k.click(); else if (typeof edKeys === "function") edKeys(); } }],
+    Window: () => [["props", "Properties"], ["layers", "Layers"], ["lib", "Libraries"], ["places", "Places"], ["base", "Base map"], ["paper", "Paper"]].map(([k, l]) => ({ label: l, run: dock(k) })).concat([{ label: "Symbols & Icons", run: () => { if (MS.mode === "locked") mdSymbols(false); else toast("Crop the map first"); } }]),
+    Map: () => [{ label: "Crop or move the area", run: click("#mscrop") }, { label: "Base map", run: dock("base") }, { label: "Paper and units", run: dock("paper") }, { label: "Go to a place…", run: () => { dock("places")(); setTimeout(() => { const q = $("#msq"); if (q) q.focus(); }, 30); } }],
+    Help: () => [{ label: "Learn the Studio", run: () => openTour(false, { learn: true }) }, { label: "Search tools and work", key: "Ctrl K", run: stPalette }] };
+}
+
+// The help bar, the tool's name in the status bar and the task bar under the selected item.
+function msChrome() { msToolHelp(); msTask(); }
+function msItemMenu(it) {
+  if (!it) return [];
+  return [{ label: "Duplicate", key: "Ctrl D", off: it.t === "pic" && it.sat, run: () => toast(MD_NAV.dup(it.id)) },
+    { label: "Arrange", sub: [["front", "Bring to front"], ["up", "Bring forward"], ["down", "Send backward"], ["back", "Send to back"]].map(([k, l]) => ({ label: l, run: () => toast(MD_NAV.order(it.id, k)) })) },
+    { label: it.lock ? "Unlock" : "Lock", run: () => toast(MD_NAV.lock(it.id, !it.lock)) },
+    { label: "Show in Layers", run: () => { const f = $("#v-maps .stf"); if (f && f.stDock) f.stDock("layers"); } }, "-",
+    { label: "Delete", key: "Del", danger: true, off: !!it.lock, run: () => toast(MD_NAV.remove(it.id)) }];
+}
+// Quick actions in the item's Properties, as in the task bar and the right-click menu.
+function msQuickHtml(it) {
+  return `<h4>Quick actions</h4><div class="msqa">${[["dup", "Duplicate"], ["front", "Bring to front"], ["back", "Send to back"], ["lock", it.lock ? "Unlock" : "Lock"]].map(([k, l]) => `<button type="button" class="small" data-msqa="${k}"${k === "dup" && it.t === "pic" && it.sat ? " disabled" : ""}>${l}</button>`).join("")}</div>`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("#v-maps [data-msqa]"); if (!b || !MD.sel) return; const it = mdGet(MD.sel); if (!it) return; const k = b.dataset.msqa;
+  toast(k === "dup" ? MD_NAV.dup(it.id) : k === "lock" ? MD_NAV.lock(it.id, !it.lock) : MD_NAV.order(it.id, k)); });
+function msTask() {
+  const root = $("#v-maps"), it = MS.ml && MS.mode === "locked" && MD.sel && !MD.drag && mdGet(MD.sel);
+  if (!it) { stTask(root, null); return; }
+  const pts = mdPts(it).filter(p => p && isFinite(p[0])); if (!pts.length) { stTask(root, null); return; }
+  const xy = pts.map(p => MS.ml.project([p[0], p[1]])), c = $(".msgl").getBoundingClientRect(), f = root.querySelector(".stfcanvas").getBoundingClientRect();
+  const x = (Math.min(...xy.map(p => p.x)) + Math.max(...xy.map(p => p.x))) / 2 + c.left - f.left, y = Math.max(...xy.map(p => p.y)) + c.top - f.top;
+  const art = it.t === "marker" && (it.svg || it.src || it.mil);
+  stTask(root, [x, y], [art ? { label: "Change symbol", icon: MS_TOOL_IC.sym, run: () => mdSymbols(it) } : null,
+    { label: "Duplicate", icon: "M8 8h12v12H8zM4 16V4h12", run: () => toast(MD_NAV.dup(it.id)) },
+    { label: it.lock ? "Unlock" : "Lock", icon: "M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3", run: () => toast(MD_NAV.lock(it.id, !it.lock)) }].filter(Boolean), () => msItemMenu(mdGet(MD.sel)));
+}
+// Right-click on the map: the item under the pointer (selected first), else the map's own choices.
+function msMapMenu() {
+  const el = MS.ml.getCanvasContainer(); let at = null;
+  el.addEventListener("contextmenu", e => { at = [e.clientX, e.clientY]; }, true);
+  el.addEventListener("pointerdown", e => { if (e.pointerType === "touch") at = [e.clientX, e.clientY]; }, true);
+  stMenuBind(el, () => {
+    if (MS.mode !== "locked") return [];
+    const id = at && MD.hit ? MD.hit(at[0], at[1]) : null;
+    if (id) { if (MD.sel !== id) { MD.sel = id; mdSync(); mdPanel(); } return msItemMenu(mdGet(id)); }
+    return [{ label: "Symbols & Icons…", run: () => mdSymbols(false) }, "-",
+      { label: "Undo", key: "Ctrl Z", off: !MD.undo.length, run: () => $("#mdundo").click() }, { label: "Fit the page", run: () => msFit() }, "-",
+      { label: "Make an infographic from this map", off: !(MS.m && MS.m.id), run: async () => { try { const g = await post("/api/graphics/draft", { map: MS.m.id }); location.hash = "#graphics=" + g.id; } catch (e) { toast(e.message); } } }];
+  });
+  MS.ml.on("move", () => msTask());
+}
+
+// A choice as a row of buttons, its value in a hidden field that sends "change" as a drop-down did.
+const msSeg = (id, list, cur) => `<span class="seg msseg" role="group">${list.map(([k, l]) => `<button type="button" data-msseg="${id}" data-v="${k}" class="${cur === k ? "on" : ""}" aria-pressed="${cur === k}">${esc(l)}</button>`).join("")}</span><input type="hidden" id="${id}" value="${esc(cur)}">`;
+document.addEventListener("click", e => { const b = e.target.closest("[data-msseg]"); if (!b) return; const f = document.getElementById(b.dataset.msseg); if (!f || f.value === b.dataset.v) return;
+  b.parentElement.querySelectorAll("button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", String(x === b)); }); f.value = b.dataset.v; f.dispatchEvent(new Event("change", { bubbles: true })); });
+
 async function msEdit(id) {
   let m = { id: "", title: "Untitled map", crop: null, paper: "letter-l", base: mzBase(), items: [] };
+  // A template from the Studio's start screen: its paper and base map.
+  if (!id && /[&]tpl=1/.test(location.hash)) { try { const t = JSON.parse(sessionStorage.getItem("piquet.maptpl") || "null"); sessionStorage.removeItem("piquet.maptpl");
+    if (t) m = { ...m, title: String(t.title || m.title).slice(0, 120), paper: MS_PAPERS.some(p => p[0] === t.paper) ? t.paper : m.paper, base: MZ_BASES.some(b => b[0] === t.base) ? t.base : m.base }; } catch (_) {} }
   // A cutout from a theater's or command's map (Cutout): its area locked, its base, its marks as markers.
   if (!id && /[&]cut=1/.test(location.hash)) { try { const c = JSON.parse(sessionStorage.getItem("piquet.cutout") || "null"); sessionStorage.removeItem("piquet.cutout");
     if (c && Array.isArray(c.crop) && c.crop.length === 4) { const w_ = c.crop[2] - c.crop[0], h_ = c.crop[3] - c.crop[1];
@@ -73,41 +162,56 @@ async function msEdit(id) {
   MS.m = m; MS.dirty = !!((m.crop && !m.id) || kept); MS.mode = m.crop ? "locked" : "crop"; MS.book = null; MS.inherit = [];
   MS.ed = edReg("map", { label: "This map", kind: "map", manual: true, id: () => MS.m && MS.m.id, el: () => $("#msed"),
     save: force => msSave(force), reload: () => msReopen(MS.m && MS.m.id || null), copy: () => msSave(false, true),
-    snapshot: () => ({ title: MS.m.title, crop: MS.m.crop, paper: MS.m.paper, base: MS.m.base, units: MS.m.units, grid: MS.m.grid, legend: MS.m.legend, actors: MS.m.actors, items: MS.m.items }),
+    snapshot: () => ({ title: MS.m.title, crop: MS.m.crop, paper: MS.m.paper, base: MS.m.base, colors: MS.m.colors || null, units: MS.m.units, grid: MS.m.grid, legend: MS.m.legend, actors: MS.m.actors, items: MS.m.items }),
     active: () => !!MS.m && location.hash.startsWith("#maps="), stays: h => !!MS.m && h === "#maps=" + (MS.m.id || "new") || (h.startsWith("#maps=" + (MS.m.id || "new") + "&")),
-    keys: [["Delete", "Delete the selected item"], ["Escape", "Stop drawing; leave the selection"], ["Enter", "Finish a line or area"], ...ON_KEYS, ["On the crop box: arrows, + and −, Enter", "Move it, size it, use the area"]] });
+    keys: [["1 to 9", "The tools in the island, in order"], ["V, T, S", "Select, Text, Symbols & Icons"], ["Ctrl+K", "Find and start anything"], ["Delete", "Delete the selected item"], ["Escape", "Stop drawing; leave the selection"], ["Enter", "Finish a line or area"], ...ON_KEYS, ["On the crop box: arrows, + and −, Enter", "Move it, size it, use the area"]] });
   if (MS.dirty) MS.ed.dirty();
   // A book's pages, and on a page its book's own marks (drawn under the page's, read-only).
   if (m.id && (m.parent || m.book)) { try { MS.book = await api(`/api/maps/book?id=${encodeURIComponent(m.id)}`); if (m.parent) MS.inherit = MS.book.items || []; } catch (_) {} }
   Object.assign(MD, { tool: "select", sel: null, undo: [], redo: [], draft: null, drag: null, bound: null });
-  $("#v-maps").innerHTML = `<div class="mstool" role="toolbar" aria-label="Map tools">
-      ${m.parent ? `<a class="small" href="#maps=${esc(m.parent)}" id="msback">← Book</a><b class="mspage">Page ${esc(m.cell || "")}</b><span id="mspnav"></span>` : `<a class="small" href="#maps" id="msback">← Maps</a>`}
-      <input id="mstitle" value="${esc(m.title)}" maxlength="120" aria-label="Title">
-      <div class="seg msbases" role="group" aria-label="Base map">${MZ_BASES.map(([k, l]) => `<button type="button" data-msbase="${k}" class="${m.base === k ? "on" : ""}">${l}</button>`).join("")}</div>
-      <label class="msmarks" title="How visible your drawings are"><span class="small muted">Marks</span><input type="range" min="40" max="100" step="5" id="msmk" value="${msMarksOf(m.id)}" aria-label="How visible your drawings are"></label>
-      <div class="msgo"><input id="msq" placeholder="Go to: place, MGRS or coordinates" autocomplete="off" aria-label="Go to"><div class="msgol" hidden></div></div>
-      <select id="mspaper" aria-label="Paper">${MS_PAPERS.map(([k, l]) => `<option value="${k}"${m.paper === k ? " selected" : ""}>${l}</option>`).join("")}</select>
-      <button type="button" id="mscrop"></button>
-      <select id="msunits" aria-label="Units">${[["mi", "Miles"], ["km", "Kilometres"], ["mgrs", "MGRS"]].map(([k, l]) => `<option value="${k}"${(m.units || "mi") === k ? " selected" : ""}>${l}</option>`).join("")}</select>
-      <span id="msgridc"></span>
-      <span class="spacer"></span><span class="small muted" id="msst"></span>
-      <span class="msexpw"><button type="button" id="msexp" aria-haspopup="menu">Export</button><span class="msexpm" id="msexpm" role="menu" hidden><button type="button" data-mxexp="pdf">Print (PDF)</button><button type="button" data-mxexp="png">Picture (PNG)</button><button type="button" data-mxexp="gpx">GPX (GPS)</button><button type="button" data-mxexp="kml">KML (Google Earth)</button><button type="button" data-mxexp="atak">ATAK data package</button><button type="button" data-msoffkeep>Keep this area offline…</button><button type="button" data-mxexp="bookpdf" data-mxbook hidden>Whole book (PDF)</button><button type="button" data-mxexp="bookatak" data-mxbook hidden>Whole book (ATAK)</button></span></span>
-      <button type="button" id="mssend" aria-haspopup="dialog">Send</button><button type="button" class="primary" id="mssave">Save</button>${MS.gfx ? `<button type="button" class="primary" id="msgfx">Return to infographic</button>` : ""}</div>
-    <div class="mssendp" id="mssendp" role="dialog" aria-label="Send this map" hidden></div>
-    <div class="mstools" role="toolbar" aria-label="Drawing tools">${MD_TOOLS.map(([k, l]) => `<button type="button" data-mdtool="${k}" class="${MD.tool === k ? "on" : ""}">${l}</button>`).join("")}<span class="spacer"></span><span class="small" id="msed"></span><button type="button" id="mdundo" class="small" disabled>Undo</button><button type="button" id="mdredo" class="small" disabled>Redo</button><button type="button" class="small ghost" id="mshist"${m.id ? "" : " hidden"}>History</button><button type="button" class="small ghost" data-edkeys>Keys</button></div>
-    <div class="msarea"><div class="msstage"><div class="msframe"><div class="msgl"></div><div class="mscrop" hidden tabindex="0" role="group" aria-label="Crop box. Arrow keys move it, plus and minus size it, Enter uses this area."><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i></div>
+  // Map mode in the Studio's frame: the drawing tools down the left, the item's settings, Layers and Libraries docked on
+  // the right with the map's own panels on the strip beside them, the book's pages and the zoom in the status bar.
+  const tools = MD_TOOLS.map(([k, l], i) => [k, l + (i < 9 ? ` (${i + 1})` : ""), MS_TOOL_IC[k] || MS_TOOL_IC.marker, "data-mdtool"]);
+  $("#v-maps").innerHTML = stFrame({ mode: "map", back: m.parent ? ["#maps=" + m.parent, "Book"] : ["#studio", "Studio"], backId: "msback",
+    name: `${m.parent ? `<b class="mspage">Page ${esc(m.cell || "")}</b>` : ""}<input id="mstitle" class="stfname" value="${esc(m.title)}" maxlength="120" aria-label="Title">`,
+    undo: `<button type="button" id="mdundo" class="small" disabled>Undo</button><button type="button" id="mdredo" class="small" disabled>Redo</button>`,
+    top: `<span class="small muted" id="msst"></span><span class="small" id="msed"></span><button type="button" class="small ghost" id="mshist"${m.id ? "" : " hidden"}>History</button>
+      EXPORT<button type="button" id="mssend" aria-haspopup="dialog">Send</button><button type="button" class="primary" id="mssave">Save</button>${MS.gfx ? `<button type="button" class="primary" id="msgfx">Return to infographic</button>` : ""}`,
+    tools, menus: msMenus(),
+    dock: [["props", "Properties", `<div class="msside" aria-label="Item"></div>`], ["layers", "Layers", `<div id="mslayers"></div>`],
+      ["lib", "Libraries", `<p class="small muted">Symbols, icons and flags.</p><button type="button" data-stfly="sym">Symbols &amp; Icons</button>`]],
+    strip: [["props", "Properties", "M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4"], ["layers", "Layers", "M12 3 2 8l10 5 10-5zM2 13l10 5 10-5M2 17.5l10 5 10-5"],
+      ["sym", "Symbols & Icons", "M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"], ["places", "Places", "M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 7.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4"],
+      ["base", "Base map", MS_TOOL_IC.base], ["paper", "Paper", "M6 3h9l4 4v14H6zM14 3v5h5"]],
+    fly: [["places", "Places", `<div class="msgo"><input id="msq" placeholder="Place, MGRS or coordinates" autocomplete="off" aria-label="Go to"><div class="msgol" hidden></div></div>`],
+      ["base", "Base map", `<div class="seg msbases" role="group" aria-label="Base map">${MZ_BASES.map(([k, l]) => `<button type="button" data-msbase="${k}" class="${m.base === k ? "on" : ""}">${l}</button>`).join("")}</div>
+        <label class="small msmarks">How visible your drawings are<input type="range" min="40" max="100" step="5" id="msmk" value="${msMarksOf(m.id)}"></label>
+        <div class="mscols" id="mscols"></div>`],
+      ["paper", "Paper", `<div class="gxf" id="mspaperrow"><span>Paper</span>${msSeg("mspaper", MS_PAPERS, m.paper)}</div>
+        <button type="button" id="mscrop"></button>
+        <div class="gxf"><span>Units</span>${msSeg("msunits", [["mi", "Miles"], ["km", "Kilometres"], ["mgrs", "MGRS"]], m.units || "mi")}</div>
+        <span id="msgridc"></span>`]],
+    canvas: `<div class="mssendp" id="mssendp" role="dialog" aria-label="Send this map" hidden></div>
+      <div class="msarea"><div class="msstage"><div class="msframe"><div class="msgl"></div><div class="mscrop" hidden tabindex="0" role="group" aria-label="Crop box. Arrow keys move it, plus and minus size it, Enter uses this area."><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i></div>
       <div class="msnorth" hidden aria-label="North"><svg viewBox="0 0 24 34" width="24" height="34"><path d="M12 2 20 26 12 21 4 26Z" fill="#17202C" stroke="#fff" stroke-width="1.5"/><text x="12" y="33" text-anchor="middle">N</text></svg></div>
-      <div class="msscale" hidden><div class="msbar"></div><span></span></div></div></div><aside class="msside" aria-label="Item"></aside></div>`;
+      <div class="msscale" hidden><div class="msbar"></div><span></span></div></div></div></div>`,
+    status: `<button type="button" class="small" data-mszoom="-1" aria-label="Zoom out">−</button><span id="mszl" class="small">—</span><button type="button" class="small" data-mszoom="1" aria-label="Zoom in">+</button><button type="button" class="small" data-mszoom="0">Fit</button>
+      <span id="mspnav"></span><span class="spacer"></span><span class="stftool" id="mstooln"></span>` }).replace("EXPORT", `<span class="msexpw"><button type="button" id="msexp" aria-haspopup="menu">Export</button><span class="msexpm" id="msexpm" role="menu" hidden><button type="button" data-mxexp="pdf">Print (PDF)</button><button type="button" data-mxexp="png">Picture (PNG)</button><button type="button" data-mxexp="gpx">GPX (GPS)</button><button type="button" data-mxexp="kml">KML (Google Earth)</button><button type="button" data-mxexp="atak">ATAK data package</button><button type="button" data-msoffkeep>Keep this area offline…</button><button type="button" data-mxexp="bookpdf" data-mxbook hidden>Whole book (PDF)</button><button type="button" data-mxexp="bookatak" data-mxbook hidden>Whole book (ATAK)</button></span></span>`);
+  stFrameBind($("#v-maps"), { menus: msMenus(), sym: () => { if (MS.mode !== "locked") { toast("Crop the map first"); return; } mdSymbols(false); }, "open:layers": () => mdNav($("#mslayers")) });
+  $$("#v-maps [data-mszoom]").forEach(b => b.onclick = () => { if (!MS.ml) return; const z = +b.dataset.mszoom; if (z) MS.ml.zoomTo(MS.ml.getZoom() + z); else if (MS.mode === "locked") msFit(); });
   msGridUi();
   msModeUi();
   let lib; try { lib = await mzLoadLib(); } catch (e) { toast(e.message); return; }
   if (!mzWebGL()) { $(".msarea").innerHTML = `<p class="err">This browser cannot draw the map (WebGL is off or not there). The setup tour's Street maps step says how to turn it on.</p>`; return; }
-  let style; try { style = await mzStyle(m.base, true); } catch (_) { style = MZ_STYLE; }
+  msColsUi();
+  let style; try { style = await mzStyle(m.base, true, m.colors); } catch (_) { style = MZ_STYLE; }
   const el = $(".msgl"); if (!el) return;
   try {
     MS.ml = new lib.Map({ container: el, style, center: [-40, 30], zoom: 1.2, attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, canvasContextAttributes: { preserveDrawingBuffer: true, antialias: true }, transformRequest: mzTx });
   } catch (e) { toast(`The map could not start (${String(e.message || e).slice(0, 100)})`); return; }
   MS.ml.touchZoomRotate.disableRotation();
+  msMapMenu();
+  MS.ml.on("zoom", () => { const z = $("#mszl"); if (z) z.textContent = "Zoom " + MS.ml.getZoom().toFixed(1); });
   new ResizeObserver(() => { if (!MS.ml) return; MS.ml.resize(); if (MS.mode === "locked") msFit(); else msRectFit(); }).observe($(".msstage"));
   MS.ml.once("load", () => { if (MS.mode === "locked") msLock(); else msStartCrop(); });
   // A new base map takes the grid away with its style: drawn again on it.
@@ -115,6 +219,23 @@ async function msEdit(id) {
   if (m.items.some(x => x.sym)) msLoad().then(() => mdRender()).catch(() => {});
   MS.ml.on("move", () => msScale());
 }
+// The base map's colours: the presets, then land, water, borders, roads and names by hand (what a picture base can't
+// take is greyed out).
+function msColsUi() {
+  const box = $("#mscols"); if (!box || !MS.m) return;
+  const c = MS.m.colors || {}, p = c.p || "piquet", now = mzCols(c) || {}, base = MS.m.base, any = MZ_COL_KEYS.some(([k]) => mzColOk(base, k));
+  box.innerHTML = `<b class="small">Colours</b><div class="seg mscolp" role="group" aria-label="Colours">${MZ_COLOURS.map(([k, l, v]) => `<button type="button" data-mscolp="${k}" class="${p === k ? "on" : ""}" aria-pressed="${p === k}"${any ? "" : " disabled"}>${v.land ? `<i class="mscolsw" style="background:${v.land};border-color:${v.water}"></i>` : ""}${esc(l)}</button>`).join("")}</div>
+    <div class="mscolk">${MZ_COL_KEYS.map(([k, l]) => { const ok = mzColOk(base, k);
+      return `<label class="small${ok ? "" : " muted"}"><input type="color" data-mscol="${k}" value="${esc(now[k] || "#808080")}"${ok ? "" : " disabled"} aria-label="${esc(l)}">${esc(l)}${ok ? "" : " <span class=\"muted\">Picture</span>"}</label>`; }).join("")}</div>`;
+}
+let msRestyleT = 0;
+async function msRestyle() {
+  if (!MS.ml || !MS.m) return; const n = ++msRestyleT;
+  let st; try { st = await mzStyle(MS.m.base, true, MS.m.colors); } catch (_) { st = MZ_STYLE; }
+  if (n === msRestyleT && MS.ml) MS.ml.setStyle(st, { diff: false });
+}
+document.addEventListener("input", e => { const k = e.target.dataset && e.target.dataset.mscol; if (!k || !MS.m) return;
+  MS.m.colors = { ...(MS.m.colors || { p: "piquet" }), [k]: e.target.value }; msTouch(); clearTimeout(msColsUi.t); msColsUi.t = setTimeout(msRestyle, 120); });
 // The map opened again from the server (Take theirs, or after a restore): the old map view goes first.
 function msReopen(id) { msClose(); return msEdit(id); }
 function msClose() { if (MS.ml) { try { MS.ml.remove(); } catch (_) {} } MS.ml = null; MS.m = null; if (MS.ed) { MS.ed.close(); MS.ed = null; } }
@@ -122,7 +243,7 @@ const msAspect = () => MS_PAPER[(MS.m && MS.m.paper) || "letter-l"] || 1.3;
 function msModeUi() {
   const b = $("#mscrop"); if (!b) return;
   // A page's area is its square: it is picked again by making the book again.
-  b.style.display = MS.m && MS.m.parent ? "none" : ""; const pp = $("#mspaper"); if (pp) pp.style.display = MS.m && MS.m.parent ? "none" : "";
+  b.style.display = MS.m && MS.m.parent ? "none" : ""; const pp = $("#mspaperrow"); if (pp) pp.style.display = MS.m && MS.m.parent ? "none" : "";
   const nav = $("#mspnav"); if (nav && MS.book && MS.m.parent) { const P = MS.book.pages, i = P.findIndex(x => x.id === MS.m.id);
     nav.innerHTML = `${i > 0 ? `<a class="small" href="#maps=${esc(P[i - 1].id)}">‹ ${esc(P[i - 1].cell)}</a>` : ""} <span class="small muted">${i + 1} of ${P.length}</span> ${i < P.length - 1 ? `<a class="small" href="#maps=${esc(P[i + 1].id)}">${esc(P[i + 1].cell)} ›</a>` : ""}`; }
   b.textContent = MS.mode === "crop" ? "Use this area" : "Change area";
@@ -233,8 +354,9 @@ function msFit() {
 document.addEventListener("click", async e => {
   if (!e.target.closest("#v-maps")) return;
   const b = e.target.closest("[data-msbase]");
-  if (b && MS.ml) { MS.m.base = b.dataset.msbase; $$("[data-msbase]").forEach(x => x.classList.toggle("on", x === b)); msTouch();
-    let st; try { st = await mzStyle(MS.m.base, true); } catch (_) { st = MZ_STYLE; } MS.ml.setStyle(st); return; }
+  if (b && MS.ml) { MS.m.base = b.dataset.msbase; $$("[data-msbase]").forEach(x => x.classList.toggle("on", x === b)); msTouch(); msColsUi(); msRestyle(); return; }
+  const cp = e.target.closest("[data-mscolp]");
+  if (cp && MS.m) { MS.m.colors = cp.dataset.mscolp === "piquet" ? null : { p: cp.dataset.mscolp }; msTouch(); msColsUi(); msRestyle(); return; }
   if (e.target.closest("#mscrop")) { if (MS.mode === "crop") msUseArea(); else msStartCrop(); return; }
   if (e.target.closest("#mssave")) { msSave(); return; }
   if (e.target.closest("#mshist") && MS.m && MS.m.id) { edHistory("map", MS.m.id, MS.m.title || "this map", () => msReopen(MS.m.id)); return; }
@@ -263,7 +385,7 @@ document.addEventListener("keydown", e => {
 async function msSave(force = false, copy = false) {
   if (!MS.m) return;
   if (MS.ed) MS.ed.saving();
-  try { const m = await post("/api/maps/save", { thumb: await msThumb(), id: copy ? "" : MS.m.id || "", v: copy ? undefined : MS.m.v || 0, force: !!force, title: copy ? `${MS.m.title} (my copy)`.slice(0, 120) : MS.m.title, crop: MS.m.crop, paper: MS.m.paper, base: MS.m.base, units: MS.m.units || "mi", grid: MS.m.grid || null, legend: MS.m.legend !== false, actors: MS.m.actors || [], items: MS.m.items || [] });
+  try { const m = await post("/api/maps/save", { thumb: await msThumb(), id: copy ? "" : MS.m.id || "", v: copy ? undefined : MS.m.v || 0, force: !!force, title: copy ? `${MS.m.title} (my copy)`.slice(0, 120) : MS.m.title, crop: MS.m.crop, paper: MS.m.paper, base: MS.m.base, colors: MS.m.colors || null, units: MS.m.units || "mi", grid: MS.m.grid || null, legend: MS.m.legend !== false, actors: MS.m.actors || [], items: MS.m.items || [] });
     const was = copy ? "" : MS.m.id; MS.m.id = m.id; MS.m.v = m.v; MS.m.title = m.title; MS.m.created = m.created;
     // Who added each mark, from the server; the marks themselves stay as they are on screen (one may be mid-drawing).
     const pv = Object.fromEntries((m.items || []).map(x => [x.id, x.prov])); (MS.m.items || []).forEach(x => { if (pv[x.id]) x.prov = pv[x.id]; }); MS.dirty = false; msModeUi(); if (MS.ed) MS.ed.saved(); toast(copy ? `Saved as ${m.title}` : "Map saved");
@@ -515,3 +637,11 @@ async function msOffKeep(ask) {
   await msOffStart(q, { map: m.parent || m.id, id: "map-" + m.id, box: m.crop, name: m.title || "Map", base, zmax, zmin });
   try { localStorage.setItem("piquet.mapoff." + m.id, "1"); } catch (_) {}
 }
+// Map mode's keys: 1 to 9 the tools in order, V select, T text, S the Symbols & Icons panel, Ctrl+D duplicate.
+document.addEventListener("keydown", e => {
+  if (MS.m && MD.sel && location.hash.startsWith("#maps=") && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "d" && e.target.closest && !e.target.closest("input, textarea, select, [contenteditable], dialog")) { e.preventDefault(); toast(MD_NAV.dup(MD.sel)); return; }
+  if (!MS.m || !location.hash.startsWith("#maps=") || e.ctrlKey || e.metaKey || e.altKey || !e.target.closest || e.target.closest("input, textarea, select, [contenteditable], dialog")) return;
+  const k = e.key.toLowerCase(), B = $$("#v-maps [data-mdtool]");
+  const b = /^[1-9]$/.test(k) ? B[+k - 1] : k === "v" ? B.find(x => x.dataset.mdtool === "select") : k === "t" ? B.find(x => x.dataset.mdtool === "text") : k === "s" ? B.find(x => x.dataset.mdtool === "sym") : null;
+  if (b && !b.disabled) { e.preventDefault(); b.click(); }
+});

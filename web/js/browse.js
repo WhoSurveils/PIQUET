@@ -226,19 +226,71 @@ function bwShrink(src, max = 2400) {
     c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k)); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
     ok({ url: c.toDataURL("image/jpeg", .86), ar: c.width / c.height }); }; img.onerror = () => no(new Error("That picture could not be read")); img.src = src; });
 }
-function bwFile() {
-  return new Promise(ok => { const inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/jpeg,image/png,image/webp";
-    inp.onchange = () => { const f = inp.files && inp.files[0]; if (!f) return ok(null); const u = URL.createObjectURL(f);
-      bwShrink(u).then(r => { URL.revokeObjectURL(u); ok(Object.assign(r, { credit: "", source: f.name, upload: true })); }).catch(e => { toast(e.message); ok(null); }); };
+function bwFile(credit = false) {
+  return new Promise(ok => { const inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/jpeg,image/png,image/webp,image/svg+xml";
+    inp.onchange = () => { const f = inp.files && inp.files[0]; if (!f) return ok(null); picFromFile(f, credit).then(ok); };
     inp.click(); });
+}
+// A picture file from this computer (PNG, JPEG, WebP or SVG, 20 MB at most before it is made smaller), drawn no larger
+// than 2,400 pixels across; with credit, its credit asked for before it goes in.
+async function picFromFile(f, credit = false) {
+  if (!/^image\/(jpeg|png|webp|svg\+xml)$/.test(f.type || "")) { toast("Only a PNG, JPEG, WebP or SVG picture can go in"); return null; }
+  if (f.size > 20e6) { toast("That picture is too big"); return null; }
+  const u = URL.createObjectURL(f);
+  try { const r = await bwShrink(u); return Object.assign(r, { credit: credit ? await picCredit() : "", source: f.name, upload: true }); }
+  catch (e) { toast(e.message); return null; } finally { URL.revokeObjectURL(u); }
+}
+function picCredit(def = "") {
+  return new Promise(ok => { const dlg = cardPop("Credit", `<label class="small lw">Who made this picture<input id="piccr" value="${esc(def)}" maxlength="120" autocomplete="off"></label>
+    <div class="row"><span class="spacer"></span><button type="button" class="primary" id="piccrok">Use</button></div>`, "piccrdlg"), i = dlg.querySelector("#piccr");
+    let done = false; const end = () => { if (done) return; done = true; if (dlg.open) dlg.close(); ok(i.value.trim()); };
+    dlg.querySelector("#piccrok").onclick = end; i.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); end(); } }; dlg.addEventListener("close", end, { once: true }); i.focus(); });
+}
+// The Library beside the stories' pictures: saved maps (by their saved picture) and graphics (drawn here), each credited.
+async function picLibItems() {
+  const [maps, gfx] = await Promise.all(["maps", "graphics"].map(k => api(`/api/browse?kind=${k}`).then(r => r.items || []).catch(() => [])));
+  return [...maps.filter(x => x.thumb).map(x => Object.assign(x, { tags: Object.assign({}, x.tags, { Where: "Maps" }), data: Object.assign({}, x.data, { libk: "maps" }) })),
+    ...gfx.map(x => Object.assign(x, { tags: Object.assign({}, x.tags, { Where: "Graphics" }), data: Object.assign({}, x.data, { libk: "graphics" }) }))];
+}
+async function picLibUse(x) {
+  if (x.data.libk === "maps") { const b = await fetch(x.thumb).then(r => { if (!r.ok) throw new Error("That map has no picture yet"); return r.blob(); }), u = URL.createObjectURL(b);
+    try { return Object.assign(await bwShrink(u), { credit: `Map: Piquet${x.title ? ", " + x.title : ""}`, item: x }); } finally { URL.revokeObjectURL(u); } }
+  const d = await api(`/api/graphics/get?id=${encodeURIComponent(x.id)}`), r = await post("/api/graphics/render", d);
+  return Object.assign(await bwShrink(await wrSvgPng(r.svg)), { credit: "Graphic: Piquet", item: x });
+}
+// Edit picture, shared by every mode: crop to a shape, brightness and contrast, black and white, a quarter turn.
+// Resolves with the edited copy as a JPEG data URL, or null.
+function picEdit(url) {
+  return new Promise(ok => {
+    const E = { crop: "", fx: 50, fy: 50, b: 100, c: 100, g: false, rot: 0 };
+    let dlg = document.getElementById("picedlg"); if (!dlg) { dlg = document.createElement("dialog"); dlg.id = "picedlg"; dlg.className = "wrpedlg"; dlg.setAttribute("aria-label", "Edit picture"); document.body.appendChild(dlg); }
+    const src = new Image(); src.crossOrigin = "anonymous"; src.src = url; let out = null;
+    const draw = () => { const cv = dlg.querySelector("canvas"); if (!cv || !src.naturalWidth) return; const o = wrPicRender(src, E, 900); cv.width = o.width; cv.height = o.height; cv.getContext("2d").drawImage(o, 0, 0); };
+    dlg.innerHTML = `<div class="dlg-h"><h2>Edit picture</h2><span class="spacer"></span><button type="button" class="ghost" data-close aria-label="Close">✕</button></div>
+      <div class="dlg-b wrpe"><canvas aria-label="The picture as it will be"></canvas><div class="wrpef">
+        <div class="gxf"><span>Crop to</span><span class="seg">${WR_CROPS.map(([k, l]) => `<button type="button" data-pec="${k}" class="${E.crop === k ? "on" : ""}">${l}</button>`).join("")}</span></div>
+        <label class="small">Across<input type="range" min="0" max="100" value="50" data-pe="fx"></label><label class="small">Up and down<input type="range" min="0" max="100" value="50" data-pe="fy"></label>
+        <label class="small">Brightness<input type="range" min="50" max="150" value="100" data-pe="b"></label><label class="small">Contrast<input type="range" min="50" max="150" value="100" data-pe="c"></label>
+        <label class="small"><input type="checkbox" data-peg> Black and white</label><button type="button" class="small" data-perot>Turn a quarter</button></div></div>
+      <div class="dlg-f"><button type="button" data-close>Cancel</button><button type="button" class="primary" data-peuse>Use</button></div>`;
+    dlg.onclick = e => { if (e.target === dlg || e.target.closest("[data-close]")) { dlg.close(); return; }
+      const c = e.target.closest("[data-pec]"); if (c) { E.crop = c.dataset.pec; dlg.querySelectorAll("[data-pec]").forEach(x => x.classList.toggle("on", x === c)); draw(); return; }
+      if (e.target.closest("[data-perot]")) { E.rot = (E.rot + 90) % 360; draw(); return; }
+      if (e.target.closest("[data-peuse]")) { try { out = wrPicRender(src, E, 2000).toDataURL("image/jpeg", .9); } catch (_) { toast("That picture cannot be edited here"); } dlg.close(); } };
+    dlg.oninput = e => { const t = e.target; if (t.dataset.pe) E[t.dataset.pe] = +t.value; if (t.matches("[data-peg]")) E.g = t.checked; draw(); };
+    dlg.onclose = () => ok(out);
+    src.onload = draw; src.onerror = () => toast("That picture could not be opened for editing");
+    dlg.showModal(); draw(); });
 }
 async function pickPicture(o = {}) {
   const pick = await browse({ title: o.title || "Pictures", action: "Place", view: "grid", upload: "Upload from this device", group: "Where",
-    items: async () => [...(o.extra || []), ...(await api("/api/browse?kind=pictures")).items.map(x => Object.assign(x, { tags: Object.assign({ Where: "Stories now" }, x.tags) }))] });
+    items: async () => [...(o.extra || []), ...(await api("/api/browse?kind=pictures")).items.map(x => Object.assign(x, { tags: Object.assign({ Where: "Stories now" }, x.tags) })),
+      ...(o.lib ? await picLibItems() : [])] });
   if (!pick || !pick.length) return null;
-  if (pick[0].upload) return o.rawUpload ? { upload: true } : bwFile();
+  if (pick[0].upload) return o.rawUpload ? { upload: true } : bwFile(!!o.lib);
   const x = pick[0];
   if (o.keep && o.keep(x)) return { item: x };
+  if (x.data && x.data.libk) { try { return await picLibUse(x); } catch (e) { toast(e.message); return null; } }
   try { const r = await bwShrink(x.preview || x.thumb); return Object.assign(r, { credit: (x.data || {}).credit || "", source: (x.data || {}).u || "", item: x }); }
   catch (e) { toast(e.message); return null; }
 }

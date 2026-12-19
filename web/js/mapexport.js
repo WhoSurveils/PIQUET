@@ -19,11 +19,11 @@ async function mxRender(wpx, hpx, base) {
   const lib = await mzLoadLib(), ratio = MX_DPI / 96;
   const box = document.createElement("div"); box.style.cssText = `position:fixed;left:-20000px;top:0;width:${wpx / ratio}px;height:${hpx / ratio}px;`;
   document.body.appendChild(box);
-  let style; try { style = await mzStyle(base, true); } catch (_) { style = MZ_STYLE; }
+  let style; try { style = await mzStyle(base, true, MS.m.colors); } catch (_) { style = MZ_STYLE; }
   const [w, s, e, n] = MS.m.crop;
   const ml = new lib.Map({ container: box, style, bounds: [[w, s], [e, n]], fitBoundsOptions: { padding: 0 }, pixelRatio: ratio, interactive: false, attributionControl: false,
     fadeDuration: 0, canvasContextAttributes: { preserveDrawingBuffer: true, antialias: true }, transformRequest: mzTx });
-  ml.on("styleimagemissing", ev => { const im = mdIconImage(ev.id); if (im && !ml.hasImage(ev.id)) ml.addImage(ev.id, im.img, { pixelRatio: im.ratio }); });
+  ml.on("styleimagemissing", ev => { const im = mdIconImage(ev.id); if (im && !ml.hasImage(ev.id)) ml.addImage(ev.id, im.img, { pixelRatio: im.ratio, ...(im.opts || {}) }); });
   try {
     await new Promise((ok, no) => { const t = setTimeout(() => no(new Error("The map's tiles took too long (is the internet there?)")), 60000); ml.once("load", () => { clearTimeout(t); ok(); }); ml.on("error", ev => { if (!ml.loaded()) { clearTimeout(t); no(new Error(String(ev.error && ev.error.message || "the map could not load"))); } }); });
     if (mdAll().some(x => x.sym)) { try { await msLoad(); } catch (_) {} }

@@ -144,6 +144,14 @@ def uninstall_all(delete_data=False, home=None):
         if os.path.exists(p):
             os.remove(p)
             lines.append(f"Removed {p}.")
+    from piquet.desktop import app_autostart, shortcut_paths, shortcut_set  # imported when called: defined later
+    for k, p in shortcut_paths(home).items():           # the installer's shortcuts, the Start menu's and Applications' too
+        if os.path.lexists(p):
+            shortcut_set(k, False, home)
+            lines.append(f"Removed {p}.")
+    if app_autostart(home=home):
+        app_autostart(False, home=home)
+        lines.append("Piquet no longer opens at sign-in.")
     kv_set("desktop_launchers", None)
     for f in (SYS_UNIT, UPDATE_TIMER):
         if os.path.exists(f):

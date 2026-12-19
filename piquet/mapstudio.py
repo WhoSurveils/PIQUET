@@ -28,6 +28,8 @@ MAP_PAPERS = {"letter-p": ("Letter, portrait", 8.5, 11), "letter-l": ("Letter, l
               "a4-p": ("A4, portrait", 8.27, 11.69), "a4-l": ("A4, landscape", 11.69, 8.27), "screen": ("Screen", 16, 9)}
 MAP_BASES = ("street", "dark", "night", "topo", "sat")
 MAP_UNITS = ("mi", "km", "mgrs")
+MAP_COLOUR_PRESETS = ("piquet", "paper", "grey", "dark", "night", "desert", "arctic")
+MAP_COLOUR_KEYS = ("land", "water", "border", "road", "name")
 MAP_MGRS_GRIDS = (100, 1000, 10000)   # metres
 MAP_MAX_KB = 4000          # one map's own file (its drawings), pictures apart
 NOMINATIM = "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=8&q={}"
@@ -81,6 +83,7 @@ def map_clean(b, old=None):
             raise ValueError("Pick a grid spacing from 0.01 to 1,000.")
         grid = int(grid) if units == "mgrs" else round(grid, 3)
     legend = bool(b.get("legend", old.get("legend", True)))
+    colors = map_colors(b["colors"] if "colors" in b else old.get("colors"))
     # The forces on this map: each a name, a side (F friendly, H hostile, N neutral, U unknown) and a country for its flag.
     actors = []
     for x in (b.get("actors", old.get("actors")) or [])[:60]:
@@ -89,11 +92,26 @@ def map_clean(b, old=None):
                            "aff": x.get("aff") if x.get("aff") in ("F", "H", "N", "U") else "U", "flag": str(x.get("flag") or "")[:60]})
     out = {"title": title, "crop": crop, "paper": paper, "base": base, "items": [x for x in items if isinstance(x, dict)][:5000], "note": note,
            "units": units, "grid": grid, "legend": legend, "actors": actors}
+    if colors:
+        out["colors"] = colors
     # A map book's page: its book, its square's name and the book's grid origin, so its grid lines up with the book's.
     for k in ("parent", "cell", "origin", "midlat", "book"):
         if old.get(k) is not None:
             out[k] = old[k]
     return out
+
+
+def map_colors(c):
+    """A map's colours: a preset (MZ_COLOURS in maps.js) and any of land, water, borders, roads and names picked by hand.
+    None is the base map as drawn."""
+    if not isinstance(c, dict):
+        return None
+    out = {"p": c.get("p") if c.get("p") in MAP_COLOUR_PRESETS else "piquet"}
+    for k in MAP_COLOUR_KEYS:
+        v = str(c.get(k) or "")
+        if re.fullmatch(r"#[0-9a-fA-F]{6}", v):
+            out[k] = v.upper()
+    return out if len(out) > 1 or out["p"] != "piquet" else None
 
 
 def map_save(b, actor="", trust=False):
@@ -564,7 +582,7 @@ def map_book_make(mid, cells, per=1):
         crop = c.get("crop")
         old = have.get(name)
         base = {"title": f"{m.get('title') or 'Map'}: {name}", "crop": crop, "paper": m["paper"], "base": m["base"], "units": m.get("units") or "mi",
-                "grid": m.get("grid"), "legend": m.get("legend", True), "actors": m.get("actors") or []}
+                "grid": m.get("grid"), "legend": m.get("legend", True), "actors": m.get("actors") or [], "colors": m.get("colors")}
         if old:
             pg = map_save(dict(base, id=old["id"], items=old.get("items") or []))
         else:

@@ -2963,9 +2963,10 @@ def legend_html(items, sources, asof):
     e_ = html.escape
     sh = {"dot": "", "sq": " sq", "dm": " dm", "ring": " ring", "area": " sq", "tf": " tf", "tfe": " tf tfe"}
     tap = lambda x: f' data-mk="{e_(x["key"], quote=True)}" role=button tabindex=0' if x.get("key") else ""
-    keys = " ".join(f"<span class=tmk{tap(x)}><i class='dpk{sh.get(x['shape'], '')}' style='background:{x['color']}"
+    keys = " ".join(f"<span class=tmk{tap(x)}>" + (forces_swatch(x["color"], x["shape"] == "tfe") if x["shape"] in ("tf", "tfe") else
+                    f"<i class='dpk{sh.get(x['shape'], '')}' style='background:{x['color']}"
                     + (";background:none;border:1.5px solid " + x["color"] if x["shape"] == "ring" else "")
-                    + (";opacity:.6" if x["shape"] == "area" else "") + f"'></i>{e_(x['label'])}"
+                    + (";opacity:.6" if x["shape"] == "area" else "") + "'></i>") + f"{e_(x['label'])}"
                     + (f" <b>{x['n']:,}</b>" if isinstance(x.get("n"), int) else "") + "</span>" for x in items)
     return (f"<div class=tml><p class=dpg>{keys}</p>" + (f"<p class=tms>Sources: {e_('; '.join(sources))}.</p>" if sources else "")
             + (f"<p class=tms>{e_(asof)}</p>" if asof else "") + "</div>")
@@ -3553,7 +3554,7 @@ def theater_map(src, kind="forces", lo=None, hi=None, w=1000, aspect=None):
                       for f, n_, pt, off in labels[:10])
         svg = svg.replace("</svg>", f"<style>.tmlab{{font:700 13px system-ui,sans-serif;fill:#0E141B;stroke:#fff;stroke-width:3.5px;paint-order:stroke;text-anchor:middle}}</style>"
                           f'<g data-layer="forces">{lab}</g></svg>') if svg else ""
-        legend += [map_swatch("#80E0FF", "Troops, official count (flag above: its country)", shape="tf"), map_swatch("#80E0FF", "Troops, news estimate (dashed)", shape="tfe"), map_swatch("#5B6576", "Carrier or amphibious ship", shape="dm")]
+        legend += [map_swatch(TROOP_FILL["F"], "Troops, official count (flag above: its country)", shape="tf"), map_swatch(TROOP_FILL["F"], "Troops, news estimate (dashed)", shape="tfe"), map_swatch("#5B6576", "Carrier or amphibious ship", shape="dm")]
         legend += [map_swatch(ISW_STYLE[u][0], ISW_STYLE[u][2], shape="area") for u in used]
         for cid in sorted(coms):
             x = next((x for x in (coms_snapshot() or {}).get("commands", []) if x["id"] == cid), None)

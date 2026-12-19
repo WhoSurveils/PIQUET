@@ -1187,47 +1187,57 @@ def sym_dep(x, over=None):
     return sym_attrs(f"S{a}{fn}", f"{SYM_WORD[a]} {word}")
 
 
-TROOP_FILL = {"F": "#80E0FF", "H": "#FF8080", "N": "#AAFFAA", "U": "#FFFF80"}
+# Forces on a map: a group of three soldiers in the side's colour, a white edge round each, the force's flag small
+# above. Friendly blue, hostile red, neutral green, unknown amber, strong enough to read on any base map.
+TROOP_FILL = {"F": "#2E6FD8", "H": "#D0312D", "N": "#2E9E5B", "U": "#C99A06"}
+
+
+def forces_paths(cx, cy, k, fill, est=False, cls="tfs"):
+    """The group-of-soldiers mark centred on (cx, cy), k map units to one unit of its 40-wide drawing (32 wide, 28
+    tall): three figures, the middle one taller with a rifle. Each part a path of its own, so each keeps its white
+    edge. An estimate is paler with a dashed edge."""
+    X = lambda x: cx + (x - 20) * k
+    Y = lambda y: cy + (y - 24.85) * k
+    f = lambda v: f"{v:.2f}"
+
+    def head(x, y, r):
+        return f"M{f(X(x) - r * k)},{f(Y(y))}a{f(r * k)},{f(r * k)} 0 1 0 {f(2 * r * k)},0a{f(r * k)},{f(r * k)} 0 1 0 {f(-2 * r * k)},0Z"
+
+    def body(x0, top, w):
+        return f"M{f(X(x0))},{f(Y(39))}V{f(Y(top))}a{f(w / 2 * k)},{f(w / 2 * k)} 0 0 1 {f(w * k)},0V{f(Y(39))}Z"
+    rifle = f"M{f(X(25.5))},{f(Y(20))}L{f(X(31.5))},{f(Y(11))}L{f(X(32.8))},{f(Y(11.9))}L{f(X(26.8))},{f(Y(20.9))}Z"
+    paint = (f' fill="{fill}" fill-opacity="{".6" if est else ".95"}" stroke="#FFFFFF" stroke-width="{f(max(.5, 1.6 * k))}" paint-order="stroke"'
+             f' stroke-linejoin="round"' + (f' stroke-dasharray="{f(2.4 * k)} {f(1.4 * k)}"' if est else ""))
+    return "".join(f'<path class="{cls}" d="{d}"{paint}/>' for d in (head(9, 17, 3.3), body(4, 29.5, 10), head(31, 17, 3.3), body(26, 29.5, 10),
+                                                                     head(20, 14.5, 3.8), body(14, 26.5, 12), rifle))
+
+
+def forces_swatch(col, est=False, px=15):
+    """The forces mark as a legend's key: a small svg of its own, the same drawing as on the map."""
+    return f"<svg class='dpk tf' width='{px}' height='{px}' viewBox='2 9 36 32' aria-hidden='true'>{forces_paths(20, 24.85, 1, col, est)}</svg>"
 
 
 def troop_mark(cx, cy, x, j, aff=None):
-    """A troop count as the MIL-STD-2525 land-unit frame in its side's colour (friendly a rectangle, hostile a diamond,
-    neutral a square, unknown a quatrefoil) with the infantry cross inside and a small flag of the force's country just
-    above it. Small, growing a little with the count (9 to 14 units wide); an estimate's outline is dashed, as 2525 draws
-    an anticipated unit. One group (data-j and the symbol code on it); an invisible copy of the flag's room below the frame
-    keeps the group's centre on the frame, where the browser's symbol and the street map's marker sit."""
+    """A troop count as a group of soldiers in its side's colour (sym_aff: friendly, hostile, neutral, unknown) with
+    a small flag of the force's country just above it. Small, growing a little with the count; an estimate is paler
+    with a dashed edge. One group (data-j and the symbol code on it, so the Military symbols chip can still draw the
+    NATO symbol in its place); an invisible copy of the flag's room below keeps the group's centre on the soldiers,
+    where the browser's symbol and the street map's marker sit."""
     from piquet.warroom import FLAG_CC, flag_uri  # imported when called: defined later
     a = sym_aff(x.get("country") or x["force"], x.get("group") or "", aff)
     w = 9 + min(5.0, math.log10(max(1, x.get("count") or 1)))
-    h = w / 2
-    f = TROOP_FILL.get(a, TROOP_FILL["U"])
-    if a == "F":
-        b = h * .7
-        d, c = (f"M{cx - h:.1f},{cy - b:.1f}h{w:.1f}v{2 * b:.1f}h{-w:.1f}Z", (h, b))
-    elif a == "H":
-        b = h * 1.1
-        d, c = (f"M{cx:.1f},{cy - b:.1f}L{cx + b:.1f},{cy:.1f}L{cx:.1f},{cy + b:.1f}L{cx - b:.1f},{cy:.1f}Z", (b * .55, b * .55))
-    elif a == "N":
-        b = h * .85
-        d, c = (f"M{cx - b:.1f},{cy - b:.1f}h{2 * b:.1f}v{2 * b:.1f}h{-2 * b:.1f}Z", (b, b))
-    else:
-        b, r = h * .95, h * .95 * .8
-        d, c = (f"M{cx - b:.1f},{cy:.1f}A{r:.1f},{r:.1f} 0 0 1 {cx:.1f},{cy - b:.1f}A{r:.1f},{r:.1f} 0 0 1 {cx + b:.1f},{cy:.1f}"
-                f"A{r:.1f},{r:.1f} 0 0 1 {cx:.1f},{cy + b:.1f}A{r:.1f},{r:.1f} 0 0 1 {cx - b:.1f},{cy:.1f}Z", (b * .6, b * .6))
-    dash = "" if x.get("official") else ' stroke-dasharray="2.2 1.4"'
-    cross = f'<path class="tfr" d="M{cx - c[0]:.1f},{cy - c[1]:.1f}L{cx + c[0]:.1f},{cy + c[1]:.1f}M{cx - c[0]:.1f},{cy + c[1]:.1f}L{cx + c[0]:.1f},{cy - c[1]:.1f}" fill="none"/>'
+    k = w * 1.35 / 32
+    half = 14.15 * k  # half the soldiers' height
+    body = forces_paths(cx, cy, k, TROOP_FILL.get(a, TROOP_FILL["U"]), est=not x.get("official"))
     fw, fh = 7.2, 5.4
-    fy = cy - max(b, 6.5) - 1.5 - fh  # the flag's top edge
+    fy = cy - half - 1.2 - fh  # the flag's top edge
     uri = flag_uri(x["country"]) if x.get("country") in FLAG_CC and x.get("group") not in ("mercenary", "armed group") else None
-    flag = ""
+    flag = pad = ""
     if uri:
         flag = (f'<image class="tff" href="{uri}" x="{cx - fw / 2:.1f}" y="{fy:.1f}" width="{fw}" height="{fh}" preserveAspectRatio="none" stroke="none"/>'
                 f'<path class="tff" d="M{cx - fw / 2:.1f},{fy:.1f}h{fw}v{fh}h{-fw}Z" fill="none" style="stroke-width:.8"/>')
-    pad = ""
-    if flag:  # the same room below the frame, so the group's centre is the frame's
-        pad = f'<path class="tfp" d="M{cx - fw / 2:.1f},{cy + max(b, 6.5) + 1.5:.1f}h{fw}v{fh}h{-fw}Z" fill="none" stroke="none" pointer-events="none"/>'
-    return (f'<g class="dpm tfm" data-i="{j[0]}"{j[1]}{sym_dep(x, aff)}>'
-            f'<path class="tfr" d="{d}" fill="{f}" fill-opacity=".92"{dash}/>{cross}{flag}{pad}</g>')
+        pad = f'<path class="tfp" d="M{cx - fw / 2:.1f},{cy + half + 1.2:.1f}h{fw}v{fh}h{-fw}Z" fill="none" stroke="none" pointer-events="none"/>'
+    return f'<g class="dpm tfm" data-i="{j[0]}"{j[1]}{sym_dep(x, aff)}>{body}{flag}{pad}</g>'
 
 
 def dep_svg(rows, w=1000, box=(-170.0, -56.0, 180.0, 76.0), fills=None, dots=(), overlay=None, layer="", aff=None, states=False):
@@ -1279,7 +1289,7 @@ def dep_svg(rows, w=1000, box=(-170.0, -56.0, 180.0, 76.0), fills=None, dots=(),
                 marks.append(f'<rect x="{cx - r:.1f}" y="{cy - r:.1f}" width="{2 * r:.1f}" height="{2 * r:.1f}" fill="{col}" fill-opacity=".8" class="dpm" data-i="{i}"{j}{sym_dep(x, aff)}/>')
             else:
                 marks.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="{col}" fill-opacity=".75" class="dpm" data-i="{i}"{j}{sym_dep(x, aff)}/>')
-    style = "<style>.dpm{stroke:#10151B;stroke-width:1.2;cursor:pointer}.tfm .tfr{stroke-linejoin:round}</style>"
+    style = "<style>.dpm{stroke:#10151B;stroke-width:1.2;cursor:pointer}.tfm .tff{stroke:#10151B}</style>"
     body = "".join(marks)
     if layer:  # one layer of a map with several (a theater's): its marks in a group the Layers panel shows or hides
         body = f'<!--L:{layer}--><g data-layer="{layer}">{body}</g><!--/L:{layer}-->'
@@ -1292,7 +1302,7 @@ def dep_legend(rows):
     sw = lambda c, shape="dot": f"<i class='dpk {shape}' style='background:{c}'></i>"
     names = {"mercenary": "Mercenary groups", "armed group": "Armed groups"}
     return ("<p class=dpg>" + " ".join(f"{sw(DEP_COLORS.get(k, '#6E2C00' if k == 'mercenary' else '#7B7D7D' if k == 'armed group' else '#5B7090'))}{e_(names.get(k, k))}" for k in seen)
-            + f" · {sw('#80E0FF', 'tf')}Troops, official count (flag above: its country) {sw('#80E0FF', 'tf tfe')}Troops, news estimate (dashed) {sw('#5B6576', 'dm')}Carrier or amphibious ship</p>")
+            + f" · {forces_swatch(TROOP_FILL['F'])}Troops, official count (flag above: its country) {forces_swatch(TROOP_FILL['F'], True)}Troops, news estimate (dashed) {sw('#5B6576', 'dm')}Carrier or amphibious ship</p>")
 
 
 def dep_asof(off=None):

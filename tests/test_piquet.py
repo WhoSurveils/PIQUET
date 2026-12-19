@@ -2097,11 +2097,12 @@ class DeviceAccess(unittest.TestCase):
         guide = re.findall(r'^  \{ t: "([^"]+)", kind: "guide"', steps, re.M)
         self.assertEqual(guide, ["Welcome to Piquet", "Using Piquet safely", "The Turnover Brief", "Street maps (WebGL)", "Pick a look"])
         self.assertGreater(len(titles), 10)
-        # Unmarked steps count as setup, and the joined tour takes only guidance, then its own three steps.
+        # Unmarked steps count as setup, and the joined tour takes only guidance and its own steps: This device sets
+        # only the device's own settings (the host's setup opens from it for an owner's device).
         self.assertIn('s.kind = s.kind === "guide" ? "guide" : "setup"', tour)
         self.assertIn('TOUR_STEPS.filter(s => s.kind === "guide" && ', tour)
         join = tour[tour.index("const JOIN_STEPS"):tour.index("const tourSteps")]
-        self.assertEqual(re.findall(r'\{ t: "([^"]+)"', join), ["Who else is on", "Signing out", "You're in"])
+        self.assertEqual(re.findall(r'\{ t: "([^"]+)"', join), ["This device", "Who else is on", "Signing out", "You're in"])
         self.assertNotIn("api(", join)
         # Welcome is worded for a joined device; Getting around keeps only what the device can use.
         self.assertIn("This device is signed in to Piquet", tour)
@@ -4252,6 +4253,141 @@ class CoversAndEditorial(unittest.TestCase):
         rule = {"on": True, "from": [{"s": "conus", "src": "w:russia-ukraine"}, {"s": "oconus", "src": "w:russia-ukraine"}]}
         doc = intel.brief_doc(b, layout=self.lay(plan={"pages": 1, "blocks": [{"id": "a", "k": "part", "s": "conus", "p": 0, "x": 0, "y": 0, "w": 12, "h": 8, "o": {"rule": rule}}]}, solo=True))
         self.assertTrue({e["id"] for e in doc["plan"]["blocks"][0]["es"]} <= {"e0", "e2", "e4"})
+
+    def test_drawing_on_a_page_prints_over_it(self):
+        """A page's pen and highlighter strokes: one drawing block over the whole page, taking no room, printed over
+        everything on it; in editorial mode the frame draws it instead."""
+        b = self.brief(3)
+        ink = {"id": "k1", "k": "ink", "p": 0, "x": 4, "y": 5, "w": 2, "h": 2,
+               "v": {"s": [{"d": "M10 20L300 400", "c": "#1d5fa8", "w": 4}, {"d": "M0 0L1000 1000", "c": "#F2D21B", "w": 20, "hl": True}, {"d": "M5 5L<b>"}]}}
+        text = {"id": "t1", "k": "text", "p": 0, "x": 0, "y": 0, "w": 12, "h": 6, "text": "Under the ink"}
+        plan = intel.clean_plan({"pages": 1, "blocks": [text, ink]})
+        k = next(x for x in plan["blocks"] if x["k"] == "ink")
+        self.assertEqual((k["x"], k["y"], k["w"], k["h"]), (0, 0, 12, 24))
+        self.assertEqual([s["c"] for s in k["v"]["s"]], ["#1D5FA8", "#F2D21B"])
+        self.assertTrue(k["v"]["s"][1]["hl"])
+        page = intel.doc_html(intel.brief_doc(b, layout=self.lay(plan={"pages": 1, "blocks": [text, ink]}, solo=True)))
+        self.assertIn("<div class=edink><svg class=\"inksvg\" viewBox=\"0 0 1000 1000\"", page)
+        self.assertIn('stroke-opacity="0.4"', page)
+        self.assertIn("Under the ink", page)
+        ed = intel.doc_html(intel.brief_doc(b, layout=self.lay(plan={"pages": 1, "blocks": [text, ink]}, solo=True)), preview=True, edit=True)
+        self.assertNotIn("<div class=edink>", ed)
+        self.assertIn('inkSync(m.plan.blocks.filter(function(b){return b.k==="ink";}));', ed)
+        self.assertIn('if(b.k!=="ink")B[b.id]=b;', ed)
+        js = open(os.path.join(HERE, "web", "js", "editorial.js"), encoding="utf-8").read()
+        self.assertIn('const edOn = p => edPlan().blocks.filter(b => b.p === p && b.k !== "ink");', js)
+        self.assertIn('else if (m.t === "ink") { ED.page = m.p; edInkAdd(m.p, m.s); }', js)
+        self.assertIn('["draw", "Draw"]', js)
+
+    def test_drawing_on_a_graphic_and_in_the_writer(self):
+        g = intel.gfx_clean({"title": "Ink", "ink": [{"d": "M0 0L1000 1000", "c": "#000000", "w": 6}, {"d": "M0 0L1001 5"}]})
+        self.assertEqual(len(g["ink"]), 1)
+        svg = intel.gfx_svg(g)
+        self.assertIn('<g class="ink"><path d="M0.0 0.0L900.0 1200.0"', svg)
+        self.assertGreater(svg.index('<g class="ink">'), svg.index("PIQUET"))
+        # A save that leaves the strokes out keeps them.
+        self.assertEqual(intel.gfx_clean({"title": "Ink 2"}, g)["ink"], g["ink"])
+        rd = lambda *p: open(os.path.join(HERE, *p), encoding="utf-8").read()
+        gx, wr, ink, idx = rd("web", "js", "graphics.js"), rd("web", "js", "writer.js"), rd("web", "js", "ink.js"), rd("web", "index.html")
+        self.assertIn('["pen", "Draw (D)"', gx)
+        self.assertIn('inkCapture($("#gxstage")', gx)
+        self.assertIn('{ label: "Drawing…", run: wrDraw }', wr)
+        for part in ("function inkBar(el, tool, pick)", "function inkCapture(el, o)", "function inkHits(s, q, sx, sy)"):
+            self.assertIn(part, ink)
+        self.assertLess(idx.index('src="/js/ink.js"'), idx.index('src="/js/editorial.js"'))
+
+    def test_text_boxes_on_pages_graphics_and_maps(self):
+        """The Text box tool: a text block's own font, weight, slant, colour and fill printed on the page; a graphic's
+        free text boxes wrapped and grown to their words, never under 14 px; a map's text with a box drawn by the map."""
+        b = self.brief(3)
+        text = {"id": "t1", "k": "text", "p": 0, "x": 0, "y": 0, "w": 6, "h": 6, "text": "Boxed words",
+                "v": {"st": "body", "al": "center", "ff": "mono", "b": True, "it": 1, "c": "#AA0000", "f": "#FFEE00"}}
+        bad = {"id": "t2", "k": "text", "p": 0, "x": 6, "y": 0, "w": 6, "h": 6, "text": "Plain", "v": {"ff": "comic", "c": "red", "f": "url(x)"}}
+        plan = intel.clean_plan({"pages": 1, "blocks": [text, bad]})
+        v1, v2 = (next(x for x in plan["blocks"] if x["id"] == i)["v"] for i in ("t1", "t2"))
+        self.assertEqual((v1["ff"], v1["b"], v1["it"], v1["c"], v1["f"]), ("mono", True, True, "#AA0000", "#FFEE00"))
+        self.assertEqual((v2["ff"], v2["c"], v2["f"]), ("", "", ""))
+        page = intel.doc_html(intel.brief_doc(b, layout=self.lay(plan={"pages": 1, "blocks": [text, bad]}, solo=True)))
+        self.assertIn("text-align:center;--tf:'DejaVu Sans Mono'", page)
+        self.assertIn("--tw:700;--ts:italic;color:#AA0000;background:#FFEE00", page)
+        self.assertIn(".edt[style*='--tf'] p", page)
+        g = intel.gfx_clean({"title": "Boxes", "boxes": [{"x": 900, "y": 100, "w": 300, "t": "One two three four five six seven eight nine ten\nNext", "fs": 6, "b": 1, "f": "#FFEE00"},
+                                                       {"t": "   "}, {"t": "x", "ff": "comic", "c": "blue"}]})
+        self.assertEqual(len(g["boxes"]), 2)
+        self.assertEqual((g["boxes"][0]["x"], g["boxes"][0]["fs"]), (700, 14))
+        self.assertEqual((g["boxes"][1]["ff"], g["boxes"][1]["c"]), ("", ""))
+        self.assertEqual(intel.gfx_clean({"title": "Boxes 2"}, g)["boxes"], g["boxes"])
+        svg = intel.gfx_svg(g)
+        self.assertIn('<g data-gk="box" data-i="0"><rect x="630.0" y="120.0" width="270.0"', svg)
+        self.assertIn('font-weight="700"', svg[svg.index('data-gk="box"'):])
+        self.assertLess(svg.index('data-gk="box"'), svg.index('<g class="ink">') if '<g class="ink">' in svg else len(svg))
+        rd = lambda *p: open(os.path.join(HERE, *p), encoding="utf-8").read()
+        ed, gx, md, mx = rd("web", "js", "editorial.js"), rd("web", "js", "graphics.js"), rd("web", "js", "mapdraw.js"), rd("web", "js", "mapexport.js")
+        self.assertIn('if (k === "text" && !sel) return edArm(ED.tool === "text" ? "" : "text");', ed)
+        self.assertIn('if (l === "t" && !sh) { edArm(ED.tool === "text" ? "" : "text"); return true; }', ed)
+        self.assertIn('data-ctxt="b"', ed)
+        self.assertIn('["box", "Text box (T)"', gx)
+        self.assertIn('if (GX.tool === "box") { gxBoxDraw(s, e); return; }', gx)
+        self.assertIn('w: "text", t: "box"', gx)
+        self.assertIn('"icon-text-fit": "both"', md)
+        self.assertIn('setTimeout(() => mdTypeOn(MD.sel), 50)', md)
+        self.assertIn("...(im.opts || {})", mx)
+        m = intel.gfx_clean({"title": "Map text", "map": {"items": [{"t": "text", "c": [30, 50], "text": "Line one\nLine two", "fill": "#FFFFFF", "bd": True, "bw": 8}]}})
+        self.assertIsInstance(intel.gfx_svg(m), str)
+
+    def test_preset_layouts_keep_the_content_and_print_on_one_page(self):
+        """Six preset layouts, set through the graphic's own layout settings; a callout map turns the figures panel off
+        while the map shows, and every layout still prints the disclaimer on its one page."""
+        items = [{"label": f"F{i}", "value": i + 1} for i in range(4)]
+        base = {"title": "Layouts", "size": "portrait", "stats": {"kind": "bars", "items": items}}
+        g = intel.gfx_clean(dict(base, style={"layout": "callout", "figs_off": True, "pins": "numbers"}))
+        self.assertEqual((g["style"]["layout"], g["style"]["figs_off"]), ("callout", True))
+        self.assertIsNone(intel.gfx_clean(dict(base, style={"layout": "magazine"}))["style"]["layout"])
+        on, off = intel.gfx_svg(intel.gfx_clean(base)), intel.gfx_svg(g)
+        self.assertIn(">F0<", on)
+        self.assertNotIn(">F0<", off)
+        sheet = intel.gfx_svg(intel.gfx_clean(dict(base, map={"on": False}, style={"figs_off": True, "layout": "factsheet"})))
+        self.assertIn(">F0<", sheet)
+        for svg in (on, off, sheet):
+            self.assertIn(intel.GFX_DISCLAIMER, svg)
+            self.assertTrue(svg.startswith("<svg ") and svg.endswith("</svg>"))
+        gx = open(os.path.join(HERE, "web", "js", "graphics.js"), encoding="utf-8").read()
+        self.assertEqual(re.findall(r'^  \["(\w+)", "[\w ]+", "M', gx[gx.index("const GX_LAYOUTS"):gx.index("function gxLayoutApply")], re.M), list(intel.GFX_LAYOUTS))
+        self.assertIn('Layout: () => [...GX_LAYOUTS.map(', gx)
+        self.assertIn('}, true);\n}\nfunction gxLayouts()', gx)
+        st = open(os.path.join(HERE, "web", "js", "studio.js"), encoding="utf-8").read()
+        self.assertIn('["Preset layouts…"', st)
+
+    def test_pictures_on_graphics_maps_and_pages(self):
+        """Pictures in every mode: kept by their hash, placed on a graphic with their credit and carried inside its SVG;
+        the shared picker offers saved maps and graphics and asks who made an upload; Edit picture is shared."""
+        png = "data:image/png;base64," + base64.b64encode(b"\x89PNG\r\n\x1a\n" + b"\0" * 40).decode()
+        with self.assertRaises(ValueError):
+            intel.lib_pic_put({"data": "data:image/gif;base64,R0lGOD"})
+        k = intel.lib_pic_put({"data": png, "credit": "Own photo"})
+        self.assertEqual(k["src"], "/api/spread/lib?k=" + k["k"])
+        g = intel.gfx_clean({"title": "Pics", "pics": [{"k": k["k"], "x": 900, "y": 10, "w": 300, "h": 200, "credit": "Own photo"}, {"k": "../etc"}]})
+        self.assertEqual(len(g["pics"]), 1)
+        self.assertEqual(g["pics"][0]["x"], 700)
+        svg = intel.gfx_svg(g)
+        self.assertIn('<g data-gk="pic" data-i="0"><image href="data:image/png;base64,', svg)
+        self.assertIn(">Own photo</text>", svg)
+        self.assertIn(intel.GFX_DISCLAIMER, svg)
+        self.assertEqual(intel.gfx_clean({"title": "Pics 2"}, g)["pics"], g["pics"])
+        self.assertNotIn('data-gk="pic"', intel.gfx_svg(intel.gfx_clean({"title": "Gone", "pics": [{"k": "0" * 24}]})))
+        rd = lambda *p: open(os.path.join(HERE, *p), encoding="utf-8").read()
+        self.assertIn('"/api/graphics/save", "/api/graphics/pic",', rd("piquet", "access.py"))
+        bw, gx, md, ed, wr = (rd("web", "js", f) for f in ("browse.js", "graphics.js", "mapdraw.js", "editorial.js", "writer.js"))
+        for part in ("async function picFromFile(f, credit = false)", "function picCredit(def", "async function picLibItems()", "function picEdit(url)", "...(o.lib ? await picLibItems() : [])"):
+            self.assertIn(part, bw)
+        self.assertIn('["pic", "Picture (I)"', gx)
+        self.assertIn('i: "pic"', gx)
+        self.assertIn('pickPicture({ title: "A picture for the graphic", lib: true })', gx)
+        self.assertIn('el.addEventListener("drop", mdPicDrop);', md)
+        self.assertIn('pickPicture({ title: "A picture for the map", lib: true })', md)
+        self.assertIn('else if (m.t === "dropat" && ED.dropPics)', ed)
+        self.assertIn('{ label: "Edit picture…", run: () => edPicEdit(b) }', ed)
+        self.assertIn("const data = await picEdit(img.getAttribute(\"src\"))", wr)
 
     def test_a_card_rule_picks_its_story_every_issue(self):
         b = self.brief(6)
@@ -8573,6 +8709,29 @@ class Spreads(unittest.TestCase):
         self.assertEqual(c, '<p>Hi <b>there<i>x</i></b></p><img><img src="/api/spread/pic?u=a"><sup data-n="3">3</sup><sup>y</sup>link<h3>Sub</h3>')
         self.assertEqual(intel.writer_clean("<blockquote data-n='2'>q"), '<blockquote data-n="2">q</blockquote>')
 
+    def test_library_and_edited_pictures_are_kept_checked_and_drawn_into_the_spread(self):
+        import base64, tempfile
+        from unittest import mock
+        P = sys.modules["piquet.profiles"]
+        d = intel.writer_make({"owner": "w:russia-ukraine", "lead": "e1"})
+        png = b"\x89PNG\r\n\x1a\n" + b"0" * 40
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(P, "WRITER_LIB", tmp):
+            r = intel.writer_lib_put({"id": d["id"], "data": "data:image/png;base64," + base64.b64encode(png).decode(), "credit": "Map: Piquet"})
+            self.assertRegex(r["src"], r"^/api/spread/lib\?k=[0-9a-f]{24}$")
+            self.assertEqual(intel.writer_lib_file(r["src"].split("=")[1]), (png, "image/png"))
+            for bad in ("data:image/svg+xml;base64,PHN2Zz4=", "data:image/png;base64," + base64.b64encode(b"<script>").decode(), "http://x.test/a.png"):
+                with self.assertRaises(ValueError):
+                    intel.writer_lib_put({"id": d["id"], "data": bad})
+            with self.assertRaises(LookupError):
+                intel.writer_lib_file("../../etc")
+            self.assertTrue(P.writer_pic_data({}, r["src"]).startswith("data:image/png;base64,"))
+            body = f'<figure data-size="m" data-place="text"><img src="{r["src"]}"><figcaption>Map</figcaption></figure><img src="/api/spread/lib?k=../x">'
+            self.assertEqual(intel.writer_clean(body), f'<figure data-size="m" data-place="text"><img src="{r["src"]}"><figcaption>Map</figcaption></figure><img>')
+        js = open(os.path.join(HERE, "web", "js", "writer.js"), encoding="utf-8").read()
+        for x in ('["Sources", "Notes", "Library"]', "async function wrLib(S)", "async function wrLibUse(kind, x)", '/api/writer/lib', "function wrPicEdit(f)", "function wrPicRender(",
+                  "data-wfe", "function wrMenus()", "function wrChrome()", "const WR_CROPS"):
+            self.assertIn(x, js)
+
     def test_the_writer_saves_opens_sources_and_adds_them(self):
         d = intel.writer_make({"owner": "w:russia-ukraine", "lead": "e1"})
         intel.writer_save({"id": d["id"], "title": "  My take on Odesa ", "stand": "What the strike means", "body": "<p>Mine<script>x</script></p>"})
@@ -9880,8 +10039,9 @@ class MapBadges(unittest.TestCase):
     """Incidents with no named place make one badge a country, three or more at one place one dot with a count, and
     forces at one place one badge; a tap lists what each stands for (maps.js)."""
 
-    def test_troop_marks_are_a_frame_with_a_flag(self):
-        """K1: every troop count is a 2525 frame with its country's flag above; estimates dashed; carriers keep their diamond."""
+    def test_troop_marks_are_a_group_of_soldiers_with_a_flag(self):
+        """Every troop count is the forces mark (a group of soldiers in the side's colour) with its country's flag above;
+        estimates paler and dashed; carriers keep their diamond."""
         keep = dict(intel.GEO_MEM)
         self.addCleanup(lambda: (intel.GEO_MEM.clear(), intel.GEO_MEM.update(keep)))
         sq = lambda lon0, lat0, lon1, lat1: [v * 50 for v in (lon0, lat0, lon1, lat0, lon1, lat1, lon0, lat1, lon0, lat0)]
@@ -9898,17 +10058,18 @@ class MapBadges(unittest.TestCase):
             self.assertIn('data-j="', g)
             self.assertIn("data-sym=", g)
             self.assertIn('<image class="tff"', g)
-            self.assertIn('class="tfr"', g)
-        self.assertIn('fill="#80E0FF"', gs[0])
+            self.assertIn('class="tfs"', g)
+            self.assertNotIn('class="tfr"', g)
+        self.assertIn('fill="#2E6FD8"', gs[0])
         self.assertNotIn("stroke-dasharray", gs[0])
-        self.assertIn("stroke-dasharray", gs[1])   # an estimate's frame is dashed
-        self.assertIn('fill="#FF8080"', gs[1])      # hostile: a diamond in red
+        self.assertIn("stroke-dasharray", gs[1])   # an estimate is dashed
+        self.assertIn('fill="#D0312D"', gs[1])      # hostile: red
         self.assertIn('class="dpm" data-i="2"', svg)  # the carrier keeps its own diamond
         self.assertNotIn('<rect x=', re.sub(r'<rect[^>]*class="(?:sea)[^>]*>', "", "".join(gs)))
         js = open(os.path.join(HERE, "web", "js", "maps.js"), encoding="utf-8").read()
         self.assertIn('m.classList.contains("tfm")', js)
         css = open(os.path.join(HERE, "web", "css", "piquet.css"), encoding="utf-8").read()
-        self.assertIn("g.symd > .tfr", css)
+        self.assertIn("g.symd > .tfs", css)
         self.assertIn("Troops, official count", intel.dep_legend(rows))
 
     def test_dep_badges_and_card_list(self):
@@ -11732,9 +11893,9 @@ class EditorRefine(unittest.TestCase):
         groups = re.findall(r'"(Add|Set up)"', tools)
         self.assertEqual(groups, ["Add", "Set up"])
         add, setup = tools.split('"Set up"')
-        self.assertEqual(re.findall(r'\["(\w+)", "([\w ]+)"', add), [("article", "Stories"), ("source", "Sources"), ("text", "Text"), ("image", "Photos"), ("blocks", "Elements")])
+        self.assertEqual(re.findall(r'\["(\w+)", "([\w ]+)"', add), [("article", "Stories"), ("live", "Live data"), ("text", "Text"), ("image", "Photos"), ("blocks", "Elements"), ("draw", "Draw")])
         panes = re.findall(r'\["(\w+)", "([\w ]+)", "([\w ]+)"\]', setup)
-        self.assertEqual([p[1] for p in panes], ["Design", "Pages", "Page", "Filter", "Issue", "Send"])
+        self.assertEqual([p[1] for p in panes], ["Design", "Pages", "Issue", "Send"])
         # A tool's panel is titled as the tool is named, and every panel it opens is one edPanes knows.
         for _, label, pane in panes + [("image", "Photos", "Photos"), ("blocks", "Elements", "Elements")]:
             self.assertEqual(label, pane)
@@ -11920,12 +12081,42 @@ class EditorRefine(unittest.TestCase):
         self.assertIn('<dialog id="edkeysdlg"', index)
         self.assertIn('id="edkeysbtn"', index[index.index('id="edmorem"'):index.index('id="eddone"')])
 
+    def test_right_click_on_a_page_opens_the_editors_menu(self):
+        ed, br, css = self.read("js", "editorial.js"), open(os.path.join(HERE, "piquet", "briefs.py"), encoding="utf-8").read(), self.read("css", "piquet.css")
+        self.assertIn('d.addEventListener("contextmenu"', br)
+        self.assertIn('post({t:"ctx"', br)
+        self.assertIn("v.preventDefault()", br[br.index('d.addEventListener("contextmenu"'):])
+        menu = ed[ed.index("function edPageMenu"):]
+        for t in ("New infographic page", "Make an infographic from this page", "Make a PROSE issue from this page", "Add a page", "Remove"):
+            self.assertIn(t, menu)
+        self.assertIn('"/api/graphics/draft", { stories', ed)
+        # The right button only opens the menu: it starts no drag and its release is no tap.
+        self.assertIn('if(v.pointerType==="mouse"&&v.button!==0){down=null;return;}', br)
+        self.assertIn('function tapped(t,v){if(Date.now()-ctxT<400)return;', br)
+        self.assertIn('stMenuClose();', ed[ed.index('if (!["page", "act"].includes(m.t)) edMenuOff();'):][:300])
+        self.assertIn('"/api/library/pickfor"', ed)
+        # The editor's page bar keeps its own height: the popups' footer padding does not squeeze the page strip.
+        self.assertRegex(css, r"#edfoot \{ padding: 0 10px 0 0;")
+        # This page and Leave out live in Pages and Issue; older names open there.
+        self.assertIn('ED_PANE_HOME = { Page: ["Pages", "This page"], Filter: ["Issue", "Leave out"] }', ed)
+        self.assertIn('"Leave out": edFilterPanels().Filter', ed)
+        # A search result in Stories goes straight in; Its list keeps the old way.
+        self.assertIn('data-pkput="', ed); self.assertIn("if (D.pkput)", ed); self.assertIn(">Its list</button>", ed)
+        # The writer, the map and Open in Studio make an infographic from what they hold; Shift keeps the browser's menu.
+        wr, ms, st = self.read("js", "writer.js"), self.read("js", "mapstudio.js"), self.read("js", "studio.js")
+        self.assertIn("stMenuBind(E, wrCtxItems)", wr); self.assertIn("Make an infographic from this article", wr)
+        self.assertIn("Make an infographic from this map", ms)
+        self.assertIn('{ event: "e:", command: "c:", group: "gr:" }[kind]', st)
+        self.assertIn("if (!e.shiftKey && at(", st)
+        acc = open(os.path.join(HERE, "piquet", "access.py"), encoding="utf-8").read()
+        self.assertIn('"page:library": ["/api/library/send", "/api/library/pickfor"', acc)
+
     def test_the_tour_names_every_rail_tool_and_shortcut(self):
         tour, ed = self.read("js", "tour.js"), self.read("js", "editorial.js")
         i = tour.index("<b>Editorial mode</b>")
         mode = tour[i:tour.index("</span>", i)]
         tools = re.findall(r'\["\w+", "([\w ]+)"', ed[ed.index("const ED_TOOLS"):ed.index("function edRail()")])
-        self.assertEqual(len(tools), 11)
+        self.assertEqual(len(tools), 10)
         for t in tools + ["Add", "Set up", "Find", "Pages", "Selected", "Spots", "Place"]:
             self.assertIn(t, mode, t)
         for k in ("N a new article", "P add a page", "[ and ]", "Ctrl+Enter", "? the list"):
@@ -12573,6 +12764,34 @@ class SeasonsAndCardMenus(unittest.TestCase):
         src = open(os.path.join(HERE, "piquet", "warroom.py"), encoding="utf-8").read()
         self.assertNotIn('ev["drones"]', src)                                  # reported numbers never summed across events
 
+    def test_nothing_scrolls_sideways_2026_12_17(self):
+        """Tab rows, the Symbols popup's rows, the story picker's chips and card popups wrap instead of scrolling sideways."""
+        css = open(os.path.join(HERE, "web", "css", "piquet.css"), encoding="utf-8").read()
+        rule = lambda sel: css[css.index(sel + " {"):].split("}", 1)[0]
+        for sel in (".tabstrip", ".tbpertabs", ".tbtabs", ".ctabs", "#spdlg .sptabs, #spdlg .spchips", "#spdlg .spsizes", ".pkchiprow", "dialog.cardpop .dlg-b"):
+            self.assertNotIn("overflow-x: auto", rule(sel), sel)
+        for sel in (".tabstrip", ".tbpertabs", ".tbtabs", ".ctabs", "#spdlg .sptabs, #spdlg .spchips", "#spdlg .spsizes", ".pkchiprow"):
+            self.assertIn("flex-wrap: wrap", rule(sel), sel)
+
+    def test_tools_give_the_pointer_back_2026_12_17(self):
+        """One placement and the tool is Select again, its popups closed; double-click locks a tool, Shift keeps it."""
+        rd = lambda *p: open(os.path.join(HERE, *p), encoding="utf-8").read()
+        md, gx, st, css = rd("web", "js", "mapdraw.js"), rd("web", "js", "graphics.js"), rd("web", "js", "studio.js"), rd("web", "css", "piquet.css")
+        self.assertIn("MS.m.items = [...mdItems(), it]; MD.sel = it.id; }); mdPlaced(it); }", md)
+        placed = md[md.index("function mdPlaced(it)"):][:400]
+        for part in ('if (MD.tool === "select" || MD.lock || MD.shift) return;', "if (typeof SP !== \"undefined\" && SP.pinned) spEnd(null);",
+                     'MD.tool = "select"; if (it.t !== "text") MD.sel = null;', "mdFlash(it);"):
+            self.assertIn(part, placed)
+        self.assertIn("MD.shift = ev.shiftKey;", md)
+        self.assertIn('document.addEventListener("dblclick", e => { const t = e.target.closest && e.target.closest("#v-maps [data-mdtool]")', md)
+        self.assertIn('mdToolSet(MD.tool === k && k !== "select" ? "select" : k, k === "pen" || k === "erase")', md)
+        self.assertIn('else if (MD.tool !== "select") mdToolSet("select");', md)
+        self.assertIn('else { GX.add = false; GX.tool = "select"; GX.open = -1; GX.navSel = ""; }', gx)
+        self.assertIn('if (b && b.dataset.gxtool !== "select") gxTool(b.dataset.gxtool, true);', gx)
+        self.assertIn('if (e.button > 0) return;', gx[gx.index("function gxWire(s)"):][:600])
+        self.assertIn("function stFlash(x, y)", st)
+        self.assertIn(".stftools button.locked::after", css)
+
     def test_page_heads_tabs_and_room_2026_11_29(self):
         """Tabs one line, lesser head buttons behind ⋯, the head folding on scroll, theaters and commands in tabs,
         the map's layers folded, the caps edited in Data use, the console never blank, signals never waited on."""
@@ -12582,7 +12801,7 @@ class SeasonsAndCardMenus(unittest.TestCase):
         for part in ('function tabsOne(strip)', 'strip.classList.add("one")', 'function vheadTidy(h)', 'document.body.classList.toggle("hdfold", on)',
                      'r.querySelectorAll(".vhead").forEach(vheadTidy)'):
             self.assertIn(part, fit)
-        for part in ('.tabstrip.one { flex-wrap: nowrap !important; overflow-x: auto;', "body.hdfold main .view.cur > .vhead",
+        for part in ('.tabstrip.one { flex-wrap: wrap !important; overflow: visible; }', "body.hdfold main .view.cur > .vhead",
                      ".dcard > .dhead { padding: 0 0 6px;", ".tmap:not(.laysopen) .tmstrip"):
             self.assertIn(part, css)
         for part in ('const TH_TABS = [["over", "Overview"', 'data-thtab', 'data-thgrp', 'data-tmlay', 'id="thmanage" data-vmore'):
@@ -15037,6 +15256,39 @@ class Graphics(unittest.TestCase):
         intel.gfx_delete(g["id"])
         with self.assertRaises(LookupError):
             intel.gfx_draft("no-such")
+
+    def test_draft_for_a_pages_stories(self):
+        th = [t for t in intel.load_theaters() if t.get("strong")][0]
+        word = th["strong"][0].rstrip("*")
+        # Any stories, war or not: a callout where each is, the countries shaded, the map framed on them.
+        g = intel.gfx_draft_for([{"h": "Floods hit Kenya and Somalia after heavy rains", "key": "no-such"}, "Japan unveils a new bullet train", "Bake sale raises funds"])
+        self.assertTrue(g["map"]["on"])
+        self.assertEqual({x["country"] for x in g["map"]["shade"]}, {"Kenya", "Somalia", "Japan"})
+        self.assertEqual([c["place"] for c in g["callouts"]], ["Kenya", "Japan"])
+        self.assertIn("Bake sale", g["deck"])                                            # a story with no place goes in the deck
+        intel.gfx_delete(g["id"])
+        g = intel.gfx_draft_for(["Bake sale raises funds for library"], "Page 3")
+        self.assertEqual(g["title"], "Page 3")                                         # no place at all: the map is off
+        self.assertFalse(g["map"]["on"])
+        intel.gfx_delete(g["id"])
+        with self.assertRaises(ValueError):
+            intel.gfx_draft_for([])
+        # A group from Open in Studio: its stories, the same way.
+        pic = {"groups": [{"id": "gx", "name": "Test group", "ids": ["e1"]}], "index": {"e1": {"headline": "Protest in Chile", "countries": ["Chile"]}}}
+        with mock.patch.dict(intel.PICTURE, pic):
+            g = intel.gfx_draft_from("gr:gx")
+            self.assertEqual((g["title"], g["callouts"][0]["place"]), ("Test group", "Chile"))
+            intel.gfx_delete(g["id"])
+            with self.assertRaises(LookupError):
+                intel.gfx_draft_from("gr:none")
+        # A PROSE issue for the same page: the book's entries of the theaters its stories belong to.
+        import piquet.encpages as ep
+        book = {"chapters": [{"entries": [{"owner": th["id"]}, {"owner": "w:elsewhere"}]}]}
+        with mock.patch.object(ep, "lib_book", return_value=book), mock.patch.object(ep, "lib_pick_name", return_value="Named"):
+            r = intel.lib_pick_for([f"Fighting reported as {word} advance"])
+            self.assertEqual(r, {"pick": ["e~" + th["id"]], "name": "Named"})
+            with self.assertRaises(LookupError):
+                intel.lib_pick_for(["Bake sale raises funds for library"])
 
     def test_style_and_marks_cleaned_and_bounded(self):
         d = intel.gfx_clean({"style": {"title_size": 500, "title_weight": 450, "deck_size": "x", "gap": -5, "call_size": 3, "panel_size": 9, "panel_place": "middle",
@@ -18799,6 +19051,263 @@ class MapStudio(unittest.TestCase):
         with self.assertRaises(LookupError):
             intel.map_get(m["id"])
 
+    def test_desktop_app_connects_where_it_was_told(self):
+        """`intel.py app`: where it connects kept in app.json (this computer, or another Piquet by its address); a
+        local Piquet is started here only when nothing answers; without pywebview it says what to install and
+        opens the browser."""
+        import piquet.desktop as dk
+        from unittest import mock
+        tmp = tempfile.mkdtemp()
+        with mock.patch.object(dk, "APP_CFG", os.path.join(tmp, "app.json")), mock.patch.dict(dk.APP_STATE, {"started": False}):
+            self.assertEqual(dk.app_cfg(), {})
+            with self.assertRaises(ValueError):
+                dk.app_cfg_save("remote", "javascript:alert(1)")
+            with self.assertRaises(ValueError):
+                dk.app_cfg_save("elsewhere")
+            self.assertEqual(dk.app_cfg_save("remote", "192.168.1.20:8787/"), {"mode": "remote", "url": "http://192.168.1.20:8787"})
+            self.assertEqual(dk.app_cfg(), {"mode": "remote", "url": "http://192.168.1.20:8787"})
+            started = []
+            api = dk.AppApi(lambda: started.append(1))
+            self.assertEqual(api.pick("remote", "https://pi.local:8787")["url"], "https://pi.local:8787")
+            self.assertIn("error", api.pick("remote", "not an address at all"))
+            self.assertEqual(started, [])
+            with mock.patch.object(dk, "app_port_open", side_effect=[False, True]):
+                self.assertEqual(api.pick("local")["url"], dk.app_local_url())
+            self.assertEqual(started, [1])
+            with mock.patch.object(dk, "app_port_open", return_value=True):
+                self.assertEqual(dk.app_open({"mode": "local"}, lambda: started.append(2)), dk.app_local_url())
+            self.assertEqual(started, [1])
+            out = io.StringIO()
+            with mock.patch.dict(sys.modules, {"webview": None}), mock.patch.object(dk.webbrowser, "open") as wb, mock.patch("sys.stdout", out):
+                dk.APP_STATE["started"] = False
+                dk.app_cfg_save("remote", "http://10.0.0.5:8787")
+                dk.app_main(lambda: started.append(3))
+            wb.assert_called_once_with("http://10.0.0.5:8787")
+            self.assertIn("pip install pywebview pystray", out.getvalue())
+        shutil.rmtree(tmp, ignore_errors=True)
+        # intel.py app reaches app_main in the server's own namespace (it once did not), --tray starting it hidden.
+        S = sys.modules["piquet.server"]
+        with mock.patch.object(S, "app_main") as am, mock.patch.object(sys, "argv", ["intel.py", "app", "--tray"]):
+            S.main("")
+        self.assertTrue(am.call_args.kwargs["hidden"])
+        # The first run sets the app up after where it connects: open at sign-in, and what closing the window does.
+        self.assertIn("pywebview.api.settings(", open(os.path.join(HERE, "piquet", "desktop.py"), encoding="utf-8").read())
+        with tempfile.TemporaryDirectory() as td, mock.patch.object(dk, "APP_CFG", os.path.join(td, "app.json")):
+            with self.assertRaises(ValueError):
+                dk.app_set_close("quit")
+            dk.app_cfg_save("remote", "10.0.0.5:8787")
+            self.assertEqual(dk.app_set_close("quit")["close"], "quit")
+            self.assertEqual(dk.app_cfg()["close"], "quit")
+            dk.app_cfg_save("local")                       # a new choice of where keeps what closing does
+            self.assertEqual(dk.app_cfg(), {"mode": "local", "close": "quit"})
+            self.assertNotIn("close", dk.app_set_close("tray"))
+        # The tour: a joined device sets its own menu and badges after its look; an owner's device can run the setup.
+        tj = open(os.path.join(HERE, "web", "js", "tour.js"), encoding="utf-8").read()
+        for part in ('{ t: "This device", body:', 'id="thostsetup"', 'openTour(false); } },', 'JOIN_STEPS[0], ...g.slice(at)'):
+            self.assertIn(part, tj)
+        # A tray that cannot show (pystray raises without the system's AppIndicator) is no tray: the status says so.
+        with mock.patch.object(dk, "APP_TRAY_OK", [False]):
+            self.assertFalse(dk.app_ready()["tray"])
+        dsk = open(os.path.join(HERE, "piquet", "desktop.py"), encoding="utf-8").read()
+        self.assertIn('hidden=bool(hidden and c and app_tray_ok())', dsk)
+        self.assertIn('os.environ.setdefault("WEBKIT_DISABLE_COMPOSITING_MODE", "1")', dsk)
+        self.assertNotIn("evaluate_js", dsk)
+        # Open at sign-in: an autostart entry that starts it in the tray.
+        home = tempfile.mkdtemp()
+        self.assertFalse(dk.app_autostart(home=home))
+        self.assertTrue(dk.app_autostart(True, home=home))
+        ent = open(dk.app_autostart_file(home), encoding="utf-8").read()
+        self.assertIn('intel.py" app --tray\n', ent)
+        self.assertFalse(dk.app_autostart(False, home=home))
+        self.assertEqual(intel.route_need("POST", "/api/system/app"), "ab:system")
+        self.assertEqual(set(intel.system_info()["app"]), {"window", "tray", "autostart", "plat", "cmd"})
+        # Windows: a script in the Startup folder that runs pythonw with no window; macOS: a LaunchAgent.
+        with mock.patch.dict(os.environ, {"APPDATA": os.path.join(home, "Roaming")}):
+            self.assertTrue(dk.app_autostart(True, home=home, plat="win"))
+            vbs = open(dk.app_autostart_file(home, "win"), encoding="utf-8").read()
+            self.assertTrue(dk.app_autostart_file(home, "win").endswith(os.path.join("Startup", "piquet-app.vbs")))
+            self.assertIn('intel.py"" app --tray", 0, False', vbs)
+        self.assertTrue(dk.app_autostart(True, home=home, plat="mac"))
+        pl = open(dk.app_autostart_file(home, "mac"), encoding="utf-8").read()
+        xml.dom.minidom.parseString(pl)
+        self.assertIn("<string>app</string><string>--tray</string>", pl)
+        self.assertFalse(dk.app_autostart(False, home=home, plat="mac"))
+        # A launcher made to open the browser opens the app now; a deleted one is not made again.
+        os.makedirs(os.path.join(home, "Desktop"))
+        old = os.path.join(home, "Desktop", "piquet.desktop")
+        with open(old, "w", encoding="utf-8") as f:
+            f.write('[Desktop Entry]\nName=Piquet\nComment=Open Piquet in the browser\nExec=sh -c "xdg-open http://localhost:8787"\n')
+        intel.kv_set("desktop_launchers", time.time())
+        self.assertEqual(intel.desktop_launchers(home), [])
+        self.assertIn('intel.py" app\n', open(old, encoding="utf-8").read())
+        self.assertFalse(os.path.exists(os.path.join(home, ".local", "share", "applications", "piquet.desktop")))
+        intel.kv_set("desktop_launchers", None)
+        shutil.rmtree(home, ignore_errors=True)
+        # The AppImage: a launcher that clones the repository once, then runs intel.py app from the copy.
+        sh_ = open(os.path.join(HERE, "tools", "build-appimage.sh"), encoding="utf-8").read()
+        self.assertIn('git clone "$REPO" "$DIR"', sh_)
+        self.assertIn('exec python3 "$DIR/intel.py" app "$@"', sh_)
+        self.assertIn("build/", open(os.path.join(HERE, ".gitignore"), encoding="utf-8").read().split())
+        # Windows: an Inno Setup installer that runs setup-piquet.ps1 (winget for Python and Git, git clone, shortcuts).
+        win = lambda f: open(os.path.join(HERE, "tools", "windows", f), encoding="utf-8").read()
+        iss, ps = win("piquet.iss"), win("setup-piquet.ps1")
+        self.assertIn('-Repo ""{#Repo}""', iss)
+        self.assertIn("PrivilegesRequired=lowest", iss)
+        for part in ('Need "Python.Python.3.12"', 'Need "Git.Git"', "git clone $Repo $Dir", "-m pip install --user --upgrade pywebview pystray", '$s.Arguments = "`"$Dir\\intel.py`" app"'):
+            self.assertIn(part, ps)
+        self.assertIn('"/DRepo=$Repo"', win("build-installer.ps1"))
+        self.assertTrue(open(os.path.join(HERE, "tools", "windows", "piquet.ico"), "rb").read(4) == b"\0\0\1\0")
+        # macOS: Piquet.app, a launcher that finds Python 3.10+, clones the repository once and runs intel.py app.
+        mac = open(os.path.join(HERE, "tools", "mac", "build-app.sh"), encoding="utf-8").read()
+        for part in ('git clone "$REPO" "$DIR"', 'exec "$PY" "$DIR/intel.py" app "$@"', "sys.version_info < (3, 10)", "<key>CFBundleExecutable</key><string>Piquet</string>",
+                     'hdiutil create -volname Piquet'):
+            self.assertIn(part, mac)
+        self.assertIn("appCtl(S.app)", open(os.path.join(HERE, "web", "js", "controls.js"), encoding="utf-8").read())
+        sv = open(os.path.join(HERE, "piquet", "server.py"), encoding="utf-8").read()
+        self.assertIn('app_main(lambda: (server_prep(), run_all(), threading.Thread(target=serve, daemon=True, name="server").start()), hidden="--tray" in sys.argv)', sv)
+        self.assertIn('    elif cmd == "run":\n        run_all()\n        serve()', sv)
+        self.assertIn("intel.py app ", open(os.path.join(HERE, "intel.py"), encoding="utf-8").read())
+
+    def test_the_installer_sets_piquet_up(self):
+        dk = sys.modules["piquet.desktop"]
+        S = sys.modules["piquet.system"]
+        home = tempfile.mkdtemp()
+        os.makedirs(os.path.join(home, "Desktop"))
+        with mock.patch.object(dk, "APP_CFG", os.path.join(home, "app.json")), mock.patch.object(S, "service_installed", lambda: False), \
+                mock.patch.object(S, "install_service", lambda: (True, ["service in"])):
+            # Bad choices are refused before anything changes.
+            for bad in ({"use": {"pick": "x"}}, {"use": {"pick": "focus", "focus": []}}, {"use": {"pick": "news"}, "startup": "boot"}, []):
+                with self.assertRaises(ValueError):
+                    dk.install_apply(bad, home=home, plat="linux")
+            ok, lines = dk.install_apply({"desktop": True, "menu": True, "startup": "app", "close": "quit",
+                                          "use": {"pick": "focus", "focus": ["osint", "nope"]}}, home=home, plat="linux")
+            self.assertTrue(ok)
+            sp = dk.shortcut_paths(home, "linux")
+            self.assertIn('intel.py" app\n', open(sp["menu"], encoding="utf-8").read())
+            self.assertTrue(os.path.exists(sp["desktop"]))
+            self.assertTrue(dk.app_autostart(home=home, plat="linux"))
+            self.assertEqual(dk.app_cfg(), {"mode": "local", "close": "quit"})        # the app's own first run asks nothing
+            self.assertEqual(intel.kv_get("install_use"), {"pick": "focus", "focus": ["osint"]})
+            self.assertTrue(intel.kv_get("desktop_launchers"))                        # Piquet's first run adds no shortcut back
+            st = dk.install_state(home=home, plat="linux")
+            self.assertEqual((st["desktop"], st["menu"], st["startup"], st["close"]), (True, True, "app", "quit"))
+            # Run again: a shortcut unticked goes, and a service replaces the sign-in start.
+            ok, lines = dk.install_apply({"desktop": False, "menu": True, "startup": "service", "use": {"pick": "news"}}, home=home, plat="linux")
+            self.assertFalse(os.path.exists(sp["desktop"]))
+            self.assertFalse(dk.app_autostart(home=home, plat="linux"))
+            self.assertIn("service in", lines)
+            self.assertEqual(dk.app_cfg(), {"mode": "local"})
+            # Uninstall takes the installer's shortcuts out too.
+            with mock.patch.object(S, "uninstall_service", lambda *a, **k: (True, [])):
+                intel.uninstall_all(home=home)
+            self.assertFalse(os.path.exists(sp["menu"]))
+        # macOS: Piquet.app in Applications, the desktop's icon a link to it; Windows: .lnk files in the Start menu.
+        dk._mac_bundle(os.path.join(home, "Applications", "Piquet.app"))
+        run = open(os.path.join(home, "Applications", "Piquet.app", "Contents", "MacOS", "Piquet"), encoding="utf-8").read()
+        self.assertIn('intel.py" app\n', run)
+        xml.dom.minidom.parse(os.path.join(home, "Applications", "Piquet.app", "Contents", "Info.plist"))
+        with mock.patch.dict(os.environ, {"APPDATA": os.path.join(home, "Roaming")}):
+            self.assertTrue(dk.shortcut_paths(home, "win")["menu"].endswith(os.path.join("Start Menu", "Programs", "Piquet.lnk")))
+        shutil.rmtree(home, ignore_errors=True)
+        intel.kv_set("install_use", None)
+        # The browser Setup takes the installer's pick and leaves its own question out.
+        tj = open(os.path.join(HERE, "web", "js", "tour.js"), encoding="utf-8").read()
+        for part in ("st.install_use && st.install_use.pick", '!(TOUR.installed && st.t === "What is Piquet for?")', "async function tourApplyUse(U)"):
+            self.assertIn(part, tj)
+        sv = open(os.path.join(HERE, "piquet", "server.py"), encoding="utf-8").read()
+        self.assertIn('"install_use": kv_get("install_use") if not kv_get("welcome_done")', sv)
+        self.assertIn('elif cmd == "install-choices":', sv)
+        # The installer: standard library only, a window or the terminal, and the double-click files that start it.
+        src = open(os.path.join(HERE, "tools", "installer.py"), encoding="utf-8").read()
+        compile(src, "installer.py", "exec")
+        mods = {m.split()[0].split(".")[0] for l in re.findall(r"^\s*import (.+)$", src, re.M) for m in l.split(",")}
+        mods |= {m.split(".")[0] for m in re.findall(r"^\s*from ([\w.]+) import", src, re.M)}
+        self.assertTrue(mods <= set(sys.stdlib_module_names), mods - set(sys.stdlib_module_names))
+        self.assertIn('[PY, ENTRY, "install-choices"], stdin=json.dumps(ch)', src)
+        for os_, ext in (("win", "cmd"), ("mac", "command"), ("linux", "sh")):
+            part = "tools\\installer.py" if os_ == "win" else "tools/installer.py"
+            for kind in ("Install", "Uninstall"):
+                f = os.path.join(HERE, f"{os_} {kind}.{ext}")
+                txt = open(f, encoding="utf-8", newline="").read()
+                self.assertIn(part + (" --uninstall" if kind == "Uninstall" else ""), txt)
+                if os_ == "win":
+                    self.assertIn("\r\n", txt)
+                else:
+                    self.assertTrue(os.access(f, os.X_OK), f)
+        # The uninstaller: closes Piquet first, keeps the folder unless told, and backs up before deleting it.
+        for part in ("def running():", "def stop_running(say):", 'self.run([PY, ENTRY, "uninstall"])', 'self.run([PY, ENTRY, "backup", os.path.dirname(ROOT)])',
+                     'V = {"folder": tk.StringVar(value="keep"), "backup": tk.BooleanVar(value=True)}', "Type DELETE to go on"):
+            self.assertIn(part, src)
+
+    def test_speech_engine_install_on_windows_and_mac(self):
+        """Windows and macOS get the speech engine from the Install button too: one script, each download pinned to its
+        checksum, whisper-cli.exe with the DLLs it needs, and ffmpeg found where winget or Homebrew put it."""
+        src = open(os.path.join(HERE, "deploy", "install-whisper.py"), encoding="utf-8").read()
+        compile(src, "install-whisper.py", "exec")
+        for part in ('WIN_ZIP_SHA256 = "0d2eca29', 'MODEL_SHA1 = "137c4040', '"whisper-cli.exe", "whisper.dll", "ggml.dll", "ggml-base.dll", "ggml-cpu.dll"',
+                     '"Gyan.FFmpeg"', '[brew, "install", "whisper-cpp", "ffmpeg"]'):
+            self.assertIn(part, src)
+        sh = open(os.path.join(HERE, "deploy", "install-whisper.sh"), encoding="utf-8").read()
+        self.assertIn("MODEL_SHA1=137c40403d78fd54d454da0f9bd998f78703390c", sh)
+        sy = open(os.path.join(HERE, "piquet", "system.py"), encoding="utf-8").read()
+        self.assertIn('cmd = [sys.executable, os.path.join(ROOT, "deploy", "install-whisper.py")]', sy)
+        self.assertNotIn("README, Shows and Radio", open(os.path.join(HERE, "piquet", "settings.py"), encoding="utf-8").read())
+        import piquet.spoken as SP
+        d = tempfile.mkdtemp()
+        real = SP.SHOW_MODELS
+        try:
+            SP.SHOW_MODELS = d
+            self.assertIsNone(SP.show_tool("piquet-no-such-tool"))
+            open(os.path.join(d, "piquet-no-such-tool"), "w").close()
+            self.assertEqual(SP.show_tool("piquet-no-such-tool"), os.path.join(d, "piquet-no-such-tool"))
+        finally:
+            SP.SHOW_MODELS = real
+            shutil.rmtree(d, ignore_errors=True)
+
+    def test_setup_start_reaches_piquet(self):
+        """Setup's Start Piquet reaches its handler (it once fell through to Not found and setup sat on its last step),
+        a message shows over an open setup window, a selected option reads in every theme, and a clock measured
+        against a time source decides over Windows' sync flag."""
+        sv = open(os.path.join(HERE, "piquet", "server.py"), encoding="utf-8").read()
+        route = re.search(r'if (u\.path\.startswith\("/api/dossiers/"\).*?):\n\s+out = self\.ops\(', sv).group(1)
+        self.assertIn('u.path == "/api/setup/start"', route)
+        self.assertIn('if path == "/api/setup/start":', sv)
+        app = open(os.path.join(HERE, "web", "js", "app.js"), encoding="utf-8").read()
+        self.assertIn('document.querySelectorAll("dialog[open]")].filter(d => d.matches(":modal")).pop() || document.body', app)
+        th = open(os.path.join(HERE, "web", "js", "theme.js"), encoding="utf-8").read()
+        self.assertIn('root.style.setProperty("--onaccent"', th)
+        css = open(os.path.join(HERE, "web", "css", "piquet.css"), encoding="utf-8").read()
+        self.assertIn(".seg button.on { background: var(--accent); color: var(--onaccent, #fff);", css)
+        self.assertNotIn(".seg button.on { background: var(--panel2)", css)
+        st = open(os.path.join(HERE, "piquet", "settings.py"), encoding="utf-8").read()
+        self.assertIn('items[:] = [x for x in items if x["id"] != "clock"]', st)
+
+    def test_map_colours(self):
+        """A map's colours: a preset and hand-picked land, water, borders, roads and names, kept with the map, carried to
+        its book's pages and drawn by restyling the base (pictures keep their own land and water)."""
+        m = intel.map_save({"title": "Colours", "crop": [-84.5, 33.6, -84.3, 33.8], "units": "km", "grid": 5,
+                            "colors": {"p": "desert", "water": "#112233", "road": "red", "evil": "#000000"}})
+        self.assertEqual(m["colors"], {"p": "desert", "water": "#112233"})
+        self.assertEqual(intel.map_save({"id": m["id"], "title": "Renamed"})["colors"], m["colors"])
+        self.assertEqual(intel.map_save({"id": m["id"], "colors": {"p": "nope"}}).get("colors"), None)
+        self.assertNotIn("colors", intel.map_save({"id": m["id"], "colors": None}))
+        intel.map_save({"id": m["id"], "colors": {"p": "night"}})
+        bk = intel.map_book_make(m["id"], [{"cell": "A1", "crop": [-84.5, 33.7, -84.4, 33.8]}])
+        pg = intel.map_get(bk["pages"][0]["id"] if isinstance(bk["pages"][0], dict) else bk["pages"][0])
+        self.assertEqual(pg["colors"], {"p": "night"})
+        intel.map_delete(m["id"])
+        rd = lambda *p: open(os.path.join(HERE, *p), encoding="utf-8").read()
+        mz, ms, mx, gx = rd("web", "js", "maps.js"), rd("web", "js", "mapstudio.js"), rd("web", "js", "mapexport.js"), rd("web", "js", "graphics.js")
+        self.assertEqual(re.findall(r'\["(\w+)", "[\w ]+", \{', mz[mz.index("const MZ_COLOURS"):]) [:7], list(intel.MAP_COLOUR_PRESETS))
+        self.assertIn('const mzColOk = (base, k) => base === "topo" ? false : base === "sat" ? !/^(land|water)$/.test(k) : true;', mz)
+        self.assertIn("async function mzStyle(base, proxy = false, colours = null)", mz)
+        self.assertIn("style = await mzStyle(m.base, true, m.colors)", ms)
+        self.assertIn("colors: MS.m.colors || null, units: MS.m.units || \"mi\"", ms)
+        self.assertIn("MS.ml.setStyle(st, { diff: false })", ms)
+        self.assertIn("style = await mzStyle(base, true, MS.m.colors)", mx)
+        self.assertIn('data-gxcolp="${k}"', gx)
+        self.assertLess(rd("web", "index.html").index('src="/js/maps.js"'), rd("web", "index.html").index('src="/js/graphics.js"'))
+
     def test_elevation(self):
         from unittest import mock
         calls = []
@@ -18822,7 +19331,7 @@ class MapStudio(unittest.TestCase):
         self.assertEqual(intel.route_need("POST", "/api/maps/save"), "ab:maps")
         self.assertIn("maps", intel.BUILTIN_PROFILES["full"]["abilities"])
         self.assertNotIn("maps", intel.BUILTIN_PROFILES["work"]["abilities"])
-        self.assertEqual(intel.ABILITY_PAGE["maps"], ("maps", "graphics"))
+        self.assertEqual(intel.ABILITY_PAGE["maps"], ("maps", "graphics", "studio"))
         js = open(os.path.join(intel.ROOT, "web", "js", "mapstudio.js"), encoding="utf-8").read()
         for needle in ("function msUseArea", "function msLock", "function msSearch", "/api/maps/save", "function msGridData", "function msScale", "mgGrid(w, s, e, n, 14, m.grid)"):
             self.assertIn(needle, js)
@@ -18843,7 +19352,7 @@ class MenuModes(unittest.TestCase):
 
     def test_menu(self):
         app = open(os.path.join(intel.ROOT, "web", "js", "app.js"), encoding="utf-8").read()
-        self.assertIn('["Create", [["dossiers", "Dossiers", "dossiers"], ["pubs", "Editorial", "brief"], ["maps", "Maps", "map"], ["graphics", "Graphics", "graphics"], ["library", "PROSE", "book"]]]', app)
+        self.assertIn('["Create", [["studio", "Studio", "studio"], ["dossiers", "Dossiers", "dossiers"], ["pubs", "Editorial", "brief"], ["maps", "Maps", "map"], ["graphics", "Graphics", "graphics"], ["library", "PROSE", "book"]]]', app)
         for needle in ("function navApply", "piquet.navmode", "piquet.sidecol", 'class="navg"'):
             self.assertIn(needle, app)
         index = open(os.path.join(intel.ROOT, "web", "index.html"), encoding="utf-8").read()
@@ -21243,7 +21752,7 @@ console.log(JSON.stringify({ calls, said }));""")
             self.assertIn(k, md.split("const MD_NAV = {")[1])
         self.assertIn("connect(a, b)", bd.split("const BD_NAV = {")[1])
         self.assertIn('onPanel(h, "map", MD_NAV)', md)
-        self.assertIn('onPanel(P, "graphic", GX_NAV)', gx)
+        self.assertIn('onPanel($("#gxlayers") || P, "graphic", GX_NAV)', gx)
         self.assertIn('onPanel(h, "board", BD_NAV)', bd)
         self.assertIn('id="bdnavbtn" aria-pressed="false" aria-controls="bdnav">Objects</button>', idx)
         self.assertIn('<aside class="bdnav" id="bdnav" aria-label="Objects on the board"></aside>', idx)
@@ -22640,3 +23149,225 @@ class StarsSizeLimitTest(unittest.TestCase):
         tour = open(os.path.join(HERE, "web", "js", "tour.js"), encoding="utf-8").read()
         self.assertIn('name="tb_size"', tour)                    # setup sets both limits before Piquet starts
         self.assertIn('fp_max_mb: Math.max(100', tour)
+
+
+class StudioTest(unittest.TestCase):
+    """Piquet Studio's front door: handoffs and spreads in the catalog, the start screen's counts, its page."""
+    def setUp(self):
+        from unittest import mock
+        import piquet.browse as B
+        self.B = B
+        d = tempfile.mkdtemp(); self.addCleanup(shutil.rmtree, d, True)
+        path = os.path.join(d, "intel.db")
+        now = time.time()
+        with sqlite3.connect(path) as c:
+            c.executescript("CREATE TABLE articles(id TEXT, published REAL); CREATE TABLE briefs(id TEXT, kind TEXT, created REAL, data TEXT);"
+                            "CREATE TABLE handoffs(id TEXT, kind TEXT, start REAL, end REAL, created REAL, data TEXT);"
+                            "CREATE TABLE reports_p(id TEXT, owner TEXT, created REAL, data TEXT);")
+            c.execute("INSERT INTO articles VALUES('a1', ?)", (now - 3600,))
+            c.execute("INSERT INTO articles VALUES('a2', ?)", (now - 3 * 86400,))
+            c.execute("INSERT INTO handoffs VALUES('2026-W50','week',?,?,?,?)", (now - 7 * 86400, now, now, json.dumps({"title": "Week 50"})))
+            c.execute("INSERT INTO handoffs VALUES('2026-11','month',?,?,?,?)", (now - 40 * 86400, now - 10 * 86400, now - 10 * 86400, json.dumps({"title": "November"})))
+            c.execute("INSERT INTO reports_p VALUES('r1','w:ukraine',?,?)", (now, json.dumps({"form": "own", "title": "Rail hub", "name": "Ukraine", "updated": now})))
+            c.execute("INSERT INTO reports_p VALUES('r2','p:x',?,?)", (now, json.dumps({"title": "Profile report"})))
+        p = mock.patch.object(B, "db", lambda: sqlite3.connect(path)); p.start(); self.addCleanup(p.stop)
+
+    def test_handoffs_and_spreads_are_kinds_of_the_catalog(self):
+        h = self.B.browse_catalog("handoffs")["items"]
+        self.assertEqual([x["title"] for x in h], ["Week 50", "November"])
+        self.assertEqual(h[0]["tags"]["Kind"], "Weekly")
+        s = self.B.browse_catalog("spreads")["items"]
+        self.assertEqual([(x["id"], x["title"], x["data"]["owner"]) for x in s], [("r1", "Rail hub", "w:ukraine")])
+        self.assertEqual(intel.route_need("GET", "/api/studio/start"), "read")
+
+    def test_the_start_screen_counts_what_there_is_to_work_with(self):
+        S = self.B.studio_start()
+        self.assertEqual((S["stories"], S["handoffs"], S["spreads"]), (1, 2, 1))
+        for k in ("maps", "graphics", "dossiers", "pubs", "theaters"):
+            self.assertIn(k, S)
+
+    def test_the_studio_is_a_page_for_every_create_ability(self):
+        for a in ("maps", "editorial", "prose_edit"):
+            pages = intel.ABILITY_PAGE[a]
+            self.assertIn("studio", (pages,) if isinstance(pages, str) else pages)
+        page = open(os.path.join(intel.ROOT, "web", "index.html"), encoding="utf-8").read()
+        self.assertIn('id="v-studio"', page)
+        self.assertIn("/js/studio.js", page)
+        js = open(os.path.join(intel.ROOT, "web", "js", "studio.js"), encoding="utf-8").read()
+        for needle in ("async function loadStudio", "function stOpen", "function stChoose", "function stPalette", "function stMenu(", "function stMenuBind",
+                       "/api/studio/start", '"contextmenu"', '"ContextMenu"', "showPopover"):
+            self.assertIn(needle, js)
+        # A sub-menu opens on click or the right arrow, never on hover.
+        self.assertNotIn("mouseenter", js)
+        self.assertNotIn("mouseover", js)
+
+
+    def test_a_graphic_marker_is_any_symbol_or_icon_checked_and_drawn(self):
+        from piquet.graphics import gfx_mark, gfx_mark_shape
+        svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="#16191D"><path d="M12 2v20" onclick="x()"/></g></svg>'
+        m = gfx_mark({"lat": 10, "lon": 20, "kind": "art", "value": "lu-plus", "svg": svg, "name": "Plus"})
+        self.assertEqual((m["kind"], m["value"], m["name"]), ("art", "lu-plus", "Plus"))
+        self.assertNotIn("onclick", m["svg"])                       # kept as the checked copy
+        shape, _ = gfx_mark_shape(m)
+        self.assertIn('<circle r="17.0" fill="#fff"/>', shape)       # a line icon sits on a white badge
+        self.assertIn("M12 2v20", shape)
+        self.assertNotIn("<circle", gfx_mark_shape(dict(m, value="fx-H"))[0])   # the forces mark carries its own edge
+        for bad in ({"svg": '<svg viewBox="0 0 24 24"><script>x</script></svg>'}, {"value": "../x"}, {"svg": ""}):
+            self.assertIsNone(gfx_mark(dict({"lat": 1, "lon": 1, "kind": "art", "value": "lu-x", "svg": svg}, **bad)))
+        gx = open(os.path.join(HERE, "web", "js", "graphics.js"), encoding="utf-8").read()
+        for x in ("async function gxMkPick(", 'symPick({ title: "Symbols & Icons"', '[["art", "Symbol or icon"], ["flag", "Flag"]]', "it.sidc",
+                  'stFrame({ mode: "graphic"', "function gxMenus(", "function gxTask(", "function gxGraphicMenu(", "stMenuBind(st,", "GX_HELP", "const GX_TOOLS"):
+            self.assertIn(x, gx)
+        self.assertNotIn("data-mks=", gx)                           # no side/kind/size drop-downs left
+
+    def test_editorial_mode_has_live_data_cards_a_menu_bar_and_a_help_bar(self):
+        ed = open(os.path.join(HERE, "web", "js", "editorial.js"), encoding="utf-8").read()
+        for x in ('["live", "Live data", "Live data"]', '"Live data"];', 'if (T === "Live data") return { "Live data": edLivePane() };', "function edLivePane()",
+                  "const ED_LIVE_PIC", "const ED_LIVE_GROUPS", "if (D.live)", "edPutSource({ x: { s: sk, from: \"\" }, el }", "function edChrome()", "function edMenus()", "stMenu(r.left, r.bottom + 2, edMenus()"):
+            self.assertIn(x, ed)
+        for g in ("Maps", "Tables", "Counts", "Calendar", "Elections", "Reports", "Profiles"):
+            self.assertIn(f'["{g}", ', ed)
+        html = open(os.path.join(HERE, "web", "index.html"), encoding="utf-8").read()
+        self.assertIn('<nav class="stfmenu edmbar" id="edmbar" aria-label="Menus"></nav><div class="edw" id="edw">', html)
+        self.assertIn('<div class="stfhelp edhelp" id="edhelp"></div></dialog>', html)
+
+    def test_the_prose_editor_has_the_menu_bar_help_bar_and_drawn_tool_icons(self):
+        px = open(os.path.join(HERE, "web", "js", "prosestudio.js"), encoding="utf-8").read()
+        for x in ('<nav class="stfmenu pxsmbar" id="pxsmbar"', '<div class="stfhelp" id="pxshelp"></div>', "function pxsMenus()", "function pxsChrome()", "const PXS_HELP", "stIc(PXS_ICO[k])"):
+            self.assertIn(x, px)
+        ico = px[px.index("const PXS_ICO"):px.index("};", px.index("const PXS_ICO"))]
+        self.assertFalse(re.search(r"[\u2190-\u2BFF\U0001F300-\U0001FAFF]", ico))     # drawn paths, no emoji
+        for x in ('data-pxstool="findings"', "async function pxsFindPane(box)", "x.page === PXS.no", "data-pxsfdec", "PF.ret = { bid: PXS.bid, fp: fd.dataset.pxsfdec }", "if (PXS.findOn) { pxsFindPane(box); return; }"):
+            self.assertIn(x, px)
+        for k in re.findall(r'\["(\w+)", "\w+", "\w?"\]', px[px.index("const PXS_TOOLS"):px.index("];", px.index("const PXS_TOOLS"))]):
+            self.assertIn(f"{k}: \"", ico, k)
+
+    def test_align_quick_actions_and_snapping_toggles(self):
+        js = lambda f: open(os.path.join(HERE, "web", "js", f), encoding="utf-8").read()
+        px, ms, md, gx = js("prosestudio.js"), js("mapstudio.js"), js("mapdraw.js"), js("graphics.js")
+        for x in ("const PXS_ALIGN", "async function pxsAlign(k)", "pxsAlignHtml()", "data-pxsqa", "const PXS_SNAP", "pqprose-snap", 'id="pxsstatus"', "function pxsSnapSet(k)",
+                  "if (PXS_SNAP.smart)", "PXS_SNAP.page ?", "if (PXS_SNAP.grid)", "pxsgridon", '" to the page"'):
+            self.assertIn(x, px)
+        self.assertIn("function msQuickHtml(it)", ms); self.assertIn("msQuickHtml(it)", md); self.assertIn("data-msqa", ms)
+        self.assertIn('<div id="gxqa"></div>', gx); self.assertIn("data-gxqa", gx)
+        css = open(os.path.join(HERE, "web", "css", "piquet.css"), encoding="utf-8").read()
+        self.assertIn(".pxspage.pxsgridon::after", css)
+
+    def test_templates_tour_chapters_and_no_drop_downs_in_the_frames(self):
+        js = lambda f: open(os.path.join(HERE, "web", "js", f), encoding="utf-8").read()
+        st, ms, gx, tour = js("studio.js"), js("mapstudio.js"), js("graphics.js"), js("tour.js")
+        for x in ("const ST_MAP_TPL", "const ST_GFX_TPL", "...ST_MAP_TPL.map(", "...ST_GFX_TPL.map(", '"#maps=new&tpl=1"'):
+            self.assertIn(x, st)
+        self.assertIn('piquet.maptpl', ms)
+        for t in ("Studio", "Studio: Symbols & Icons", "Studio: Map mode", "Studio: Graphic mode", "Studio: Editorial and spreads", "Studio: the PROSE editor"):
+            self.assertIn(f'{{ t: "{t}"', tour)
+        frame = ms[ms.index('$("#v-maps").innerHTML = stFrame('):ms.index("stFrameBind($(\"#v-maps\")")]
+        self.assertNotIn("<select", frame)
+        ge = gx[gx.index('$("#v-graphics").innerHTML = stFrame('):gx.index("stFrameBind($(\"#v-graphics\")")]
+        self.assertNotIn("<select", ge)
+        self.assertIn("const msSeg = (id, list, cur)", ms)
+        self.assertIn("**make stuff:** Create > Studio", open(os.path.join(HERE, "README.md"), encoding="utf-8").read())
+
+    def test_the_frame_is_laid_out_like_an_illustration_app_and_map_mode_uses_it(self):
+        js = lambda f: open(os.path.join(HERE, "web", "js", f), encoding="utf-8").read()
+        st, ms, md = js("studio.js"), js("mapstudio.js"), js("mapdraw.js")
+        for x in ("function stFrame(o)", 'class="stfmenu"', 'class="stftab"', 'class="stftools"', 'class="stftask"', 'class="stfstrip"', 'class="stfdock"',
+                  'id="stfhelp"', 'class="stfstatus"', "data-stmenu", "function stTask(", "function stHelpToggle(", "pqstudio-help"):
+            self.assertIn(x, st)
+        for x in ("stFrame({ mode: \"map\"", "menus: msMenus()", '["props", "Properties"', '["layers", "Layers"', '["lib", "Libraries"', "function msTask(",
+                  "function msMapMenu(", "stMenuBind(el,", "MS_HELP", "Hide\" : \"Show\") + \" the help bar\"", 'e.key.toLowerCase() === "d"'):
+            self.assertIn(x, ms)
+        for k, _ in re.findall(r'\["(\w+)", "([^"]+)"\]', md[md.index("const MD_TOOLS"):md.index("];", md.index("const MD_TOOLS"))]):
+            self.assertIn(f"{k}: \"", ms[ms.index("const MS_TOOL_IC"):ms.index("};", ms.index("const MS_TOOL_IC"))], k)   # every tool has its icon
+            self.assertIn(f"{k}: \"", ms[ms.index("const MS_HELP"):ms.index("};", ms.index("const MS_HELP"))], k)        # and its help line
+        for x in ("  dup(id) {", "MD.hit = (cx, cy)", 'kind: "Force"', '"force:" + force(x)', 'msChrome === "function"'):
+            self.assertIn(x, md)
+        css = open(os.path.join(HERE, "web", "css", "piquet.css"), encoding="utf-8").read()
+        for x in (".stfmenu {", ".stftools {", ".stftask {", ".stfstrip {", ".stfdock {", ".stfhelp {", ".stfstatus {"):
+            self.assertIn(x, css)
+        self.assertNotIn("stfrail", st + ms + css)
+
+class SymbolsIconsTest(unittest.TestCase):
+    """The forces mark on every map, the symbols catalog and My icons."""
+    def test_a_troop_count_is_a_group_of_soldiers_with_its_flag_above(self):
+        x = {"country": "Ukraine", "force": "Ukraine", "group": "", "count": 1200, "official": True}
+        from unittest import mock
+        with mock.patch.object(sys.modules["piquet.warroom"], "flag_uri", lambda c: "data:image/svg+xml;base64,AA=="):
+            g = intel.troop_mark(100, 100, x, (0, ""), None)
+        self.assertIn('class="tfs"', g)
+        self.assertNotIn('class="tfr"', g)  # the flight restrictions' class, read by the street map
+        self.assertEqual(g.count('class="tfs"'), 7)
+        self.assertIn('class="tff"', g)
+        self.assertNotIn("stroke-dasharray", g)
+        est = intel.troop_mark(100, 100, dict(x, official=False), (0, ""), None)
+        self.assertIn("stroke-dasharray", est)
+        key = intel.legend_html([{"color": "#2E6FD8", "label": "Troops", "shape": "tf"}, {"color": "#2E6FD8", "label": "Estimate", "shape": "tfe"}], [], "")
+        self.assertEqual(key.count("<svg class='dpk tf'"), 2)
+        js = open(os.path.join(intel.ROOT, "web", "js", "maps.js"), encoding="utf-8").read()
+        self.assertIn('e.classList.contains("tfs")', js)
+
+    def test_the_encounter_map_draws_attacking_forces_as_the_forces_mark(self):
+        src = open(os.path.join(intel.ROOT, "piquet", "encpages.py"), encoding="utf-8").read()
+        self.assertNotIn('gfx_symbol_shape("SHGPU', src)
+        self.assertIn('forces_paths(', src)
+
+    def test_the_catalog_has_piquets_own_drawings_and_the_icon_sets_ship_with_credit(self):
+        cat = intel.symbols_catalog()
+        ids = {s["id"] for s in cat["silhouettes"]}
+        for k in ("troops", "house", "car", "tent", "flag", "checkpoint", "port", "tank", "uav"):
+            self.assertIn("sil-" + k, ids)
+        self.assertEqual(set(cat["sides"]), {"F", "H", "N", "U"})
+        self.assertTrue(any(c["cc"] == "ua" for c in cat["countries"]))
+        readme = open(os.path.join(intel.ROOT, "web", "vendor", "README.md"), encoding="utf-8").read()
+        for k in ("lucide", "tabler"):
+            path = os.path.join(intel.ROOT, "web", "vendor", "icons", f"{k}.json")
+            with open(path, encoding="utf-8") as f:
+                icons = json.load(f)
+            self.assertGreater(len(icons), 1000)
+            self.assertTrue(os.path.exists(os.path.join(intel.ROOT, "web", "vendor", "icons", f"LICENSE-{k}.txt")))
+            self.assertIn(f"icons/{k}.json", readme)
+            for name, v in list(icons.items())[:300]:
+                self.assertNotRegex(v[0], r"<(?!path|circle|rect|line|polyline|polygon|ellipse)\w")
+        self.assertEqual(intel.route_need("GET", "/api/symbols"), "read")
+        self.assertIn(intel.route_need("POST", "/api/icons/add"), (("ab:maps", "ab:editorial", "ab:prose_edit"),))
+
+    def test_my_icons_keep_a_plain_drawing_or_a_picture_and_nothing_else(self):
+        from unittest import mock
+        import piquet.symbols as S
+        d = tempfile.mkdtemp(); self.addCleanup(shutil.rmtree, d, True)
+        with mock.patch.object(S, "ICONS_DIR", d):
+            r = S.icon_add({"name": "Jeep", "tags": "car", "svg": '<svg viewBox="0 0 10 10"><path d="M0 0h10v10z" fill="#123456"/></svg>'})
+            mine = S.icons_list()
+            self.assertEqual(mine[0]["name"], "Jeep")
+            self.assertTrue(mine[0]["mono"])
+            self.assertIn('viewBox="0 0 10 10"', mine[0]["svg"])
+            with self.assertRaises(ValueError):
+                S.icon_add({"name": "Bad", "svg": '<svg viewBox="0 0 10 10"><script>alert(1)</script></svg>'})
+            with self.assertRaises(ValueError):
+                S.icon_add({"name": "Bad", "svg": '<svg viewBox="0 0 10 10"><path d="M0 0" fill="url(https://x.test/a)"/></svg>'})
+            png = "data:image/png;base64," + base64.b64encode(b"\x89PNG\r\n\x1a\nxx").decode()
+            p = S.icon_add({"name": "Badge", "src": png})
+            raw, ct = S.icon_file(p["id"])
+            self.assertEqual((raw[:4], ct), (b"\x89PNG", "image/png"))
+            with self.assertRaises(ValueError):
+                S.icon_add({"name": "Bad", "src": "data:image/gif;base64,R0lG"})
+            S.icon_delete(p["id"])
+            with self.assertRaises(LookupError):
+                S.icon_file(p["id"])
+            self.assertEqual([x["id"] for x in S.icons_list()], [r["id"]])
+
+    def test_a_prose_page_takes_an_icon_as_a_checked_drawing(self):
+        import piquet.prosestudio as P
+        src = open(os.path.join(intel.ROOT, "piquet", "prosestudio.py"), encoding="utf-8").read()
+        self.assertIn('(fx|lu|tb|my)-', src)
+        art, w = P.ms_markup('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="#123" stroke-width="2"><path d="M2 2h20"/></g></svg>')
+        self.assertIn("<path", art)
+
+    def test_the_panel_finds_by_name_across_sets_and_builds_nato_from_pictures(self):
+        js = open(os.path.join(intel.ROOT, "web", "js", "sympick.js"), encoding="utf-8").read()
+        for needle in ('["all", "All"], ["simple", "Simple"], ["forces", "Forces"], ["nato", "NATO"], ["places", "Places"], ["lucide", "Lucide"], ["tabler", "Tabler"], ["mine", "My icons"]',
+                       '["armour", "armor"', '["drone", "drones", "uav"', "function forcesSvg", "function spSearch", "/api/icons/add", "/vendor/icons/", '"XXXX"', "data-sphq"):
+            self.assertIn(needle, js)
+        md = open(os.path.join(intel.ROOT, "web", "js", "mapdraw.js"), encoding="utf-8").read()
+        self.assertIn("data-mdpick", md)
+        self.assertNotIn('<select ${attr}="type">', md)  # the three drop-downs are gone

@@ -17,6 +17,7 @@ from piquet import core  # noqa: F401
 from piquet.evidence import *  # noqa: F401,F403
 from piquet.warroom import *  # noqa: F401,F403
 from piquet.graphics import piquet_mark, GFX_PICTS, GFX_THEMES, gfx_map, gfx_locator, gfx_clean, gfx_svg, GFX_MAX_CALLOUTS, GFX_DISCLAIMER, gfx_symbol_shape  # noqa: F401
+from piquet.military import forces_paths, TROOP_FILL  # noqa: F401
 from urllib.parse import urlparse, quote
 from piquet.encyclopedia import *  # noqa: F401,F403
 from piquet.prosemr import MapLog, mr_eq_proj, mr_with_meta, mr_page, mr_issue, pdf_attach  # noqa: F401
@@ -1288,8 +1289,7 @@ def lay_road_opening(D, no):
             o.append(f'<path d="{d_}" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>')
             o.append(f'<path d="{d_}" fill="none" stroke="{red}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#{_Ck.pre}opn)"/>')
             fx, fy = ps[0]
-            frame, _ = gfx_symbol_shape("SHGPU-------", 16, "#FF8080")
-            o.append(f'<g transform="translate({fx:.1f} {fy:.1f}) scale(.62)">{frame}</g>')
+            o.append(forces_paths(fx, fy, .36, TROOP_FILL["H"]))
         # The marks, then each axis's and mark's name, kept off each other.
         for k in marks:
             x, y_ = proj(*k["at"])
@@ -1333,8 +1333,7 @@ def lay_road_opening(D, no):
             if kind == "arrow":
                 o.append(f'<path d="M{kx},{ky - 4} H{kx + 26}" stroke="{red}" stroke-width="5" marker-end="url(#{_Ck.pre}opn)"/>')
             elif kind == "frame":
-                frame, _ = gfx_symbol_shape("SHGPU-------", 16, "#FF8080")
-                o.append(f'<g transform="translate({kx + 12} {ky - 4}) scale(.55)">{frame}</g>')
+                o.append(forces_paths(kx + 12, ky - 4, .32, TROOP_FILL["H"]))
             else:
                 o.append(ep_open_glyph(kind, kx + 12, ky - 4, red if kind != "strike" else EP_INK))
             o.append(ep_tx(kx + 32, ky, text, 12, 600, EP_INK, font=EP_GN))
@@ -5259,6 +5258,28 @@ def lib_spread_ids(ids, b=None):
     return spread_order(ids, spread_family, zone=lambda i: ch.get(lib_base(i), 0),
                         fixed=lambda i: lib_base(i) in ("fm:cover", "fm:title", "fm:imprint") or str(i).startswith(("ch:", "ref:")),
                         filler=lambda k, i: f"fm:notes~p{k}")
+
+
+def lib_pick_for(heads):
+    """The book's entries for a page's stories: each theater a headline belongs to (as its tracker reads it), when the
+    book has an entry for it. {pick, name}; LookupError when none does."""
+    from piquet.warroom import load_theaters, head_in_theater  # imported when called
+    heads = [str(h)[:300] for h in (heads or []) if h][:60]
+    b = lib_book()
+    have = {e["owner"] for ch in b["chapters"] for e in ch["entries"]}
+    owners = []
+    for t in load_theaters():
+        tid = t.get("id") or ""
+        own = tid if tid in have else "w:" + tid if "w:" + tid in have else ""
+        if own and own not in owners and any(head_in_theater(t, h) for h in heads):
+            owners.append(own)
+    if not owners:
+        raise LookupError("None of this page's stories belongs to a theater in the book.")
+    pick = ["e~" + o.replace(":", "~") for o in owners]
+    pick = [x for x in pick if LIB_TOKEN_RX.fullmatch(x)]
+    if not pick:
+        raise LookupError("None of this page's stories belongs to a theater in the book.")
+    return {"pick": pick, "name": lib_pick_name(pick)}
 
 
 def lib_pick_name(tokens):

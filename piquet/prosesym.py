@@ -44,6 +44,11 @@ PX_SILS = (
     ("radar", "Air defence radar", "Land", SIDE, f'<polygon points="34,10 42,10 46,14 46,17 34,17"/><rect x="3" y="15" width="43" height="2.6"/><rect x="18" y="10" width="2" height="5"/><polygon points="8,11 22,2 26,5 13,13"/>{_wheels([8, 14, 40], 19.5)}'),
     ("tel", "Missile launcher (TEL)", "Land", SIDE, f'<rect x="2" y="15" width="44" height="3"/><polygon points="38,9 44,9 46,13 46,15 38,15"/><polygon points="6,14 33,4.6 34,6.6 7,16"/><polygon points="33,4.6 37,4 34,6.6"/>{_wheels([7, 13, 19, 33, 41], 19.5, 2.4)}'),
     ("lorry", "Truck", "Land", SIDE, f'<polygon points="33,8 41,8 46,13 46,17 33,17"/><rect x="3" y="6" width="29" height="10" rx="1"/><rect x="3" y="16" width="43" height="2"/>{_wheels([9, 15, 39], 19.5)}'),
+    ("troops", "Group of soldiers", "Land", TOP, '<g transform="translate(-3 -6.6) scale(.75)"><circle cx="9" cy="17" r="3.3"/><path d="M4 39v-9.5a5 5 0 0 1 10 0V39z"/>'
+     '<circle cx="31" cy="17" r="3.3"/><path d="M26 39v-9.5a5 5 0 0 1 10 0V39z"/><circle cx="20" cy="14.5" r="3.8"/><path d="M14 39V26.5a6 6 0 0 1 12 0V39z"/>'
+     '<path d="M25.5 20l6-9 1.3.9-6 9z"/></g>'),
+    ("car", "Car", "Land", SIDE, f'<polygon points="3,18 3,14 10,12.5 17,7 31,7 38,12.5 45,14 45,18"/><polygon points="18.5,9 23,9 23,12.5 14,12.5" fill="{W}"/>'
+     f'<polygon points="25,9 30,9 35,12.5 25,12.5" fill="{W}"/>{_wheels([12, 36], 18.5, 3.2)}'),
     ("soldier", "Soldier", "Land", TOP, '<circle cx="12" cy="4" r="2.6"/><polygon points="9.4,7.2 14.6,7.2 15.2,15 13.6,15 13.6,23 10.4,23 10.4,15 8.8,15"/><path d="M6.5 13.5L18 6" stroke-width="1.5"/>'),
     # air
     ("fighter", "Fighter jet", "Air", TOP, '<polygon points="12,1 13.2,6 13.5,10 21,15 21,17 13.5,15.5 13.3,19 16,21.5 16,23 12,22 8,23 8,21.5 10.7,19 10.5,15.5 3,17 3,15 10.5,10 10.8,6"/>'),
@@ -87,6 +92,13 @@ PX_SILS = (
     ("bridge", "Bridge", "Places", TOP, '<rect x="1" y="11" width="22" height="2"/><path d="M3 22Q12 4 21 22" stroke-width="1.8" fill="none"/>'),
     ("city", "City", "Places", TOP, '<rect x="2" y="12" width="4" height="10"/><rect x="7" y="6" width="4" height="16"/><rect x="12" y="9" width="4" height="13"/><rect x="17" y="3" width="5" height="19"/>'),
     ("hospital", "Hospital", "Places", TOP, f'<rect x="3" y="7" width="18" height="15"/><rect x="10.5" y="9.5" width="3" height="9" fill="{W}"/><rect x="7.5" y="12.5" width="9" height="3" fill="{W}"/>'),
+    ("house", "House", "Places", TOP, f'<polygon points="12,3 22.5,11.5 19.5,11.5 19.5,22 4.5,22 4.5,11.5 1.5,11.5"/><rect x="10" y="15" width="4" height="7" fill="{W}"/>'),
+    ("tent", "Tent", "Places", TOP, f'<polygon points="12,3 23,22 1,22"/><polygon points="12,11 15.5,22 8.5,22" fill="{W}"/>'),
+    ("flag", "Flag", "Places", TOP, '<rect x="4" y="2" width="1.8" height="21"/><path d="M5.8 3h14.5l-3.2 4.6 3.2 4.6H5.8z"/>'),
+    ("checkpoint", "Checkpoint", "Places", TOP, f'<rect x="3" y="7" width="2.6" height="15"/><rect x="1.5" y="21" width="5.6" height="2"/><rect x="5.6" y="8.5" width="17" height="3.4"/>'
+     f'<rect x="9" y="8.5" width="3" height="3.4" fill="{W}"/><rect x="15" y="8.5" width="3" height="3.4" fill="{W}"/>'),
+    ("port", "Port", "Places", TOP, '<circle cx="12" cy="4.6" r="2.4" fill="none" stroke-width="1.8"/><rect x="11" y="7" width="2" height="14.5"/><rect x="7" y="9.5" width="10" height="2"/>'
+     '<path d="M4 13.5q.5 8.5 8 8.5t8-8.5" fill="none" stroke-width="2"/>'),
     ("airport", "Airport", "Places", TOP, '<rect x="2" y="16" width="20" height="3" rx="1"/><path d="M8 8l6 2 4-2 1 .8-3 2.6 3 1v1l-4-.6-2 2.2h-1l.6-2.6-4-1-1.6.8-.8-.4 1.6-1.6z"/>'),
 )
 PX_SIL = {k: (n, g, w, d) for k, n, g, w, d in PX_SILS}

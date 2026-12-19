@@ -19,6 +19,7 @@ from piquet.pages import *  # noqa: F401,F403
 from piquet.reports import *  # noqa: F401,F403
 from piquet.notify import *  # noqa: F401,F403
 from piquet.settings import *  # noqa: F401,F403
+from piquet.ink import ink_clean, ink_layer  # noqa: F401
 
 _SHARED = set(globals())
 
@@ -832,7 +833,7 @@ PLAN_COLS, PLAN_ROWS, PLAN_PAGES, PLAN_BLOCKS, PLAN_AUTO_PAGES = 12, 24, 200, 60
 # Besides slots, a block can be a whole section ("part"), read through its look; an open spot waiting to
 # be filled ("slot"); or a piece of furniture: a picture, contents, the numbers, a sealed message, the
 # sign-off, the affiliates, or the people behind the issue.
-PLAN_KINDS = ("head", "sec", "item", "map", "text", "art", "part", "slot", "pic", "toc", "nums", "seal", "sign", "aff", "who", "card", "mast", "heat", "track", "vote", "cal", "dep", "board", "rep", "prof", "info", "rel", "com", "tmap", "bal", "gfx")
+PLAN_KINDS = ("head", "sec", "item", "map", "text", "art", "part", "slot", "pic", "toc", "nums", "seal", "sign", "aff", "who", "card", "mast", "heat", "track", "vote", "cal", "dep", "board", "rep", "prof", "info", "rel", "com", "tmap", "bal", "gfx", "ink")
 # One piece of a cover or a page's furniture, live for each issue: what it shows is picked from these.
 INFO_KINDS = {"name": "Publication name", "tag": "Tagline", "kicker": "Brief name", "strip": "Issue line", "date": "Date",
               "dtg": "Precedence and time", "window": "Period covered", "lead": "Lead headline", "lines": "Top stories",
@@ -876,6 +877,9 @@ CARD_LOOKS = {
 # A text box as the editor types it: plain, or set as a heading, a subheading or a caption.
 TEXT_STYLES = {"": "Note", "body": "Body", "head": "Heading", "sub": "Subheading", "cap": "Caption"}
 TEXT_ALIGN = {"": "Left", "center": "Centre", "right": "Right"}
+# A text box's own type: the family over its style's, bold, italic, a colour and a fill behind it.
+TEXT_FONTS = {"": "Style's own", "serif": "Serif", "sans": "Sans", "mono": "Mono"}
+TEXT_FONT_CSS = {"serif": "'Liberation Serif','DejaVu Serif',Georgia,serif", "sans": "'Liberation Sans','DejaVu Sans',Arial,sans-serif", "mono": "'DejaVu Sans Mono','Liberation Mono',monospace"}
 # Where a cropped picture keeps its middle, and how a story's link shows.
 IMG_FOCUS = {"": "Centre", "top": "Top", "bottom": "Bottom", "left": "Left", "right": "Right"}
 LINK_LOOKS = {"": "Underlined", "button": "Button", "qr": "QR code", "none": "No link"}
@@ -906,6 +910,14 @@ THEMES = {
 }
 
 
+
+
+def text_box_css(v):
+    """A text block's own settings as inline style: alignment, family, weight, slant, colour and fill."""
+    out = [f"text-align:{v['al']}" if v.get("al") else "", f"--tf:{TEXT_FONT_CSS[v['ff']]}" if v.get("ff") in TEXT_FONT_CSS else "",
+           "--tw:700" if v.get("b") else "", "--ts:italic" if v.get("it") else "", f"color:{v['c']}" if v.get("c") else "",
+           f"background:{v['f']}" if v.get("f") else ""]
+    return ";".join(x for x in out if x)
 def clean_type(t):
     t = t if isinstance(t, dict) else {}
     return {k: t[k] for k in FONT_ROLES if t.get(k) in FONTS}
@@ -1422,6 +1434,9 @@ def clean_v(k, v):
     if k == "seal":
         return {"m": v.get("m") if known(v.get("m"), SEAL_METHODS) else "aes", "c": str(v.get("c") or "")[:8000], "hint": t("hint", 400),
                 "key": t("key", 200), "qr": bool(v.get("qr")), "named": bool(v.get("named", True))}
+    if k == "ink":
+        # Pen and highlighter strokes over the whole page.
+        return {"s": ink_clean(v.get("s"))}
     if k == "pic":
         src = str(v.get("src") or "")
         return {"src": src if len(src) <= ART_IMG_MAX and ART_IMG.fullmatch(src) else "", "cap": t("cap", 240), "fit": "contain" if v.get("fit") == "contain" else "cover",
@@ -1430,7 +1445,9 @@ def clean_v(k, v):
         return {"ids": [str(x)[:30] for x in (v.get("ids") if isinstance(v.get("ids"), list) else [])[:PEOPLE_MAX]]}
     if k == "text":
         return {"who": t("who", 80), "verb": v.get("verb") if v.get("verb") in NOTE_VERBS else "Note",
-                "st": v.get("st") if known(v.get("st"), TEXT_STYLES) else "", "al": v.get("al") if known(v.get("al"), TEXT_ALIGN) else ""}
+                "st": v.get("st") if known(v.get("st"), TEXT_STYLES) else "", "al": v.get("al") if known(v.get("al"), TEXT_ALIGN) else "",
+                "ff": v.get("ff") if known(v.get("ff"), TEXT_FONTS) else "", "b": bool(v.get("b")), "it": bool(v.get("it")),
+                "c": v["c"] if HEX_RX.fullmatch(str(v.get("c") or "")) else "", "f": v["f"] if HEX_RX.fullmatch(str(v.get("f") or "")) else ""}
     if k == "card":
         src, snap = str(v.get("src") or ""), v.get("snap") if isinstance(v.get("snap"), dict) else {}
         return {"ct": v.get("ct") if known(v.get("ct"), CARD_TYPES) else "text", "key": t("key", 160), "h": t("h", 300), "t": t("t", 8000), "u": url_ok(v.get("u")),
@@ -1591,6 +1608,9 @@ def clean_plan(p):
                        # Its own type and colours, over the theme's.
                        "fn": x.get("fn") if x.get("fn") in FONTS else "",
                        **{k: x[k].upper() if isinstance(x.get(k), str) and HEX_RX.fullmatch(x[k]) else "" for k in ("col", "bgc")}})
+        if x["k"] == "ink":
+            # A page's drawing always covers the page, and takes no room from the blocks under it.
+            blocks[-1].update(x=0, y=0, w=PLAN_COLS, h=PLAN_ROWS)
     # Pictures live in the plan, so all of them together have a limit, as an article's do.
     left = PLAN_IMG_ALL
     for x in blocks:
@@ -2386,7 +2406,7 @@ def layouts_meta():
             "fav_cover": FAV_COVER, "fav_sizes": FAV_SIZES, "fav_end": FAV_END,
             "card_types": CARD_TYPES, "page_types": PAGE_TYPES, "page_span": PAGE_SPAN, "story_sizes": STORY_SIZES, "source_extra": SOURCE_EXTRA, "plan_img_all": PLAN_IMG_ALL,
             "card_looks": CARD_LOOKS, "card_spots": CARD_IMG_SPOTS, "card_sizes": {str(k): v for k, v in CARD_IMG_SIZES.items()}, "card_lengths": CARD_LENGTHS, "card_parts": CARD_PARTS,
-            "text_styles": TEXT_STYLES, "text_align": TEXT_ALIGN, "look_sorts": LOOK_SORTS, "levels": list(LEVELS)}
+            "text_styles": TEXT_STYLES, "text_align": TEXT_ALIGN, "text_fonts": TEXT_FONTS, "look_sorts": LOOK_SORTS, "levels": list(LEVELS)}
 
 
 # How each page of the app is arranged, by page name: its blocks' order, width, tone and the rest, its
@@ -4005,6 +4025,7 @@ GRID_CSS = (".pfg{display:grid;grid-template-columns:1fr auto 1fr;gap:3mm;align-
             ".edn{margin:1mm 0 0;padding:.6mm 1.6mm;border-left:.7mm solid #7A4FB0;font-size:.92em;white-space:pre-wrap;overflow-wrap:anywhere}"
              ".edn b{display:block;font-size:.8em;letter-spacing:.08em;text-transform:uppercase;color:#7A4FB0}"
              ".edp{height:100%}.edg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(24,minmax(0,1fr));gap:1mm}"
+             ".edink{grid-column:1/-1;grid-row:1/-1;z-index:4;pointer-events:none;position:relative}.edink svg,.inksvg{display:block;width:100%;height:100%;overflow:visible}"
              # Cover pieces as blocks: each fills its block; names and headlines are set to fill it by the type.
              ".bd{border:.5mm solid #17202C}.pcr{display:block;font-size:6.4pt;color:#5B6576;text-align:right;margin-top:.4mm}"
              ".cbtn{display:inline-block;padding:.8mm 2.4mm;border-radius:1mm;background:#1D5FA8;color:#fff!important;text-decoration:none}"
@@ -4055,6 +4076,7 @@ GRID_CSS = (".pfg{display:grid;grid-template-columns:1fr auto 1fr;gap:3mm;align-
              ".pg[data-ip=left] .pic,.pe[data-ip=left] .pic{float:left;width:calc(38%*var(--pk,1));height:auto;margin:.4mm 2mm 1mm 0}.pg[data-ip=right] .pic,.pe[data-ip=right] .pic{float:right;width:calc(38%*var(--pk,1));height:auto;margin:.4mm 0 1mm 2mm}.edb .pic.pgone{display:none}.pe[data-ip=none] .pic,.pg[data-ip=none] .pic{display:none}.pe[data-ip=top] .pic{float:none;width:100%}"
              ".edt.plain{border:0;padding:0}.edt[data-st=head] p{font:700 20pt/1.12 " + SERIF + "}.edt[data-st=sub] p{font:600 12.5pt/1.2 " + SERIF + "}.edt[data-st=cap] p{font-size:7.4pt;color:#5B6576}.edt[data-st=body] p{font:10pt/1.42 " + SERIF + "}"
              ".edt{height:100%;padding:1mm 2mm;border:.3mm solid currentColor}.edt .by{margin:1mm 0 0;font-size:.84em;font-style:italic;white-space:normal}.edt h3{margin:0 0 .8mm;font:700 11pt/1.2 " + SERIF + "}.edt p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}"
+             ".edt[style*='--tf'] p,.edt[style*='--tf'] h3{font-family:var(--tf)}.edt[style*='--tw'] p{font-weight:var(--tw)}.edt[style*='--ts'] p,.edt[style*='--ts'] h3{font-style:var(--ts)}.edt[style*=background]{padding:1.5mm 2.5mm}.edt[style*='color:'] p{color:inherit}"
              # Election results: the map, its key, and each race's table.
              ".elx .elmap{display:block;width:100%;height:auto;max-height:calc(var(--bh,200mm) - 16mm)}.elc{margin:0 0 1mm;font-size:7pt;color:#5B6576}"
              ".elg{margin:.6mm 0 1.2mm;font-size:6.6pt}.elk{display:inline-block;width:2.4mm;height:2.4mm;vertical-align:-.3mm;margin-right:.3mm}.elk.dot{border-radius:50%}"
@@ -4133,7 +4155,7 @@ var C=12,R=24,B={},sel=null,dr=null,down=null,last=null,wait=0,sw=null,holdT=0,H
 ps=Array.prototype.slice.call(d.querySelectorAll(".page")),at=0,view="focus",sp=d.createElement("div"),hold=d.createElement("div"),
 mode="swap",tool="",fly=d.createElement("div"),ov=d.createElement("div"),zoom=1;gh.className="edgh";fly.className="edfly";ov.className="edov";
 sp.id="spread";hold.id="hold";d.body.appendChild(sp);d.body.appendChild(hold);ps.forEach(function(p){hold.appendChild(p);});
-m.plan.blocks.forEach(function(b){B[b.id]=b;});
+m.plan.blocks.forEach(function(b){if(b.k!=="ink")B[b.id]=b;});
 function all(){return Object.keys(B).map(function(k){return B[k];});}
 function el(id){return Array.prototype.filter.call(d.querySelectorAll(".edb"),function(x){return x.getAttribute("data-id")===id;})[0];}
 function put(e,b){e.style.gridColumn=(b.x+1)+"/span "+b.w;e.style.gridRow=(b.y+1)+"/span "+b.h;}
@@ -4164,6 +4186,36 @@ function cell(g,x,y){var r=g.getBoundingClientRect();return {c:(x-r.left)/r.widt
 function hit(a,b){return a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;}
 function clampv(v,a,z){return Math.max(a,Math.min(z,v));}
 function gridOf(p){return Array.prototype.filter.call(d.querySelectorAll(".edp"),function(x){return +x.getAttribute("data-p")===p;}).map(function(x){return x.firstElementChild;})[0];}
+// Pen, highlighter and eraser: strokes in 0-1000 across and down the page, drawn over everything on it.
+// While one is in hand, a press on the page draws and nothing under it moves.
+var INK={},ik=null,inkSt={c:"#C8323A",w:3},SVGN="http://www.w3.org/2000/svg";
+function inkOn(){return tool==="pen"||tool==="hl"||tool==="erase";}
+function inkLay(p,make){var g=gridOf(p);if(!g)return null;var e=null;Array.prototype.forEach.call(g.children,function(x){if(x.classList.contains("edink"))e=x;});
+if(!e&&make){e=d.createElement("div");e.className="edink";var sv=d.createElementNS(SVGN,"svg");sv.setAttribute("class","inksvg");sv.setAttribute("viewBox","0 0 1000 1000");sv.setAttribute("preserveAspectRatio","none");e.appendChild(sv);g.appendChild(e);}return e;}
+function inkPath(s){var p=d.createElementNS(SVGN,"path");p.setAttribute("d",s.d);p.setAttribute("fill","none");p.setAttribute("stroke",s.c);p.setAttribute("stroke-width",s.w);p.setAttribute("stroke-linecap",s.hl?"butt":"round");
+p.setAttribute("stroke-linejoin","round");if(s.hl)p.setAttribute("stroke-opacity",".4");p.setAttribute("vector-effect","non-scaling-stroke");return p;}
+function inkDraw(p){var e=inkLay(p,!!INK[p]);if(!e)return;var sv=e.firstChild;while(sv.firstChild)sv.removeChild(sv.firstChild);(INK[p]?INK[p].s:[]).forEach(function(s){sv.appendChild(inkPath(s));});}
+function inkSync(list){var was=Object.keys(INK);INK={};list.forEach(function(b){INK[b.p]={id:b.id,s:(b.v&&b.v.s)||b.s||[]};});was.concat(Object.keys(INK)).forEach(function(p){inkDraw(+p);});}
+function inkXY(g,v){var r=g.getBoundingClientRect(),cl=function(q){return Math.round(Math.max(0,Math.min(1,q))*1000);};return [cl((v.clientX-r.left)/r.width),cl((v.clientY-r.top)/r.height)];}
+function inkD(pts){var o="M"+pts[0][0]+" "+pts[0][1];if(pts.length===1)o+="L"+pts[0][0]+" "+pts[0][1];for(var i=1;i<pts.length&&o.length<7900;i++)o+="L"+pts[i][0]+" "+pts[i][1];return o;}
+function inkSeg(px,py,ax,ay,bx,by,sx,sy){px*=sx;py*=sy;ax*=sx;ay*=sy;bx*=sx;by*=sy;var dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,((px-ax)*dx+(py-ay)*dy)/l)):0,x=ax+t*dx-px,y=ay+t*dy-py;return x*x+y*y;}
+function inkErase(q){var L=INK[ik.p];if(!L)return;var r=ik.g.getBoundingClientRect(),sx=r.width/1000,sy=r.height/1000,e=inkLay(ik.p,false);
+L.s.forEach(function(s,i){if(ik.gone.indexOf(i)>=0)return;var n=s.d.match(/\d+/g).map(Number),R2=Math.pow(8+s.w/2,2),hit=false;
+for(var j=0;j+1<n.length&&!hit;j+=2)hit=inkSeg(q[0],q[1],n[j],n[j+1],n[j+2]!=null?n[j+2]:n[j],n[j+3]!=null?n[j+3]:n[j+1],sx,sy)<R2;
+if(hit){ik.gone.push(i);var pe=e&&e.firstChild.childNodes[i];if(pe)pe.style.display="none";}});}
+function inkMove(v){var q=inkXY(ik.g,v),L=ik.pts[ik.pts.length-1];
+if(tool==="erase"){var n=Math.max(1,Math.ceil((Math.abs(q[0]-L[0])+Math.abs(q[1]-L[1]))/6));for(var k=1;k<=n;k++)inkErase([L[0]+(q[0]-L[0])*k/n,L[1]+(q[1]-L[1])*k/n]);ik.pts.push(q);return;}
+if(Math.abs(q[0]-L[0])+Math.abs(q[1]-L[1])<3)return;ik.pts.push(q);ik.el.setAttribute("d",inkD(ik.pts));}
+d.addEventListener("pointerdown",function(v){if(!inkOn()||view==="all"||ik)return;if(v.pointerType==="mouse"&&v.button!==0)return;var g=v.target.closest&&v.target.closest(".edg");if(!g)return;
+v.stopPropagation();v.preventDefault();var p=+g.parentNode.getAttribute("data-p");act(g.closest(".page"));try{Rt.setPointerCapture(v.pointerId);}catch(_){}
+ik={g:g,p:p,id:v.pointerId,pts:[inkXY(g,v)],gone:[]};
+if(tool==="erase"){inkErase(ik.pts[0]);return;}var e=inkLay(p,true);ik.el=inkPath({d:inkD(ik.pts),c:inkSt.c,w:inkSt.w,hl:tool==="hl"});e.firstChild.appendChild(ik.el);},true);
+d.addEventListener("pointermove",function(v){if(!ik||v.pointerId!==ik.id)return;v.stopPropagation();inkMove(v);},true);
+function inkUp(v){if(!ik||v.pointerId!==ik.id)return;v.stopPropagation();var z=ik;ik=null;
+if(tool==="erase"){if(z.gone.length)post({t:"inkdel",p:z.p,i:z.gone});return;}
+var s={d:inkD(z.pts),c:inkSt.c,w:inkSt.w,hl:tool==="hl"};(INK[z.p]=INK[z.p]||{id:"",s:[]}).s.push(s);post({t:"ink",p:z.p,s:s});}
+d.addEventListener("pointerup",inkUp,true);d.addEventListener("pointercancel",inkUp,true);
+inkSync(m.plan.blocks.filter(function(b){return b.k==="ink";}));
 function place(b){var e=el(b.id),g=gridOf(b.p);if(!e||!g)return;if(e.parentNode!==g)g.appendChild(e);put(e,b);}
 function spot(b,p){for(var y=0;y+b.h<=R;y++)for(var x=0;x+b.w<=C;x++){var t={x:x,y:y,w:b.w,h:b.h};
 if(!all().some(function(o){return o!==b&&o.p===p&&hit(t,o);}))return {p:p,x:x,y:y};}return null;}
@@ -4212,7 +4264,7 @@ var want={};s.blocks.forEach(function(b){want[b.id]=b;});
 all().forEach(function(b){if(!want[b.id]){var x=el(b.id);if(x)x.parentNode.removeChild(x);delete B[b.id];if(sel===b.id){sel=null;ring(null);}}});
 s.blocks.forEach(function(b){var e=el(b.id);if(!e){e=d.createElement("div");e.className="edb pend";e.setAttribute("data-id",b.id);var q=d.createElement("div");q.className="edi";e.appendChild(q);}
 var g=gridOf(b.p);if(g&&e.parentNode!==g)g.appendChild(e);B[b.id]=Object.assign(B[b.id]||{},b);put(e,B[b.id]);stage(e,b);});
-if(s.view)view=s.view;if(s.at!=null)goTo(s.at);else show(at);
+if(s.ink)inkSync(s.ink);if(s.view)view=s.view;if(s.at!=null)goTo(s.at);else show(at);
 Array.prototype.forEach.call(d.querySelectorAll(".edb:not(.pend)"),window.edfit);if(sel&&B[sel])ring(B[sel]);}
 // A text box takes its words on the page itself.
 function typeIn(id){var e=el(id),b=B[id];if(!e||!b||e.querySelector(".edta"))return;var t=d.createElement("textarea");t.className="edta";t.value=b.text||"";t.setAttribute("aria-label","Text");
@@ -4246,7 +4298,7 @@ function tup(v){if(!tp[v.pointerId])return;delete tp[v.pointerId];if(pz||pan){v.
 d.addEventListener("pointerup",tup,true);d.addEventListener("pointercancel",tup,true);
 var uzT=0;addEventListener("scroll",function(){if(uz<=1)return;clearTimeout(uzT);uzT=setTimeout(function(){var W=Rt.scrollWidth-Rt.clientWidth,H=Rt.scrollHeight-Rt.clientHeight;post({t:"uz",v:uz,sx:W>0?Rt.scrollLeft/W:0,sy:H>0?Rt.scrollTop/H:0});},150);});
 addEventListener("wheel",function(v){if(!v.ctrlKey)return;v.preventDefault();setUz(uz*Math.exp(-v.deltaY*0.01),v.clientX,v.clientY);},{passive:false});
-d.addEventListener("pointerdown",function(v){if(v.target.closest(".edta"))return;down={t:v.target,x:v.clientX,y:v.clientY};var pg=v.target.closest(".page");if(pg)act(pg);
+d.addEventListener("pointerdown",function(v){if(v.pointerType==="mouse"&&v.button!==0){down=null;return;}if(v.target.closest(".edta"))return;down={t:v.target,x:v.clientX,y:v.clientY};var pg=v.target.closest(".page");if(pg)act(pg);
 if(view==="all"){sw=null;return;}
 var tch=v.pointerType==="touch";sw=tch?{x:v.clientX,y:v.clientY,t:Date.now()}:null;
 var hd=v.target.closest(".edr"),mv=v.target.closest(".edm"),e=hd||mv?el(sel):v.target.closest(".edb"),snap={};
@@ -4271,7 +4323,9 @@ dr.x=l;dr.y=t;dr.w=z-l;dr.h=w-t;dr.g.appendChild(gh);put(gh,dr);return;}
 var g=grid(v.clientX,v.clientY),p=+g.parentNode.getAttribute("data-p"),q3=cell(g,v.clientX,v.clientY),me=dr.b,T=under(p,q3.c,q3.r),nx=clampv(Math.round(q3.c-dr.ox),0,C-me.w),ny=clampv(Math.round(q3.r-dr.oy),0,R-me.h),key=T?"t"+T.id+mode:"c"+p+":"+nx+":"+ny;
 if(key===dr.key)return;dr.key=key;flip(function(){unmove();dr.over=[];if(T){if(mode==="swap")swapTo(T);else shiftTo(T);}else{me.p=p;me.x=nx;me.y=ny;dr.over=settle(me);}all().forEach(place);});});
 function zoomof(){return parseFloat(Rt.style.zoom)||1;}
-function tapped(t,v){var pg=t.closest&&t.closest(".page");if(!pg)return;if(pg.classList.contains("add")){post({t:"addpage"});return;}
+var ctxT=0;d.addEventListener("contextmenu",function(v){var pg=v.target.closest&&v.target.closest(".page");if(!pg||v.target.closest(".edta")||v.shiftKey)return;v.preventDefault();ctxT=Date.now();clearTimeout(wait);var e=v.target.closest(".edb"),id=e&&e.getAttribute("data-id"),g=pg.querySelector(".edg"),c=g?cell(g,v.clientX,v.clientY):null;
+post({t:"ctx",id:id||"",p:pno(pg),c:c?clampv(Math.floor(c.c),0,C-1):0,r:c?clampv(Math.floor(c.r),0,R-1):0,fx:v.clientX/innerWidth,fy:v.clientY/innerHeight});});
+function tapped(t,v){if(Date.now()-ctxT<400)return;var pg=t.closest&&t.closest(".page");if(!pg)return;if(pg.classList.contains("add")){post({t:"addpage"});return;}
 if(t.closest(".pf")){post({t:"foot"});return;}if(t.closest("header,.np")&&!t.closest(".edb")){post({t:"mast"});return;}
 var now=Date.now(),twice=last&&last.p===pg&&now-last.at<340;last={p:pg,at:now};clearTimeout(wait);var e=t.closest(".edb"),id=e&&e.getAttribute("data-id"),b=id&&B[id];
 if(twice){if(b&&b.k==="text"){typeIn(id);return;}if(view==="book"){view="focus";goTo(ps.indexOf(pg));}return;}
@@ -4297,7 +4351,7 @@ if(q.sync)sync(q.sync);if(q.step)show(at+q.step);if(q.view){var was=ps.indexOf((
 else if(q.go!=null)goTo(q.go);if(q.p!=null){var g=gridOf(q.p);if(g){goTo(ps.indexOf(g.closest(".page")));act(g.closest(".page"));}}
 if(q.drop){var dx=q.drop.fx*innerWidth,dy=q.drop.fy*innerHeight,dg=grid(dx,dy);if(dg){var dc=cell(dg,dx,dy),dp=+dg.parentNode.getAttribute("data-p"),de=d.elementFromPoint(dx,dy),db=de&&de.closest&&de.closest(".edb");post({t:"dropat",p:dp,c:clampv(Math.floor(dc.c),0,C-1),r:clampv(Math.floor(dc.r),0,R-1),on:db?db.getAttribute("data-id"):""});}}
 if(q.uz!=null){setUz(q.uz==="in"?uz*1.25:q.uz==="out"?uz/1.25:+q.uz||1);if(q.sx!=null&&uz>1){Rt.scrollLeft=q.sx*(Rt.scrollWidth-Rt.clientWidth);Rt.scrollTop=q.sy*(Rt.scrollHeight-Rt.clientHeight);}}
-if(q.mode)mode=q.mode;if(q.tool!=null){tool=q.tool;Array.prototype.forEach.call(d.querySelectorAll(".edg"),function(x){x.classList.toggle("tool",!!tool);});}
+if(q.ink)inkSt=q.ink;if(q.mode)mode=q.mode;if(q.tool!=null){tool=q.tool;Array.prototype.forEach.call(d.querySelectorAll(".edg"),function(x){x.classList.toggle("tool",!!tool);});}
 if(q.sel!==undefined&&(q.sel===null||B[q.sel]))choose(q.sel?B[q.sel]:null);if(q.edit)typeIn(q.edit);
 if(q.settle&&B[q.settle]){var over=settle(B[q.settle]);all().forEach(place);post({t:"plan",blocks:geo(),over:over});}});
 // What does not fit its spot as drawn: the stories of a section past its foot, or a card or text cut off,
@@ -5343,6 +5397,12 @@ def doc_html(doc, preview=False, edit=False, read=False, zine=False):
         pages = {}
         for x in plan["blocks"]:
             k, body = x["k"], ""
+            if k == "ink":
+                # Drawn over everything on its page; in editorial mode the frame draws it, live.
+                svg = "" if edit else ink_layer(x["v"].get("s"))
+                if svg:
+                    pages.setdefault(x["p"], []).append(f"<div class=edink>{svg}</div>")
+                continue
             if k == "head":
                 body = "".join(head)
             elif k == "sec" and x["s"] in titles:
@@ -5384,7 +5444,7 @@ def doc_html(doc, preview=False, edit=False, read=False, zine=False):
                         + "".join(f"<div class=pe>{q}</div>" for q in pieces) + "</div></div>") if pieces else ""
             elif k == "text":
                 who, st = x["v"].get("who"), x["v"].get("st")
-                body = (f"<div class='edt{' plain' if st else ''}'" + (f" data-st={st}" if st else "") + (f" style='text-align:{x['v']['al']}'" if x["v"].get("al") else "") + ">"
+                body = (f"<div class='edt{' plain' if st else ''}'" + (f" data-st={st}" if st else "") + f" style=\"{text_box_css(x['v'])}\">"
                         + (f"<h3>{e_(x['title'])}</h3>" if x["title"] else "") + f"<p>{e_(x['text'])}</p>"
                         + (f"<p class=by>{e_(note_label(x['v'], doc.get('people') or {}))}</p>" if who else "") + "</div>") if x["title"] or x["text"] else ""
             elif k in ("item", "art") and x["e"]:

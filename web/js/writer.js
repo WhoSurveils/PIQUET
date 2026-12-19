@@ -142,7 +142,8 @@ async function wrSave(force = false) {
 document.addEventListener("click", e => { if (e.target.closest("#wrhist") && WR.draft) edHistory("writer", WR.draft.id, WR.draft.title || "this article", async () => wrWriter(await api(`/api/writer/get?id=${encodeURIComponent(WR.draft.id)}`))); });
 function wrSide() {
   const d = WR.draft, reading = new Set(d.reading || []), S = $("#wrsrc");
-  wrTabs();
+  wrTabs(); wrChrome();
+  if (WW.tab === "Library") { wrLib(S); return; }
   if (WW.tab === "Notes") {
     const order = WW.order || wrNumber(), notes = d.notes || [], byId = Object.fromEntries(notes.map(n => [n.id, n]));
     const used = order.map(k => byId[k]).filter(Boolean), rest = notes.filter(n => !order.includes(n.id));
@@ -164,7 +165,7 @@ function wrSide() {
 }
 function wrTabs() {
   const d = WR.draft, n = (d.notes || []).length;
-  $("#wrtabs").innerHTML = ["Sources", "Notes"].map(t => `<button type="button" data-wrtab="${t}"${WW.tab === t ? ' class="cur" aria-pressed="true"' : ""}>${t}${t === "Notes" && n ? ` ${n}` : ""}</button>`).join("");
+  $("#wrtabs").innerHTML = ["Sources", "Notes", "Library"].map(t => `<button type="button" data-wrtab="${t}"${WW.tab === t ? ' class="cur" aria-pressed="true"' : ""}>${t}${t === "Notes" && n ? ` ${n}` : ""}</button>`).join("");
   $$("#wrtabs [data-wrtab]").forEach(b => b.onclick = () => { WW.tab = b.dataset.wrtab; WW.open = ""; wrSide(); });
 }
 function wrSet(d) { Object.assign(WR.draft, { sources: d.sources, reading: d.reading }); wrSide(); clearTimeout(WR.poll); if ((d.reading || []).length) WR.poll = setTimeout(wrPoll, 4000); }
@@ -252,7 +253,7 @@ function wrFigBar(f) {
   WW.fig = f; $$("#wred figure.sel").forEach(x => x.classList.toggle("sel", x === f)); f.classList.add("sel");
   const B = $("#wrfig"), D = $("#wrdoc"), r = f.getBoundingClientRect(), o = D.getBoundingClientRect();
   B.innerHTML = `<div class="row"><span class="small muted">Size</span>${WR_SIZES.map(([k, t]) => `<button type="button" class="small ghost${f.dataset.size === k ? " on" : ""}" data-wfs="${k}">${t}</button>`).join("")}</div>
-    <div class="row"><span class="small muted">Place</span>${WR_PLACES.map(([k, t]) => `<button type="button" class="small ghost${(f.dataset.place || "text") === k ? " on" : ""}" data-wfp="${k}">${t}</button>`).join("")}<button type="button" class="small ghost danger" data-wfx="1">Remove</button></div>`;
+    <div class="row"><span class="small muted">Place</span>${WR_PLACES.map(([k, t]) => `<button type="button" class="small ghost${(f.dataset.place || "text") === k ? " on" : ""}" data-wfp="${k}">${t}</button>`).join("")}<button type="button" class="small ghost danger" data-wfx="1">Remove</button><button type="button" class="small ghost" data-wfe="1">Edit picture…</button></div>`;
   B.hidden = false; B.style.left = Math.max(4, r.left - o.left) + "px"; B.style.top = Math.max(4, r.top - o.top + D.scrollTop - B.offsetHeight - 6) + "px";
   const G = $("#wrgrip"); G.hidden = false; G.style.left = (r.right - o.left - 9) + "px"; G.style.top = (r.bottom - o.top + D.scrollTop - 9) + "px";
   $$("#wrfig [data-wfs]").forEach(b => b.onclick = () => { f.dataset.size = b.dataset.wfs; wrFigs(); wrFigBar(f); WW.mark(); });
@@ -260,8 +261,10 @@ function wrFigBar(f) {
     if (k === "opening") $$("#wred figure[data-place=opening]").forEach(x => { if (x !== f) x.dataset.place = "top"; });
     f.dataset.place = k; wrFigBar(f); WW.mark(); });
   $("#wrfig [data-wfx]").onclick = () => { f.remove(); wrFigOff(); wrNumber(); WW.mark(); };
+  $("#wrfig [data-wfe]").onclick = () => wrPicEdit(f);
+  wrChrome();
 }
-function wrFigOff() { WW.fig = null; $$("#wred figure.sel").forEach(x => x.classList.remove("sel")); const B = $("#wrfig"), G = $("#wrgrip"); if (B) B.hidden = true; if (G) G.hidden = true; }
+function wrFigOff() { WW.fig = null; setTimeout(wrChrome, 0); $$("#wred figure.sel").forEach(x => x.classList.remove("sel")); const B = $("#wrfig"), G = $("#wrgrip"); if (B) B.hidden = true; if (G) G.hidden = true; }
 // Dragging the corner sets the width in percent of the column, in steps of 5, from 20 to 100.
 function wrGrip() {
   const G = $("#wrgrip"); let on = false;
@@ -303,4 +306,112 @@ async function wrSend(how, btn) {
   const d = WR.draft; $("#wrdlg").close(); $("#wrwin").close();
   history.pushState(null, "", "#pubs"); await showView("pubs");
   edOpen(pubHost(await api(`/api/pubs/get?id=${r.pub.id}`), { back: async () => { try { wrWriter(await api(`/api/writer/get?id=${encodeURIComponent(d.id)}`)); } catch (_) {} } }));
+}
+
+/* ----- Library: Piquet's maps, graphics and story pictures, each put in at the cursor as a picture with its credit.
+   A map goes in as its saved picture; a graphic is drawn here and kept on this machine. */
+const WR_LIB = [["pictures", "Pictures"], ["maps", "Maps"], ["graphics", "Graphics"]];
+async function wrLib(S) {
+  WW.lib = WW.lib || "pictures";
+  S.innerHTML = `<div class="seg wrlibk" role="group" aria-label="Kind">${WR_LIB.map(([k, l]) => `<button type="button" data-wrlk="${k}" class="${WW.lib === k ? "on" : ""}" aria-pressed="${WW.lib === k}">${l}</button>`).join("")}</div><div id="wrlibg">${loaderHtml()}</div>`;
+  S.querySelectorAll("[data-wrlk]").forEach(b => b.onclick = () => { WW.lib = b.dataset.wrlk; wrLib(S); });
+  let r; try { r = await api(`/api/browse?kind=${WW.lib}`); } catch (e) { $("#wrlibg").innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
+  const items = (r.items || []).slice(0, 60); WW.libItems = items;
+  const thumb = x => x.thumb ? `<img loading="lazy" alt="" src="${esc(x.thumb)}" onerror="this.remove()">` : `<span class="wrlibph">${esc((x.title || "?").slice(0, 1))}</span>`;
+  $("#wrlibg").innerHTML = items.length ? `<div class="wrlibg">${items.map((x, i) => `<button type="button" class="wrlib" data-wrl="${i}" title="${esc(x.title)}">${thumb(x)}<span>${esc(x.title)}</span></button>`).join("")}</div>` : `<p class="small muted">None yet.</p>`;
+  $$("#wrlibg [data-wrl]").forEach(b => b.onclick = () => wrLibUse(WW.lib, items[+b.dataset.wrl]));
+}
+const wrBlobUrl = b => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(b); });
+function wrSvgPng(svg, w = 1400) {
+  return new Promise((ok, no) => { const im = new Image(), u = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+    im.onload = () => { const vb = (svg.match(/viewBox="[\d.\s-]*?([\d.]+) ([\d.]+)"/) || [0, 900, 1200]), h = Math.round(w * +vb[2] / +vb[1]), c = document.createElement("canvas"); c.width = w; c.height = h;
+      const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, w, h); g.drawImage(im, 0, 0, w, h); URL.revokeObjectURL(u); ok(c.toDataURL("image/png")); };
+    im.onerror = () => { URL.revokeObjectURL(u); no(new Error("That graphic could not be drawn here")); }; im.src = u; });
+}
+async function wrLibUse(kind, x) {
+  if (!x) return;
+  try {
+    let src, credit;
+    if (kind === "pictures") { if (!(x.data && x.data.u)) { toast("Piquet holds no picture for that story"); return; } src = "/api/spread/pic?u=" + encodeURIComponent(x.data.u); credit = `Picture: ${x.data.credit || ""}`; }
+    else {
+      let data;
+      if (kind === "maps") { if (!x.thumb) { toast("Open that map in Map mode and save it once first"); return; } const b = await fetch(x.thumb).then(r => { if (!r.ok) throw new Error("That map has no picture yet"); return r.blob(); }); data = await wrBlobUrl(b); credit = `Map: Piquet${x.title ? ", " + x.title : ""}`; }
+      else { const d = await api(`/api/graphics/get?id=${encodeURIComponent(x.id)}`), r = await post("/api/graphics/render", d); data = await wrSvgPng(r.svg); credit = "Graphic: Piquet"; }
+      const r = await post("/api/writer/lib", { id: WR.draft.id, data, credit }); src = r.src; credit = r.credit;
+    }
+    wrInsert(`<figure data-size="m" data-place="text"><img src="${esc(src)}" alt=""><figcaption>${esc(credit)}</figcaption></figure><p><br></p>`);
+    wrFigs(); WW.mark(); toast("Put in at the cursor");
+  } catch (e) { toast(e.message); }
+}
+// A drawing: made on a pad with the pen bar, then put in at the cursor as a picture kept with the others.
+function wrDraw() {
+  if (!WR.draft) return; const S = { t: "pen", s: [] };
+  const dlg = cardPop("Drawing", `<div class="wrinkbar"></div><div class="inkpad"></div><p class="wrdrawgo"><button type="button" class="small" data-wrdrawundo>Undo stroke</button><span class="spacer"></span><button type="button" class="small primary" data-wrdrawok>Put it in</button></p>`, "wrdrawdlg");
+  const bar = dlg.querySelector(".wrinkbar"), pad = dlg.querySelector(".inkpad");
+  const go = async () => {
+    if (!S.s.length) { dlg.close(); return; }
+    const W = 1500, H = 1000, k = W / (pad.getBoundingClientRect().width || W);
+    const paths = S.s.map(x => `<path d="${x.d.replace(/(\d+) (\d+)/g, (_, a, b) => `${(a * W / 1000).toFixed(1)} ${(b * H / 1000).toFixed(1)}`)}" fill="none" stroke="${x.c}" stroke-width="${(x.w * k).toFixed(1)}" stroke-linecap="${x.hl ? "butt" : "round"}" stroke-linejoin="round"${x.hl ? ' stroke-opacity=".4"' : ""}/>`).join("");
+    try {
+      const data = await wrSvgPng(`<svg xmlns="${INK_NS}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${paths}</svg>`, W), r = await post("/api/writer/lib", { id: WR.draft.id, data, credit: "Drawing: Piquet" });
+      dlg.close(); wrInsert(`<figure data-size="m" data-place="text"><img src="${esc(r.src)}" alt="Drawing"><figcaption>${esc(r.credit)}</figcaption></figure><p><br></p>`); wrFigs(); WW.mark(); toast("Put in at the cursor");
+    } catch (e) { toast(e.message); }
+  };
+  const pick = t => { if (!t) return go(); S.t = t; inkBar(bar, t, pick); };
+  const cap = inkCapture(pad, { tool: () => S.t, box: () => pad, list: () => S.s, add: st => { S.s.push(st); }, drop: idx => { S.s = S.s.filter((_, i) => !idx.includes(i)); } });
+  pick("pen");
+  dlg.querySelector("[data-wrdrawok]").onclick = go;
+  dlg.querySelector("[data-wrdrawundo]").onclick = () => { S.s.pop(); cap.redraw(); };
+}
+/* ----- Picture editing: a shape to crop to, brightness, contrast, black and white and a quarter turn, seen as it is
+   set; Use keeps an edited copy on this machine in place of the picture. The caption and credit stay. */
+const WR_CROPS = [["", "As it is"], ["16:9", "16:9"], ["3:2", "3:2"], ["4:3", "4:3"], ["1:1", "Square"], ["3:4", "Upright"]];
+async function wrPicEdit(f) {
+  const img = f.querySelector("img"); if (!img) return; const data = await picEdit(img.getAttribute("src")); if (!data) return;
+  try { const r = await post("/api/writer/lib", { id: WR.draft.id, data, credit: "" }); img.setAttribute("src", r.src); wrFigBar(f); WW.mark(); toast("Picture changed"); }
+  catch (er) { toast(er.message || "That picture cannot be edited here"); }
+}
+function wrPicRender(im, E, max) {
+  const turned = E.rot % 180 !== 0, W0 = turned ? im.naturalHeight : im.naturalWidth, H0 = turned ? im.naturalWidth : im.naturalHeight;
+  const t = document.createElement("canvas"); t.width = W0; t.height = H0; const g = t.getContext("2d");
+  g.filter = `brightness(${E.b}%) contrast(${E.c}%)${E.g ? " grayscale(1)" : ""}`;
+  g.translate(W0 / 2, H0 / 2); g.rotate(E.rot * Math.PI / 180); g.drawImage(im, -im.naturalWidth / 2, -im.naturalHeight / 2);
+  let cw = W0, ch = H0; if (E.crop) { const [a, b] = E.crop.split(":").map(Number); if (W0 / H0 > a / b) cw = Math.round(H0 * a / b); else ch = Math.round(W0 * b / a); }
+  const sx = Math.round((W0 - cw) * E.fx / 100), sy = Math.round((H0 - ch) * E.fy / 100), k = Math.min(1, max / Math.max(cw, ch));
+  const o = document.createElement("canvas"); o.width = Math.round(cw * k); o.height = Math.round(ch * k); o.getContext("2d").drawImage(t, sx, sy, cw, ch, 0, 0, o.width, o.height); return o;
+}
+/* ----- the Studio's menu bar and help bar ----- */
+function wrChrome() {
+  const W = $("#wrwin"); if (!W) return;
+  let M = $("#wrmbar"); if (!M) { M = document.createElement("nav"); M.id = "wrmbar"; M.className = "stfmenu"; M.setAttribute("aria-label", "Menus"); W.querySelector(".dlg-h").after(M);
+    M.innerHTML = ["File", "Edit", "Format", "Insert", "View", "Help"].map(n => `<button type="button" data-wrmb="${n}" aria-haspopup="menu">${n}</button>`).join("");
+    M.onclick = e => { const b = e.target.closest("[data-wrmb]"); if (!b) return; const r = b.getBoundingClientRect(); stMenu(r.left, r.bottom + 2, wrMenus()[b.dataset.wrmb](), b); }; }
+  const E = $("#wred"); if (E) stMenuBind(E, wrCtxItems);
+  let H = $("#wrhelp"); if (!H) { H = document.createElement("div"); H.id = "wrhelp"; H.className = "stfhelp"; W.appendChild(H); }
+  H.hidden = !STF.help;
+  H.innerHTML = WW.fig ? "<b>Drag</b> the corner to size it | Size and Place sit above it | <b>Edit picture</b> crops and lightens it"
+    : WW.tab === "Library" ? "<b>Tap</b> a picture, map or graphic to put it in at the cursor"
+    : WW.tab === "Notes" ? "Notes are numbered by where each source is first cited"
+    : "<b>Type</b> in place | <b>Highlight</b> a passage in a source to cite it | <b>Ctrl+B</b> bold, <b>Ctrl+I</b> italic";
+}
+// Right-click in the article: the writer's own menu (Shift and right-click keeps the browser's, for spelling).
+function wrCtxItems() {
+  const M = wrMenus(), sel = String(getSelection() || "").trim();
+  return [...(sel ? [...M.Format().slice(0, 2), "-"] : []), ...M.Edit(), "-", ...M.Insert(), "-",
+    { label: "Make an infographic from this article", run: wrMakeGfx }, { label: "Send…", run: () => $("#wrsend").click() }];
+}
+async function wrMakeGfx() {
+  const d = WR.draft || {}, stories = [{ h: d.title || "", key: "" }, ...(d.sources || []).map(x => ({ h: x.title || "", key: x.id || "" }))].filter(x => x.h);
+  if (!stories.length) return toast("This article has no title or sources to draw from.");
+  try { const g = await post("/api/graphics/draft", { stories, title: d.title || "" }); $("#wrwin").close(); location.hash = "#graphics=" + g.id; } catch (e) { toast(e.message); }
+}
+function wrMenus() {
+  const cmd = c => () => { const [a, v] = c.split(":"); $("#wred").focus(); document.execCommand(a, false, v ? `<${v}>` : null); WW.mark(); }, tab = t => () => { WW.tab = t; WW.open = ""; wrSide(); };
+  return {
+    File: () => [{ label: "Save now", run: () => { WW.dirty = true; wrSave(); } }, { label: "History", run: () => { const h = $("#wrhist"); if (h) h.click(); } }, "-", { label: "Send…", run: () => $("#wrsend").click() }, { label: "Close", run: () => $("#wrwin").close() }],
+    Edit: () => [{ label: "Undo", key: "Ctrl Z", run: () => { $("#wred").focus(); document.execCommand("undo"); } }, { label: "Redo", key: "Ctrl Y", run: () => { $("#wred").focus(); document.execCommand("redo"); } }],
+    Format: () => WR_TOOLS.map(([k, c, t]) => ({ label: { b: "Bold", i: "Italic", ul: "Bulleted list", ol: "Numbered list" }[k] || t, key: { b: "Ctrl B", i: "Ctrl I" }[k], run: cmd(c) })),
+    Insert: () => [{ label: "Picture, map or graphic…", run: tab("Library") }, { label: "Drawing…", run: wrDraw }, { label: "A quote from a source…", run: tab("Sources") }],
+    View: () => [{ label: "Sources", run: tab("Sources") }, { label: "Notes", run: tab("Notes") }, { label: "Library", run: tab("Library") }, "-", { label: (STF.help ? "Hide" : "Show") + " the help bar", run: () => { stHelpToggle(); wrChrome(); } }],
+    Help: () => [{ label: "Learn the Studio", run: () => { $("#wrwin").close(); openTour(false, { learn: true }); } }] };
 }

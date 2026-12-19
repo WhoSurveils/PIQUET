@@ -19,6 +19,8 @@ from piquet.military import *  # noqa: F401,F403
 from piquet.warroom import *  # noqa: F401,F403
 from piquet.notify import dossier, deliver  # noqa: F401
 from piquet.briefs import when_text, map_svg, geo_shapes  # noqa: F401
+from piquet.prosesym import ms_markup, ms_clean  # noqa: F401
+from piquet.ink import ink_clean, ink_scaled  # noqa: F401
 
 _SHARED = set(globals())
 
@@ -59,10 +61,13 @@ GFX_MAP_BASE = 520          # the base map is drawn this wide and scaled to the 
 GFX_MAX_CALLOUTS, GFX_MAX_ITEMS, GFX_MAX_SHADE = 8, 6, 8
 GFX_MAX_MARKS = 40
 GFX_PLACES = ("bottom", "top", "right", "left")      # where the figures panel sits
-GFX_MARK_KINDS = ("icon", "symbol", "flag")
+GFX_MARK_KINDS = ("icon", "symbol", "flag", "art")
+GFX_ART_ID = re.compile(r"(?:sil|fx|lu|tb|my)-[\w-]{1,60}|[a-z][\w-]{0,40}")
 # How callouts meet their places: lines from each box to its pin, numbered pins with matching numbered boxes, or (by
 # default) numbers when two places sit closer than GFX_PIN_NEAR, lines otherwise.
 GFX_PIN_MODES = ("auto", "lines", "numbers")
+# Preset layouts (GX_LAYOUTS in graphics.js sets each one's part positions): the one last picked is kept by name.
+GFX_LAYOUTS = ("sidebar", "bignum", "timeline", "sidebyside", "callout", "factsheet")
 # Printed at the foot of every infographic, the encyclopedia's pages too.
 GFX_DISCLAIMER = "Drawn from open-source material; review before treating as fact."
 _MARKS = {}
@@ -166,7 +171,8 @@ def gfx_style(st):
             "panel_size": _f(st.get("panel_size"), .15, .6, None), "panel_place": st.get("panel_place") if st.get("panel_place") in GFX_PLACES else None,
             "panel_bg": _hex(st.get("panel_bg")), "key_size": _f(st.get("key_size"), .6, 2, None), "globe_size": _f(st.get("globe_size"), .5, 2, None),
             "sea": _hex(st.get("sea")), "land": _hex(st.get("land")), "border": _hex(st.get("border")),
-            "pins": st.get("pins") if st.get("pins") in GFX_PIN_MODES else None}
+            "pins": st.get("pins") if st.get("pins") in GFX_PIN_MODES else None,
+            "figs_off": bool(st.get("figs_off")) or None, "layout": st.get("layout") if st.get("layout") in GFX_LAYOUTS else None}
 
 
 def gfx_mark(x):
@@ -185,10 +191,22 @@ def gfx_mark(x):
         val = val.upper()
         if not re.fullmatch(r"[A-Z*-]{10,20}", val):
             return None
+    elif kind == "art":
+        # A symbol or icon from the Symbols & Icons panel: its drawing, checked here and again when drawn.
+        if not GFX_ART_ID.fullmatch(val):
+            return None
+        try:
+            body, (x0, y0, vw, vh) = ms_clean(x.get("svg"))
+        except (ValueError, TypeError):
+            return None
+        art = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x0:g} {y0:g} {vw:g} {vh:g}">{body}</svg>'
     elif val not in FLAG_CC:
         return None
-    return {"id": _s(x.get("id"), 12) or secrets.token_hex(3), "lat": lat, "lon": lon, "kind": kind, "value": val,
-            "size": int(round(_f(x.get("size"), 16, 120, GFX_MARK_SIZE))), "color": _hex(x.get("color")), "label": _s(x.get("label"), 60), "lock": x.get("lock") is True}
+    out = {"id": _s(x.get("id"), 12) or secrets.token_hex(3), "lat": lat, "lon": lon, "kind": kind, "value": val,
+           "size": int(round(_f(x.get("size"), 16, 120, GFX_MARK_SIZE))), "color": _hex(x.get("color")), "label": _s(x.get("label"), 60), "lock": x.get("lock") is True}
+    if kind == "art":
+        out.update(svg=art, name=_s(x.get("name"), 60))
+    return out
 
 
 GFX_MAX_SOURCES = 30       # imported sources kept on a graphic
@@ -205,6 +223,69 @@ def gfx_cite(c):
     url = _s(c.get("url"), 600)
     return {"publisher": _s(c.get("publisher"), 80), "title": _s(c.get("title"), 200), "url": url if url.startswith(("http://", "https://")) else "",
             "date": _s(c.get("date") or c.get("published"), 30), "where": _s(c.get("where"), 160), "says": _s(c.get("says"), 300)}
+
+
+# Free text boxes: x, y and width in thousandths of the graphic, the height grown to fit the words.
+# Type never smaller than 14 px, two-thirds of the graphic's body text.
+GFX_MAX_BOXES, GFX_BOX_FS = 24, (14, 96)
+GFX_BOX_FONTS = {"": FONT, "head": FONT_HEAD, "serif": "Georgia, 'Liberation Serif', 'DejaVu Serif', serif", "mono": "'DejaVu Sans Mono', 'Liberation Mono', monospace"}
+
+
+def gfx_box(x):
+    if not isinstance(x, dict) or not str(x.get("t") or "").strip():
+        return None
+    w = _f(x.get("w"), 40, 1000, 300)
+    return {"x": round(_f(x.get("x"), 0, 1000 - w, 0)), "y": round(_f(x.get("y"), 0, 990, 0)), "w": round(w), "h": round(_f(x.get("h"), 10, 1000, 60)),
+            "t": str(x.get("t"))[:1500], "fs": round(_f(x.get("fs"), *GFX_BOX_FS, 20)), "ff": x.get("ff") if x.get("ff") in GFX_BOX_FONTS else "",
+            "b": bool(x.get("b")), "it": bool(x.get("it")), "al": x.get("al") if x.get("al") in ("center", "right") else "", "c": _hex(x.get("c")), "f": _hex(x.get("f"))}
+
+
+# Pictures placed on a graphic: kept by their hash (lib_pic_put), placed in thousandths of the graphic, each with its
+# credit printed along its foot.
+GFX_MAX_PICS = 12
+
+
+def gfx_pic(x):
+    if not isinstance(x, dict) or not re.fullmatch(r"[0-9a-f]{24}", str(x.get("k") or "")):
+        return None
+    w = _f(x.get("w"), 20, 1000, 300)
+    h = _f(x.get("h"), 20, 1000, 200)
+    return {"k": x["k"], "x": round(_f(x.get("x"), 0, 1000 - w, 0)), "y": round(_f(x.get("y"), 0, 1000 - h, 0)), "w": round(w), "h": round(h),
+            "credit": _s(x.get("credit"), 120), "fit": "contain" if x.get("fit") == "contain" else "cover"}
+
+
+def gfx_pics(doc, W, H, T):
+    """Each picture as an SVG image carried inside the graphic, so an export or a print needs nothing else."""
+    from piquet.profiles import writer_lib_file  # imported when called: profiles loads after graphics
+    out = []
+    for i, p in enumerate(doc.get("pics") or []):
+        try:
+            raw, ct = writer_lib_file(p["k"])
+        except LookupError:
+            continue
+        x, y, w, h = p["x"] * W / 1000, p["y"] * H / 1000, p["w"] * W / 1000, p["h"] * H / 1000
+        cr = (f'<text x="{x + w - 6:.1f}" y="{y + h - 6:.1f}" text-anchor="end" font-size="11" font-weight="600" fill="#FFFFFF" stroke="#000000" stroke-opacity=".55" '
+              f'stroke-width="3" paint-order="stroke">{esc(p["credit"])}</text>') if p["credit"] else ""
+        out.append(f'<g data-gk="pic" data-i="{i}"><image href="data:{ct};base64,{base64.b64encode(raw).decode()}" x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" '
+                   f'preserveAspectRatio="xMidYMid {"meet" if p["fit"] == "contain" else "slice"}"/>{cr}</g>')
+    return "".join(out)
+
+
+def gfx_boxes(doc, W, H, T):
+    """Each text box as SVG: its fill, then its lines wrapped to its width, the box as tall as the words need."""
+    out = []
+    for i, b in enumerate(doc.get("boxes") or []):
+        x, y, w, fs, pad = b["x"] * W / 1000, b["y"] * H / 1000, b["w"] * W / 1000, b["fs"], 8 if b["f"] else 2
+        em = {"mono": .62, "head": .48}.get(b["ff"], .55) * (1.06 if b["b"] else 1)
+        lines = [ln for para in b["t"].split("\n") for ln in (gfx_wrap(para, fs, w - 2 * pad, em) or ["\u00a0"])]
+        lh = fs * 1.25
+        h = max(b["h"] * H / 1000, len(lines) * lh + 2 * pad)
+        tx, anchor = {"center": (x + w / 2, "middle"), "right": (x + w - pad, "end")}.get(b["al"], (x + pad, "start"))
+        out.append(f'<g data-gk="box" data-i="{i}">' + (f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" fill="{b["f"]}"/>' if b["f"] else
+                   f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" fill="transparent"/>')
+                   + tspans(lines, tx, y + pad + fs * .9, lh, font_size=fs, font_family=esc(GFX_BOX_FONTS[b["ff"]]), font_weight=700 if b["b"] else 400,
+                            font_style="italic" if b["it"] else "normal", text_anchor=anchor, fill=b["c"] or T["ink"]) + "</g>")
+    return "".join(out)
 
 
 def gfx_clean(b, old=None):
@@ -283,7 +364,7 @@ def gfx_clean(b, old=None):
             "callouts": callouts, "marks": [m_ for m_ in (gfx_mark(x) for x in (g("marks") if isinstance(g("marks"), list) else [])[:GFX_MAX_MARKS]) if m_],
             "style": gfx_style(g("style")),
             "stats": {"kind": kind, "title": _s(st.get("title"), 40), "note": _s(st.get("note"), 200), "items": items, "sides": sides},
-            "sources": sources, "note": _s(g("note"), 300), "src": _s(g("src"), 40), "created": old.get("created") or time.time(), "updated": time.time()}
+            "sources": sources, "note": _s(g("note"), 300), "ink": ink_clean(g("ink")), "pics": [q for q in (gfx_pic(x) for x in (g("pics") if isinstance(g("pics"), list) else [])[:GFX_MAX_PICS]) if q], "boxes": [q for q in (gfx_box(x) for x in (g("boxes") if isinstance(g("boxes"), list) else [])[:GFX_MAX_BOXES]) if q], "src": _s(g("src"), 40), "created": old.get("created") or time.time(), "updated": time.time()}
 
 
 def gfx_save(b, actor="", trust=False):
@@ -841,8 +922,22 @@ def gfx_drawing(doc, T, proj, rect):
         elif t == "text" and isinstance(c, list) and len(c) >= 2 and it.get("text"):
             cx, cy = proj(c[1], c[0])
             fs = max(9, min(48, float(it.get("size") or 16)))
-            top.append(f'<text x="{cx:.1f}" y="{cy:.1f}" text-anchor="middle" font-size="{fs:.0f}" font-weight="800" fill="{col(it, T["ink"])}" '
-                       f'stroke="#fff" stroke-width="{fs / 4:.1f}" stroke-linejoin="round" paint-order="stroke">{esc(str(it["text"])[:200])}</text>')
+            # Wrapped to the box width it was given on the map (in ems), on its fill and border when it has them.
+            bw, fill, bd = _f(it.get("bw"), 4, 40, 14), _hex(it.get("fill")), bool(it.get("bd"))
+            tl = [ln for para in str(it["text"])[:600].split("\n") for ln in (gfx_wrap(para, fs, bw * fs, .55) or ["\u00a0"])]
+            lh, boxed = fs * 1.2, bool(fill or bd)
+            y0 = cy - (len(tl) - 1) * lh / 2 + fs * .35
+            if boxed:
+                wd = max(len(ln) for ln in tl) * fs * .58 + 16
+                top.append(f'<rect x="{cx - wd / 2:.1f}" y="{y0 - fs * .95 - 5:.1f}" width="{wd:.1f}" height="{len(tl) * lh + 10:.1f}" fill="{fill or "none"}"'
+                           + (f' stroke="{col(it, T["ink"])}" stroke-width="2"' if bd else "") + "/>")
+            halo = {} if boxed or it.get("halo") is False else {"stroke": "#fff", "stroke_width": f"{fs / 4:.1f}", "stroke_linejoin": "round", "paint_order": "stroke"}
+            if len(tl) == 1:
+                ha = "".join(f' {k.replace("_", "-")}="{v}"' for k, v in halo.items())
+                top.append(f'<text x="{cx:.1f}" y="{y0:.1f}" text-anchor="middle" font-size="{fs:.0f}" font-weight="800" fill="{col(it, T["ink"])}"{ha}>{esc(tl[0])}</text>')
+                continue
+            top.append(tspans(tl, cx, y0, lh, text_anchor="middle", font_size=f"{fs:.0f}", font_weight="800", fill=col(it, T["ink"]),
+                              **({} if boxed or it.get("halo") is False else {"stroke": "#fff", "stroke_width": f"{fs / 4:.1f}", "stroke_linejoin": "round", "paint_order": "stroke"})))
     if not (under or lines or top):
         return ""
     cid = "gdc" + doc["id"][-6:]
@@ -867,6 +962,16 @@ def gfx_mark_shape(m):
                 f'<rect x="{-fw / 2:.1f}" y="{-fh / 2:.1f}" width="{fw:.1f}" height="{fh:.1f}" fill="#8A94A3"/><text y="{s * .12:.1f}" text-anchor="middle" font-size="{s * .34:.0f}" font-weight="800" fill="#fff">{esc(FLAG_CC.get(m["value"], "").upper())}</text>')
         return (f'<rect x="{-fw / 2 - 3:.1f}" y="{-fh / 2 - 3:.1f}" width="{fw + 6:.1f}" height="{fh + 6:.1f}" fill="{GFX_HALO}"/>'
                 f'<rect x="{-fw / 2 - 1.5:.1f}" y="{-fh / 2 - 1.5:.1f}" width="{fw + 3:.1f}" height="{fh + 3:.1f}" fill="#fff"/>' + face), fh / 2 + 3
+    if m["kind"] == "art":
+        try:
+            art, _w = ms_markup(m.get("svg"))
+        except (ValueError, TypeError):
+            art = ""
+        if m["value"].startswith("fx-"):      # the forces mark carries its own white edge
+            return f'<g transform="scale({s / 24:.3f})">{art}</g>', s / 2 + 2
+        # A line icon or silhouette on a round white badge, so it reads on land and sea alike.
+        return (f'<circle r="{s / 2 + 3:.1f}" fill="{GFX_HALO}"/><circle r="{s / 2:.1f}" fill="#fff"/>'
+                f'<g transform="scale({s * .68 / 24:.3f})">{art}</g>'), s / 2 + 3
     return gfx_symbol_shape(m["value"], s, m["color"])
 
 
@@ -880,21 +985,7 @@ def gfx_marks(doc, T, proj, rect):
         if not (x0 - 4 <= cx <= x1 + 4 and y0 - 4 <= cy <= y1 + 4):
             continue
         s = m["size"]
-        if m["kind"] == "icon":
-            shape = (f'<circle r="{s / 2 + 3:.1f}" fill="{GFX_HALO}"/><circle r="{s / 2:.1f}" fill="{m["color"] or "#D0312D"}" stroke="#fff" stroke-width="2.5"/>'
-                     f'<g transform="translate({-s * .35:.1f} {-s * .35:.1f}) scale({s * .7 / 24:.3f})"><path d="{GFX_ICONS[m["value"]][1]}" fill="none" stroke="#fff" '
-                     f'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>')
-            top = s / 2 + 3
-        elif m["kind"] == "flag":
-            fw, fh = s * 1.33, s
-            uri = flag_uri(m["value"])
-            face = (f'<image href="{uri}" x="{-fw / 2:.1f}" y="{-fh / 2:.1f}" width="{fw:.1f}" height="{fh:.1f}" preserveAspectRatio="none"/>' if uri else
-                    f'<rect x="{-fw / 2:.1f}" y="{-fh / 2:.1f}" width="{fw:.1f}" height="{fh:.1f}" fill="#8A94A3"/><text y="{s * .12:.1f}" text-anchor="middle" font-size="{s * .34:.0f}" font-weight="800" fill="#fff">{esc(FLAG_CC.get(m["value"], "").upper())}</text>')
-            shape = (f'<rect x="{-fw / 2 - 3:.1f}" y="{-fh / 2 - 3:.1f}" width="{fw + 6:.1f}" height="{fh + 6:.1f}" fill="{GFX_HALO}"/>'
-                     f'<rect x="{-fw / 2 - 1.5:.1f}" y="{-fh / 2 - 1.5:.1f}" width="{fw + 3:.1f}" height="{fh + 3:.1f}" fill="#fff"/>' + face)
-            top = fh / 2 + 3
-        else:
-            shape, top = gfx_symbol_shape(m["value"], s, m["color"])
+        shape, top = gfx_mark_shape(m)
         lab = ""
         if m["label"]:
             lfs = max(12, s * .4)
@@ -1132,7 +1223,7 @@ def gfx_describe(doc):
             L.append(f'Callout {i + 1}' + (f': {c["title"]}' if c["title"] else "") + (f' at {c["place"]}' if c["place"] else f' at {_gfx_ll(c["lat"], c["lon"])}')
                      + (f'. {c["text"]}' if c["text"] else "") + (f' (source: {cite})' if cite else "") + ".")
         for i, k in enumerate(doc["marks"]):
-            what = {"icon": (GFX_ICONS.get(k["value"]) or ("Marker",))[0], "symbol": "Military symbol", "flag": f'Flag of {k["value"]}'}[k["kind"]]
+            what = {"icon": (GFX_ICONS.get(k["value"]) or ("Marker",))[0], "symbol": "Military symbol", "flag": f'Flag of {k["value"]}', "art": k.get("name") or "Symbol"}[k["kind"]]
             L.append(f'Marker {i + 1}: {k["label"] or what}' + (f" ({what})" if k["label"] else "") + f' at {_gfx_ll(k["lat"], k["lon"])}.')
     st = doc["stats"]
     if st["items"]:
@@ -1194,7 +1285,7 @@ def gfx_svg(doc):
 
     foot_h = len(fl) * fs * 1.35 + 2 * fs * 1.35 + 18
     body_top, body_bot = y, H - pad - foot_h
-    has_stats = bool(doc["stats"]["items"])
+    has_stats = bool(doc["stats"]["items"]) and not (S.get("figs_off") and has_map)
     # Body: the map and the figures, arranged by the graphic's shape.
     if has_map and has_stats:
         # The figures' place: the reader's, else Piquet's (beside the map in a landscape one, under it in the others).
@@ -1267,6 +1358,10 @@ def gfx_svg(doc):
     # Its own words travel with it: a title and a description of every part, read by screen readers and kept
     # in the SVG a dossier, an editorial or a download gets.
     # Ids from the words themselves: the same graphic always draws the same, and two graphics on one page never share.
+    # Pen and highlighter strokes, over everything else.
+    out.append(gfx_pics(doc, W, H, T))
+    out.append(gfx_boxes(doc, W, H, T))
+    out.append(ink_scaled(doc["ink"], W, H))
     desc = gfx_describe(doc)
     uid = hashlib.sha1((doc["title"] + "\n" + desc).encode("utf-8")).hexdigest()[:10]
     words = f'<title id="gfxt-{uid}">{esc(doc["title"])}</title><desc id="gfxd-{uid}">{esc(desc)}</desc>'
@@ -1382,15 +1477,63 @@ def gfx_country_box(name):
     return None
 
 
+def gfx_draft_for(stories, title=""):
+    """A draft from any page's stories, war or not: each story a callout at the place it is about, with its date and
+    source, the countries they name shaded, the map framed on them. Stories naming no place leave the map off and go
+    into the deck. stories: headlines, or {h, key} with key an event's id."""
+    from piquet.briefs import fit_box  # imported when called: defined later
+    from piquet.analysis import countries_in  # imported when called: defined later
+    idx = PICTURE.get("index") or {}
+    rows = []
+    for x in (stories or [])[:60]:
+        h, key = (x.get("h"), x.get("key")) if isinstance(x, dict) else (x, "")
+        h = str(h or "")[:300].strip()
+        if h:
+            rows.append((h, idx.get(str(key or "")) or {}))
+    if not rows:
+        raise ValueError("This page has no stories to draw from.")
+    tally, calls, pts, left = {}, [], [], []
+    for h, r in rows:
+        cs = [c for c in (r.get("countries") or []) if dep_point(c)] or [c for (c, _r), _n in countries_in(h).most_common(3) if dep_point(c)]
+        for i, c in enumerate(cs):
+            tally[c] = tally.get(c, 0) + (2 if i == 0 else 1)
+        pt = (r["lat"], r["lon"]) if r.get("lat") is not None else (dep_point(cs[0]) if cs else None)
+        if not pt or len(calls) >= GFX_MAX_CALLOUTS:
+            left.append(h)
+            continue
+        pts.append(pt)
+        m0 = (r.get("members") or [{}])[0]
+        calls.append({"lat": pt[0], "lon": pt[1], "place": cs[0] if cs else "",
+                      "title": when_text(r.get("first_seen")) if r.get("first_seen") else (cs[0] if cs else ""),
+                      "text": (r.get("headline") or h)[:260], "style": "alert" if r.get("level") in ("FLASH", "PRIORITY") else "",
+                      "cite": {"publisher": m0.get("source") or "", "title": m0.get("title") or "", "url": m0.get("url") or "",
+                               "date": when_text(m0.get("published")) if m0.get("published") else ""}})
+    shade = [{"country": c, "label": "", "color": GFX_SHADES[i % len(GFX_SHADES)]}
+             for i, c in enumerate(sorted(tally, key=lambda c: -tally[c])[:GFX_MAX_SHADE])]
+    doc = {"title": str(title or rows[0][0])[:120], "deck": "; ".join(left[:4])[:300] if pts else "; ".join(h for h, _ in rows[:4])[:300]}
+    if pts:
+        doc["map"] = {"on": True, "box": list(fit_box(pts, pad=3.0, min_w=12.0, aspect=0.7)), "shade": shade}
+        doc["callouts"] = calls
+    else:
+        doc["map"] = {"on": False}
+    return gfx_save(doc)
+
+
 def gfx_draft_from(src, size="portrait"):
     """A draft from what an editorial page picks: a theater (w:), an area command (c:), a country (k:), an event (e:),
-    a trace (t:) or a saved map (m:); a saved graphic (g:) is used as it is. Shaped to the page."""
+    a trace (t:), a group's stories (gr:) or a saved map (m:); a saved graphic (g:) is used as it is. Shaped to the page."""
     from piquet.briefs import fit_box  # imported when called: defined later
     kind, _, key = str(src or "").partition(":")
     size = size if size in GFX_SIZES else "portrait"
     if kind == "g":
         return gfx_get(key)
-    if kind == "w":
+    if kind == "gr":
+        g = next((x for x in PICTURE.get("groups", []) if x.get("id") == key), None)
+        if not g:
+            raise LookupError("No such group in the current picture.")
+        idx = PICTURE.get("index") or {}
+        d = gfx_draft_for([{"h": idx[i].get("headline") or "", "key": i} for i in g.get("ids") or [] if i in idx], g.get("name") or key)
+    elif kind == "w":
         d = gfx_draft(key)
     elif kind == "m":
         d = gfx_from_map(key)
@@ -1435,7 +1578,7 @@ def gfx_draft_from(src, size="portrait"):
         if not t:
             raise LookupError("No such trace.")
         docs = trace_docs(key)
-        cs = list(dict.fromkeys(c for x in docs[:60] for c in countries_in((x.get("title") or "") + " " + (x.get("lede") or ""))))[:GFX_MAX_SHADE]
+        cs = list(dict.fromkeys(c for x in docs[:60] for c, _r in countries_in((x.get("title") or "") + " " + (x.get("lede") or ""))))[:GFX_MAX_SHADE]
         pts = [p for p in (dep_point(c) for c in cs) if p]
         box = list(fit_box(pts, pad=3.0, min_w=14.0, aspect=0.7)) if pts else [-30.0, 20.0, 60.0, 65.0]
         d = gfx_save({"title": t.get("title") or t.get("name") or "Trace", "deck": f"{len(docs)} reports traced.",

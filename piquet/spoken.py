@@ -4,7 +4,7 @@ into articles by transcript, and radio stations around the reader's AO.
 Part of intel.py's program: imported by it, and reading the shared state in piquet/core.py. A call into
 a part still in intel.py, or in a file imported after this one, imports it inside the function."""
 # stdlib
-import hashlib, html, json, math, os, re, select, shutil, subprocess, threading, time, queue
+import glob, hashlib, html, json, math, os, re, select, shutil, subprocess, threading, time, queue
 from piquet.core import *  # noqa: F401,F403
 from piquet.sources import *  # noqa: F401,F403
 from piquet.politics import *  # noqa: F401,F403
@@ -360,16 +360,32 @@ def show_list():
     return [dict(s, id=s.get("id") or show_id(s)) for s in rows]
 
 
+def show_tool(*names):
+    """A program by name: on PATH, in models/, or where winget (Windows) or Homebrew (macOS) put it, which a Piquet
+    started before the install, or at sign-in, may not have on its PATH."""
+    dirs = [SHOW_MODELS]
+    if WINDOWS:
+        la = os.environ.get("LOCALAPPDATA") or ""
+        dirs += [os.path.join(la, "Microsoft", "WinGet", "Links")]
+        dirs += sorted(glob.glob(os.path.join(la, "Microsoft", "WinGet", "Packages", "Gyan.FFmpeg*", "*", "bin")))
+    elif MAC:
+        dirs += ["/opt/homebrew/bin", "/usr/local/bin"]
+    for n in names:
+        hit = shutil.which(n) or next((p for d in dirs for p in [os.path.join(d, n + (".exe" if WINDOWS else ""))] if os.path.isfile(p)), None)
+        if hit:
+            return hit
+    return None
+
+
 def speech_engine():
     """(whisper.cpp program, model file) once both, and ffmpeg, are on this machine."""
     cfg = CFG.get("shows", {})
-    built = os.path.join(SHOW_MODELS, "whisper-cli.exe" if WINDOWS else "whisper-cli")
-    prog = cfg.get("engine") or (built if os.path.exists(built) else None) or shutil.which("whisper-cli") or shutil.which("whisper-cpp")
+    prog = cfg.get("engine") or show_tool("whisper-cli", "whisper-cpp")
     model = cfg.get("model")
     if not model and os.path.isdir(SHOW_MODELS):
         got = sorted(f for f in os.listdir(SHOW_MODELS) if f.startswith("ggml-") and f.endswith(".bin"))
         model = os.path.join(SHOW_MODELS, got[0]) if got else ""
-    return (prog, model) if prog and model and os.path.exists(model) and shutil.which("ffmpeg") else None
+    return (prog, model) if prog and model and os.path.exists(model) and show_tool("ffmpeg") else None
 
 
 def show_seconds(s):
@@ -878,7 +894,7 @@ def show_transcribe(e, engine):
         if not e.get("file"):
             show_download(e["audio"], base + ".audio")
         # Named formats and local files only: a playlist dressed as audio could send ffmpeg to fetch anything.
-        show_run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-protocol_whitelist", "file", "-format_whitelist", "mp3,aac,ogg,mov,wav,flac,matroska",
+        show_run([show_tool("ffmpeg") or "ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-protocol_whitelist", "file", "-format_whitelist", "mp3,aac,ogg,mov,wav,flac,matroska",
                   "-i", e.get("file") or base + ".audio",
                   "-ar", "16000", "-ac", "1", "-c:a", "pcm_s16le", base + ".wav"])
         show_run([prog, "-m", model, "-f", base + ".wav", "-oj", "-of", base, "-np", "-t", str(max(1, (os.cpu_count() or 2) - 1))])

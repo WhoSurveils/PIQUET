@@ -10,6 +10,20 @@ DIY and plug and play. Best on a standalone box that's always on, a **Raspberry 
 
 ### Install it
 
+**The easy way.** Clone or download Piquet, open the folder and double-click the installer:
+
+| | |
+|---|---|
+| **Windows** | `win Install`. No Python yet? It offers to get Python and Git with winget. |
+| **macOS** | `mac Install`. Needs Python 3.10+ from [python.org](https://www.python.org/downloads/macos/), it opens the page if it's missing. |
+| **Linux / Pi** | `linux Install`, pick **Run** (or `sh "linux Install.sh"` in a terminal). |
+
+It's a wizard: desktop and Start menu (or app menu) icons, how Piquet starts (when you open it, in the tray at sign-in, or as a service from boot), what closing the window does, what Piquet is for (just the news, everything, the parts you care about, or custom), and extras: Piquet's own window and tray icon, OSINT tools, git. Then Piquet opens and its Setup does the rest. Run it again any time to change those. `python3 tools/installer.py --text` runs the same thing in a terminal.
+
+**To uninstall**, double-click `win Uninstall`, `mac Uninstall` or `linux Uninstall` in the same folder. It closes Piquet, takes out its shortcuts and how it starts, and either keeps the folder with your data or deletes it all (backup zip first unless you untick it). It can also remove the optional programs the installer added.
+
+**By hand.**
+
 **1. Get Python 3.10+ and git.** Chrome is recommended, nothing else is needed.
 
 | | |
@@ -44,8 +58,10 @@ python3 intel.py install-service
 - **stop / resume:** the power button, Stop Piquet, or `python3 intel.py stop` and `resume`. holds through restarts.
 - **update:** the Update button, or by itself once a day (Settings, Updates). puts the old version back if the new one won't start. needs a `git clone` copy, a zip download runs the same but can't update.
 - **backup:** `python3 intel.py backup` makes one zip of your settings + data. `restore FILE` puts it back into a stopped Piquet, old data gets moved aside, not deleted.
-- **uninstall:** `python3 intel.py uninstall` takes out the service and launchers, keeps your data. `--delete-data` backs up first then deletes. then delete the folder.
+- **uninstall:** the Uninstall file for your system, or `python3 intel.py uninstall` takes out the service and launchers, keeps your data. `--delete-data` backs up first then deletes. then delete the folder.
 - **check it:** `python3 intel.py qualify` checks this machine and install. Tests > Acceptance has the same per platform plus the stuff only you can check.
+- **make stuff:** Create > Studio. editorials, graphics, maps, PROSE pages and spreads all start and open there, Ctrl+K finds anything. every mode has the same layout as an illustration app: menus up top, tools on the left, Properties / Layers / Libraries on the right, help bar and status bar at the bottom, right-click for the rest. Symbols & Icons has NATO, troop marks, places, Lucide, Tabler and your own icons (SVG, PNG, JPEG, WebP, checked first). pictures you put in a spread from the Library or edit there are kept in `data/writer_pics`, your own icons in `data/icons`.
+- **own window:** `python3 intel.py app` opens Piquet in a window of its own with a tray icon (Open, Pause pulls, Status, Where it connects, Quit). first run asks: this computer, or another Piquet like the Pi by its address. closing the window keeps Piquet running, Quit stops it. needs `pip install pywebview pystray` (Linux also `python3-gi gir1.2-webkit2-4.1` or `4.0`); without them it opens the browser instead. installers that fetch Piquet with git and keep it updating: `tools/build-appimage.sh` (Linux AppImage), `tools\windows\build-installer.ps1` (Windows, Inno Setup; unsigned, so SmartScreen asks: More info, Run anyway), `tools/mac/build-app.sh` (macOS .app and .dmg, needs Python 3.10+ from python.org or brew; unsigned, so the first open is right-click, Open).
 - **offline:** pages open without internet, pulls wait.
 - **known limits:** [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 

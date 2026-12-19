@@ -991,7 +991,13 @@ def setup_install(iid):
     elif iid == "git":
         cmd, mb = (["apt-get", "install", "-y", "git"] if shutil.which("apt-get") else None), 10
     elif iid == "speech":
-        cmd, mb = (["bash", os.path.join(ROOT, "deploy", "install-whisper.sh")] if shutil.which("apt-get") else None), 500
+        mb = 500
+        if WINDOWS or MAC:
+            # No sudo: winget and Homebrew install for this user, and the rest goes in Piquet's own models folder.
+            cmd = [sys.executable, os.path.join(ROOT, "deploy", "install-whisper.py")]
+            steps = [(False, cmd)]
+        else:
+            cmd = ["bash", os.path.join(ROOT, "deploy", "install-whisper.sh")] if shutil.which("apt-get") else None
     else:
         return "Piquet cannot install that itself. Use the command shown."
     if not cmd:
@@ -1842,16 +1848,28 @@ def desktop_launchers(home=None, force=False):
             os.remove(os.path.join(d, "piquet-force-quit.desktop"))     # made by the first version of this, now in the header
         except OSError:
             pass
+    # The launcher opens Piquet's own window (intel.py app, which falls back to the browser): one made earlier to open
+    # the browser is brought up to date where it still is; a deleted one stays deleted.
+    exe_app = f'"{sys.executable}" "{ENTRY}" app'
+    for d in (os.path.join(home, "Desktop"), os.path.join(home, ".local", "share", "applications")):
+        f = os.path.join(d, "piquet.desktop")
+        try:
+            with open(f, encoding="utf-8") as fh:
+                old = fh.read()
+            if "xdg-open" in old:
+                with open(f, "w", encoding="utf-8") as fh:
+                    fh.write(re.sub(r"(?m)^Exec=.*$", lambda _: "Exec=" + exe_app, old).replace("Comment=Open Piquet in the browser", "Comment=Piquet in its own window"))
+        except OSError:
+            pass
     if kv_get("desktop_launchers") and not force:
         return []
     desk = os.path.join(home, "Desktop")
     apps = os.path.join(home, ".local", "share", "applications")
     if not os.path.isdir(desk) and not os.path.isdir(os.path.join(home, ".config")):
         return []          # no desktop session on this machine
-    url = f"http://localhost:{CFG.get('port', 8787)}"
     icon = os.path.join(ROOT, "web", "icon-512.png")
     files = {
-        "piquet.desktop": ("Piquet", "Open Piquet in the browser", f'sh -c "xdg-open {url} || x-www-browser {url}"', "Network;News;"),
+        "piquet.desktop": ("Piquet", "Piquet in its own window", exe_app, "Network;News;"),
     }
     made = []
     for d in (apps, desk):
@@ -2060,7 +2078,7 @@ def system_info():
     st = storage()
     n = notify_cfg()
     return {"app": APP, "version": VERSION, "build": BUILD, "pid": os.getpid(), "started": STARTED,
-            "uptime": time.time() - STARTED, "service": running_as_service(), "run_by": service_label(), "svc": service_state(), "python": sys.version.split()[0],
+            "uptime": time.time() - STARTED, "service": running_as_service(), "run_by": service_label(), "svc": service_state(), "app": __import__("piquet.desktop", fromlist=["app_status"]).app_status(), "python": sys.version.split()[0],
             "platform": sys.platform, "busy": STATE["busy"], "storage": st, "disk_mb": disk_mb(),
             "month_gb": round(month_used() / 1e9, 2), "over": over_budget(), "mode": usage_mode(),
             "budget_gb": usage_cfg()["budget_gb"], "bw": bw_view(), "updates": update_view(),

@@ -254,7 +254,7 @@ ABILITIES = {"work": "Work on traces and profiles", "notes": "Notes, cork boards
              "arrange": "Arrange pages", "dossiers": "Dossiers and sends", "editorial": "Editorial", "sources": "Edit sources",
              "settings": "Settings", "system": "System (update, restart, stop, purge)", "log": "Log", "maps": "Make maps",
              "prose_edit": "Edit PROSE issues and their findings", "prose_sign": "Sign off PROSE issues (signing editor)"}
-ABILITY_PAGE = {"maps": ("maps", "graphics"), "sources": "sources", "dossiers": "dossiers", "editorial": "pubs", "settings": "settings", "system": "system", "log": ("log", "tests")}
+ABILITY_PAGE = {"maps": ("maps", "graphics", "studio"), "sources": "sources", "dossiers": "dossiers", "editorial": ("pubs", "studio"), "prose_edit": "studio", "settings": "settings", "system": "system", "log": ("log", "tests")}
 BUILTIN_PROFILES = {
     "owner": {"name": "Owner", "owner": True, "pages": list(ACCESS_PAGES), "abilities": list(ABILITIES),
               "about": "Everything, including the host-only controls"},
@@ -336,6 +336,7 @@ def device_access(dev):
         p = dict(p, owner=False)
     had = set(p["pages"]) | ({"overview"} if "brief" in p["pages"] else set())
     pages = [k for k in ACCESS_PAGES if k in had] + [pg for a in ab if a in ABILITY_PAGE for pg in ((ABILITY_PAGE[a],) if isinstance(ABILITY_PAGE[a], str) else ABILITY_PAGE[a])]
+    pages = list(dict.fromkeys(pages))
     out = {"device": dev, "profile": p["id"], "name": p["name"], "owner": bool(p.get("owner")), "host": dev == "host",
            "pages": pages, "abilities": ab, "toured": dev == "host" or bool((devices().get(dev) or {}).get("toured")), "lock": "",
            "start": (devices().get(dev) or {}).get("start") or "" if dev != "host" else "", "screen": screen_of(dev)}
@@ -569,8 +570,8 @@ _R = {
     "GET": {
         "open": ["/api/access/request", "/", "/index.html", "/api/status", "/api/jobs", "/api/flags", "/api/display", "/api/notes", "/api/changes", "/api/pic", "/api/codemap", "/api/access", "/api/me",
                  "/api/pages", "/api/profile", "/api/estimate"],
-        "read": ["/api/browse", "/api/turnover", "/api/view", "/api/timezones", "/api/picture", "/api/event", "/api/hot", "/api/topics", "/api/geo", "/api/briefs", "/api/report",
-                 "/api/report/file", "/api/report/options", "/api/spread/pics", "/api/spread/pic",
+        "read": ["/api/browse", "/api/studio/start", "/api/symbols", "/api/icons/file", "/api/turnover", "/api/view", "/api/timezones", "/api/picture", "/api/event", "/api/hot", "/api/topics", "/api/geo", "/api/briefs", "/api/report",
+                 "/api/report/file", "/api/report/options", "/api/spread/pics", "/api/spread/pic", "/api/spread/lib",
                  "/api/popout", "/api/pastscan", "/api/balance", "/api/balance/file", "/api/balance/scope", "/api/balance/log", "/api/costs", "/api/writer/held", "/api/writer/get", "/api/writer/source", "/api/writer/drafts", "/api/writer/search"],
         "page:overview": ["/api/brief", "/api/encbrief", "/api/brief.txt", "/api/brief.doc"],
         ("page:briefshow", "page:overview"): ["/api/briefshow", "/api/display/show", "/api/display/v", "/api/display/item"],
@@ -621,9 +622,10 @@ _R = {
         ("ab:settings", "ab:work"): ["/api/stack/seen", "/api/stack/close", "/api/stack/check", "/api/stack/reopen"],
         ("ab:settings",): ["/api/stack/host/save", "/api/stack/host/delete", "/api/stack/item/save", "/api/stack/item/retire", "/api/stack/item/restore",
                         "/api/stack/import/preview", "/api/stack/import/save", "/api/stack/cfg"],
-        "page:library": ["/api/library/send", "/api/agents/propose"],
+        "page:library": ["/api/library/send", "/api/library/pickfor", "/api/agents/propose"],
+        ("ab:maps", "ab:editorial", "ab:prose_edit"): ["/api/icons/add", "/api/icons/delete"],
         "page:cip": ["/api/shift/mark", "/api/shift/looked", "/api/shift/handover"],
-        "ab:maps": ["/api/encyclopedia/custom/make", "/api/encyclopedia/custom/drop", "/api/graphics/mapedit", "/api/graphics/save", "/api/graphics/delete", "/api/graphics/deletemany", "/api/graphics/duplicate", "/api/graphics/draft", "/api/graphics/render", "/api/maps/save", "/api/maps/delete", "/api/maps/picup", "/api/maps/elev", "/api/maps/duplicate", "/api/maps/printup", "/api/maps/book/make", "/api/maps/book/drop", "/api/offline/start", "/api/offline/stop", "/api/offline/remove"],
+        "ab:maps": ["/api/encyclopedia/custom/make", "/api/encyclopedia/custom/drop", "/api/graphics/mapedit", "/api/graphics/save", "/api/graphics/pic", "/api/graphics/delete", "/api/graphics/deletemany", "/api/graphics/duplicate", "/api/graphics/draft", "/api/graphics/render", "/api/maps/save", "/api/maps/delete", "/api/maps/picup", "/api/maps/elev", "/api/maps/duplicate", "/api/maps/printup", "/api/maps/book/make", "/api/maps/book/drop", "/api/offline/start", "/api/offline/stop", "/api/offline/remove"],
         "ab:log": ["/api/timings/clear", "/api/test/start", "/api/test/client", "/api/test/end", "/api/test/delete", "/api/test/mark", "/api/acceptance/mark", "/api/acceptance/check"],
         "ab:pull": ["/api/evidence/cleanproof", "/api/evidence/build", "/api/evidence/rollback", "/api/evidence/retire", "/api/evidence/resolve", "/api/claims/trace", "/api/library/themes", "/api/encyclopedia/build", "/api/encyclopedia/portrait", "/api/encyclopedia/draw", "/api/encyclopedia/rebuild", "/api/encyclopedia/month", "/api/run", "/api/baseplan/start", "/api/baseplan/stop", "/api/topic", "/api/incbf/start", "/api/incbf/stop", "/api/pastscan/start", "/api/pastscan/stop", "/api/balance/start", "/api/balance/stop", "/api/pla/fill", "/api/pla/import", "/api/encounters/import", "/api/pla/stop", "/api/geonames/start", "/api/geonames/stop", "/api/aircraft/set", "/api/sats/set", "/api/balance/un", "/api/forces/fetch", "/api/forces/read", "/api/forces/confirm", "/api/forces/import", "/api/forces/import/confirm", "/api/strikes/import", "/api/strikes/import/confirm", "/api/strikes/tally/delete", "/api/specs", "/api/event/check", "/api/simplycyber",
                     "/api/handoff", "/api/brief", "/api/entity/refresh", "/api/entity/job", "/api/trace/run", "/api/trace/wayback",
@@ -634,7 +636,7 @@ _R = {
                     "/api/entity/notthem", "/api/entity/delete"],
         "ab:notes": ["/api/notes/save", "/api/notes/delete", "/api/board/save", "/api/board/image", "/api/board/article",
                      "/api/report", "/api/report/make", "/api/report/delete", "/api/writer/crawl", "/api/writer/make", "/api/writer/save",
-                     "/api/writer/source", "/api/writer/read", "/api/writer/cite", "/api/writer/pic", "/api/writer/send", "/api/live/ops", "/api/live/hi", "/api/live/leave",
+                     "/api/writer/source", "/api/writer/read", "/api/writer/cite", "/api/writer/pic", "/api/writer/lib", "/api/writer/send", "/api/live/ops", "/api/live/hi", "/api/live/leave",
                      "/api/live/ask", "/api/live/start", "/api/live/end", "/api/live/enter", "/api/live/answer", "/api/live/set"],
         "ab:dossiers": ["/api/encyclopedia/send", "/api/library/editions", "/api/gfxpush/make", "/api/gfxpush/send", "/api/graphics/send", "/api/graphics/sendmany", "/api/graphics/wormhole/start", "/api/graphics/wormhole/job", "/api/maps/send", "/api/maps/wormhole/start", "/api/maps/wormhole/job", "/api/dossiers/save", "/api/dossiers/discover", "/api/dossiers/preview", "/api/dossiers/encpages/add", "/api/dossiers/quick",
                         "/api/dossiers/attachment", "/api/dossiers/next", "/api/dossiers/attachsize", "/api/dossiers/controls",
@@ -663,7 +665,7 @@ _R = {
         "ab:prose_edit": ["/api/encounters/prose", "/api/prose/dispose", "/api/prose/edit", "/api/prose/undo", "/api/prose/revert", "/api/prose/reassess", "/api/prose/op", "/api/prose/piqb", "/api/prose/online"],
         "ab:prose_sign": ["/api/library/signoff", "/api/prose/candidate", "/api/prose/revoke"],
         "ab:system": ["/api/quarantine", "/api/claims", "/api/checks/start", "/api/checks/stop", "/api/checks/delete", "/api/checkupdate", "/api/selfupdate", "/api/updatecheck", "/api/purge", "/api/fingerprints/purge",
-                      "/api/setup/install", "/api/setup/optout", "/api/sizelimit/run", "/api/system/restart", "/api/system/kill", "/api/system/service", "/api/system/stop", "/api/system/resume", "/api/setup/start",
+                      "/api/setup/install", "/api/setup/optout", "/api/sizelimit/run", "/api/system/restart", "/api/system/kill", "/api/system/service", "/api/system/app", "/api/system/stop", "/api/system/resume", "/api/setup/start",
                       "/api/system/stoppull", "/api/system/skiptopic", "/api/system/pause", "/api/system/pausepull",
                       "/api/system/sweep"],
         # Live acceptance checks send keyed sources their own test, as the Keys card's Test does: the owner's.

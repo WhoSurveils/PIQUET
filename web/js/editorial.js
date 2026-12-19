@@ -6,7 +6,8 @@ const ED = { cut: [], cutDone: new Set(), host: null, meta: null, s: null, sel: 
 const edFrame = () => $("#edframe"), edMsg = t => { $("#edmsg").textContent = t; };
 const edSend = o => edFrame().contentWindow && edFrame().contentWindow.postMessage({ ed: 1, ...o }, "*");
 const edPlan = () => ED.s.plan, edBlock = () => (edPlan().blocks || []).find(b => b.id === ED.sel);
-const edOn = p => edPlan().blocks.filter(b => b.p === p);
+// A page's drawing lies over the page and takes no room, so it is never counted among the blocks on it.
+const edOn = p => edPlan().blocks.filter(b => b.p === p && b.k !== "ink");
 const edId = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 function edKeep() { ED.undo.push(JSON.stringify(ED.s)); if (ED.undo.length > 40) ED.undo.shift(); ED.redo = []; $("#edundo").disabled = false; $("#edredo").disabled = true; }
 function edStep(from, to) { const last = from.pop(); if (!last) return; to.push(JSON.stringify(ED.s)); ED.s = JSON.parse(last); edPut(); $("#edundo").disabled = !ED.undo.length; $("#edredo").disabled = !ED.redo.length; ED.sel = null; ED.story = null; edSend({ sel: null }); edStage(); edDraw(); }
@@ -34,7 +35,7 @@ function edLabel(b) { const L = ED.studio.layouts, v = b.v || {};
   return b.label || ({ text: "Text", head: "Bottom line", map: "Map", slot: "Open spot", pic: "Picture", toc: "Contents", nums: "The numbers", seal: "Sealed message", sign: "Sign-off", aff: "Affiliates", who: "People", mast: "Masthead", heat: "Heat map", art: "Article" })[b.k] || "Block"; }
 // Where every block stands, and for one with something new, what to show until it is drawn for real: a story
 // card or text as it will read, anything else marked as waiting.
-const edGeo = () => ({ pages: edPlan().pages, blocks: edPlan().blocks.map(b => { const was = ED.drawn[b.id], same = was === edSig(b), live = ["card", "text", "pic"].includes(b.k); return { id: b.id, k: b.k, text: b.text, p: b.p, x: b.x, y: b.y, w: b.w, h: b.h, label: edLabel(b), mini: same || (was !== undefined && !live) ? null : edStand(b), chg: !same && was !== undefined && !live }; }) });
+const edGeo = () => ({ pages: edPlan().pages, ink: edPlan().blocks.filter(b => b.k === "ink").map(b => ({ id: b.id, p: b.p, s: (b.v || {}).s || [] })), blocks: edPlan().blocks.filter(b => b.k !== "ink").map(b => { const was = ED.drawn[b.id], same = was === edSig(b), live = ["card", "text", "pic"].includes(b.k); return { id: b.id, k: b.k, text: b.text, p: b.p, x: b.x, y: b.y, w: b.w, h: b.h, label: edLabel(b), mini: same || (was !== undefined && !live) ? null : edStand(b), chg: !same && was !== undefined && !live }; }) });
 function edStage(sync = true) { ED.dirty = true; $("#edsize").textContent = ""; if (sync) edSend({ sync: edGeo() }); edBar(); if (ED.live) { clearTimeout(ED.lt); ED.lt = setTimeout(() => { if (ED.dirty) edUpdate(); }, 900); } }
 // A section block taken away, or a page holding one, takes its section's leftovers with it: they run
 // on no more, so no page comes back for them. Put back undoes it.
@@ -110,6 +111,8 @@ function edOnMsg(e) {
   if (e.source !== edFrame().contentWindow || !e.data || !e.data.ed || !$("#edstudio").open) return;
   const m = e.data, find = id => edPlan().blocks.find(q => q.id === id);
   if (!["page", "act"].includes(m.t)) edMenuOff();
+  // A tap in the page closes a right-click menu left open, as a click anywhere else does.
+  if (!["page", "act", "ready", "ctx", "uz"].includes(m.t)) stMenuClose();
   if (m.t === "ready") { ED.meta = m.meta; ED.drawing = false;
     // A redrawn frame starts fitted: put back the zoom and where it was scrolled to.
     if ((ED.uz || 1) > 1) edSend({ uz: ED.uz, sx: ED.usx || 0, sy: ED.usy || 0 });
@@ -133,8 +136,13 @@ function edOnMsg(e) {
   else if (m.t === "sel") { if (ED.sel === m.id && !m.id) return; ED.sel = m.id; ED.story = ED.keep || null; ED.keep = null; ED.pop = ""; const b = edBlock(); if (b) ED.page = b.p; edDraw(); }
   else if (m.t === "story") { ED.sel = m.id; ED.story = m.key; ED.pop = ""; edDraw(); }
   else if (m.t === "tap") { ED.page = m.p; edTap(m); }
+  else if (m.t === "ctx") { ED.page = m.p; edPageMenu(m); }
+  else if (m.t === "ink") { ED.page = m.p; edInkAdd(m.p, m.s); }
+  else if (m.t === "inkdel") { edInkDrop(m.p, m.i); }
   // A block tapped (or a story in it): its own menu where the finger landed.
   else if (m.t === "btap") { const b = find(m.id); if (!b || ED.tool) return; ED.page = m.p; edBlockMenu(b, m, edSpotOf(b)); }
+  else if (m.t === "dropat" && ED.dropPics) { const files = ED.dropPics, on = m.on && find(m.on), g = on ? null : edGap(m.p, m.c, m.r); ED.dropPics = null; ED.page = m.p;
+    edPicFiles(files, on && on.k === "slot" ? edSpotOf(on) : g ? { ...edTrim({ ...g, tap: m.r }, 10), fixed: true } : edNextSpot(m.p)).catch(err => edMsg(err.message)); }
   else if (m.t === "dropat") { const on = m.on && find(m.on), g = on ? null : edGap(m.p, m.c, m.r), r = ED.drag_; ED.drag_ = null; ED.page = m.p; if (r) edDockPut(r, on && on.k === "slot" ? edSpotOf(on) : g ? { ...edTrim({ ...g, tap: m.r }, r.items && r.items.length > 1 ? 24 : 12), fixed: true } : edNextSpot(m.p)); }
   else if (m.t === "cover") { const st = ED.s.cover === true ? "map" : ED.s.cover; if (st && edCoverToBlocks(st)) { edMsg("The cover is in blocks now: tap any part of it."); return; } ED.tab = "Issue"; ED.sub.Issue = "Covers"; edDraw(); }
   else if (m.t === "fav") edChange(x => { x.fav = { ...(x.fav || {}), x: m.x, y: m.y }; });
@@ -159,6 +167,7 @@ function edKey(m) { const b = edBlock();
   if (m.ctrl && m.k.toLowerCase() === "z") return m.sh ? edStep(ED.redo, ED.undo) : edStep(ED.undo, ED.redo);
   if (m.ctrl && m.k.toLowerCase() === "y") return edStep(ED.redo, ED.undo);
   if (edShort(m.k, m.ctrl, m.sh)) return;
+  if (ED.tool && !m.ctrl && /^v$/i.test(m.k)) return edArm("");
   if (m.k === "Escape") { edMenuOff(); if (ED.tool) return edArm(""); ED.sel = null; ED.story = null; edSend({ sel: null }); return edDraw(); }
   if (!b) return;
   if (m.k.toLowerCase() === "d" && !m.sh) return edDup(b);
@@ -199,6 +208,8 @@ const edFit = sh => { const l = edLayouts(sh)[0]; if (l) edPourSheet(sh, l[0]); 
 function edAddPage() { edChange(x => { const P = x.plan, rows = edSheets(), sh = edSheet(), i = rows.indexOf(sh), at = edFrom(sh) + sh.n;
     P.blocks.forEach(b => { if (b.p >= at) b.p += 1; }); rows.splice(i + 1, 0, { id: edId("sh"), t: "", n: 1, src: [], lay: "" }); P.pages += 1; ED.page = at; ED.sel = null; });
   ED.view = "book"; edSend({ view: "book", p: ED.page }); edBar(); }
+// A new page after this one, made an infographic, with its panel open to pick what it is of.
+function edAddGfxPage() { edAddPage(); edSetType(edSheet(), "infographic"); ED.tab = "Pages"; ED.sub.Pages = "This page"; edDraw(); }
 function edDropSheet(sh) { edChange(x => { const P = x.plan, rows = edSheets(), a = edFrom(sh), n = sh.n;
     if (rows.length < 2) { P.blocks = []; Object.assign(sh, { t: "", n: 1, src: [], lay: "" }); P.pages = 1; ED.page = 0; ED.sel = null; return; }
     P.blocks = P.blocks.filter(b => b.p < a || b.p >= a + n).map(b => b.p >= a + n ? { ...b, p: b.p - n } : b); rows.splice(rows.indexOf(sh), 1); P.pages -= n; ED.page = Math.max(0, Math.min(a, P.pages - 1)); ED.sel = null; }); }
@@ -343,6 +354,44 @@ function edTap(m) { const b = m.id && edPlan().blocks.find(q => q.id === m.id);
   if (b && !m.add && b.k !== "slot") return edBlockMenu(b, m, sp);
   edAddMenu(m, sp, b);
 }
+// Right-click on a page: the editor's own menu, for the block under the pointer and the page it is on.
+// A page's stories as headline and event id, for an infographic made from them.
+function edPageStories(p) { const seen = new Set(); return edOn(p).flatMap(b => (b.stories || []).map(q => ({ h: q.h || q.label || "", key: q.key || "" }))).filter(q => q.h && !seen.has(q.h) && seen.add(q.h)).slice(0, 60); }
+function edPageHeads(p) { return edOn(p).flatMap(b => [edLabel(b), ...((b.stories || []).map(q => q.h || q.label || ""))]).filter(h => h && h.length > 12).slice(0, 60); }
+function edPageMenu(m) {
+  const b = m.id && edPlan().blocks.find(q => q.id === m.id), f = $("#edframe").getBoundingClientRect(), x = f.left + m.fx * f.width, y = f.top + m.fy * f.height;
+  const sp = b ? edSpotOf(b) : edGap(m.p, m.c, m.r), act = a => () => edBlockAct(b, { bm: a });
+  const items = [];
+  if (b && b.k !== "slot") {
+    if (b.id !== ED.sel) { ED.sel = b.id; edSend({ sel: b.id }); }
+    items.push({ label: "Edit", run: act("edit") });
+    if (ED_SWAPS.has(b.k)) items.push({ label: "Swap story…", run: act("swap") });
+    if (["card", "part", "art", "item"].includes(b.k)) items.push({ label: "Picture on or off", run: act("pic") });
+    if (b.k === "pic" && (b.v || {}).src) items.push({ label: "Edit picture…", run: () => edPicEdit(b) }, { label: "Credit…", run: async () => { const c = await picCredit((b.v || {}).cr || ""); edChange(() => { b.v = { ...b.v, cr: c }; }); } });
+    items.push({ label: "Width", sub: [["Full", 12], ["Half", 6], ["Third", 4], ["Quarter", 3]].map(([t, w]) => ({ label: t, run: () => edBlockAct(b, { bm: "w", v: w }) })) });
+    items.push({ label: "Text", sub: [{ label: "Larger", run: () => edBlockAct(b, { bm: "z", d: 1 }) }, { label: "Smaller", run: () => edBlockAct(b, { bm: "z", d: -1 }) }] });
+    items.push("-");
+  }
+  if (sp) items.push({ label: "Add here…", run: () => edAddMenu({ ...m, add: 1 }, sp, b) });
+  items.push({ label: "Draw on this page", run: () => edArm("pen") });
+  if (edInkOf(m.p)) items.push({ label: "Clear the drawing on this page", run: () => edInkDrop(m.p, edInkOf(m.p).v.s.map((_, i) => i)) });
+  items.push({ label: "Add a page", run: edAddPage }, { label: "New infographic page", run: edAddGfxPage });
+  items.push("-");
+  items.push({ label: "Make an infographic from this page", run: () => edMakeGfx(m.p) });
+  items.push({ label: "Make a PROSE issue from this page", run: () => edMakeProse(m.p) });
+  if (b && b.k !== "slot") items.push("-", { label: "Remove", danger: true, run: act("del") });
+  stMenu(x, y, items);
+}
+async function edMakeGfx(p) {
+  const st = edPageStories(p), stories = st.length ? st : edPageHeads(p).map(h => ({ h, key: "" })); if (!stories.length) return edMsg("This page has no stories to draw from.");
+  try { const g = await post("/api/graphics/draft", { stories }); location.hash = "#graphics=" + g.id; } catch (e) { edMsg(e.message); }
+}
+async function edMakeProse(p) {
+  const heads = edPageHeads(p); if (!heads.length) return edMsg("This page has no stories to draw from.");
+  let r; try { r = await post("/api/library/pickfor", { heads }); } catch (e) { return edMsg(e.message); }
+  if (!(await askData("libsend", { pick: r.pick.join(","), mode: "pdf" }, null, `Build PROSE: ${r.name}`))) return;
+  try { await post("/api/library/send", { pick: r.pick, mode: "pdf", layout: "screen" }); edMsg(`Building a PROSE issue on ${r.name}. It opens under PROSE when it is ready.`); } catch (e) { edMsg(e.message); }
+}
 function edMenuAt(M, m) { const f = $("#edframe").getBoundingClientRect(); M.hidden = false; const x = m.fx * f.width, y = m.fy * f.height;
   M.style.left = Math.max(6, Math.min(f.width - M.offsetWidth - 6, x + 6)) + "px"; M.style.top = Math.max(6, Math.min(f.height - M.offsetHeight - 6, y + 6)) + "px"; }
 const ED_SWAPS = new Set(["card", "art"]);
@@ -382,10 +431,19 @@ function edBlockAct(b, D) {
 }
 function edAddMenu(m, sp, b) {
   const f = $("#edframe").getBoundingClientRect(), M = $("#edmenu"), name = ED.last ? edSrcName(ED.last) : ""; ED.mspot = sp;
-  M.innerHTML = `${name ? `<button type="button" data-go="more">${edIco("article")}<span>More from ${esc(name)}</span></button>` : ""}${[["article", "Article"], ["source", "Source"], ["text", "Text"], ["image", "Photos"], ["blocks", "Elements"], ["layout", "Spots"]].map(([k, t]) => `<button type="button" data-go="${k}">${edIco(k)}<span>${t}</span></button>`).join("")}
+  M.innerHTML = `${name ? `<button type="button" data-go="more">${edIco("article")}<span>More from ${esc(name)}</span></button>` : ""}${[["article", "Article"], ["source", "Story list"], ["text", "Text"], ["image", "Photos"], ["blocks", "Elements"], ["gfx", "Infographic page"], ["layout", "Spots"]].map(([k, t]) => `<button type="button" data-go="${k}">${edIco(k)}<span>${t}</span></button>`).join("")}
     ${b ? `<div class="edmsplit">${[[2, 1, "2 across"], [1, 2, "2 down"], [3, 1, "3 across"], [2, 2, "4 squares"]].map(([c, r, t]) => `<button type="button" data-splitc="${c}" data-splitr="${r}" title="${t}" aria-label="${t}">${edMini(edSplit({ x: 0, y: 0, w: 12, h: 24 }, c * r, 1, 1).map(q => [q.x, q.y, q.w, q.h]))}</button>`).join("")}</div><button type="button" data-go="drop">Remove this spot</button>` : ""}`;
   M.hidden = false; const x = m.fx * f.width, y = m.fy * f.height; M.style.left = Math.max(6, Math.min(f.width - M.offsetWidth - 6, x + 6)) + "px"; M.style.top = Math.max(6, Math.min(f.height - M.offsetHeight - 6, y + 6)) + "px"; }
-function edArm(t) { ED.tool = t; edSend({ tool: t }); edRail(); }
+function edArm(t) { ED.tool = t; edSend({ tool: t, ink: inkIsTool(t) ? inkStyle(t) : undefined }); edRail(); edInkBar(); edChrome(); }
+// Draw: the pen stays in hand stroke after stroke (Esc, V or Done gives the pointer back). A page's strokes are one
+// drawing block over the whole page, printed over everything on it.
+function edInkBar() { const el = $("#edinkbar"); if (!el) return; el.hidden = !inkIsTool(ED.tool); if (!el.hidden) inkBar(el, ED.tool, t => edArm(t)); }
+const edInkOf = p => edPlan().blocks.find(b => b.k === "ink" && b.p === p);
+function edInkAdd(p, st) { edKeep(); let b = edInkOf(p);
+  if (!b) edPlan().blocks.push(b = { id: edId("b"), k: "ink", s: "", i: 0, p, x: 0, y: 0, w: 12, h: 24, img: false, d: "", z: 0, tone: "", title: "", text: "", a: "", o: {}, v: { s: [] }, src: "", r: 0 });
+  b.v = b.v || {}; b.v.s = [...(b.v.s || []), st].slice(-400); ED.drawn[b.id] = edSig(b); edStage(); }
+function edInkDrop(p, idx) { const b = edInkOf(p); if (!b) return; edKeep(); const gone = new Set(idx); b.v.s = (b.v.s || []).filter((_, i) => !gone.has(i));
+  if (!b.v.s.length) edPlan().blocks.splice(edPlan().blocks.indexOf(b), 1); else ED.drawn[b.id] = edSig(b); edStage(); }
 const edCatP = from => (ED.cat[from] && !ED.cat[from].wait ? Promise.resolve(ED.cat[from]) : ED.host.fetch(`catalog&src=${encodeURIComponent(from)}`).then(b => b.text()).then(t => (ED.cat[from] = JSON.parse(t))));
 function edExtras() { const L = ED.studio.layouts, desk = edEls({ s: "desk" }), X = edElexEls(); return [{ key: "summary", label: L.source_extra.summary, tabs: edEls({ s: "summary" }) }, ...(desk[0].items.length ? [{ key: "desk", label: L.source_extra.desk, tabs: desk }] : []), ...(X ? [{ key: "elex", label: L.source_extra.elex || "Election results", tabs: X }] : []), ...(ED.studio.cal ? [{ key: "cal", label: L.source_extra.cal || "Coming up", tabs: edCalEls() }] : []), ...(ED.studio.dep ? [{ key: "dep", label: L.source_extra.dep || "Deployments", tabs: edDepEls() }] : []), ...(ED.studio.com ? [{ key: "com", label: L.source_extra.com || "Commands", tabs: edComEls() }] : []), ...((ED.studio.bal || {}).on ? [{ key: "bal", label: L.source_extra.bal || "Military balance", tabs: edBalEls() }] : []), ...(ED.studio.boards || []).map(B => ({ key: "bd:" + B.owner, label: `${L.source_extra.board || "Cork board"} · ${B.name}`, tabs: edBoardEls(B.owner) })), ...(ED.studio.reports || []).map(R => ({ key: "rp:" + R.id, label: `${L.source_extra.rep || "Report"} · ${R.title}`, tabs: edReportEls(R.id) })), ...(ED.studio.profiles || []).map(P => ({ key: "pf:" + P.owner, label: `${P.kind === "Story trace" ? "Story trace" : L.source_extra.prof || "Profile"} · ${P.name}`, tabs: edProfEls(P.owner) }))]; }
 const edReport = id => (ED.studio.reports || []).find(R => R.id === id);
@@ -412,6 +470,7 @@ async function edFlow(kind, sp) { edMenuOff(); sp = sp || edNextSpot() || null;
   if (kind === "drop") return edDrop_(sp.id);
   if (kind === "text") { const ids = edPlace(sp && edTrim(sp, 6), [{ k: "text", title: "", text: "", v: { st: "body" } }]); ED.sel = ids[0]; edSend({ sel: ids[0], edit: ids[0] }); edDraw(); return; }
   if (kind === "image") return edPicPick(sp);
+  if (kind === "gfx") return edAddGfxPage();
   if (kind === "layout") { ED.spot = sp; ED.tab = "Page"; ED.sub.Page = "Spots"; edDraw(); return; }
   if (kind === "blocks") { ED.spot = sp; ED.tab = "Elements"; ED.sub.Elements = "Sections"; edDraw(); return; }
   const r = await storyPick({ ...edPicks(), mode: kind === "source" ? "source" : "article", x: kind === "more" ? ED.last : null, as0: ED.as }); if (!r) return;
@@ -432,9 +491,12 @@ async function edBreak(b) { const x = { s: b.s, from: b.src || "" }, tab = ((awa
 function edStoryPieces(b) { const sp = edSpotOf(b), v = b.v || {}, x = { s: b.s, from: b.src || "" }, it = { key: v.key, label: (v.snap || {}).h, ...(v.snap || {}), t: (v.snap || {}).t, u: (v.snap || {}).u, by: (v.snap || {}).by, level: (v.snap || {}).lv, m: (v.snap || {}).m }; ED.sel = null; edPlace(sp, edPieces(x, it, b.i), 2, 2); }
 async function edSwapStory(b) { const r = await storyPick({ ...edPicks(), mode: "article", one: true, x: b.s ? { s: b.s, from: b.src || "" } : ED.last }); if (!r || !r.items[0]) return; const n = edCardOf(r.x, r.items[0], r.items[0].i, (b.v || {}).ct || "article");
   edChange(() => { Object.assign(b, { s: n.s, src: n.src, i: n.i }); b.v = { ...b.v, key: n.v.key, snap: n.v.snap, h: "", t: "", u: "" }; }); ED.last = r.x; }
+// A text block's own type as inline style, the same as the page prints it.
+const ED_FONTS = { serif: "'Liberation Serif','DejaVu Serif',Georgia,serif", sans: "'Liberation Sans','DejaVu Sans',Arial,sans-serif", mono: "'DejaVu Sans Mono','Liberation Mono',monospace" };
+const edTextCss = v => [v.al ? `text-align:${v.al}` : "", ED_FONTS[v.ff] ? `--tf:${ED_FONTS[v.ff]}` : "", v.b ? "--tw:700" : "", v.it ? "--ts:italic" : "", v.c ? `color:${v.c}` : "", v.f ? `background:${v.f}` : ""].filter(Boolean).join(";");
 // What a block shows until Update editorial draws it.
 function edStand(b) { const v = b.v || {}, q = v.snap || {}, cut = (t, n) => t.length > n ? t.slice(0, n).trim() + "…" : t;
-  if (b.k === "text") return `<div class="edt${v.st ? " plain" : ""}"${v.st ? ` data-st="${v.st}"` : ""}${v.al ? ` style="text-align:${v.al}"` : ""}>${b.title ? `<h3>${esc(b.title)}</h3>` : ""}<p>${esc(b.text || "")}</p></div>`;
+  if (b.k === "text") return `<div class="edt${v.st ? " plain" : ""}"${v.st ? ` data-st="${v.st}"` : ""} style="${esc(edTextCss(v))}">${b.title ? `<h3>${esc(b.title)}</h3>` : ""}<p>${esc(b.text || "")}</p></div>`;
   if (b.k === "pic") return v.src ? `<figure class="bpic"><img${v.fit === "contain" ? ' class="ct"' : ""} src="${esc(v.src)}" alt=""></figure>` : esc(edLabel(b));
   if (b.k !== "card") return esc(edLabel(b));
   const h = v.h || q.h || "", t = v.t || q.t || "", ct = v.ct, ph = v.src ? `<img class="pic" src="${esc(v.src)}" alt="">` : `<span class="pic ph"></span>`, by = [q.by, q.m].filter(Boolean)[1] || q.by || "";
@@ -501,20 +563,21 @@ function pkDraw() { const O = PK.o, B = O.dock ? $("#edpanel") : $("#pickb"), cl
   const pol = fb === "m:politics" && PF ? `<div class="form edf pkpol">${[["d", "Desk"], ["w", "Where"], ["k", "Kind"], ["t", "Subject"]].map(([k, l]) => `<label>${l}<select data-pkpol="${k}">${edOpt({ "": "Any", ...PF[k] }, pq.get(k) || "")}</select></label>`).join("")}</div>` : "";
   const spread = /^[wgc]:/.test(fb || "") ? `<div class="row"><button type="button" class="small" data-pkspread="spread">Make a spread</button><button type="button" class="small" data-pkspread="expose">Make an exposé</button><button type="button" class="small" data-write="${esc((fb || "").split("?")[0])}">Write a spread</button></div>` : "";
   const from = O.froms && PK.step === "src" ? `<div class="form edf"><label>From<select data-pkfrom="1">${edOpt(O.froms, fb)}</select></label></div>${pol}${spread}` : "";
+  if (PK.step === "first" && O.dock && O.mode !== "source") PK.step = "src";
   if (PK.step === "first") { const s0 = pkSecs().find(s => pkLists(s).some(t => (t.items || []).length)); if (s0) { PK.x = { s: s0.key, from: PK.from }; PK.step = "arts"; } else PK.step = "src"; }
   if (PK.step === "src") { const secs = pkSecs();
-    h = `<div class="pkh"><h2>${O.mode === "source" ? "Add a source" : "Which source?"}</h2><span class="spacer"></span>${close}</div>${from}${O.mode === "source" ? "" : `<div class="pkbar"><input type="search" id="pkq0" value="${esc(PK.q)}" placeholder="Search every source" aria-label="Search every source"></div><div id="pkfind" class="pkl"${PK.q.trim() ? "" : " hidden"}></div>`}<div class="pkgrid"${PK.q.trim() && O.mode !== "source" ? " hidden" : ""}>${secs.map(s => { const t = (s.tabs || []).find(q => (q.items || []).length); return `<button type="button" data-pksrc="${esc(s.key)}"><b>${esc(pkName(s))}</b>${t ? `<small>${t.items.length}</small>` : ""}</button>`; }).join("") || `<p class="small muted">Nothing here yet</p>`}</div>
+    h = `<div class="pkh"><h2>${O.mode === "source" ? "Add a story list" : "Find a story"}</h2><span class="spacer"></span>${close}</div>${from}${O.mode === "source" ? "" : `<div class="pkbar"><input type="search" id="pkq0" value="${esc(PK.q)}" placeholder="Search every story" aria-label="Search every story"></div><div id="pkfind" class="pkl"${PK.q.trim() ? "" : " hidden"}></div>`}<div class="pkgrid"${PK.q.trim() && O.mode !== "source" ? " hidden" : ""}>${secs.map(s => { const t = (s.tabs || []).find(q => (q.items || []).length); return `<button type="button" data-pksrc="${esc(s.key)}"><b>${esc(pkName(s))}</b>${t ? `<small>${t.items.length}</small>` : ""}</button>`; }).join("") || `<p class="small muted">Nothing here yet</p>`}</div>
       ${PK.cat.err ? `<p class="small err">${esc(PK.cat.err)}</p>` : ""}`; }
   if (PK.step === "els") { const s = pkSec(); h = `<div class="pkh"><button type="button" data-pkback="1">Back</button><h2>${esc(pkName(s))}</h2><span class="spacer"></span>${close}</div><div class="pkgrid">${(s.tabs || []).map(t => `<button type="button" data-pkel="${esc(t.key)}"><b>${esc(t.label)}</b>${(t.items || []).length ? `<small>${t.items.length}</small>` : ""}</button>`).join("")}</div>`; }
   if (PK.step === "arts") { const s = pkSec(), lv = O.levels || ED.studio.layouts.levels; if (!s) { PK.x = null; PK.step = "first"; return pkDraw(); }
-    h = `<div class="pkh"><h2>${esc(pkName(s))}</h2><span class="spacer"></span>${close}</div>${pkChips()}${pol}
+    h = `<div class="pkh"><h2>${esc(pkName(s))}</h2><span class="spacer"></span>${close}</div>${pkChips()}${pol}${O.dock && !O.one ? `<div class="row"><button type="button" class="small" data-pkwhole="1">Put the whole ${esc(pkName(s))} list here</button><span class="small muted">fills itself with each brief</span></div>` : ""}
       <div class="pkbar"><input type="search" id="pkq" value="${esc(PK.q)}" placeholder="Search" aria-label="Search stories"><span class="pkchips">${lv.map(k => `<button type="button" data-pklv="${k}"${PK.off.includes(k) ? "" : ' class="on"'}>${esc(k[0] + k.slice(1).toLowerCase())}</button>`).join("")}</span></div>
       <div id="pkl" class="pkl"></div><div class="edfoot pkf">${O.one ? "" : `<button type="button" id="pkall"></button>${O.as ? `<label class="small">As <select data-pkas="1">${edOpt({ ...O.as, ...(PK.x.s === "desk" ? {} : { parts: "Image, text and stats apart" }) }, PK.as)}</select></label>` : ""}`}<span class="spacer"></span>${O.dock ? "" : `<button type="button" data-pkx="1">Cancel</button>`}<button type="button" class="primary" id="pkgo" disabled>Put here</button></div>`; }
   const was = $("#pkl") ? $("#pkl").scrollTop : 0; B.innerHTML = h; if (PK.step === "arts") { pkList(); $("#pkl").scrollTop = was; } if (PK.step === "src") pkFind(); }
 // Stories from every section of the source at once, matching the words: a pick opens its section with it ticked.
 function pkFind() { const L = $("#pkfind"), G = L && L.nextElementSibling; if (!L) return; const q = PK.q.trim().toLowerCase(); L.hidden = !q; if (G) G.hidden = !!q; if (!q) return;
   const rows = pkSecs().flatMap(s => (pkLists(s)[0] || { items: [] }).items.map((it, i) => ({ ...it, i, sec: s }))).filter(it => `${it.label} ${it.t || ""} ${it.m || ""} ${it.by || ""}`.toLowerCase().includes(q)).slice(0, 60);
-  L.innerHTML = rows.map(it => `<button type="button" class="pkrow" data-pkfind="${esc(it.sec.key)}" data-pkfit="${esc(it.key)}"><span class="pkth">${picU(it.key, it.u, "")}<span class="dot ${esc(it.level)}"></span></span><span class="pkt"><b>${esc(it.label)}</b><small>${esc([pkName(it.sec), it.by].filter(Boolean).join(" · "))}</small></span></button>`).join("") || `<p class="small muted">No stories</p>`; }
+  L.innerHTML = rows.map(it => `<div class="pkfrow"><button type="button" class="pkrow" data-pkput="${esc(it.sec.key)}" data-pkfit="${esc(it.key)}"><span class="pkth">${picU(it.key, it.u, "")}<span class="dot ${esc(it.level)}"></span></span><span class="pkt"><b>${esc(it.label)}</b><small>${esc([pkName(it.sec), it.by].filter(Boolean).join(" · "))}</small></span></button><button type="button" class="small ghost" data-pkfind="${esc(it.sec.key)}" data-pkfit="${esc(it.key)}">Its list</button></div>`).join("") || `<p class="small muted">No stories</p>`; }
 function pkBind() { $("#pickdlg").oncancel = e => { e.preventDefault(); pkClose(null); }; [$("#pickb"), $("#edpanel")].forEach(pkHook); pkDrag(); }
 const pkDone = r => { if (PK.o.dock) edDockPut(r); else pkClose(r); };
 // A story dragged out of the panel lands where it is let go. The frame is covered while it moves, so the page keeps the pointer.
@@ -532,6 +595,8 @@ function pkHook(B) {
     if (D.pkfromc != null) { PK.from = D.pkfromc; PK.sat = 0; PK.sel = new Map(); if (PK.x) PK.x = { ...PK.x, from: PK.from }; if (PK.step !== "arts") PK.step = "first"; return pkLoad(); }
     if (D.pkspread) return mrOpen((PK.from || "").split("?")[0], null, D.pkspread, true);
     if (D.pkfind) { PK.x = { s: D.pkfind, from: PK.from }; const s = pkSec(), it = s && (pkLists(s)[0] || { items: [] }).items.map((q, i) => ({ ...q, i })).find(q => q.key === D.pkfit); PK.step = "arts"; PK.sel = new Map(it ? [[it.key, it]] : []); return pkDraw(); }
+    // A search result goes straight in: the spot picked, else the next free one.
+    if (D.pkput) { PK.x = { s: D.pkput, from: PK.from }; const s = pkSec(), it = s && (pkLists(s)[0] || { items: [] }).items.map((q, i) => ({ ...q, i })).find(q => q.key === D.pkfit); if (it) return pkDone({ x: PK.x, el: pkLists(s)[0].key, items: [it], as: PK.as }); return; }
     if (D.pkback) { PK.step = "src"; PK.x = null; PK.sel = new Map(); return pkDraw(); }
     // The front-page feature: one story leads the cover, its picture and headline, for the next issue; a second tap takes it off.
     if (D.pkfeat) { e.preventDefault(); const on = (ED.s.feature || {}).key === D.pkfeat; edChange(x => { if (on) delete x.feature; else x.feature = { key: D.pkfeat, at: Date.now() / 1000 }; }); return pkList(); }
@@ -540,6 +605,7 @@ function pkHook(B) {
     if (D.pksrc) { PK.x = { s: D.pksrc, from: PK.from }; const s = pkSec(); if (O.mode === "source") { if ((s.tabs || []).length > 1) { PK.step = "els"; return pkDraw(); } return pkDone({ x: PK.x, el: s.tabs[0].key }); }
       if (!pkLists(s).length) { PK.step = "els"; return pkDraw(); } PK.step = "arts"; return pkDraw(); }
     if (D.pkel) return pkDone({ x: PK.x, el: D.pkel });
+    if (D.pkwhole) { const t = pkLists(pkSec())[0]; if (t) return pkDone({ x: PK.x, el: t.key }); }
     if (t.id === "pkall") { const rows = pkItems(), every = rows.every(q => PK.sel.has(q.key)); rows.forEach(q => { if (every) PK.sel.delete(q.key); else PK.sel.set(q.key, q); }); return pkList(); }
     if (t.id === "pkgo") return pkDone({ x: PK.x, el: pkLists(pkSec())[0].key, items: [...PK.sel.values()], as: PK.as }); });
   B.addEventListener("input", e => { if (e.target.id === "pkq") { PK.q = e.target.value; PK.at = 0; pkList(); } else if (e.target.id === "pkq0") { PK.q = e.target.value; pkFind(); } });
@@ -549,14 +615,14 @@ function pkHook(B) {
     else if (D.pkas) PK.as = t.value;
     else if (D.pkit) { const it = pkItems().find(q => q.key === D.pkit); if (PK.o.one) PK.sel = new Map(); if (t.checked && it) PK.sel.set(D.pkit, it); else PK.sel.delete(D.pkit); pkFoot(); } }); }
 /* ----- The tool rail ----- */
-const ED_ICONS = { auto: "M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800zM19 16l.8 2.200L22 19l-2.200.8L19 22l-.8-2.200L16 19l2.200-.8z", select: "M6 3l12 10-5.500.8 3.200 6.200-2.400 1.200-3.100-6.300L6 18z", text: "M5 6V4h14v2M12 4v16M9 20h6", image: "M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01", article: "M4 5h16v14H4zM7 9h5M7 12h10M7 15h10M15 8h3v2h-3z", source: "M4 6c0-1.700 3.600-3 8-3s8 1.300 8 3-3.600 3-8 3-8-1.300-8-3zM4 6v12c0 1.700 3.600 3 8 3s8-1.300 8-3V6M4 12c0 1.700 3.600 3 8 3s8-1.300 8-3",
-  layout: "M4 4h16v16H4zM4 10h16M10 10v10", blocks: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM16.500 13v7M13 16.500h7", filter: "M4 5h16l-6 8v6l-4-2v-4z", page: "M6 3h9l4 4v14H6zM15 3v4h4", pages: "M8 3h10v14H8zM5 6v15h10", issue: "M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4h4V5zM6 15v4h4v-4z", send: "M3 11l18-8-8 18-2-8z" };
+const ED_ICONS = { gfx: "M4 20V10M10 20V4M16 20v-7M21 20H3", live: "M3 12h4l3-8 4 16 3-8h4", auto: "M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800zM19 16l.8 2.200L22 19l-2.200.8L19 22l-.8-2.200L16 19l2.200-.8z", select: "M6 3l12 10-5.500.8 3.200 6.200-2.400 1.200-3.100-6.300L6 18z", text: "M5 6V4h14v2M12 4v16M9 20h6", image: "M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01", article: "M4 5h16v14H4zM7 9h5M7 12h10M7 15h10M15 8h3v2h-3z", source: "M4 6c0-1.700 3.600-3 8-3s8 1.300 8 3-3.600 3-8 3-8-1.300-8-3zM4 6v12c0 1.700 3.600 3 8 3s8-1.300 8-3V6M4 12c0 1.700 3.600 3 8 3s8-1.300 8-3",
+  layout: "M4 4h16v16H4zM4 10h16M10 10v10", blocks: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM16.500 13v7M13 16.500h7", filter: "M4 5h16l-6 8v6l-4-2v-4z", page: "M6 3h9l4 4v14H6zM15 3v4h4", pages: "M8 3h10v14H8zM5 6v15h10", issue: "M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4h4V5zM6 15v4h4v-4z", send: "M3 11l18-8-8 18-2-8z", draw: "M4 20l4-1 11-11-3-3L5 16zM14 6l3 3" };
 const edIco = k => `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="${ED_ICONS[k] || ED_ICONS.blocks}" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
 // Two groups: what goes on the page, then how the issue is set up. A string starts a group; each tool keeps its
 // name on the rail, on its panel and in Find. (Auto layout is under Design, and in Find.)
-const ED_TOOLS = ["Add", ["article", "Stories"], ["source", "Sources"], ["text", "Text"], ["image", "Photos", "Photos"], ["blocks", "Elements", "Elements"],
-  "Set up", ["layout", "Design", "Design"], ["pages", "Pages", "Pages"], ["page", "Page", "Page"], ["filter", "Filter", "Filter"], ["issue", "Issue", "Issue"], ["send", "Send", "Send"]];
-function edRail() { const on = t => t[2] ? ED.tab === t[2] : ED.tab === "Library" && PK.o && PK.o.mode === { article: "article", source: "source" }[t[0]]; $("#edrail").innerHTML = ED_TOOLS.map(t => typeof t === "string" ? `<b class="edgrp">${t}</b>` : `<button type="button" data-tool="${t[0]}"${t[2] ? ` data-pane="${t[2]}"` : ""}${on(t) ? ' class="on"' : ""} aria-pressed="${!!on(t)}" title="${t[1]}" aria-label="${t[1]}">${edIco(t[0])}<span>${t[1]}</span></button>`).join(""); }
+const ED_TOOLS = ["Add", ["article", "Stories"], ["live", "Live data", "Live data"], ["text", "Text"], ["image", "Photos", "Photos"], ["blocks", "Elements", "Elements"], ["draw", "Draw"],
+  "Set up", ["layout", "Design", "Design"], ["pages", "Pages", "Pages"], ["issue", "Issue", "Issue"], ["send", "Send", "Send"]];
+function edRail() { const on = t => t[0] === "draw" ? inkIsTool(ED.tool) : t[0] === "text" ? ED.tool === "text" : t[2] ? ED.tab === t[2] : ED.tab === "Library" && PK.o && PK.o.mode === { article: "article", source: "source" }[t[0]]; $("#edrail").innerHTML = ED_TOOLS.map(t => typeof t === "string" ? `<b class="edgrp">${t}</b>` : `<button type="button" data-tool="${t[0]}"${t[2] ? ` data-pane="${t[2]}"` : ""}${on(t) ? ' class="on"' : ""} aria-pressed="${!!on(t)}" title="${t[1]}" aria-label="${t[1]}">${edIco(t[0])}<span>${t[1]}</span></button>`).join(""); }
 // Auto: the pages worked out from what is in the brief. They stay worked out afresh for each brief until they are edited.
 function edAuto() { edKeep(); const s = ED.s, L = ED.studio.layouts, was = s.plan || {}; if (ED.host.pub) { if ((s.sections || []).length < 2) s.sections = L.presets.smart.sections; } else if (s.preset !== "custom") s.preset = "smart";
   s.plan = { auto: true, notes: was.notes || {}, hide: was.hide || [], by: was.by || {}, cut: was.cut || {}, drop: was.drop || [] }; Object.assign(ED, { dirty: false, sel: null, story: null, smart: true, drawn: {}, view: null, at: 0, page: 0 }); edPut(); edUpdate(); }
@@ -568,7 +634,10 @@ function edDockPut(r, sp) { ED.as = r.as || ED.as; ED.last = r.x; sp = sp || ED.
 function edCtx() { const C_ = $("#edctx"), b = edBlock(), L = ED.studio.layouts; if (!b) { C_.innerHTML = ""; C_.hidden = true; return; } C_.hidden = false; const v = b.v || {};
   const chips = (k, obj, cur, name) => `<div class="edcg" role="group" aria-label="${name}">${Object.entries(obj).map(([q, t]) => `<button type="button" data-ctx="${k}" data-cv="${esc(q)}" aria-pressed="${String(q) === String(cur)}">${esc(t)}</button>`).join("")}</div>`; let h = "";
   if (b.k === "card" && v.ct === "article") h = chips("ip", L.card_spots, v.ip || "top", "Picture") + chips("len", L.card_lengths, v.len || "short", "Length");
-  if (b.k === "text") h = chips("st", L.text_styles, v.st || "", "Style") + chips("al", L.text_align, v.al || "", "Align");
+  if (b.k === "text") h = chips("st", L.text_styles, v.st || "", "Style") + chips("ff", L.text_fonts || {}, v.ff || "", "Font")
+    + `<div class="edcg" role="group" aria-label="Weight and slant"><button type="button" data-ctxt="b" aria-pressed="${!!v.b}" aria-label="Bold"><b>B</b></button><button type="button" data-ctxt="it" aria-pressed="${!!v.it}" aria-label="Italic"><i>I</i></button></div>`
+    + chips("al", L.text_align, v.al || "", "Align")
+    + `<div class="edcg" role="group" aria-label="Colours"><label>Colour<input type="color" data-ctx="c" value="${esc(v.c || "#1A1A1A")}"></label><label>Fill<input type="color" data-ctx="f" value="${esc(v.f || "#FFFFFF")}"></label>${v.c || v.f ? `<button type="button" data-ctxt="nocol">No colour</button>` : ""}</div>`;
   if (b.k === "part") h = `<button type="button" data-pact="break">Arrange every story</button>`;
   if (b.k !== "slot") { const z = b.z || 0; h += `<div class="edcg edtype" role="group" aria-label="Type size"><button type="button" data-ctxz="-1" aria-label="Smaller type">A−</button><b>${esc(L.plan_sizes[z] || "")}</b><button type="button" data-ctxz="1" aria-label="Larger type">A+</button>${z ? `<button type="button" data-ctxz="0">Fit to card</button>` : ""}</div><button type="button" id="eddup">Duplicate</button><button type="button" id="edtake">Delete</button>`; }
   C_.innerHTML = h; }
@@ -883,7 +952,7 @@ function edPagePanels() { const sh = edSheet(), a = edFrom(sh), L = ED.studio.la
   const page = `<h3>${n > 1 ? `Pages ${a + 1} to ${a + n}` : `Page ${a + 1}`}</h3><div class="form edf"><label>Type<select data-ptype="1">${edOpt(L.page_types, sh.t, "Blank")}</select></label></div>
     ${sh.t === "infographic" ? edGfxPanel(sh) : ""}
     <label class="small">Pages it spans</label><div class="edsz">${[1, 2, 3, 4].map(k => `<button type="button" data-span="${k}"${n === k ? ' class="on"' : ""}>${k}</button>`).join("")}</div>
-    <h3>Sources</h3><div class="edlist nomax">${srcs.map(x => `<span class="edchip">${esc(edSrcName(x))}</span>`).join("")}</div><div class="row"><button type="button" data-tool="source">Add a source</button></div>
+    <h3>Sources</h3><div class="edlist nomax">${srcs.map(x => `<span class="edchip">${esc(edSrcName(x))}</span>`).join("")}</div><div class="row"><button type="button" data-tool="source">Add a story list</button></div>
     <div class="form edf"><label>Background<input type="color" data-pbg="1" value="${esc(sh.bg || "#FFFFFF")}"></label><label>Margins<select data-pmg="1">${edOpt(L.margins || {}, sh.mg || "")}</select></label></div>
     <div class="row" style="margin-top:12px"><button type="button" data-pfx="1"${sh.fx ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"'}>Fixed page</button></div>
     <div class="row" style="margin-top:12px"><button type="button" data-pgact="back">Move back</button><button type="button" data-pgact="on">Move on</button><button type="button" data-pgact="del">Remove page</button></div>${gone}
@@ -976,12 +1045,40 @@ function edPanes(T) {
   if (T === "Design") { const I = edIssue(); return { Layouts: edLayoutPanels().Layouts, Style: I.Style, Tones: I.Tones }; }
   if (T === "Page") return { ...edPagePanels(), Spots: edLayoutPanels().Spots };
   if (T === "Filter") return edFilterPanels();
+  if (T === "Pages") { const pg = edPagePanels(); return { Pages: edPagesPane(), "This page": pg.Page, Spots: edLayoutPanels().Spots }; }
   if (T === "Elements") return edCardPanels();
   if (T === "Photos") return { Photos: edPhotos() };
-  if (T === "Pages") return { Pages: edPagesPane() };
+  if (T === "Live data") return { "Live data": edLivePane() };
   if (T === "Send") return { Send: edSendStep() };
   const I = edIssue(); delete I.Style; delete I.Tones;
-  return { ...(ED.host.pub ? { Issue: edStart() } : {}), ...I, People: edPeople() };
+  return { ...(ED.host.pub ? { Issue: edStart() } : {}), ...I, People: edPeople(), "Leave out": edFilterPanels().Filter };
+}
+/* ----- the menu bar and help bar, as in the rest of the Studio ----- */
+function edChrome() {
+  const M = $("#edmbar"); if (M && !M.childElementCount) {
+    M.innerHTML = ["File", "Edit", "Object", "Page", "View", "Window", "Help"].map(n => `<button type="button" data-edmb="${n}" aria-haspopup="menu">${n}</button>`).join("") + `<span class="spacer"></span><button type="button" class="stfqa" data-edmbfind aria-label="Find a tool or setting">Find <kbd>/</kbd></button>`;
+    M.onclick = e => { if (e.target.closest("[data-edmbfind]")) { $("#edfind").focus(); return; } const b = e.target.closest("[data-edmb]"); if (!b) return; const r = b.getBoundingClientRect(); stMenu(r.left, r.bottom + 2, edMenus()[b.dataset.edmb](), b); };
+  }
+  const h = $("#edhelp"); if (!h) return; h.hidden = !STF.help;
+  const b = edBlock();
+  h.innerHTML = ED.tool === "text" ? "<b>Drag</b> a box on the page, or <b>click</b> a space, and type | <b>Esc</b> or <b>V</b> gives the pointer back"
+    : ED.tab === "Live data" ? "<b>Tap</b> a card to place it in the spot picked, or the next free one"
+    : b ? "<b>Drag</b> to move it | <b>Drag</b> an edge to size it | <b>Arrow keys</b> nudge it | <b>Delete</b> removes it | <b>Right-click</b> for more"
+    : "<b>Click</b> a block to select it | <b>Drag</b> a story or card onto the page | <b>/</b> finds any tool | <b>?</b> lists the keys";
+}
+function edMenus() {
+  const act = name => { const a = ED_ACTS.find(x => x[0] === name); return () => a && a[1](); }, it = (label, key) => ({ label, key, run: act(label) }), pane = T => () => { ED.tab = T; edArm(""); edDraw(); };
+  const b = edBlock();
+  return {
+    File: () => [it("Update editorial"), it("Read"), it("History of saved versions"), it("Revert"), "-", it("Calculate size"), "-", { label: "Send…", run: pane("Send") }, { label: "Done", run: () => $("#eddone").click() }],
+    Edit: () => [it("Undo", "Ctrl Z"), it("Redo", "Ctrl Y"), "-", { label: "Delete", key: "Del", off: !b, run: () => { const d = new KeyboardEvent("keydown", { key: "Delete", bubbles: true }); $("#edstudio").dispatchEvent(d); } },
+      { label: "Find a tool or setting…", key: "/", run: () => $("#edfind").focus() }],
+    Object: () => b ? [{ label: "Settings of this block", run: () => { if ($("#edw").classList.contains("edsrcoff")) $("#edsrcs").click(); } }, "-", it("Swap when dropped"), it("Move along when dropped")] : [{ label: "Select a block first", off: true }],
+    Page: () => [it("Add page"), { label: "New infographic page", run: edAddGfxPage }, { label: "Pages…", run: pane("Pages") }, { label: "This page…", run: () => { ED.tab = "Pages"; ED.sub.Pages = "This page"; edDraw(); } }, it("Auto layout"), "-", { label: "Live data…", run: pane("Live data") }, { label: "Elements…", run: pane("Elements") }],
+    View: () => [it("One page"), it("Spreads"), it("Grid view"), "-", it("Zoom in"), it("Zoom out"), it("Fit the page"), "-", it("Live preview"), it("Sources column"),
+      { label: (STF.help ? "Hide" : "Show") + " the help bar", run: () => { stHelpToggle(); edChrome(); } }],
+    Window: () => ED_TOOLS.filter(t => typeof t !== "string").map(t => ({ label: t[1], run: () => $(`#edrail [data-tool="${t[0]}"]`).click() })),
+    Help: () => [{ label: "Learn the Studio", run: () => { $("#edstudio").close(); openTour(false, { learn: true }); } }, { label: "Shortcuts", key: "?", run: () => $("#edkeysbtn").click() }] };
 }
 /* ----- Find: every tool, panel, setting and action by its name, and the ⋯ menu ----- */
 const ED_ACTS = [["Add page", () => edAddPage()], ["Undo", () => $("#edundo").click()], ["Redo", () => $("#edredo").click()], ["Update editorial", () => $("#edupdate").click()],
@@ -991,7 +1088,7 @@ const ED_ACTS = [["Add page", () => edAddPage()], ["Undo", () => $("#edundo").cl
   // every save of the dossier or publication is a revision; restoring one closes the studio and opens the saved copy.
   ["History of saved versions", () => { const h = ED.host, k = h.pub ? "pub" : "dossier", id = h.pub ? (h.p || {}).id : h.dossier; if (!id) { edMsg("Save it first: history starts at the first save."); return; }
     edHistory(k, id, h.name || "this editorial", async () => { ED.host.put(JSON.parse(ED.before)); $("#edstudio").close(); if (view() === "dossiers") await loadDossiers(id); else if (view() === "pubs") await loadPubs(); }); }]];
-const ED_PANES = ["Design", "Pages", "Page", "Filter", "Issue", "Send", "Elements", "Photos"];
+const ED_PANES = ["Design", "Pages", "Issue", "Send", "Elements", "Photos", "Live data"];
 // Pages: every page as a card, in order. A tap opens it; the one open can move back or on, or go.
 function edPagesPane() { const L = ED.studio.layouts, cur = edSheet(), P = edPlan(); let a = 0;
   const cards = edSheets().map(sh => { const at = a; a += sh.n; const nm = (L.page_types || {})[sh.t] || "Blank";
@@ -999,6 +1096,33 @@ function edPagesPane() { const L = ED.studio.layouts, cur = edSheet(), P = edPla
   return `<div class="edpgg">${cards}<button type="button" class="edpgc edphup" data-pgadd="1">+<span>Add page</span></button></div>
     <div class="row"><button type="button" data-pgact="back">Move back</button><button type="button" data-pgact="on">Move on</button><button type="button" data-pgact="del">Remove page</button></div>
     <p class="small">${P.pages} page${P.pages === 1 ? "" : "s"}</p>`; }
+/* ----- Live data: the blocks that fill themselves from Piquet each issue, as cards with a small picture of what each
+   draws, grouped by kind. A tap places the block in the spot picked (or the next free one). */
+const ED_LIVE_PIC = {
+  map: '<rect x="1" y="1" width="46" height="30" rx="2" fill="#AAD3DF"/><path d="M6 24c4-9 9-14 17-14s13 6 19 3v16H6z" fill="#F3EEE4"/><circle cx="20" cy="16" r="2.6" fill="#D0312D"/><circle cx="31" cy="20" r="2.6" fill="#2E6FD8"/>',
+  table: '<rect x="1" y="1" width="46" height="30" rx="2" fill="#fff"/><rect x="1" y="1" width="46" height="6" fill="#C9D3DF"/><g fill="#8A94A3"><rect x="4" y="11" width="16" height="2.5"/><rect x="28" y="11" width="10" height="2.5"/><rect x="4" y="17" width="20" height="2.5"/><rect x="28" y="17" width="7" height="2.5"/><rect x="4" y="23" width="14" height="2.5"/><rect x="28" y="23" width="12" height="2.5"/></g>',
+  counts: '<rect x="1" y="1" width="46" height="30" rx="2" fill="#fff"/><text x="5" y="21" font-size="14" font-weight="800" fill="#16191D">120</text><rect x="31" y="9" width="5" height="16" fill="#D0312D"/><rect x="38" y="14" width="5" height="11" fill="#8A94A3"/>',
+  calendar: '<rect x="1" y="1" width="46" height="30" rx="2" fill="#fff"/><rect x="1" y="1" width="46" height="7" fill="#D0312D"/><g fill="#C9D3DF">' + [0, 1, 2, 3, 4, 5].map(c => [0, 1, 2].map(r => `<rect x="${4 + c * 7}" y="${11 + r * 6.5}" width="5" height="4.5"/>`).join("")).join("") + '</g><rect x="18" y="17.5" width="5" height="4.5" fill="#2E6FD8"/>',
+  elections: '<rect x="1" y="1" width="46" height="30" rx="2" fill="#fff"/><rect x="4" y="8" width="26" height="6" fill="#2E6FD8"/><rect x="30" y="8" width="14" height="6" fill="#D0312D"/><rect x="4" y="19" width="18" height="6" fill="#D0312D"/><rect x="22" y="19" width="22" height="6" fill="#2E6FD8"/>',
+  reports: '<rect x="8" y="1" width="32" height="30" rx="2" fill="#fff"/><rect x="12" y="5" width="20" height="3.5" fill="#16191D"/><g fill="#C9D3DF"><rect x="12" y="12" width="24" height="2.2"/><rect x="12" y="16.5" width="24" height="2.2"/><rect x="12" y="21" width="18" height="2.2"/></g>',
+  profiles: '<rect x="1" y="1" width="46" height="30" rx="2" fill="#fff"/><circle cx="12" cy="13" r="5.5" fill="#C9D3DF"/><rect x="5" y="21" width="14" height="6" rx="3" fill="#C9D3DF"/><g fill="#8A94A3"><rect x="23" y="8" width="20" height="3"/><rect x="23" y="14" width="16" height="2.5"/><rect x="23" y="19" width="18" height="2.5"/></g>',
+  news: '<rect x="1" y="1" width="46" height="30" rx="2" fill="#fff"/><rect x="4" y="4" width="40" height="5" fill="#16191D"/><rect x="4" y="12" width="17" height="15" fill="#C9D3DF"/><g fill="#8A94A3"><rect x="24" y="12" width="20" height="2.5"/><rect x="24" y="17" width="20" height="2.5"/><rect x="24" y="22" width="14" height="2.5"/></g>' };
+const ED_LIVE_GROUPS = [["Maps", "map"], ["Tables", "table"], ["Counts", "counts"], ["Calendar", "calendar"], ["Elections", "elections"], ["Reports", "reports"], ["Profiles", "profiles"], ["News", "news"]];
+// Which group a block and its element belong to, and the picture it gets.
+function edLiveKind(sec, el) { const k = sec.key, e = el.key;
+  if (k.startsWith("rp:")) return "reports"; if (k.startsWith("pf:")) return "profiles";
+  if (/^cal_/.test(e) || /cal/.test(k)) return "calendar"; if (/^vote_|elex/.test(e) || /elex/.test(k)) return "elections";
+  if (/map/.test(e) || e === "heat" || /dep_map/.test(e)) return "map"; if (/table|dep_both|^bal_|^com_/.test(e)) return "table";
+  if (e === "nums" || /count/.test(k)) return "counts"; return "news"; }
+function edLivePane() {
+  const secs = edExtras().filter(Boolean), placed = edPicks().placed, groups = {};
+  secs.forEach(sec => (sec.tabs || [{ key: "part", label: sec.label }]).forEach(el => { if (el.key === "part" && sec.tabs && sec.tabs.length > 1 && (el.items || []).length) return;
+    const g = edLiveKind(sec, el); (groups[g] = groups[g] || []).push({ sec, el }); }));
+  const card = ({ sec, el }) => { const name = el.label && el.label !== sec.label ? `${sec.label}: ${el.label}` : sec.label, on = placed.has(el.key) || placed.has(sec.key);
+    return `<button type="button" class="edlive${on ? " on" : ""}" data-live="${esc(sec.key)}|${esc(el.key)}" title="${esc(name)}" aria-label="${esc(name)}${on ? ", on these pages" : ""}"><svg viewBox="0 0 48 32" aria-hidden="true">${ED_LIVE_PIC[edLiveKind(sec, el)]}</svg><span>${esc(name)}</span></button>`; };
+  const out = ED_LIVE_GROUPS.filter(([, g]) => (groups[g] || []).length).map(([l, g]) => `<h3>${l}</h3><div class="edliveg">${groups[g].map(card).join("")}</div>`).join("");
+  return out || `<p class="small muted">Nothing to show yet.</p>`;
+}
 /* ----- Photos: a grid of cards, as in a design program. Upload first, then the pictures already on these pages
    (to use again), then the pictures Piquet holds for the stories this page draws on. Held only: nothing downloads. */
 function edPhotos() { const seen = new Set(), used = [], held = [];
@@ -1016,16 +1140,23 @@ async function edPicPick(sp) {
   const extra = [...ED.ph.used.map((src, i) => ({ id: "u" + i, title: "On these pages", sub: "", thumb: src, preview: src, tags: { Where: "On these pages" }, data: { used: src } })),
     ...ED.ph.held.map((q, i) => ({ id: "h" + i, title: q.it.label || "Story", sub: q.it.by || "", ts: q.it.ts || 0, tags: { Where: "This page's stories" },
       thumb: `/api/pic?held=1&id=${encodeURIComponent(q.it.key || "")}&u=${encodeURIComponent(q.it.u)}`, data: { q } }))];
-  const r = await pickPicture({ title: "Photos", extra, rawUpload: true, keep: x => x.data && (x.data.used || x.data.q) });
+  const r = await pickPicture({ title: "Photos", extra, rawUpload: true, lib: true, keep: x => x.data && (x.data.used || x.data.q) });
   if (!r) return;
   if (r.upload) { ED.spot = sp; $("#edpick").click(); return; }
   if (sp) ED.spot = sp;
   const d = (r.item || {}).data || {};
   if (d.used) return edAdd({ k: "pic", v: { src: d.used, cap: "", fit: "cover" } });
   if (d.q) return edAdd(edCardOf(d.q.x, d.q.it, d.q.i, "image"));
+  if ((r.item || {}).data && r.item.data.libk) return edAdd({ k: "pic", v: { src: r.url, cap: "", cr: r.credit, fit: "contain" } });
   edAdd({ k: "pic", v: { src: r.url, cap: r.credit ? `Picture: ${r.credit}` : "", fit: "cover" } });
 }
 // A tap puts it in the spot it was asked for, or else the selected empty spot or the next free place on the page.
+// Edit picture: the shared editor's crop, light and turn; the edited copy takes the picture's place.
+async function edPicEdit(b) { const data = await picEdit((b.v || {}).src); if (!data) return;
+  try { const img = await edShrink(await (await fetch(data)).blob()); edChange(() => { b.v = { ...b.v, src: img }; }); } catch (e) { edMsg(e.message); } }
+// Pictures from this computer, from Upload or dropped on a page: their credit asked once, then placed.
+async function edPicFiles(files, sp) { const all = await Promise.all(files.map(edShrink)), cr = await picCredit();
+  edPlace(sp && files.length === 1 ? edTrim(sp, 10) : sp, all.map(img => ({ k: "pic", v: { src: img, cap: "", cr, fit: "cover" } }))); }
 function edPhotoUse(k) { const [w, i] = k.split(":"), q = (ED.ph[w === "u" ? "used" : "held"] || [])[+i]; if (!q) return;
   edAdd(w === "u" ? { k: "pic", v: { src: q, cap: "", fit: "cover" } } : edCardOf(q.x, q.it, q.i, "image")); }
 function edFindAll() { const out = [], P = new DOMParser();
@@ -1050,7 +1181,7 @@ function edFindShow() { const q = $("#edfind").value.trim().toLowerCase(), R = $
   R.innerHTML = ED.found.map((x, i) => `<button type="button" role="option" data-fi="${i}"${i === 0 ? ' class="on"' : ""}><span>${esc(x.label)}</span><small>${esc(x.where)}</small></button>`).join("") || `<p class="small muted">Nothing by that name</p>`; R.hidden = false; }
 function edFindPick(i) { const x = (ED.found || [])[i]; if (!x) return; $("#edfind").value = ""; $("#edfindr").hidden = true; $("#edfind").blur(); x.go(); }
 /* ----- Keyboard shortcuts, from the page or the panels (not while typing, except Ctrl+Enter) ----- */
-const ED_KEYS = [["N", "A new article in the next empty spot"], ["P", "Add a page"], ["[  ]", "Previous and next page"], ["+  −", "Zoom in and out (or pinch, or Ctrl and the wheel)"], ["0", "Fit the page to the window"], ["/", "Find a tool or setting"],
+const ED_KEYS = [["N", "A new article in the next empty spot"], ["T", "Text box: drag a box on the page and type"], ["P", "Add a page"], ["[  ]", "Previous and next page"], ["+  −", "Zoom in and out (or pinch, or Ctrl and the wheel)"], ["0", "Fit the page to the window"], ["/", "Find a tool or setting"],
   ["Ctrl+Enter", "Update editorial"], ["Ctrl+Z", "Undo"], ["Ctrl+Shift+Z  or  Ctrl+Y", "Redo"], ["D", "Duplicate the selected block"],
   ["Delete", "Remove the selected block"], ["Arrows", "Nudge the selected block"], ["Esc", "Let go of the selection, or put a tool down"], ["?", "These shortcuts"]];
 function edShort(k, ctrl, sh) { if (!k) return false; const l = k.toLowerCase();
@@ -1060,6 +1191,7 @@ function edShort(k, ctrl, sh) { if (!k) return false; const l = k.toLowerCase();
   if (k === "?") { edKeysOpen(); return true; }
   if (l === "n" && !sh) { edFlow("article", edNextSpot() || null); return true; }
   if (l === "p" && !sh) { edAddPage(); return true; }
+  if (l === "t" && !sh) { edArm(ED.tool === "text" ? "" : "text"); return true; }
   if (k === "[" || k === "]") { edSend({ step: k === "[" ? -1 : 1 }); return true; }
   if (k === "+" || k === "=") { edZoom("in"); return true; }
   if (k === "-") { edZoom("out"); return true; }
@@ -1134,8 +1266,11 @@ function edPhoneBind() { const S = $("#edsheet"), B = $("#edbot"), T = $(".edtop
     if (t.dataset.tool || t.dataset.gop != null) { ED.sheet = null; setTimeout(edDraw, 0); } }, true);
   T.addEventListener("focusout", e => { if (!T.contains(e.relatedTarget)) setTimeout(() => { if (!T.contains(document.activeElement)) { T.classList.remove("edfinding"); edBotDraw(); } }, 200); });
   matchMedia("(max-width: 699px)").addEventListener("change", () => { ED.sheet = null; ED.popOpen = false; T.classList.remove("edfinding"); edDraw(); }); }
+// This page lives in Pages, and what the issue leaves out in Issue: older names open there.
+const ED_PANE_HOME = { Page: ["Pages", "This page"], Filter: ["Issue", "Leave out"] };
+function edPaneHome() { const h = ED_PANE_HOME[ED.tab]; if (!h) return; const sub = ED.sub[ED.tab]; ED.tab = h[0]; ED.sub[h[0]] = sub === "Spots" ? "Spots" : h[1]; }
 function edDraw() {
-  const s = ED.s; if (!s || !s.plan || !ED.meta) return; edBar(); edRail(); edBotDraw(); edSheetDraw();
+  edPaneHome(); const s = ED.s; if (!s || !s.plan || !ED.meta) return; edBar(); edRail(); edBotDraw(); edSheetDraw(); edChrome();
   const P = $("#edpanel"), W = $("#edw"), T = ED.tab; W.classList.toggle("edleft", !!T);
   edCtx(); edStrip(); P.classList.toggle("pkdock", T === "Library"); if (!T) P.innerHTML = "";
   if (T === "Library") { $("#edlt").textContent = PK.o.mode === "source" ? "Sources" : "Stories"; pkDraw(); }
@@ -1171,12 +1306,15 @@ function edBind() {
     if (D.tool) { const k = D.tool, sel = b && b.k === "slot" ? edSpotOf(b) : null;
       if (k === "auto") { if (edPlan().blocks.some(q => q.k !== "part" && q.k !== "head") && !confirm("Replace these pages with an automatic layout? Undo brings them back.")) return; return edAuto(); }
       if (k === "image") return edFlow("image", sel);
+      if (k === "draw") return edArm(inkIsTool(ED.tool) ? "" : "pen");
+      if (k === "text" && !sel) return edArm(ED.tool === "text" ? "" : "text");
       if (D.pane) { ED.tab = ED.tab === D.pane ? null : D.pane; edArm(""); edDraw(); return; }
       return edFlow(k, sel); }
     if (D.phup) { $("#edpick").click(); return; }
     if (D.gopg != null) { if (ED.view === "all") edView("focus"); ED.page = +D.gopg; edSend({ p: +D.gopg }); edDraw(); return; }
     if (D.pgadd) { edAddPage(); return; }
     if (D.ph) { edPhotoUse(D.ph); return; }
+    if (D.live) { const [sk, el] = D.live.split("|"); edPutSource({ x: { s: sk, from: "" }, el }, ED.spot || (b && b.k === "slot" ? edSpotOf(b) : null) || edNextSpot() || null); ED.spot = null; edDraw(); return; }
     if (D.gop != null && D.gop !== "") { if (ED.view === "all") edView("focus"); ED.page = +D.gop; edSend({ p: +D.gop }); edStrip(); return; }
     if (D.gofr != null && D.gofr !== "") { edSend({ go: +D.gofr }); return; }
     if (t.id === "edstadd") { edAddPage(); return; }
@@ -1300,6 +1438,7 @@ function edBind() {
     if (t.id === "edartdel") { if (!confirm("Delete this article?")) return; edChange(x => { x.articles = x.articles.filter(q => q.id !== ED.art); x.plan.blocks = x.plan.blocks.filter(q => q.a !== ED.art); ED.art = null; ED.sel = null; }); return; }
     if (t.id === "edartnoimg") { edChange(x => { x.articles.find(q => q.id === ED.art).img = ""; }); return; }
     if (D.ctx && D.cv != null && b) { const k = D.ctx, val = D.cv; edChange(() => { b.v = { ...(b.v || {}), [k]: val }; if (k === "ip") { b.v.is = b.v.is || 33; b.img = val !== "none"; } }); return; }
+    if (D.ctxt && b) { const k = D.ctxt; edChange(() => { const v = { ...(b.v || {}) }; if (k === "nocol") { v.c = ""; v.f = ""; } else v[k] = !v[k]; b.v = v; }); return; }
     if (D.ctxz != null && b) { const z = edTypeStep(b.z || 0, +D.ctxz); edChange(() => { b.z = z; }); return; }
     if (t.id === "edtake") { edChange(x => { x.plan.blocks = x.plan.blocks.filter(q => q.id !== ED.sel); ED.sel = null; }); return; }
     if (D.back) { edChange(x => { x.plan.hide = x.plan.hide.filter(k => k !== D.back); }); return; }
@@ -1399,9 +1538,16 @@ function edBind() {
   $("#edundo").onclick = () => edStep(ED.undo, ED.redo); $("#edredo").onclick = () => edStep(ED.redo, ED.undo);
   $("#eddrop").onclick = e => { const k = e.target.dataset.drop; if (!k) return; ED.drop = k; $$("#eddrop button").forEach(x => x.classList.toggle("on", x === e.target)); edSend({ mode: k }); };
   $("#edlive").onchange = e => edLiveSet(e.target.checked);
-  $("#edpick").onchange = e => { const files = [...e.target.files], sp = ED.spot; ED.spot = null; e.target.value = ""; if (!files.length) return; Promise.all(files.map(edShrink)).then(all => edPlace(sp && files.length === 1 ? edTrim(sp, 10) : sp, all.map(img => ({ k: "pic", v: { src: img, cap: "", fit: "cover" } })))).catch(err => edMsg(err.message)); };
+  $("#edpick").onchange = e => { const files = [...e.target.files], sp = ED.spot; ED.spot = null; e.target.value = ""; if (!files.length) return; edPicFiles(files, sp).catch(err => edMsg(err.message)); };
+  // A picture file dragged in from this computer: the catch sheet over the pages takes the drop, and the page says where.
+  const C0 = $("#edcatch"), fileDrag = e => [...((e.dataTransfer || {}).types || [])].includes("Files");
+  $("#edstudio").addEventListener("dragenter", e => { if (fileDrag(e)) C0.hidden = false; });
+  C0.addEventListener("dragover", e => { if (fileDrag(e)) e.preventDefault(); });
+  C0.addEventListener("dragleave", e => { if (e.target === C0) C0.hidden = true; });
+  C0.addEventListener("drop", e => { C0.hidden = true; const files = [...(e.dataTransfer.files || [])].filter(f => /^image\//.test(f.type)).slice(0, 8); if (!files.length) return; e.preventDefault();
+    const f = $("#edframe").getBoundingClientRect(); ED.dropPics = files; edSend({ drop: { fx: (e.clientX - f.left) / f.width, fy: (e.clientY - f.top) / f.height } }); });
   P.addEventListener("click", e => { if (!e.target.closest("#edmenu")) edMenuOff(); }, true);
-  $("#edstudio").addEventListener("keydown", e => { if (e.target.matches("input, textarea, select") || $("#pickdlg").open) return; if (["Delete", "Backspace", "Escape"].includes(e.key) && !edBlock() && !ED.tool) return; if (e.key === "Escape") e.preventDefault(); if (/^(Delete|Backspace|Escape)$/.test(e.key) || (edBlock() && (/^Arrow/.test(e.key) || (/^d$/i.test(e.key) && !e.altKey))) || ((e.ctrlKey || e.metaKey) && /^[zyd]$/i.test(e.key))) { if (/^Arrow/.test(e.key)) e.preventDefault(); if (e.ctrlKey || e.metaKey) e.preventDefault(); edKey({ k: e.key, ctrl: e.ctrlKey || e.metaKey, sh: e.shiftKey }); } });
+  $("#edstudio").addEventListener("keydown", e => { if (e.target.matches("input, textarea, select") || $("#pickdlg").open) return; if (["Delete", "Backspace", "Escape"].includes(e.key) && !edBlock() && !ED.tool) return; if (e.key === "Escape") e.preventDefault(); if (/^(Delete|Backspace|Escape)$/.test(e.key) || (ED.tool && /^v$/i.test(e.key) && !e.ctrlKey && !e.metaKey) || (edBlock() && (/^Arrow/.test(e.key) || (/^d$/i.test(e.key) && !e.altKey))) || ((e.ctrlKey || e.metaKey) && /^[zyd]$/i.test(e.key))) { if (/^Arrow/.test(e.key)) e.preventDefault(); if (e.ctrlKey || e.metaKey) e.preventDefault(); edKey({ k: e.key, ctrl: e.ctrlKey || e.metaKey, sh: e.shiftKey }); } });
   edFindBind(); edPhoneBind();
   $("#edread").onclick = () => readOpen(ED.host.fetch);
   // Only Done keeps what was done here; Esc leaves it as it was, once the editor has said so.

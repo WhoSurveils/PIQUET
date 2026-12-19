@@ -274,6 +274,10 @@ def shape_markup(kind, p):
         elif key.startswith("ms-") and MS_SIDC.fullmatch(key[3:]):
             art, w = ms_markup(p.get("svg"))
             name = re.sub(r"[^\w ,/()'-]", "", _ptext(p.get("name") or "NATO symbol"))[:60] or "NATO symbol"
+        elif re.fullmatch(r"(fx|lu|tb|my)-[\w-]{1,60}", key) and p.get("svg"):
+            # The forces mark, a Lucide or Tabler icon or one of My icons: its drawing, checked like a NATO symbol's.
+            art, w = ms_markup(p.get("svg"))
+            name = re.sub(r"[^\w ,/()'-]", "", _ptext(p.get("name") or "Icon"))[:60] or "Icon"
         else:
             path = _sym_path(key)
             if not path:

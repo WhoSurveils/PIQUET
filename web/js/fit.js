@@ -34,7 +34,7 @@ function fitTabs(strip) {
   pick.onchange = () => { const b = strip.querySelectorAll(":scope > button")[+pick.value]; if (b) b.click();
     requestAnimationFrame(() => { if (!pick.isConnected) return; const i = [...strip.querySelectorAll(":scope > button")].findIndex(x => x.classList.contains("cur") || x.classList.contains("on") || x.getAttribute("aria-selected") === "true"); if (i >= 0) pick.value = String(i); }); };
 }
-// One line of tabs: scrolls inside itself, the open tab brought into view once, edges faded where more is hidden.
+// Tabs wrap onto more lines (never sideways); the edge fades only matter if a strip still overflows somewhere.
 function tabsOne(strip) {
   strip.classList.add("one");
   const edge = () => { const l = strip.scrollLeft > 2, r = strip.scrollLeft + strip.clientWidth < strip.scrollWidth - 2; strip.classList.toggle("fl", l); strip.classList.toggle("fr", r); };

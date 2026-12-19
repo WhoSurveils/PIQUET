@@ -5143,7 +5143,7 @@ class _WriterClean(HTMLParser):
             v = str(v or "")
             if k not in WRITER_TAGS[tag]:
                 continue
-            if k == "src" and not v.startswith("/api/spread/pic?u="):
+            if k == "src" and not (v.startswith("/api/spread/pic?u=") or re.fullmatch(r"/api/spread/lib\?k=[0-9a-f]{24}", v)):
                 continue
             if k == "data-n" and not re.fullmatch(r"\d{1,3}", v):
                 continue
@@ -5377,8 +5377,57 @@ WRITER_PCT = {"s": 33, "m": 50, "l": 75, "full": 100}
 WRITER_TOP_RX = re.compile(r"<(p|h3|blockquote|ul|ol|figure)\b[^>]*>.*?</\1>|<br>|[^<]+", re.S)
 
 
+# Pictures put in from the Library (a map, a graphic) or edited in the writer (cropped, lightened, turned): kept on
+# this machine under their own hash, PNG or JPEG only, so the article's address names nothing outside Piquet.
+WRITER_LIB = os.path.join(DATA, "writer_pics")
+WRITER_LIB_MAX = 4_000_000
+WRITER_LIB_PIC = re.compile(r"data:image/(png|jpeg);base64,([A-Za-z0-9+/=]+)")
+
+
+def writer_lib_put(b):
+    """A picture for the article from the Library or the picture editor: {src, credit}."""
+    writer_get(str(b.get("id") or ""))                   # only for a draft that exists
+    return lib_pic_put(b)
+
+
+def lib_pic_put(b):
+    """A picture kept on this machine by its hash, for an article, a graphic or a map: {src, credit, k}."""
+    m = WRITER_LIB_PIC.fullmatch(str(b.get("data") or ""))
+    if not m:
+        raise ValueError("Only a PNG or JPEG picture can go in.")
+    raw = base64.b64decode(m.group(2))
+    if len(raw) > WRITER_LIB_MAX:
+        raise ValueError("That picture is too big (4 MB at most).")
+    if not (raw.startswith(b"\x89PNG\r\n\x1a\n") or raw.startswith(b"\xff\xd8\xff")):
+        raise ValueError("That is not a PNG or JPEG picture.")
+    k = hashlib.sha256(raw).hexdigest()[:24]
+    os.makedirs(WRITER_LIB, exist_ok=True)
+    with open(os.path.join(WRITER_LIB, k + (".png" if raw[:1] == b"\x89" else ".jpg")), "wb") as f:
+        f.write(raw)
+    return {"src": "/api/spread/lib?k=" + k, "credit": clean(str(b.get("credit") or ""))[:120], "k": k}
+
+
+def writer_lib_file(k):
+    """(bytes, content type) of a kept picture; LookupError when there is none."""
+    if not re.fullmatch(r"[0-9a-f]{24}", str(k or "")):
+        raise LookupError("No such picture.")
+    for ext, ct in ((".png", "image/png"), (".jpg", "image/jpeg")):
+        f = os.path.join(WRITER_LIB, k + ext)
+        if os.path.exists(f):
+            with open(f, "rb") as fh:
+                return fh.read(), ct
+    raise LookupError("No such picture.")
+
+
 def writer_pic_data(r, src):
     from urllib.parse import unquote
+    lib = re.fullmatch(r"/api/spread/lib\?k=([0-9a-f]{24})", src or "")
+    if lib:
+        try:
+            raw, ct = writer_lib_file(lib.group(1))
+            return f"data:{ct};base64," + base64.b64encode(raw).decode()
+        except LookupError:
+            return ""
     u = unquote(src.split("u=", 1)[1]) if "u=" in src else ""
     cache = r.setdefault("pic_data", {})
     if u and u not in cache:

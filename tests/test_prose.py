@@ -2801,7 +2801,7 @@ class SymbolPicker(unittest.TestCase):
 
     def test_picker_tabs_recent_and_pin(self):
         js = open(os.path.join(HERE, "web", "js", "sympick.js"), encoding="utf-8").read()
-        for x in ('"Recent"', '"NATO symbols"', "SP_RECENT_KEY", "localStorage", 'id="sppin"', "SP_SIZES", "SP_SIDES", "spSidc"):
+        for x in ('"recent"', '["nato", "NATO"]', "SP_RECENT_KEY", "localStorage", "SP.pinned", "SP_SIZES", "SP_SIDES", "spSidc"):
             self.assertIn(x, js)
         self.assertIn('<script src="/js/sympick.js"></script>', open(os.path.join(HERE, "web", "index.html"), encoding="utf-8").read())
 
@@ -3599,7 +3599,7 @@ class BwCatalog(unittest.TestCase):
                      ("encyclopedia.js", 'browse({ title: "Open an edition"'), ("brief.js", 'browse({ title: "Open a brief"'),
                      ("settings.js", 'browse({ title: "Saved reports"'), ("editorial.js", "lazy: { label: \"From\""),
                      ("editorial.js", 'pickPicture({ title: "Photos"'), ("mapdraw.js", "pickPicture({"), ("prosestudio.js", "pickPicture({"),
-                     ("prosestudio.js", 'browse({ title: "New page"'), ("prosestudio.js", 'symPick({ title: "Symbol"'), ("mapstudio.js", 'browse({ title: "Open a map"'),
+                     ("prosestudio.js", 'browse({ title: "New page"'), ("prosestudio.js", 'symPick({ title: "Symbols & Icons"'), ("mapstudio.js", 'browse({ title: "Open a map"'),
                      ("graphics.js", 'browse({ title: "Open a graphic"'), ("graphics.js", 'browse({ title: "From a saved map"'), ("editorial.js", 'browse({ title: "Layouts"')):
             self.assertIn(x, js(f), f)
         self.assertIn('<script src="/js/browse.js"></script>', open(os.path.join(HERE, "web", "index.html"), encoding="utf-8").read())

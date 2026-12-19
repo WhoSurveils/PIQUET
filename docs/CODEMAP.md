@@ -1,6 +1,6 @@
 # Piquet code map
 
-Made by `python3 intel.py codemap` from the code itself (e4fc0d0). Each section is a `# ====` header in intel.py or a file in piquet/.
+Made by `python3 intel.py codemap` from the code itself (09f7bcc). Each section is a `# ====` header in intel.py or a file in piquet/.
 
 ## settings and shared state
 
@@ -180,16 +180,16 @@ Made by `python3 intel.py codemap` from the code itself (e4fc0d0). Each section 
 
 ## deployments
 
-`piquet/military.py`, lines 15–1919. Where forces are, for the War Room: U.S. personnel abroad by assigned duty station (DMDC, quarterly), U.S. carriers and amphibious ships (USNI News Fleet Tracker, weekly), and estimates the news gives for anyone else: troops, fighters, mercenaries, carriers, aircraft. Estimates are what a report said, each with its report; official counts are shown as published.
+`piquet/military.py`, lines 15–1929. Where forces are, for the War Room: U.S. personnel abroad by assigned duty station (DMDC, quarterly), U.S. carriers and amphibious ships (USNI News Fleet Tracker, weekly), and estimates the news gives for anyone else: troops, fighters, mercenaries, carriers, aircraft. Estimates are what a report said, each with its report; official counts are shown as published.
 
 - **Sends:** web requests
 - **Sites:** api.psdata.un.org, dwp.dmdc.osd.mil, nato.int, news.usni.org, peacekeeping.un.org
 - **Settings:** `dep_news`, `dep_off`
-- **Functions (83):** `dep_file`, `xlsx_rows`, `country_name`, `dep_country_terms`, `country_region`, `dep_point`, `dep_shape_point`, `dmdc_read`, `dmdc_totals`, `own_forces`, `region_forces`, `usni_read`, `un_read`, `nato_read`, `un_cycle`, `dep_cycle`, `dep_rx`, `dep_groups_rx`, `dep_town`, `dep_where`, `dep_force`, `dep_sentences`, `dep_bodies`, `dep_old`, `dep_from_sentence`, `dep_proof`, `dep_still_reads`, `dep_news_scan`, `dep_news_key`, `dep_news_old_key`, `dep_news_unkeyed`, `dep_news_rekey`, `dep_news`, `dep_official`, `dep_all`, `presence_covered`, `presence_places`, `dep_crew_class`, `dep_crews`, `dep_filter` …
+- **Functions (85):** `dep_file`, `xlsx_rows`, `country_name`, `dep_country_terms`, `country_region`, `dep_point`, `dep_shape_point`, `dmdc_read`, `dmdc_totals`, `own_forces`, `region_forces`, `usni_read`, `un_read`, `nato_read`, `un_cycle`, `dep_cycle`, `dep_rx`, `dep_groups_rx`, `dep_town`, `dep_where`, `dep_force`, `dep_sentences`, `dep_bodies`, `dep_old`, `dep_from_sentence`, `dep_proof`, `dep_still_reads`, `dep_news_scan`, `dep_news_key`, `dep_news_old_key`, `dep_news_unkeyed`, `dep_news_rekey`, `dep_news`, `dep_official`, `dep_all`, `presence_covered`, `presence_places`, `dep_crew_class`, `dep_crews`, `dep_filter` …
 
 ## conflict assessments
 
-`piquet/military.py`, lines 1920–2193. How the Council on Foreign Relations' Global Conflict Tracker rates each conflict: worsening, unchanging, improving or developing, and its impact on U.S. interests, shown on the War Room theater it matches with a link to CFR's page. Read once a week with the official pull. DEFCON Level's map cites this tracker, ACLED (an account is needed) and UCDP (a token is needed); its own readiness level is its estimate, so Piquet links to it as a lead and shows none of its figures.
+`piquet/military.py`, lines 1930–2203. How the Council on Foreign Relations' Global Conflict Tracker rates each conflict: worsening, unchanging, improving or developing, and its impact on U.S. interests, shown on the War Room theater it matches with a link to CFR's page. Read once a week with the official pull. DEFCON Level's map cites this tracker, ACLED (an account is needed) and UCDP (a token is needed); its own readiness level is its estimate, so Piquet links to it as a lead and shows none of its figures.
 
 - **Sends:** web requests
 - **Sites:** cfr.org, defconlevel.com, ucdp.uu.se, ucdpapi.pcr.uu.se
@@ -198,7 +198,7 @@ Made by `python3 intel.py codemap` from the code itself (e4fc0d0). Each section 
 
 ## combatant commands
 
-`piquet/military.py`, lines 2194–3042. The world as the U.S. military divides it: six commands with an area (commands.json, after the Unified Command Plan map) and five without one. Each area command gathers the War Room theaters inside it, the deployments in its countries and waters, dates ahead there and the groups active there, from what Piquet already holds. The reader's edits (a country moved, waters added, a name) live in Piquet's settings and are laid over the file, so an update to commands.json never undoes them.
+`piquet/military.py`, lines 2204–3052. The world as the U.S. military divides it: six commands with an area (commands.json, after the Unified Command Plan map) and five without one. Each area command gathers the War Room theaters inside it, the deployments in its countries and waters, dates ahead there and the groups active there, from what Piquet already holds. The reader's edits (a country moved, waters added, a name) live in Piquet's settings and are laid over the file, so an update to commands.json never undoes them.
 
 - **Sends:** web requests
 - **Sites:** api.dvidshub.net, armed-services.senate.gov, armedservices.house.gov, query.wikidata.org
@@ -216,16 +216,16 @@ Made by `python3 intel.py codemap` from the code itself (e4fc0d0). Each section 
 
 ## shows (spoken news)
 
-`piquet/spoken.py`, lines 331–1212. Podcasts and YouTube channels the reader follows, turned into articles. YouTube's caption files answer empty without a token only its own player can mint, so the words come from the show's public podcast audio, read by a local speech engine, or from a transcript the reader pastes.
+`piquet/spoken.py`, lines 331–1228. Podcasts and YouTube channels the reader follows, turned into articles. YouTube's caption files answer empty without a token only its own player can mint, so the words come from the show's public podcast audio, read by a local speech engine, or from a transcript the reader pastes.
 
 - **Sends:** Chrome page loads, web requests
 - **Sites:** itunes.apple.com, nexus-s2underground.hub.arcgis.com, publish.obsidian.md, t.me, youtube.com
 - **Settings:** `browser`, `channel_state`, `channels`, `channels_on`, `show_audio`, `show_eps`, `show_slots`, `show_state`, `show_tabs`, `shows`, `wire`
-- **Functions (50):** `show_id`, `show_list`, `speech_engine`, `show_seconds`, `show_clock`, `show_episodes`, `show_panel`, `show_read`, `show_tab`, `show_videos`, `podcast_key`, `podcast_lookup`, `show_resolve`, `show_wanted`, `show_times`, `show_every`, `show_due`, `show_cycle`, `channels_on`, `channel_list`, `channel_items`, `channel_article`, `channels_cycle`, `channels_view`, `channels_save`, `show_update`, `show_download`, `show_audio_mb`, `show_spent`, `show_run`, `show_transcribe`, `show_pasted`, `show_sentences`, `show_cosine`, `show_cuts`, `show_headline`, `show_sections`, `show_link`, `radio_relevant`, `show_finish` …
+- **Functions (51):** `show_id`, `show_list`, `show_tool`, `speech_engine`, `show_seconds`, `show_clock`, `show_episodes`, `show_panel`, `show_read`, `show_tab`, `show_videos`, `podcast_key`, `podcast_lookup`, `show_resolve`, `show_wanted`, `show_times`, `show_every`, `show_due`, `show_cycle`, `channels_on`, `channel_list`, `channel_items`, `channel_article`, `channels_cycle`, `channels_view`, `channels_save`, `show_update`, `show_download`, `show_audio_mb`, `show_spent`, `show_run`, `show_transcribe`, `show_pasted`, `show_sentences`, `show_cosine`, `show_cuts`, `show_headline`, `show_sections`, `show_link`, `radio_relevant` …
 
 ## radio
 
-`piquet/spoken.py`, lines 1213–1510. Stations around the reader's AO, from the public Radio Browser directory. Radio is live, so it is listened to for a few minutes at the times the reader picks, when the station reads its news. Piquet reads the stream itself and counts each byte; decoding and speech happen after, with no network.
+`piquet/spoken.py`, lines 1229–1526. Stations around the reader's AO, from the public Radio Browser directory. Radio is live, so it is listened to for a few minutes at the times the reader picks, when the station reads its news. Piquet reads the stream itself and counts each byte; decoding and speech happen after, with no network.
 
 - **Sends:** web requests
 - **Sites:** all.api.radio-browser.info, radio-browser.info
@@ -280,7 +280,7 @@ Made by `python3 intel.py codemap` from the code itself (e4fc0d0). Each section 
 
 ## theater maps
 
-`piquet/warroom.py`, lines 1460–4276.
+`piquet/warroom.py`, lines 1460–4277.
 
 - **Sends:** web requests
 - **Sites:** adds-faa.opendata.arcgis.com, arcgis.com, archive.org, atf.gov, data.gdeltproject.org, dea.gov, ecfr.gov, fas.usda.gov, fbi.gov, firms.modaps.eosdis.nasa.gov, ice.gov, ncis.navy.mil, peacecorps.gov, services6.arcgis.com, ucdp.uu.se, understandingwar.org, usembassy.gov, web.archive.org
@@ -361,7 +361,7 @@ Made by `python3 intel.py codemap` from the code itself (e4fc0d0). Each section 
 
 ## data use
 
-`piquet/settings.py`, lines 25–1156.
+`piquet/settings.py`, lines 25–1160.
 
 - **Sends:** pushes to phones (ntfy), Chrome page loads, web requests
 - **Sites:** apps.apple.com, cloudflare.com, data.gdeltproject.org, f-droid.org, play.google.com
@@ -370,29 +370,29 @@ Made by `python3 intel.py codemap` from the code itself (e4fc0d0). Each section 
 
 ## Settings: Words, Scoring, GDELT
 
-`piquet/settings.py`, lines 1157–1452. The word lists and the numbers that score and pace, set from the page. Words go to data/lexicon.local.json and numbers to config.local.json; both are the reader's and survive updates.
+`piquet/settings.py`, lines 1161–1456. The word lists and the numbers that score and pace, set from the page. Words go to data/lexicon.local.json and numbers to config.local.json; both are the reader's and survive updates.
 
 - **Settings:** `category_bonus`, `event_fetch_max`, `levels`, `usage_days`, `usage_kinds`, `usage_runs`
 - **Functions (9):** `cfg_path_get`, `lexicon_view`, `lexicon_save`, `tune_view`, `tune_save`, `usage_view`, `_usage_view_raw`, `event_payload`, `event_check`
 
 ## briefs
 
-`piquet/briefs.py`, lines 26–6007.
+`piquet/briefs.py`, lines 27–6067.
 
 - **Sends:** pushes to phones (ntfy), Chrome page loads, web requests
-- **Sites:** is.gd, nvd.nist.gov, tinyurl.com
+- **Sites:** is.gd, nvd.nist.gov, tinyurl.com, w3.org
 - **Settings:** `ao_items`, `bluf_items`, `brief_min_sources`, `browser`, `fail:`, `health`, `newswatch`, `ok:`, `people`, `region_items`, `short_links`, `social_posts`, `task:`, `ucdp`
-- **Functions (136):** `fmt_local`, `dtg`, `make_brief`, `analysis_recent`, `head_words`, `match_prev`, `brief_changes`, `changes_line`, `news_down`, `news_watch`, `last_prebrief_start`, `brief_health`, `show_once`, `unique_members`, `first_sentence`, `read_url`, `posted_at`, `first_by`, `when_text`, `age_text`, `ages_text`, `stamp`, `gist_clean`, `gist`, `outlets_text`, `tidy_url`, `md_link`, `short_url`, `snapshot`, `sig_snapshot`, `brief_sig`, `war_snapshot`, `ec_brief_line`, `cip_snapshot`, `clean_type`, `clean_fsz`, `clean_pal`, `clean_theme`, `font_face`, `font_stack` …
+- **Functions (137):** `fmt_local`, `dtg`, `make_brief`, `analysis_recent`, `head_words`, `match_prev`, `brief_changes`, `changes_line`, `news_down`, `news_watch`, `last_prebrief_start`, `brief_health`, `show_once`, `unique_members`, `first_sentence`, `read_url`, `posted_at`, `first_by`, `when_text`, `age_text`, `ages_text`, `stamp`, `gist_clean`, `gist`, `outlets_text`, `tidy_url`, `md_link`, `short_url`, `snapshot`, `sig_snapshot`, `brief_sig`, `war_snapshot`, `ec_brief_line`, `cip_snapshot`, `text_box_css`, `clean_type`, `clean_fsz`, `clean_pal`, `clean_theme`, `font_face` …
 
 ## the Brief display
 
-`piquet/briefs.py`, lines 6008–6034. A screen that shows the brief: the newest brief's pages in turn, refreshed when a new one is built, and a crawl along the bottom of the headlines at Priority and above, newest added as they come in. The pages are built once a brief (BRIEFSHOW cache); the screen asks every minute with the brief it has.
+`piquet/briefs.py`, lines 6068–6094. A screen that shows the brief: the newest brief's pages in turn, refreshed when a new one is built, and a crawl along the bottom of the headlines at Priority and above, newest added as they come in. The pages are built once a brief (BRIEFSHOW cache); the screen asks every minute with the brief it has.
 
 - **Functions (1):** `briefshow_view`
 
 ## the Display
 
-`piquet/briefs.py`, lines 6035–6130. What a screen on a wall shows (#briefshow, the Display): the newest brief as slides of whole stories (each its headline and one line), its bottom line, the CIP map, the War Room's theaters, the dates ahead and danger near you, with the same crawl of headlines. Built once a brief (DISPLAY cache); the danger list and the dates are read fresh each time.
+`piquet/briefs.py`, lines 6095–6190. What a screen on a wall shows (#briefshow, the Display): the newest brief as slides of whole stories (each its headline and one line), its bottom line, the CIP map, the War Room's theaters, the dates ahead and danger near you, with the same crawl of headlines. Built once a brief (DISPLAY cache); the danger list and the dates are read fresh each time.
 
 - **Functions (3):** `display_line`, `display_brief`, `display_view`
 
@@ -469,16 +469,16 @@ Made by `python3 intel.py codemap` from the code itself (e4fc0d0). Each section 
 
 ## profiles
 
-`piquet/profiles.py`, lines 30–6043. A profile is what Piquet keeps about one person, company, group or agency the reader looks up: the details that tell it from others of the same name, a time frame, and what Piquet already holds that names it. (A dossier is something else: a subscription that sends briefs to a phone.) Plain rules only: word runs and word lists, no AI.
+`piquet/profiles.py`, lines 30–6092. A profile is what Piquet keeps about one person, company, group or agency the reader looks up: the details that tell it from others of the same name, a time frame, and what Piquet already holds that names it. (A dossier is something else: a subscription that sends briefs to a phone.) Plain rules only: word runs and word lists, no AI.
 
 - **Sends:** pushes to phones (ntfy), Chrome page loads, web requests
 - **Sites:** abuseipdb.com, account.proton.me, acleddata.com, api.abuseipdb.com, api.company-information.service.gov.uk, api.data.gov, api.dvidshub.net, api.gleif.org, api.open.fec.gov, api.opensanctions.org, api.sam.gov, api.us.socrata.com, api.usa.gov, api.usaspending.gov, apiprod.dol.gov, bioguide.congress.gov, bsky.app, cde.ucr.cjis.gov, consumerfinance.gov, courtlistener.com
 - **Settings:** `free_keys`, `free_keys_test`, `port`, `svc_use`, `timeout`, `ucdp`, `user_agent`
-- **Functions (311):** `entity_get`, `entity_put`, `frame_clean`, `frame_range`, `frame_label`, `_lines`, `entity_clean`, `entity_save`, `keep_clean`, `entity_names`, `entity_details`, `_near`, `entity_rule`, `entity_held`, `spans_merge`, `entity_gaps`, `spans_gaps`, `entity_windows`, `entity_plan`, `entity_local`, `entity_query`, `gdelt_range_url`, `gnews_range_q`, `entity_docs_put`, `entity_search`, `entity_not_them`, `not_them_marks`, `entity_keep_mb`, `entities_cycle`, `entity_push`, `entity_view`, `ent_job`, `ent_site`, `ent_posts_put`, `ent_posts`, `wd_account_url`, `ent_account`, `wd_links`, `site_social_links`, `own_find` …
+- **Functions (314):** `entity_get`, `entity_put`, `frame_clean`, `frame_range`, `frame_label`, `_lines`, `entity_clean`, `entity_save`, `keep_clean`, `entity_names`, `entity_details`, `_near`, `entity_rule`, `entity_held`, `spans_merge`, `entity_gaps`, `spans_gaps`, `entity_windows`, `entity_plan`, `entity_local`, `entity_query`, `gdelt_range_url`, `gnews_range_q`, `entity_docs_put`, `entity_search`, `entity_not_them`, `not_them_marks`, `entity_keep_mb`, `entities_cycle`, `entity_push`, `entity_view`, `ent_job`, `ent_site`, `ent_posts_put`, `ent_posts`, `wd_account_url`, `ent_account`, `wd_links`, `site_social_links`, `own_find` …
 
 ## pop-outs
 
-`piquet/profiles.py`, lines 6044–6608. A country, theater, command or event popped out into a window of its own over the page, to keep beside another one: the same tabs for each (Overview, Events, Articles, Forces, Incidents, Casualties, Data), filled from what Piquet holds. Downloads nothing.
+`piquet/profiles.py`, lines 6093–6657. A country, theater, command or event popped out into a window of its own over the page, to keep beside another one: the same tabs for each (Overview, Events, Articles, Forces, Incidents, Casualties, Data), filled from what Piquet holds. Downloads nothing.
 
 - **Sends:** web requests
 - **Sites:** ucdp.uu.se
@@ -853,7 +853,7 @@ Made by `python3 intel.py codemap` from the code itself (e4fc0d0). Each section 
 
 ## running as a service, on each system
 
-`piquet/system.py`, lines 539–1802. python3 intel.py install-service: a systemd user unit on Linux, a launch agent on a Mac, a task at sign-in on Windows. None needs administrator rights. uninstall-service takes it away again.
+`piquet/system.py`, lines 539–1808. python3 intel.py install-service: a systemd user unit on Linux, a launch agent on a Mac, a task at sign-in on Windows. None needs administrator rights. uninstall-service takes it away again.
 
 - **Sends:** Chrome page loads
 - **Sites:** apple.com, schemas.microsoft.com
@@ -862,40 +862,40 @@ Made by `python3 intel.py codemap` from the code itself (e4fc0d0). Each section 
 
 ## system: restart, stop, clean sweep
 
-`piquet/system.py`, lines 1803–2155.
+`piquet/system.py`, lines 1809–2173.
 
-- **Settings:** `delay_seconds`, `desktop_launchers`, `fail:`, `max_kbps`, `ok:`, `per_site_parallel`, `port`, `requests_per_second`, `task:`, `timeout`, `welcome_done`, `workers`
+- **Settings:** `delay_seconds`, `desktop_launchers`, `fail:`, `max_kbps`, `ok:`, `per_site_parallel`, `requests_per_second`, `task:`, `timeout`, `welcome_done`, `workers`
 - **Functions (17):** `_flush_and_exit`, `system_kill`, `desktop_launchers`, `system_restart`, `restart_self`, `code_loads`, `system_stop`, `setup_hold`, `setup_start`, `system_resume`, `clean_sweep`, `dash_view`, `system_info`, `activity_now`, `activity_next`, `activity_query`, `activity_body`
 
 ## code map
 
-`piquet/system.py`, lines 2156–2220. What each part of the program does, read from its files so it never goes stale: each section under a "# ====" header in intel.py or piquet/ with its file and the lines it spans, the comment that opens it, its functions, the sites it reaches, the settings it reads and what it sends. `python3 intel.py codemap` writes it to docs/CODEMAP.md; the app shows it live.
+`piquet/system.py`, lines 2174–2238. What each part of the program does, read from its files so it never goes stale: each section under a "# ====" header in intel.py or piquet/ with its file and the lines it spans, the comment that opens it, its functions, the sites it reaches, the settings it reads and what it sends. `python3 intel.py codemap` writes it to docs/CODEMAP.md; the app shows it live.
 
 - **Sends:** email, posts to linked accounts
 - **Functions (3):** `code_map`, `code_map_file`, `code_map_md`
 
 ## test runs
 
-`piquet/system.py`, lines 2221–2233. A test from the Log page: the reader picks the button to try (every button in the program, read from its pages' code and grouped by page), starts, presses it, and ends with how it went. Everything that happened in between is kept with the test: what the reader pressed and saw (each button, each toast, each request the page made and its answer, each page error, sent from the page), and Piquet's own log, console lines and network requests of the window. Kept TEST_KEEP tests, apart from the log's 14 days. The log notes each test with a link to its results. Test mode (the Tests page) is a test of everything: on until the reader turns it off, every click and every request kept, with the Piquet functions each request ran.
+`piquet/system.py`, lines 2239–2251. A test from the Log page: the reader picks the button to try (every button in the program, read from its pages' code and grouped by page), starts, presses it, and ends with how it went. Everything that happened in between is kept with the test: what the reader pressed and saw (each button, each toast, each request the page made and its answer, each page error, sent from the page), and Piquet's own log, console lines and network requests of the window. Kept TEST_KEEP tests, apart from the log's 14 days. The log notes each test with a link to its results. Test mode (the Tests page) is a test of everything: on until the reader turns it off, every click and every request kept, with the Piquet functions each request ran.
 
 
 ## request timings
 
-`piquet/system.py`, lines 2234–2596. How long each page request takes on this Piquet, kept so the slow ones can be found and sped up (Log page, Slowest requests). One row a path (with a map's src, since each map is built on its own): how many, the average, the slowest with its query, the last, and how many took a second or more. Saved every few minutes so a restart keeps them; Clear starts again.
+`piquet/system.py`, lines 2252–2614. How long each page request takes on this Piquet, kept so the slow ones can be found and sped up (Log page, Slowest requests). One row a path (with a map's src, since each map is built on its own): how many, the average, the slowest with its query, the last, and how many took a second or more. Saved every few minutes so a restart keeps them; Clear starts again.
 
 - **Settings:** `req_times_since`, `req_timings`, `tests`
 - **Functions (22):** `req_key`, `_req_saved_rows`, `req_note`, `req_times`, `req_times_clear`, `test_label`, `test_buttons`, `test_functions`, `test_db`, `tests_all`, `test_current`, `test_on`, `_test_where`, `test_trace_begin`, `test_trace_end`, `_test_srv_flush`, `test_start`, `test_client`, `test_end`, `test_mark`, `test_get`, `test_delete`
 
 ## program checks
 
-`piquet/system.py`, lines 2597–2764. Piquet's own checks (tests/), run from the Tests page: in a process of their own at low priority, each from a temporary copy of the program, so they never touch this copy's data and send nothing to the network. Each check's result is written as it finishes, so the page shows how far it has got. The last CHECKS_KEEP runs are kept.
+`piquet/system.py`, lines 2615–2782. Piquet's own checks (tests/), run from the Tests page: in a process of their own at low priority, each from a temporary copy of the program, so they never touch this copy's data and send nothing to the network. Each check's result is written as it finishes, so the page shows how far it has got. The last CHECKS_KEEP runs are kept.
 
 - **Settings:** `checks`
 - **Functions (9):** `_checks_index`, `_checks_read`, `_checks_count`, `checks_state`, `checks_start`, `checks_stop`, `_checks_wait`, `checks_get`, `checks_delete`
 
 ## hand-kept files
 
-`piquet/system.py`, lines 2765–2849. The files copied by hand from published sources: what each holds, which pages read it, how often it should be looked at again, and what the 2026-11-22 audit found. The Tests page lists them, each with the newest date it was checked or copied (its own "checked" and "copied" fields) and whether a review is due. Nothing here is downloaded.
+`piquet/system.py`, lines 2783–2867. The files copied by hand from published sources: what each holds, which pages read it, how often it should be looked at again, and what the 2026-11-22 audit found. The Tests page lists them, each with the newest date it was checked or copied (its own "checked" and "copied" fields) and whether a review is due. Nothing here is downloaded.
 
 - **Functions (2):** `hand_dates`, `hand_files`
 
@@ -916,40 +916,40 @@ Made by `python3 intel.py codemap` from the code itself (e4fc0d0). Each section 
 
 ## drawing
 
-`piquet/graphics.py`, lines 373–726. Text is wrapped by an estimate of each face's width (no fonts are measured on the server); the estimates lean wide, so a line never runs past its box.
+`piquet/graphics.py`, lines 454–807. Text is wrapped by an estimate of each face's width (no fonts are measured on the server); the estimates lean wide, so a line never runs past its box.
 
 - **Functions (17):** `gfx_wrap`, `esc`, `tspans`, `nice_num`, `gfx_sources`, `gfx_source_runs`, `gfx_source_text`, `gfx_box_for`, `gfx_map`, `ortho`, `gfx_locator`, `gfx_scale`, `gfx_ink`, `gfx_seg_hits`, `gfx_callout_place`, `gfx_callouts`, `gfx_symbol_shape`
 
 ## the map studio's drawing on a graphic
 
-`piquet/graphics.py`, lines 727–1276. A graphic's map can be drawn on in the map studio: Edit in map editor opens a map made for the graphic (its area), every tool of the studio works on it, and Return to infographic brings it back. The server draws that map's items here in the graphic's own style, so it prints sharp; the map stays linked, so editing again opens the same drawing.
+`piquet/graphics.py`, lines 808–1371. A graphic's map can be drawn on in the map studio: Edit in map editor opens a map made for the graphic (its area), every tool of the studio works on it, and Return to infographic brings it back. The server draws that map's items here in the graphic's own style, so it prints sharp; the map stays linked, so editing again opens the same drawing.
 
 - **Sites:** w3.org
 - **Functions (11):** `gfx_mapedit`, `gfx_ring_km`, `gfx_drawing`, `gfx_mark_shape`, `gfx_marks`, `gfx_bubble`, `gfx_stats`, `gfx_legend`, `_gfx_ll`, `gfx_describe`, `gfx_svg`
 
 ## drafting from what Piquet holds
 
-`piquet/graphics.py`, lines 1277–1363.
+`piquet/graphics.py`, lines 1372–1458.
 
 - **Sites:** ucdp.uu.se
 - **Functions (2):** `gfx_figures`, `gfx_draft`
 
 ## drafts for an editorial's Infographic page
 
-`piquet/graphics.py`, lines 1364–1507.
+`piquet/graphics.py`, lines 1459–1650.
 
-- **Functions (6):** `gfx_country_box`, `gfx_draft_from`, `gfx_menu`, `enc_menu_safe`, `gfx_block`, `gfx_from_map`
+- **Functions (7):** `gfx_country_box`, `gfx_draft_for`, `gfx_draft_from`, `gfx_menu`, `enc_menu_safe`, `gfx_block`, `gfx_from_map`
 
 ## into editorials and dossiers
 
-`piquet/graphics.py`, lines 1508–1657.
+`piquet/graphics.py`, lines 1651–1800.
 
 - **Sends:** pushes to phones (ntfy)
 - **Functions (9):** `gfx_page_html`, `gfx_targets`, `gfx_to_pub`, `gfx_send`, `gfx_many_pdf`, `gfx_many_title`, `gfx_send_many`, `gfx_wormhole_start`, `gfx_wormhole_job`
 
 ## sources to import
 
-`piquet/graphics.py`, lines 1658–1751.
+`piquet/graphics.py`, lines 1801–1894.
 
 - **Functions (5):** `_src`, `_like`, `gfx_article_search`, `gfx_url_source`, `gfx_source_find`
 
@@ -1021,88 +1021,88 @@ Made by `python3 intel.py codemap` from the code itself (e4fc0d0). Each section 
 
 ## encyclopedia pages: the drawing kit
 
-`piquet/encpages.py`, lines 26–402.
+`piquet/encpages.py`, lines 27–403.
 
 - **Sites:** w3.org
 - **Functions (25):** `ep_e`, `ep_nice`, `ep_tiv`, `ep_wrap`, `ep_note`, `ep_tx`, `ep_para`, `ep_fit`, `ep_chip`, `ep_sil`, `ep_flag`, `ep_rflag`, `ep_declutter`, `ep_map`, `ep_map_h`, `ep_map_draw`, `ep_disputed_in`, `ep_leader`, `ep_tint`, `ep_svg_open`, `ep_book_head`, `ep_book_foot`, `ep_frame_house`, `ep_frame_agency`, `ep_frame_panel`
 
 ## encyclopedia pages: one edition, read for drawing
 
-`piquet/encpages.py`, lines 403–603.
+`piquet/encpages.py`, lines 404–604.
 
 - **Functions (6):** `_confl_raw`, `enc_quarantine`, `ep_sig_name`, `ep_lead_rows`, `ep_sources_pla`, `ep_sources_lead`
 
 ## set 1: the week in numbers
 
-`piquet/encpages.py`, lines 604–828.
+`piquet/encpages.py`, lines 605–829.
 
 - **Functions (3):** `lay_cards`, `lay_big`, `lay_strait`
 
 ## set 2: who arms whom
 
-`piquet/encpages.py`, lines 829–1197.
+`piquet/encpages.py`, lines 830–1198.
 
 - **Functions (12):** `ep_country_point`, `ep_arms_pair`, `ep_arms_tag`, `ep_arms_items`, `ep_sources_arms`, `ep_label_box`, `ep_pin`, `ep_ctext`, `lay_arms_pins`, `ep_arms_lead`, `ep_frame_wide`, `lay_actors_bars`
 
 ## set 3: the road to war
 
-`piquet/encpages.py`, lines 1198–1375.
+`piquet/encpages.py`, lines 1199–1374.
 
 - **Functions (5):** `ep_hist`, `ep_sources_hist`, `ep_open_glyph`, `ep_opening`, `lay_road_opening`
 
 ## set 4: forces compared
 
-`piquet/encpages.py`, lines 1376–1537.
+`piquet/encpages.py`, lines 1375–1536.
 
 - **Functions (6):** `ep_force_rows`, `ep_sources_forces`, `ep_forces_dated`, `ep_force_pubs`, `lay_waffles`, `lay_icon_rows`
 
 ## set 5: equipment lost
 
-`piquet/encpages.py`, lines 1538–1610.
+`piquet/encpages.py`, lines 1537–1609.
 
 - **Functions (3):** `ep_centred_sil`, `ep_losses`, `lay_drawn_to_size`
 
 ## set 6: the map of the week
 
-`piquet/encpages.py`, lines 1611–1751.
+`piquet/encpages.py`, lines 1610–1750.
 
 - **Functions (5):** `ep_fit_box`, `ep_star`, `ep_sources_strikes`, `lay_strike_arrows`, `lay_callout_map`
 
 ## theater map pages
 
-`piquet/encpages.py`, lines 1752–2334. The Piquet Encyclopedia's map pages. A sentence for a title, a grey date line, one map in a thin frame, boxed legends and an italic footnote saying what is drawn and up to when. ACLED's events are drawn only as dots and counts, never its words.
+`piquet/encpages.py`, lines 1751–2333. The Piquet Encyclopedia's map pages. A sentence for a title, a grey date line, one map in a thin frame, boxed legends and an italic footnote saying what is drawn and up to when. ACLED's events are drawn only as dots and counts, never its words.
 
 - **Sites:** nexus-s2underground.hub.arcgis.com
 - **Functions (30):** `ep_frame_theater`, `ep_day`, `ep_span_days`, `ep_wide_box`, `ep_count_r`, `ep_grid`, `ep_count_legend`, `ep_box`, `ep_hotspots`, `ep_arrow_defs`, `ep_cats`, `ep_map_foot`, `ep_map_sources`, `ep_hit`, `ep_deg`, `ep_edge_ticks`, `ep_scale_bar`, `ep_keyline`, `ep_pin_num`, `ep_note_lines`, `ep_notes`, `ep_dot`, `ep_patch_glyph`, `ep_count_glyph`, `lay_theater_callouts`, `ep_place_label`, `ep_pie`, `lay_sites_struck`, `ep_compass`, `lay_twin_48h`
 
 ## set 8: the toll
 
-`piquet/encpages.py`, lines 2335–2446.
+`piquet/encpages.py`, lines 2334–2445.
 
 - **Functions (2):** `ep_casualties`, `lay_toll`
 
 ## set 7: cost and support
 
-`piquet/encpages.py`, lines 2447–2716.
+`piquet/encpages.py`, lines 2446–2715.
 
 - **Functions (11):** `ep_money`, `ep_recent`, `ep_cost_rows`, `ep_sources_cost`, `ep_money_row`, `ep_ratio`, `lay_ledger`, `lay_cost_bars`, `ec_page_on`, `lay_encounters`, `lay_encounters_by`
 
 ## encyclopedia pages: the sets, rotation, the check, the store
 
-`piquet/encpages.py`, lines 2717–3192. Each page key (ENC_PAGES) and the layouts picked for it, in the order they take turns.
+`piquet/encpages.py`, lines 2716–3191. Each page key (ENC_PAGES) and the layouts picked for it, in the order they take turns.
 
 - **Sites:** sipri.org
 - **Functions (27):** `ep_pic_ref`, `ep_pic_map`, `ep_pics_for`, `ep_pics_on`, `ep_event_strip`, `ep_pic_uri`, `ep_pic`, `ep_pic_lic`, `ep_pic_rows`, `ep_check_pics`, `ep_check`, `ep_order`, `ep_draw_page`, `ep_free_top`, `ep_fold_in`, `ep_cost_sparse`, `ep_spend_part`, `ep_spend_src`, `ep_toll_events`, `ep_toll_sparse`, `ep_toll_part`, `ep_draw_first`, `ep_dir`, `enc_draw`, `enc_add_mapdata`, `enc_redraw`, `enc_page_svg`
 
 ## encyclopedia pages: the PDF, sends, editorials, the kiosk
 
-`piquet/encpages.py`, lines 3193–3280.
+`piquet/encpages.py`, lines 3192–3279.
 
 - **Functions (3):** `enc_drawn`, `ep_evidence`, `ep_sources_html`
 
 ## claim review
 
-`piquet/encpages.py`, lines 3281–3805. Every figure in a source table is a claim with a stable id (its entry, page and figure). Three states are set by Piquet: no link (citation incomplete), a link not yet checked (source match pending), or a figure that changed since it was reviewed (unreviewed). The rest are set by a person on the Tests page; Verified needs the evidence link (an archived copy or the data file), a note of how the figure was matched or recomputed, and records who and when. A source cited is never a figure verified.
+`piquet/encpages.py`, lines 3280–3804. Every figure in a source table is a claim with a stable id (its entry, page and figure). Three states are set by Piquet: no link (citation incomplete), a link not yet checked (source match pending), or a figure that changed since it was reviewed (unreviewed). The rest are set by a person on the Tests page; Verified needs the evidence link (an archived copy or the data file), a note of how the figure was matched or recomputed, and records who and when. A source cited is never a figure verified.
 
 - **Sends:** pushes to phones (ntfy), Chrome page loads, web requests
 - **Sites:** archive.org
@@ -1111,29 +1111,29 @@ Made by `python3 intel.py codemap` from the code itself (e4fc0d0). Each section 
 
 ## the Piquet Encyclopedia
 
-`piquet/encpages.py`, lines 3806–6968. Every page this instance has drawn, from every kind of edition, read as one book in the house style: cover, title page, imprint, contents, an index of figures and maps, an editor's introduction and a trends page; Part One a chapter per region (theaters, then a data page for each of their countries, from Counts), then commands, groups, profiles, themes and events; Part Two reference (notes, abbreviations, an A-Z index). The newest edition of each entry is in the book, older ones listed under it. Nothing is downloaded: it gathers pages already drawn.
+`piquet/encpages.py`, lines 3805–6989. Every page this instance has drawn, from every kind of edition, read as one book in the house style: cover, title page, imprint, contents, an index of figures and maps, an editor's introduction and a trends page; Part One a chapter per region (theaters, then a data page for each of their countries, from Counts), then commands, groups, profiles, themes and events; Part Two reference (notes, abbreviations, an A-Z index). The newest edition of each entry is in the book, older ones listed under it. Nothing is downloaded: it gathers pages already drawn.
 
 - **Sends:** pushes to phones (ntfy), Chrome page loads
 - **Sites:** docs.un.org, ioda.inetintel.cc.gatech.edu, research.un.org, un.org
 - **Settings:** `pulls_paused`
-- **Functions (128):** `lib_toc_pages`, `lib_toc_part`, `lib_kind`, `lib_files`, `lib_entries`, `lib_aor`, `lib_trim`, `lib_cmd_chapter`, `lib_sid`, `lib_groups`, `ep_ortho`, `ep_globe_centre`, `ep_globe`, `ev_gazetteer`, `ev_annotate`, `lib_handoff_rows`, `lib_handoff_pages`, `lib_handoff_svg`, `lib_gave_rows`, `gave_total`, `lib_gave_svg`, `lib_group_half`, `lib_groups_svg`, `lib_low`, `lib_fold_cost`, `ec_page_actor`, `lib_place_encounters`, `lib_book`, `lib_prefs`, `lib_view`, `lib_weekly_view`, `lib_paper`, `lib_page_svg`, `lib_ref_text`, `lib_more`, `lib_src_name`, `lib_wrap2`, `lib_toc_rows`, `lib_words`, `lib_n` …
+- **Functions (129):** `lib_toc_pages`, `lib_toc_part`, `lib_kind`, `lib_files`, `lib_entries`, `lib_aor`, `lib_trim`, `lib_cmd_chapter`, `lib_sid`, `lib_groups`, `ep_ortho`, `ep_globe_centre`, `ep_globe`, `ev_gazetteer`, `ev_annotate`, `lib_handoff_rows`, `lib_handoff_pages`, `lib_handoff_svg`, `lib_gave_rows`, `gave_total`, `lib_gave_svg`, `lib_group_half`, `lib_groups_svg`, `lib_low`, `lib_fold_cost`, `ec_page_actor`, `lib_place_encounters`, `lib_book`, `lib_prefs`, `lib_view`, `lib_weekly_view`, `lib_paper`, `lib_page_svg`, `lib_ref_text`, `lib_more`, `lib_src_name`, `lib_wrap2`, `lib_toc_rows`, `lib_words`, `lib_n` …
 
 ## custom PROSE pages: made from a map
 
-`piquet/encpages.py`, lines 6969–7053.
+`piquet/encpages.py`, lines 6990–7074.
 
 - **Functions (3):** `enc_custom_where`, `enc_custom_make`, `enc_custom_list`
 
 ## rebuild and draw every edition, by hand
 
-`piquet/encpages.py`, lines 7054–7172. Every kept weekly edition of every theater (and last week's) built again from what Piquet holds now, drawn as it is built, then every month with a kept week, then last week for every area command and watched group. Started from the Tests page or the Encyclopedia page only; an update never starts it. It reads nothing from the network.
+`piquet/encpages.py`, lines 7075–7193. Every kept weekly edition of every theater (and last week's) built again from what Piquet holds now, drawn as it is built, then every month with a kept week, then last week for every area command and watched group. Started from the Tests page or the Encyclopedia page only; an update never starts it. It reads nothing from the network.
 
 - **Sends:** Chrome page loads
 - **Functions (2):** `dp_rebuild_all`, `enc_rebuild_start`
 
 ## the pre-print check
 
-`piquet/encpages.py`, lines 7173–7305. What a careful reader would catch in an edition before it is printed or sent, kept with the edition when it is drawn and listed on the Tests page: a group roster that does not match the groups file or counts a body that only attends; figures of different years side by side; a rise or fall against a week that was never held; sources too old to stand for now. A flag never stops a drawing: the edition is built again, or the data fixed, and checked again.
+`piquet/encpages.py`, lines 7194–7326. What a careful reader would catch in an edition before it is printed or sent, kept with the edition when it is drawn and listed on the Tests page: a group roster that does not match the groups file or counts a body that only attends; figures of different years side by side; a rise or fall against a week that was never held; sources too old to stand for now. A flag never stops a drawing: the edition is built again, or the data fixed, and checked again.
 
 - **Functions (2):** `enc_preprint`, `enc_preprint_list`
 
@@ -1275,48 +1275,48 @@ Made by `python3 intel.py codemap` from the code itself (e4fc0d0). Each section 
 
 ## device access: what each signed-in device may do
 
-`piquet/access.py`, lines 245–718.
+`piquet/access.py`, lines 245–720.
 
 - **Settings:** `access_default`, `access_profiles`, `access_ready`, `guest_access`, `tour_ready`
 - **Functions (26):** `access_upgrade`, `custom_profiles`, `access_profiles`, `profile_of`, `default_profile`, `device_access`, `lock_page`, `view_pages`, `device_lock`, `device_toured`, `device_new_profile`, `guest_cfg`, `guest_save`, `guest_apply`, `guest_apply_now`, `profile_delta`, `delta_gate`, `device_set_profile`, `_profile_clean`, `profile_save`, `profile_delete`, `default_set`, `devices_access_view`, `route_need`, `access_allows`, `dossier_redact`
 
 ## widget views
 
-`piquet/access.py`, lines 719–800. A widget view is a page the host lays out on Devices: a grid twelve columns wide of widgets, each its own size, each reading what Piquet holds and kept current: a clock, a theater's Last 24h, the War Room's Unusual list, a map, the newest Flash and Immediate events, Taiwan's PLA counts, military aircraft, internet outages, travel advisories, key actors, a note. A device can be locked to a view (Devices), as to a page, and then may read only what its widgets need. Presets are views to start from.
+`piquet/access.py`, lines 721–802. A widget view is a page the host lays out on Devices: a grid twelve columns wide of widgets, each its own size, each reading what Piquet holds and kept current: a clock, a theater's Last 24h, the War Room's Unusual list, a map, the newest Flash and Immediate events, Taiwan's PLA counts, military aircraft, internet outages, travel advisories, key actors, a note. A device can be locked to a view (Devices), as to a page, and then may read only what its widgets need. Presets are views to start from.
 
 - **Settings:** `views`
 - **Functions (6):** `views_all`, `view_clean_widget`, `view_save`, `view_delete`, `view_get`, `views_view`
 
 ## kiosk links
 
-`piquet/access.py`, lines 801–880. A kiosk link opens one page or widget view on a screen that cannot type the key: a wall tablet, a browser left on, a Home Assistant Webpage card. Each is its own device, locked to what it shows, with its own token in the link; the page keeps the token and sends it with each request (an embedded page gets no cookies from another site), so it works inside Home Assistant's frame too. Revoke on Devices ends the link at once. Options: a slow pixel shift for screens left on, a theme, and whether it may be shown inside another site's page.
+`piquet/access.py`, lines 803–882. A kiosk link opens one page or widget view on a screen that cannot type the key: a wall tablet, a browser left on, a Home Assistant Webpage card. Each is its own device, locked to what it shows, with its own token in the link; the page keeps the token and sends it with each request (an embedded page gets no cookies from another site), so it works inside Home Assistant's frame too. Revoke on Devices ends the link at once. Options: a slow pixel shift for screens left on, a theme, and whether it may be shown inside another site's page.
 
 - **Settings:** `kiosks`
 - **Functions (6):** `kiosks_all`, `kiosk_url`, `kiosk_save`, `kiosk_revoke`, `kiosk_of`, `kiosk_for_device`
 
 ## screen sizes
 
-`piquet/access.py`, lines 881–935. Each device's screen, the size the Display lays its slides out to (then scaled to fit the real screen): a typical size for its kind, which the host can widen, narrow, heighten or shorten on Devices, Screens. A bigger size makes the type smaller on that screen, a smaller one bigger.
+`piquet/access.py`, lines 883–937. Each device's screen, the size the Display lays its slides out to (then scaled to fit the real screen): a typical size for its kind, which the host can widen, narrow, heighten or shorten on Devices, Screens. A bigger size makes the type smaller on that screen, a smaller one bigger.
 
 - **Functions (4):** `screen_of`, `screens_view`, `screen_save`, `kiosks_view`
 
 ## the welcome page and access requests
 
-`piquet/access.py`, lines 936–1049. What a device that is not signed in sees: the host's own title and message over the key field, and, when the host allows it, Request access: a name, a message and a profile from those the host offers. The host decides on the Devices page (approve with a profile, deny, or deny and block); an approved device signs itself in on its next look.
+`piquet/access.py`, lines 938–1051. What a device that is not signed in sees: the host's own title and message over the key field, and, when the host allows it, Request access: a name, a message and a profile from those the host offers. The host decides on the Devices page (approve with a profile, deny, or deny and block); an approved device signs itself in on its next look.
 
 - **Settings:** `access_requests`, `welcome_page`
 - **Functions (8):** `welcome_cfg`, `welcome_save`, `welcome_offer`, `requests_all`, `request_new`, `request_status`, `request_decide`, `requests_view`
 
 ## connections: who is on, from what, and kick
 
-`piquet/access.py`, lines 1050–1379.
+`piquet/access.py`, lines 1052–1381.
 
 - **Settings:** `device_bans`, `devices`
 - **Functions (23):** `ua_info`, `mac_of`, `devices`, `device_save`, `device_blocked`, `bans_all`, `device_banned`, `_rdns`, `conn_seen`, `conn_bye`, `conn_end`, `conn_sweep`, `device_label`, `live_count`, `presence_view`, `kick`, `unblock`, `device_kiosk_check`, `device_remove`, `device_ban`, `device_unban`, `device_name`, `connections_view`
 
 ## what each device did
 
-`piquet/access.py`, lines 1380–1595.
+`piquet/access.py`, lines 1382–1597.
 
 - **Settings:** `agent_proposals`, `agents`, `agents_stopped`
 - **Functions (19):** `redact`, `action_words`, `_events`, `conn_page`, `conn_buttons`, `conn_action`, `conn_events`, `agents_all`, `_agents_save`, `agent_save`, `agent_public`, `agent_revoke`, `agents_stop`, `agent_reach_of`, `agent_device`, `agent_route_ok`, `agents_view`, `agent_propose`, `agent_proposal_set`
@@ -1328,13 +1328,21 @@ Made by `python3 intel.py codemap` from the code itself (e4fc0d0). Each section 
 - **Settings:** `display_programs`, `display_seen`
 - **Functions (14):** `disp_all`, `disp_program`, `disp_version`, `_num`, `disp_item_clean`, `disp_save`, `disp_send`, `disp_seen`, `disp_ids`, `displays_view`, `disp_pages`, `disp_item_find`, `disp_item_content`, `disp_item_img`
 
+## the installer's choices
+
+`piquet/desktop.py`, lines 344–528. tools/installer.py (the double-click installer) asks for shortcuts, startup, what closing the window does and what Piquet is for, then hands them here: `intel.py install-choices` with JSON on stdin. Run again it changes them, so a shortcut unticked is taken away. `intel.py install-choices --show` prints what is set now, for the installer's ticks.
+
+- **Sites:** apple.com
+- **Settings:** `install_use`
+- **Functions (9):** `_desktop_dir`, `shortcut_paths`, `_linux_entry`, `_mac_bundle`, `_win_link`, `shortcut_set`, `install_state`, `install_clean`, `install_apply`
+
 ## server
 
-`piquet/server.py`, lines 59–3920.
+`piquet/server.py`, lines 61–3991.
 
 - **Sends:** pushes to phones (ntfy), email, Chrome page loads, web requests
-- **Settings:** `adv`, `allowed_hosts`, `handoff_wh`, `host`, `learn_seen`, `my_sources`, `notes_seen`, `notify_log`, `pages`, `port`, `radio_found`, `show_eps`, `social`, `social_posts`, `social_state`, `task:`, `themes_saved`, `topic_runs`, `topics`, `ucdp`, `verify_updates`, `welcome_done`
-- **Functions (10):** `picture_query`, `war_view`, `theater_events`, `ucdp_view`, `signin_page`, `push_now`, `_ops`, `timezone_view`, `serve`, `main`
+- **Settings:** `adv`, `allowed_hosts`, `handoff_wh`, `host`, `install_use`, `learn_seen`, `my_sources`, `notes_seen`, `notify_log`, `pages`, `port`, `radio_found`, `show_eps`, `social`, `social_posts`, `social_state`, `task:`, `themes_saved`, `topic_runs`, `topics`, `ucdp`, `verify_updates`, `welcome_done`
+- **Functions (12):** `picture_query`, `war_view`, `theater_events`, `ucdp_view`, `signin_page`, `push_now`, `_ops`, `timezone_view`, `serve`, `server_prep`, `main`, `run_all`
 
 ## the Events chapter: the tally, Russia and NATO
 

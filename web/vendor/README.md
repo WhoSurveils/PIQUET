@@ -17,3 +17,12 @@
   `sha512-ie3yiJ2LJAJIhVUKdYhgp7V0btXKAMImDjRnuaNfJGl8rjwP2HwVIh4HLFcpiXYEiYwXc5fqh5+yZqCe6KIwWw==`.
   The maps use it to work out where each satellite is from CelesTrak's orbital elements (SGP4), on the device, loaded the
   first time the Satellites layer is shown.
+- `icons/lucide.json`: the icon drawings of Lucide 1.93.0, ISC (`icons/LICENSE-lucide.txt`), from the npm package
+  lucide-static@1.93.0 (`icon-nodes.json` and `tags.json`). The tarball's sha512 matched the registry's:
+  `sha512-8DDSwY2UG8jX19WMYLoLbpKphvJiRDcTua4E6S/vk6/HeMh6HupR49I5+UwYzIHvzS54Uoj+m719+O3cwzv09w==`.
+  Artwork only, no code: each icon's name, its drawing (paths, circles, lines and the like, nothing else) and its tags.
+  The Studio's Symbols & Icons panel shows them under Lucide, loaded the first time they are shown or searched.
+- `icons/tabler.json`: the outline icon drawings of Tabler Icons 3.59.0 by Paweł Kuna, MIT (`icons/LICENSE-tabler.txt`), from
+  the npm package @tabler/icons@3.59.0 (`tabler-nodes-outline.json` and `icons.json`). The tarball's sha512 matched the
+  registry's: `sha512-NKtHK6GgS2Q6ZwG7PuWyW4omrB57EgxfU202OM6SH6HYff176egrf9k990Q9Ccz7FODPfEMMaA+iPqN6jNiM+w==`.
+  Artwork only, as above, with each icon's tags and category. Shown under Tabler in the same panel.

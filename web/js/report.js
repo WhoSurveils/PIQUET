@@ -8,7 +8,7 @@ async function mrOpen(owner, rid, form, ed) {
   mrDraw(); if (!$("#mrdlg").open) $("#mrdlg").showModal();
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-spread]"); if (!b) return; const [o, f] = b.dataset.spread.split("|"); mrOpen(o, null, f); });
-const spreadBtns = owner => `<div class="row" style="margin-top:8px"><button type="button" class="small" data-spread="${esc(owner)}|spread">Make a spread</button><button type="button" class="small" data-spread="${esc(owner)}|expose">Make an exposé</button><button type="button" class="small" data-write="${esc(owner)}">Write a spread</button>${/^[wc]:/.test(owner) ? `<button type="button" class="small" data-pop="${owner[0] === "w" ? "theater" : "command"}|${esc(owner.slice(2))}">Pop out</button>` : ""}</div>`;
+const spreadBtns = owner => `<div class="row" style="margin-top:8px">${/^[wgc]:/.test(owner) ? stBtn({ w: "theater", g: "group", c: "command" }[owner[0]], owner.slice(2), "") : ""}<button type="button" class="small" data-spread="${esc(owner)}|spread">Make a spread</button><button type="button" class="small" data-spread="${esc(owner)}|expose">Make an exposé</button><button type="button" class="small" data-write="${esc(owner)}">Write a spread</button>${/^[wc]:/.test(owner) ? `<button type="button" class="small" data-pop="${owner[0] === "w" ? "theater" : "command"}|${esc(owner.slice(2))}">Pop out</button>` : ""}</div>`;
 function mrSpreadDraw() {
   const O = MR.o, F = O.forms.find(f => f.key === MR.form) || O.forms[0], day = t => new Date(t * 1000).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
   $("#mrh").textContent = `${F.title}: ${O.name}`; $("#mrgo").textContent = F.key === "expose" ? "Make exposé" : "Make spread";

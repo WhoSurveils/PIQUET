@@ -245,6 +245,7 @@
   <section class="view" id="v-view"></section>
   <section class="view" id="v-briefshow"></section>
   <section class="view" id="v-dossiers"></section>
+  <section class="view" id="v-studio"></section>
   <section class="view" id="v-pubs"></section>
   <section class="view" id="v-maps"></section>
   <section class="view" id="v-graphics"></section>
@@ -435,7 +436,7 @@
   <div class="dlg-f" id="chromef"></div>
 </dialog>
 
-<dialog class="laycustom" id="edstudio" aria-label="Editorial mode"><div class="edw" id="edw">
+<dialog class="laycustom" id="edstudio" aria-label="Editorial mode"><nav class="stfmenu edmbar" id="edmbar" aria-label="Menus"></nav><div class="edw" id="edw">
   <header class="edtop"><img class="edbrand" src="/favicon.svg" alt=""><b class="edname" id="edname"></b><span class="small" id="edsize"></span><span class="small" id="edmsg"></span><button type="button" id="edcut" hidden></button>
     <span class="edsep"></span><button type="button" id="edundo" disabled aria-label="Undo"><span class="edic">↶</span><span class="edlab"> Undo</span></button><button type="button" id="edredo" disabled aria-label="Redo"><span class="edic">↷</span><span class="edlab"> Redo</span></button>
     <span class="spacer"></span>
@@ -456,10 +457,10 @@
   <nav class="edrail" id="edrail" aria-label="Tools"></nav>
   <div class="edctx" id="edctx" role="toolbar" aria-label="Selected block" hidden></div>
   <aside class="edl"><div class="edlh"><b id="edlt"></b><button type="button" class="ghost" id="edlx" aria-label="Close">✕</button></div><div class="dlg-b" id="edpanel"></div></aside>
-  <div class="edc"><iframe id="edframe" title="Editorial pages" sandbox="allow-scripts"></iframe><div class="edcatch" id="edcatch" hidden></div><div class="edmenu" id="edmenu" hidden></div><input type="file" id="edpick" accept="image/*" multiple hidden></div>
+  <div class="edc"><iframe id="edframe" title="Editorial pages" sandbox="allow-scripts"></iframe><div class="edcatch" id="edcatch" hidden></div><div class="edinkbar" id="edinkbar" hidden></div><div class="edmenu" id="edmenu" hidden></div><input type="file" id="edpick" accept="image/*" multiple hidden></div>
   <aside class="edrt" id="edr"></aside><div class="edfoot" id="edfoot"><nav class="edstrip" id="edstrip" aria-label="Pages"></nav><div class="edfootc"><button type="button" id="edback" aria-label="Back a page">‹</button><b class="edwhere" id="edwhere" aria-live="polite"></b><button type="button" id="ednext" aria-label="On a page">›</button><div class="edzoom" role="group" aria-label="Zoom"><button type="button" id="edzout" aria-label="Zoom out">−</button><input type="range" id="edzr" min="100" max="400" step="5" value="100" aria-label="Zoom"><button type="button" id="edzfit" title="Fit the page">Fit</button><button type="button" id="edzin" aria-label="Zoom in">+</button></div><div class="seg edviews" id="edviews" role="group" aria-label="View"><button type="button" data-edv="focus" aria-pressed="false">Page</button><button type="button" data-edv="book" aria-pressed="false">Spreads</button><button type="button" data-edv="all" aria-pressed="false">Grid view</button></div></div></div><div class="edpop" id="edpop" hidden></div>
   <div class="edsheet" id="edsheet" hidden></div><nav class="edbot" id="edbot" aria-label="Editor"></nav>
-</div></dialog>
+</div><div class="stfhelp edhelp" id="edhelp"></div></dialog>
 <dialog id="chdlg" class="fulldlg" aria-label="How the headline changed, and figures as they appeared"><div class="dlg-h"><h2 id="chh">How the headline changed, and figures as they appeared</h2><span class="spacer"></span><select id="chpick" aria-label="Original report"></select></div>
   <div class="chbar"><button type="button" id="chplay">Play</button><select id="chspeed" aria-label="Speed"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select><input type="range" id="chs" min="0" max="0" value="0" aria-label="Step"><span class="small" id="chn"></span></div>
   <div class="chbody"><div class="chtop" id="chtop"></div><div class="chstep" id="chstep"></div><div class="chtext mkpage" id="chtext"></div></div></dialog>
@@ -538,6 +539,7 @@
 <script src="/js/traces.js"></script>
 <script src="/js/fingerprints.js"></script>
 <script src="/js/tour.js"></script>
+<script src="/js/ink.js"></script>
 <script src="/js/editorial.js"></script>
 <script src="/js/report.js"></script>
 <script src="/js/writer.js"></script>
@@ -566,6 +568,7 @@
 <script src="/js/displays.js"></script>
 <script src="/js/briefshow.js"></script>
 <script src="/js/sleep.js"></script>
+<script src="/js/studio.js"></script>
 <script src="/js/start.js"></script>
 </body>
 </html>

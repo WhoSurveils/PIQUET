@@ -63,7 +63,7 @@ async function showHandoff(id) {
   const delta = (a, b) => b == null ? "" : `<span class="small ${a > b ? "up" : a < b ? "down" : "muted"}">${a > b ? "▲" : a < b ? "▼" : ""} ${Math.abs(a - b)} on previous</span>`;
   let h = `<div class="toolbar"><span class="spacer"></span>${starBtn("handoff", H.id, H.title)}
       ${["html", "md", "txt", "json"].map(f => `<a class="small" style="margin-left:10px" href="/api/handoff?id=${encodeURIComponent(H.id)}&format=${f}&dl=${f === "html" ? 0 : 1}" target="_blank" rel="noopener">${f === "html" ? "View or print" : f.toUpperCase()}</a>`).join("")}
-      <button class="ghost" id="hopush">Send to phone</button><button class="ghost" id="hosend">${H.wormhole ? "Send again" : "Send on alert channels"}</button></div>
+      ${stBtn("handoffs", H.id, H.title, "ghost")}<button class="ghost" id="hopush">Send to phone</button><button class="ghost" id="hosend">${H.wormhole ? "Send again" : "Send on alert channels"}</button></div>
     ${H.wormhole ? `<div class="note small howh">Magazine on Wormhole, ${esc(String(H.wormhole.mb))} MB: <a href="${esc(H.wormhole.url)}" target="_blank" rel="noopener noreferrer">open</a> · ${H.wormhole.until * 1000 > Date.now() ? `works until ${esc(new Date(H.wormhole.until * 1000).toLocaleString([], { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }))}` : "expired; Send again puts it up anew"}</div>` : ""}
     <div class="msg ${H.precedence}"><h1>//PIQUET//${esc(H.title.toUpperCase())}//</h1>
       <div class="lv ${H.precedence}" style="font-size:16px;margin-top:6px">//${H.precedence}//</div>

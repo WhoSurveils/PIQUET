@@ -13,6 +13,7 @@ Standard library only. No AI, no RSS.
   python3 intel.py analyze        rebuild the picture
   python3 intel.py brief AM|PM    build a brief now and print it
   python3 intel.py serve          server only
+  python3 intel.py app            Piquet in its own window with a tray icon (pip install pywebview pystray)
   python3 intel.py cip            pull S2 Underground's Common Intelligence Picture layers
   python3 intel.py modules        run the opt-in pages (surveillance, prices, traffic and the rest)
   python3 intel.py purge [days]   delete old data, clear Chrome caches and compact the database
@@ -27,6 +28,7 @@ Standard library only. No AI, no RSS.
   python3 intel.py install-service | uninstall-service   start Piquet at boot or sign-in (systemd, launchd, a Windows task), or stop that
   python3 intel.py backup [file|folder]   one zip of your settings and data, caches left out (safe while Piquet runs)
   python3 intel.py restore FILE   put a backup back into a stopped Piquet; what was there is moved aside, not deleted
+  python3 intel.py install-choices [--show]   for the installer: shortcuts, startup and what Piquet is for, as JSON on stdin
   python3 intel.py uninstall [--delete-data]   take out the service and launchers; data kept unless asked (backed up first)
   python3 intel.py qualify        check this machine and this install (Python, service, updates, tools, network log, code map)
 """
@@ -113,11 +115,13 @@ from piquet.encstory import *  # noqa: E402,F401,F403
 from piquet.proseissue import *  # noqa: E402,F401,F403
 from piquet.prosestudio import *  # noqa: E402,F401,F403
 from piquet.browse import *  # noqa: E402,F401,F403
+from piquet.symbols import *  # noqa: E402,F401,F403
 from piquet.inventory import *  # noqa: E402,F401,F403
 from piquet.instance import *  # noqa: E402,F401,F403
 from piquet.acceptance import *  # noqa: E402,F401,F403
 from piquet.access import *  # noqa: E402,F401,F403
 from piquet.displays import *  # noqa: E402,F401,F403
+from piquet.desktop import *  # noqa: E402,F401,F403
 from piquet.server import *  # noqa: E402,F401,F403
 
 

@@ -262,7 +262,49 @@ const MZ_STYLES = {};
 const MZ_TILE_HOSTS = /^https:\/\/(tiles\.openfreemap\.org|tiles\.maps\.eox\.at|[abc]\.tile\.opentopomap\.org)\//;
 const mzTileUrl = (u, proxy) => proxy && MZ_TILE_HOSTS.test(u) ? "/api/tiles?u=" + encodeURIComponent(u) : u;
 const mzTx = u => (MZ_TILE_HOSTS.test(u) ? { url: location.origin + "/api/tiles?u=" + encodeURIComponent(u) } : { url: u });
-async function mzStyle(base, proxy = false) {
+// ---- A map's own colours: a preset, then any of land, water, borders, roads and names picked by hand. Piquet is the
+// base as drawn. Satellite and Topo are pictures: only the lines and names drawn over Satellite take colours.
+const MZ_COLOURS = [["piquet", "Piquet", {}],
+  ["paper", "Paper", { land: "#FFFFFF", water: "#AAD3DF", border: "#4A4A4A", road: "#B5B5B5", name: "#1A1A1A" }],
+  ["grey", "Grey", { land: "#E4E4E4", water: "#B9C2CA", border: "#5E5E5E", road: "#FFFFFF", name: "#222222" }],
+  ["dark", "Dark", { land: "#1E242C", water: "#0D1520", border: "#9AA4B3", road: "#3A434F", name: "#EEF1F5" }],
+  ["night", "Night red", { land: "#120404", water: "#000000", border: "#8A2020", road: "#4A1010", name: "#FF4040" }],
+  ["desert", "Desert", { land: "#EAD9BA", water: "#7FB3C4", border: "#7A4A1E", road: "#C29A62", name: "#3E2A16" }],
+  ["arctic", "Arctic", { land: "#F5F9FC", water: "#8FBAD6", border: "#3F5F80", road: "#BCCDDC", name: "#142A44" }]];
+const MZ_COL_KEYS = [["land", "Land"], ["water", "Water"], ["border", "Borders"], ["road", "Roads"], ["name", "Names"]];
+// The colours a map's setting gives: its preset's, then its own picks. Null when nothing changes.
+function mzCols(c) {
+  if (!c || typeof c !== "object") return null;
+  const p = (MZ_COLOURS.find(x => x[0] === c.p) || MZ_COLOURS[0])[2], out = { ...p };
+  MZ_COL_KEYS.forEach(([k]) => { if (/^#[0-9a-fA-F]{6}$/.test(c[k] || "")) out[k] = c[k]; });
+  return Object.keys(out).length ? out : null;
+}
+// What a base lets be coloured: a picture's own land and water stay as photographed.
+const mzColOk = (base, k) => base === "topo" ? false : base === "sat" ? !/^(land|water)$/.test(k) : true;
+const mzDarker = (h, f) => "#" + [1, 3, 5].map(i => Math.round(parseInt(h.slice(i, i + 2), 16) * f).toString(16).padStart(2, "0")).join("");
+function mzPaint(st, c) {
+  const W = /water|ocean|lake|river|sea|marine|bay/, R = /road|highway|motorway|trunk|primary|secondary|tertiary|street|minor|service|track|path|bridge|tunnel|rail|aeroway/;
+  st.layers.forEach(l => { const P = l.paint = l.paint || {}, id = l.id || "";
+    if (l.type === "background") { if (c.land) P["background-color"] = c.land; }
+    else if (l.type === "fill") {
+      if (W.test(id)) { if (c.water) { P["fill-color"] = c.water; delete P["fill-pattern"]; } }
+      else if (c.land) { P["fill-color"] = /building/.test(id) ? mzDarker(c.land, .9) : c.land; delete P["fill-pattern"]; delete P["fill-outline-color"]; } }
+    else if (l.type === "fill-extrusion") { if (c.land) P["fill-extrusion-color"] = mzDarker(c.land, .9); }
+    else if (l.type === "line") {
+      if (/boundary|admin|border/.test(id)) { if (c.border) P["line-color"] = c.border; }
+      else if (W.test(id)) { if (c.water) P["line-color"] = c.water; }
+      else if (R.test(id)) { if (c.road) P["line-color"] = /casing|outline/.test(id) ? mzDarker(c.road, .7) : c.road; } }
+    else if (l.type === "symbol") { if (c.name) P["text-color"] = c.name; if (c.land) P["text-halo-color"] = c.land; } });
+  return st;
+}
+async function mzStyle(base, proxy = false, colours = null) {
+  const c = mzCols(colours);
+  if (c && base !== "topo") {
+    let st = await mzStyle(base, proxy);
+    if (typeof st === "string") { const k = "json:" + base; if (!MZ_STYLES[k]) MZ_STYLES[k] = JSON.stringify(await (await fetch(mzTileUrl(st, proxy))).json()); st = JSON.parse(MZ_STYLES[k]); }
+    if (base === "sat") { delete c.land; delete c.water; }
+    return mzPaint(st, c);
+  }
   if (base === "street") return MZ_STYLE;
   if (base === "dark") return MZ_OFM + "dark";
   if (MZ_STYLES[base]) return JSON.parse(MZ_STYLES[base]);
@@ -1301,10 +1343,10 @@ function mzStreetMark(ml, lib, m, geo, W) {
     const lay = m.closest("[data-layer]"); if (lay) { d.dataset.layer = lay.dataset.layer; if (lay.style.display === "none") d.hidden = true; }  // the Layers panel shows or hides it
     d.style.display = m.style.display; d.innerHTML = sym ? sym.svg : `<svg width="${s}" height="${s}" viewBox="0 0 ${s} ${s}">${shape}</svg>`;
     if (tag === "g" && m.classList.contains("mzbadge")) { d.dataset.n = m.dataset.n || "1"; d.innerHTML = mzStackEl(+m.dataset.n || 1, m.classList.contains("mzctry")); }
-    // A troop mark (frame, cross and the country's flag above): its drawing carried over whole into a standalone svg, the
+    // A troop mark (the group of soldiers and the country's flag above): its drawing carried over whole into a standalone svg, the
     // invisible padding included so the marker's centre stays on the frame; with the symbols on, the flag over the milsymbol.
     if (tag === "g" && m.classList.contains("tfm")) {
-      const k = 1.3, W = b.width * k, H = b.height * k, keep = [...m.children].filter(e => !e.classList.contains("tfp") && !(sym && e.classList.contains("tfr")));
+      const k = 1.3, W = b.width * k, H = b.height * k, keep = [...m.children].filter(e => !e.classList.contains("tfp") && !(sym && e.classList.contains("tfs")));
       const parts = keep.map(e => e.outerHTML).join(""), sy = sym ? `<svg x="${(W / 2 - sym.ax).toFixed(1)}" y="${(H / 2 - sym.ay).toFixed(1)}" width="${sym.w}" height="${sym.h}"${sym.svg.replace(/^<svg/, "").replace(/\swidth="[^"]*"|\sheight="[^"]*"/g, "")}` : "";
       d.innerHTML = `<svg width="${W.toFixed(0)}" height="${H.toFixed(0)}" viewBox="0 0 ${W.toFixed(1)} ${H.toFixed(1)}" style="overflow:visible"><g transform="scale(${k}) translate(${(-b.x).toFixed(2)} ${(-b.y).toFixed(2)})" stroke="#10151B" stroke-width="1.2">${parts}</g>${sy}</svg>`;
     }

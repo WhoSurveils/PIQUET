@@ -81,6 +81,8 @@ function applyTheme(p = themePref()) {
     document.head.appendChild(l);
   }
   for (const [k, v] of Object.entries({ ...MODE_COLORS[mode], accent2: pal.accent, ...pal, link: pal.accent, focus: pal.accent })) root.style.setProperty("--" + k, v);
+  // Text on the accent (a selected button, a primary one): white or near-black, whichever reads better on it.
+  root.style.setProperty("--onaccent", contrastOf("#FFFFFF", pal.accent) >= contrastOf("#0A0D13", pal.accent) ? "#FFFFFF" : "#0A0D13");
   root.style.colorScheme = mode; root.dataset.mode = mode;
   const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = pal.side;
   const b = document.getElementById("modebtn");
@@ -91,6 +93,7 @@ function setTheme(p) { try { localStorage.setItem("piquet-theme", JSON.stringify
 const I = d => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const ICON = {
   brief: I("M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"), overview: I("M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"),
+  studio: I("M4 20l1-5L16 4l4 4L9 19zM14 6l4 4M4 20h16"),
   map: I("M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"),
   book: I("M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6"),
   graphics: I("M4 4h16v16H4zM4 9h16M8 13a2 2 0 1 0 0 .01M13 17a3 3 0 1 0 0-.01"),

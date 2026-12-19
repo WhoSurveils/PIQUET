@@ -1004,9 +1004,9 @@ def setup_check(net=True):
         "Reads a show's podcast audio when its video has no transcript to open.",
         "whisper.cpp, its model and ffmpeg are ready" if speech_engine() else
         "Not found. Shows still read transcripts through Chrome, and anything else can be pasted in.",
-        "winget install -e --id Gyan.FFmpeg, then whisper.cpp and a model into the models folder (README, Shows and Radio)" if WINDOWS
-        else "brew install whisper-cpp ffmpeg, then a model into the models folder (README, Shows and Radio)" if MAC else speech,
-        not (WINDOWS or MAC) and ["bash", os.path.join(ROOT, "deploy", "install-whisper.sh")], 500)
+        f"py {os.path.join(ROOT, 'deploy', 'install-whisper.py')}" if WINDOWS
+        else f"python3 {os.path.join(ROOT, 'deploy', 'install-whisper.py')}" if MAC else speech,
+        [sys.executable, os.path.join(ROOT, "deploy", "install-whisper.py")] if WINDOWS or MAC else ["bash", os.path.join(ROOT, "deploy", "install-whisper.sh")], 500)
     un = [UN_LABEL[t] for t in ("sherlock", "maigret") if tool_bin(t)]
     add("usernames", "Sherlock and Maigret", len(un) == 2, "optional",
         "Look for a profile's other accounts from a username it uses publicly. Possible matches wait for you to confirm.",
@@ -1080,7 +1080,8 @@ def setup_check(net=True):
         else "Not synced with a time server.",
         "Settings, Time and language, Date and time: Set time automatically, then Sync now" if WINDOWS
         else "System Settings, General, Date and Time: Set time and date automatically" if MAC else "sudo timedatectl set-ntp true",
-        warn=ntp is None)
+        # Windows says Local CMOS Clock between its syncs, about a week apart, even with Set time automatically on.
+        warn=ntp is None or WINDOWS)
     hv = host_view()
     lim = hv["limits"]
     add("disk", "Free disk space", hv["disk_free"] >= lim["min_disk_mb"] * 1e6 * 2, "required",
@@ -1109,6 +1110,9 @@ def setup_check(net=True):
     # for Start they run, since checking the connection and the clock is part of setting up.
     if net and not BW["block"] and (not standby() or setup_pending()):
         off = clock_offset()
+        if off is not None:
+            # Measured against a time source, the clock's real error decides; the system's sync flag no longer does.
+            items[:] = [x for x in items if x["id"] != "clock"]
         add("clock", "Date and time", off is not None and abs(off) < 120, "required",
             "Briefs, alerts and schedules run on this machine's clock, and secure sites refuse a clock that is far out.",
             "Could not compare it with a time source." if off is None else

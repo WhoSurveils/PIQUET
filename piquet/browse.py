@@ -12,10 +12,11 @@ from piquet import core  # noqa: F401
 _SHARED = set(globals())
 
 BROWSE_MAX = 2000
-BROWSE_KINDS = {"prose": "PROSE issues", "editions": "PROSE editions", "briefs": "Briefs", "reports": "Reports", "maps": "Maps",
-                "graphics": "Graphics", "pictures": "Pictures"}
+BROWSE_KINDS = {"prose": "PROSE issues", "editions": "PROSE editions", "briefs": "Briefs", "handoffs": "Handoffs", "reports": "Reports",
+                "spreads": "Spreads", "maps": "Maps", "graphics": "Graphics", "pictures": "Pictures"}
 # What a reader must be allowed to open to browse each kind: the route that lists it elsewhere.
-BR_ROUTE = {"prose": "/api/prose/builds", "editions": "/api/encyclopedia", "briefs": "/api/briefs", "reports": "/api/reports", "maps": "/api/maps",
+BR_ROUTE = {"prose": "/api/prose/builds", "editions": "/api/encyclopedia", "briefs": "/api/briefs", "handoffs": "/api/handoffs", "reports": "/api/reports",
+            "spreads": "/api/writer/get", "maps": "/api/maps",
             "graphics": "/api/graphics", "pictures": "/api/pic"}
 BR_BRIEF_KIND = {"AM": "Pre-brief", "MD": "Mid-day brief", "PM": "Post-brief", "CUR": "Current brief"}
 
@@ -74,9 +75,30 @@ def br_reports():
         from piquet.profiles import rep_list  # imported when called
         for r in rep_list():
             out.append({"id": "p:" + str(r.get("id")), "title": r.get("title") or "Report", "sub": r.get("owner_name") or "Profile report",
-                        "ts": r.get("created") or 0, "tags": {"Kind": "Profile report"}, "thumb": "", "preview": "", "data": {"rid": r.get("id")}})
+                        "ts": r.get("created") or 0, "tags": {"Kind": "Profile report"}, "thumb": "", "preview": "",
+                        "data": {"rid": r.get("id"), "owner": r.get("owner") or "", "form": r.get("form") or ""}})
     except Exception:
         pass
+    return out
+
+
+def br_handoffs():
+    out = []
+    for hid, kind, start, created, title in db().execute("SELECT id, kind, start, created, json_extract(data, '$.title') FROM handoffs ORDER BY start DESC LIMIT ?", (BROWSE_MAX,)):
+        k = "Weekly" if kind == "week" else "Monthly"
+        out.append({"id": hid, "title": title or f"Handoff {hid}", "sub": f"{k} handoff", "ts": created or start or 0, "tags": {"Kind": k},
+                    "thumb": "", "preview": "", "data": {"kind": kind}})
+    return out
+
+
+def br_spreads():
+    """Spreads written on a lead story (the writer's drafts)."""
+    out = []
+    for rid, owner, created, title, upd, name in db().execute(
+            "SELECT id, owner, created, json_extract(data, '$.title'), json_extract(data, '$.updated'), json_extract(data, '$.name') FROM reports_p "
+            "WHERE json_extract(data, '$.form') = 'own' ORDER BY created DESC LIMIT ?", (BROWSE_MAX,)):
+        out.append({"id": rid, "title": title or "Spread", "sub": name or "Spread", "ts": upd or created or 0, "tags": {"Kind": "Spread"},
+                    "thumb": "", "preview": "", "data": {"owner": owner or ""}})
     return out
 
 
@@ -109,8 +131,8 @@ def br_pictures():
     return out[:BROWSE_MAX]
 
 
-BR_FNS = {"prose": br_prose, "editions": br_editions, "briefs": br_briefs, "reports": br_reports, "maps": br_maps, "graphics": br_graphics,
-          "pictures": br_pictures}
+BR_FNS = {"prose": br_prose, "editions": br_editions, "briefs": br_briefs, "handoffs": br_handoffs, "reports": br_reports, "spreads": br_spreads,
+          "maps": br_maps, "graphics": br_graphics, "pictures": br_pictures}
 
 
 def browse_catalog(kind):
@@ -120,6 +142,37 @@ def browse_catalog(kind):
         raise LookupError("Nothing of that kind to browse.")
     items = sorted(fn(), key=lambda x: -(x.get("ts") or 0))[:BROWSE_MAX]
     return {"kind": kind, "title": BROWSE_KINDS[kind], "items": items, "at": time.time()}
+
+
+def studio_start():
+    """What the Studio's start screen shows beside each mode: what there is to work with now. Counts only, read
+    from what Piquet keeps."""
+    one = lambda sql, *a: (db().execute(sql, a).fetchone() or [0])[0] or 0
+    out = {"stories": one("SELECT COUNT(*) FROM articles WHERE published >= ?", time.time() - 86400),
+           "handoffs": one("SELECT COUNT(*) FROM handoffs"), "briefs": one("SELECT COUNT(*) FROM briefs"),
+           "spreads": one("SELECT COUNT(*) FROM reports_p WHERE json_extract(data, '$.form') = 'own'"),
+           "maps": 0, "graphics": 0, "dossiers": 0, "pubs": 0, "prose": None, "theaters": []}
+    for key, fn in (("maps", lambda: len(__import__("piquet.mapstudio", fromlist=["x"]).maps_list()["maps"])),
+                    ("graphics", lambda: len(__import__("piquet.graphics", fromlist=["x"]).gfx_list()["graphics"])),
+                    ("dossiers", lambda: len([d for d in __import__("piquet.notify", fromlist=["x"]).dossiers() if d.get("active")])),
+                    ("pubs", lambda: len(__import__("piquet.editions", fromlist=["x"]).pubs()))):
+        try:
+            out[key] = fn()
+        except Exception:
+            pass
+    try:
+        from piquet.proseissue import builds_list  # imported when called
+        b = (builds_list(1) or [None])[0]
+        if b:
+            out["prose"] = {"id": b["id"], "status": b.get("status") or "", "score": b.get("score")}
+    except Exception:
+        pass
+    try:
+        from piquet.warroom import theaters_all  # imported when called
+        out["theaters"] = [{"id": t["id"], "name": t.get("name") or t["id"]} for t in theaters_all() if not t.get("retired")]
+    except Exception:
+        pass
+    return out
 
 
 __all__ = [k for k, v in list(globals().items()) if k not in _SHARED and k != '_SHARED' and not k.startswith('__') and type(v).__name__ != 'module']

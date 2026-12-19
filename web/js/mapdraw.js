@@ -24,9 +24,12 @@ const MD_AFF = { F: "Friendly", H: "Hostile", N: "Neutral", U: "Unknown" };
 const MD_AFFCOL = { F: "#2E6FD8", H: "#D0312D", N: "#1E8449", U: "#C9A400" };
 const mdActors = () => (MS.m && MS.m.actors) || [];
 // The side of a force: an actor's, or N or U for those picked directly.
-const mdAffOf = a => a === "N" || a === "U" ? a : ((mdActors().find(x => x.id === a) || {}).aff || "U");
-const mdForceName = a => a === "N" ? "Neutral" : a === "U" ? "Unknown" : ((mdActors().find(x => x.id === a) || {}).name || "Unknown");
-function mdSidc(m) { const S = MD_SYMS.find(x => x[0] === m.type) || MD_SYMS[0], g = S[2] === "G" && S[3][0] !== "E" && S[3][0] !== "I";
+const mdAffOf = a => /^[FHNU]$/.test(a) ? a : ((mdActors().find(x => x.id === a) || {}).aff || "U");
+const mdForceName = a => /^[FHNU]$/.test(a) ? MD_AFF[a] : ((mdActors().find(x => x.id === a) || {}).name || "Unknown");
+function mdSidc(m) {
+  // A symbol built in the Symbols & Icons panel: its own dimension and function code.
+  if (m.fn) { const u = m.dim === "G" && /^U/.test(m.fn); return ("S" + mdAffOf(m.actor) + m.dim + "P" + m.fn.padEnd(6, "-") + (u && m.hq ? "A" : "-") + (u ? (m.ech || "-") : "-") + "---").slice(0, 15); }
+  const S = MD_SYMS.find(x => x[0] === m.type) || MD_SYMS[0], g = S[2] === "G" && S[3][0] !== "E" && S[3][0] !== "I";
   return ("S" + mdAffOf(m.actor) + S[2] + "P" + S[3] + (g && m.hq ? "A" : "-") + (g ? (m.ech || "-") : "-") + "---").slice(0, 15); }
 // A country's flag, read once from Piquet's own flags and kept drawn for the map (a white edge so it reads on any base).
 function mdFlagCanvas(country) {
@@ -87,7 +90,15 @@ function mdIconImage(id) {
     const [code, desig, higher] = id.startsWith("mds-") ? [id.slice(4), "", ""] : id.slice(4).split("|"); if (!(window.ms && window.ms.Symbol)) return null;
     const s = new window.ms.Symbol(code, { size: 34, outlineWidth: 3, outlineColor: "#fff", uniqueDesignation: desig || "", higherFormation: higher || "", infoOutlineWidth: 3, infoOutlineColor: "#fff" }).asCanvas(2); return { img: mdData(s), ratio: 2 };
   }
+  if (id.startsWith("mdv|")) { const c0 = MD.svgDrawn && MD.svgDrawn.get(id.slice(4)); return c0 ? { img: mdData(c0), ratio: 2 } : null; }
   if (id.startsWith("mdf|")) { const c0 = MD.flagsDrawn && MD.flagsDrawn.get(id.slice(4)); return c0 ? { img: mdData(c0), ratio: 2 } : null; }
+  if (id.startsWith("mdbox|")) {
+    // A text box's ground: its fill and, if asked, a border, stretched to the words.
+    const [, fill, bd] = id.split("|"), t = document.createElement("canvas"); t.width = t.height = 24; const h = t.getContext("2d");
+    if (fill !== "none") { h.fillStyle = fill; h.fillRect(0, 0, 24, 24); }
+    if (bd) { h.strokeStyle = bd; h.lineWidth = 2; h.strokeRect(1, 1, 22, 22); }
+    return { img: h.getImageData(0, 0, 24, 24), ratio: 1, opts: { stretchX: [[4, 20]], stretchY: [[4, 20]], content: [4, 4, 20, 20] } };
+  }
   if (id === "md-hatch") {
     // No-go zones: slanted red lines, repeated.
     const t = document.createElement("canvas"); t.width = t.height = 24; const h = t.getContext("2d"); h.strokeStyle = "#C0161F"; h.lineWidth = 2.6;
@@ -102,7 +113,10 @@ function mdIconImage(id) {
   else { g.save(); g.translate(14, 14); g.scale(1.5, 1.5); g.strokeStyle = ink; g.lineWidth = 2; g.lineJoin = g.lineCap = "round"; g.stroke(new Path2D((MD_ICONS[icon] || MD_ICONS.checkpoint)[1])); g.restore(); }
   return { img: g.getImageData(0, 0, px, px), ratio: 2 };
 }
-const mdIconId = it => it.flag ? "mdf|" + (FLAGS[it.flag] || "") : it.sym && window.ms ? `mds|${it.sym}|${(it.desig || "").replace(/\|/g, "/")}|${(it.higher || "").replace(/\|/g, "/")}` : `mdi|${it.icon || "checkpoint"}|${it.color || "#D0312D"}|${it.num || ""}`;
+// An icon from the Symbols & Icons panel (the forces mark, Simple, Lucide, Tabler, My icons): its drawing or picture.
+const mdArt = it => it.svg || (/^\/api\/icons\/file\?id=my[0-9a-f]{10}$/.test(it.src || "") ? it.src : "");
+const mdArtKey = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + s.length.toString(36); };
+const mdIconId = it => mdArt(it) ? "mdv|" + mdArtKey(mdArt(it)) : it.flag ? "mdf|" + (FLAGS[it.flag] || "") : it.sym && window.ms ? `mds|${it.sym}|${(it.desig || "").replace(/\|/g, "/")}|${(it.higher || "").replace(/\|/g, "/")}` : `mdi|${it.icon || "checkpoint"}|${it.color || "#D0312D"}|${it.num || ""}`;
 // The map takes pictures as image data, not as a canvas.
 const mdData = c => c instanceof ImageData ? c : c.getContext("2d").getImageData(0, 0, c.width, c.height);
 // Flags used on the map, drawn before the map asks for them (a flag is a picture read from Piquet, not drawn on the spot).
@@ -110,6 +124,21 @@ async function mdFlagsReady(ml) {
   MD.flagsDrawn = MD.flagsDrawn || new Map();
   const want = [...new Set(mdAll().filter(x => x.flag).map(x => x.flag))];
   await Promise.all(want.map(async f => { const c = await mdFlagCanvas(f), cc = FLAGS[f]; if (c && cc) { MD.flagsDrawn.set(cc, c); const id = "mdf|" + cc; if (ml && !ml.hasImage(id)) ml.addImage(id, mdData(c), { pixelRatio: 2 }); } }));
+}
+// Icons drawn as pictures before the map asks for them: an SVG as an image (its flags read in first, since a drawing
+// shown as a picture loads nothing of its own), a picture as it is; 64 px on the longer side.
+async function mdSvgReady(ml) {
+  MD.svgDrawn = MD.svgDrawn || new Map();
+  const want = [...new Set(mdAll().map(mdArt).filter(s => s && !MD.svgDrawn.has(mdArtKey(s))))];
+  await Promise.all(want.map(async s => {
+    let src = s;
+    if (s.startsWith("<")) { let svg = s; for (const cc of new Set([...s.matchAll(/href="\/flags\/([a-z]{2})\.svg"/g)].map(m => m[1]))) {
+        try { const t = await (await fetch(`/flags/${cc}.svg`)).text(); svg = svg.split(`/flags/${cc}.svg`).join("data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(t)))); } catch (_) {} }
+      src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.includes("xmlns=") ? svg : svg.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"')); }
+    const img = await new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; }); if (!img) return;
+    const k = 64 / Math.max(img.naturalWidth || 64, img.naturalHeight || 64), c = document.createElement("canvas"); c.width = c.height = 64;
+    const w = (img.naturalWidth || 64) * k, h = (img.naturalHeight || 64) * k; c.getContext("2d").drawImage(img, (64 - w) / 2, (64 - h) / 2, w, h);
+    MD.svgDrawn.set(mdArtKey(s), c); const id = "mdv|" + mdArtKey(s); if (ml && !ml.hasImage(id)) ml.addImage(id, mdData(c), { pixelRatio: 2 }); }));
 }
 // An arrowhead at a line's end, a fifth of its last leg long (at most a tenth of the whole line), on the ground.
 function mdHead(c, wide) {
@@ -138,7 +167,8 @@ function mdFeatures() {
       const h = mdHead(it.c, wide); if (h) F.push({ type: "Feature", properties: { ...P, t: "head" }, geometry: { type: "Polygon", coordinates: [h] } }); }
     else if (it.t === "circle") F.push({ type: "Feature", properties: P, geometry: { type: "Polygon", coordinates: [mdRing(it.c, it.r || 1)] } });
     else if (it.t === "marker") F.push({ type: "Feature", properties: { ...P, icon: mdIconId(it) }, geometry: { type: "Point", coordinates: it.c } });
-    else if (it.t === "text") F.push({ type: "Feature", properties: { ...P, text: it.text || "", size: it.size || 16, halo: it.halo === false ? 0 : 1 }, geometry: { type: "Point", coordinates: it.c } });
+    else if (it.t === "text") F.push({ type: "Feature", properties: { ...P, text: it.text || "", size: it.size || 16, halo: it.halo === false || it.fill ? 0 : 1, bw: it.bw || 14,
+      ...(it.fill || it.bd ? { box: `mdbox|${it.fill || "none"}|${it.bd ? it.color || "#17202C" : ""}` } : {}) }, geometry: { type: "Point", coordinates: it.c } });
   }
   return { type: "FeatureCollection", features: F };
 }
@@ -192,7 +222,8 @@ function mdRender(ml = MS.ml, out = false) {
     ml.addLayer({ id: "md-mark", type: "symbol", source: "mditems", filter: ["==", ["get", "t"], "marker"], layout: { "icon-image": ["get", "icon"], "icon-allow-overlap": true, "text-field": ["get", "name"],
       "text-size": 12, "text-offset": [0, 1.5], "text-anchor": "top", "text-optional": true, ...(font ? { "text-font": font } : {}) }, paint: { "text-color": "#17202C", "text-halo-color": "#fff", "text-halo-width": 2 } });
     ml.addLayer({ id: "md-text", type: "symbol", source: "mditems", filter: ["==", ["get", "t"], "text"], layout: { "text-field": ["get", "text"], "text-size": ["coalesce", ["get", "size"], 16], "text-allow-overlap": true,
-      "text-max-width": 14, ...(font ? { "text-font": font } : {}) }, paint: { "text-color": ["get", "color"], "text-halo-color": ["case", ["==", ["get", "color"], "#FFFFFF"], "#17202C", "#fff"], "text-halo-width": ["*", ["coalesce", ["get", "halo"], 1], 2.2] } });
+      "icon-image": ["case", ["has", "box"], ["get", "box"], ""], "icon-text-fit": "both", "icon-text-fit-padding": [5, 8, 5, 8], "icon-allow-overlap": true,
+      "text-max-width": ["coalesce", ["get", "bw"], 14], ...(font ? { "text-font": font } : {}) }, paint: { "text-color": ["get", "color"], "text-halo-color": ["case", ["==", ["get", "color"], "#FFFFFF"], "#17202C", "#fff"], "text-halo-width": ["*", ["coalesce", ["get", "halo"], 1], 2.2] } });
     if (typeof msMarks === "function" && !out) setTimeout(() => msMarks(ml), 0);
     ml.addLayer({ id: "md-book", type: "line", source: "mditems", filter: ["==", ["get", "t"], "bookframe"], paint: { "line-color": "#17202C", "line-width": 2.5, "line-dasharray": [3, 2] } });
     ml.addLayer({ id: "md-book-lab", type: "symbol", source: "mditems", filter: ["==", ["get", "t"], "bookframe"], layout: { "text-field": ["get", "cell"], "text-size": 18, "text-allow-overlap": true, ...(font ? { "text-font": font } : {}) },
@@ -202,6 +233,7 @@ function mdRender(ml = MS.ml, out = false) {
     ml.addLayer({ id: "md-sel-ring", type: "circle", source: "mdsel", filter: ["==", ["get", "k"], "ring"], paint: { "circle-radius": 20, "circle-color": "rgba(0,0,0,0)", "circle-stroke-color": "#2F5BD3", "circle-stroke-width": 2.5 } });
   } else { ml.getSource("mditems").setData(mdFeatures()); ml.getSource("mdsel").setData(selData); }
   // Flags not drawn yet: drawn, then the map again.
+  if (mdAll().some(x => mdArt(x) && !(MD.svgDrawn && MD.svgDrawn.has(mdArtKey(mdArt(x)))))) mdSvgReady(ml).then(() => { if (ml.getSource("mditems")) ml.getSource("mditems").setData(mdFeatures()); });
   if (mdAll().some(x => x.flag && !(MD.flagsDrawn && MD.flagsDrawn.get(FLAGS[x.flag])))) mdFlagsReady(ml).then(() => { if (ml.getSource("mditems")) ml.getSource("mditems").setData(mdFeatures()); });
   mdPics(ml); if (!out) mdLegend();
 }
@@ -226,12 +258,18 @@ function mdBack(redo) { const from = redo ? MD.redo : MD.undo, to = redo ? MD.un
 // ---- pointer handling on the map
 function mdBind(ml) {
   MD.bound = ml;
-  ml.on("styleimagemissing", e => { const im = mdIconImage(e.id); if (im && !ml.hasImage(e.id)) ml.addImage(e.id, im.img, { pixelRatio: im.ratio }); });
+  ml.on("styleimagemissing", e => { const im = mdIconImage(e.id); if (im && !ml.hasImage(e.id)) ml.addImage(e.id, im.img, { pixelRatio: im.ratio, ...(im.opts || {}) }); });
   const el = ml.getCanvasContainer();
+  el.addEventListener("dragover", e => { if ([...(e.dataTransfer.types || [])].includes("Files")) e.preventDefault(); });
+  el.addEventListener("drop", mdPicDrop);
   const ll = ev => { const r = el.getBoundingClientRect(), p = ml.unproject([ev.clientX - r.left, ev.clientY - r.top]); return [p.lng, p.lat]; };
   const px = ev => { const r = el.getBoundingClientRect(); return [ev.clientX - r.left, ev.clientY - r.top]; };
   const hitAt = (p, layers) => { const L = layers.filter(id => ml.getLayer(id)); return L.length ? ml.queryRenderedFeatures([[p[0] - 7, p[1] - 7], [p[0] + 7, p[1] + 7]], { layers: L }) : []; };
   const picAt = q => mdItems().filter(x => x.t === "pic").reverse().find(x => mzInside([q[0], q[1]], x.c.map(c => [c[0], c[1]])));
+  // The item under a point on screen, for the right-click menu.
+  MD.hit = (cx, cy) => { const r = el.getBoundingClientRect(), p = [cx - r.left, cy - r.top], q = ml.unproject(p);
+    const f = hitAt(p, ["md-mark", "md-text", "md-head", "md-line", "md-dash", "md-case", "md-axis", "md-fill", "md-edge", "md-nogo", "md-nogo-edge", "md-front", "md-front-case"])[0], fid = f && f.properties.id;
+    if (fid && !/^[pb]-/.test(fid)) return fid; const pic = picAt([q.lng, q.lat]); return pic ? pic.id : null; };
   el.addEventListener("pointerdown", ev => {
     if (MS.mode !== "locked" || ev.button > 0) return;
     const p = px(ev), q = ll(ev), t = MD.tool;
@@ -266,7 +304,7 @@ function mdBind(ml) {
   });
   el.addEventListener("pointerup", ev => {
     if (MS.mode !== "locked") return;
-    const D = MD.draft, p = px(ev), q = ll(ev), t = MD.tool;
+    const D = MD.draft, p = px(ev), q = ll(ev), t = MD.tool; MD.shift = ev.shiftKey;
     if (MD.erasing) { const E = MD.erasing; MD.erasing = null; ml.dragPan.enable(); if (E.n) { MD.undo.push(E.was); MD.redo = []; msTouch(); mdPanel(); } return; }
     if (MD.drag) { mdDragEnd(); return; }
     if (D && D.t === "pen") { ml.dragPan.enable(); MD.draft = null;
@@ -284,16 +322,37 @@ function mdBind(ml) {
     if (!MD.down || Math.hypot(p[0] - MD.down[0], p[1] - MD.down[1]) > 6) { MD.down = null; return; }
     MD.down = null;
     if (t === "line" || t === "area" || t === "arrow") { if (!MD.draft) MD.draft = { t, c: [] }; MD.draft.c.push(q); mdSync(); mdPanel(); }
+    else if (t === "sym" && MD.stamp) { const x = MD.stamp; mdAdd({ t: "marker", c: q, svg: x.src ? "" : x.svg, src: x.src || "", name: x.name, color: x.color, actor: x.actor || "" }); }
     else if (t === "sym") { const m = { ...MD.mil }; mdAdd({ t: "marker", c: q, sym: mdSidc(m), mil: m, actor: m.actor, color: MD_AFFCOL[mdAffOf(m.actor)] }); }
     else if (t === "flag") { if (!FLAGS[MD.flagc]) { toast("Pick the country first"); return; } mdAdd({ t: "marker", c: q, flag: MD.flagc, name: MD.flagc }); }
     else if (t === "marker") { const n_ = MD.icon === "pin" ? 1 + Math.max(0, ...mdItems().filter(x => x.icon === "pin").map(x => +x.num || 0)) : undefined; mdAdd({ t: "marker", c: q, icon: MD.icon, num: n_ }); }
-    else if (t === "text") { mdAdd({ t: "text", c: q, text: "Text", size: 16 }); setTimeout(() => { const i = $("#mdtext"); if (i) { i.focus(); i.select(); } }, 50); }
+    else if (t === "text") { mdAdd({ t: "text", c: q, text: "Text", size: 16 }); setTimeout(() => mdTypeOn(MD.sel), 50); }
     else if (t === "pic") mdPicPick(q);
   });
   MD.eraseAt = (p, q) => { const f = hitAt(p, ["md-mark", "md-text", "md-head", "md-line", "md-dash", "md-case", "md-axis", "md-fill", "md-edge", "md-nogo", "md-nogo-edge", "md-front", "md-front-case"])[0], pic = f ? null : picAt(q);
     const fid = f && f.properties.id, id = fid && !/^[pb]-/.test(fid) ? fid : pic ? pic.id : null; if (!id || (mdGet(id) || {}).lock) return;
     MS.m.items = mdItems().filter(x => x.id !== id); if (MD.sel === id) MD.sel = null; MD.erasing.n++; mdRender(); };
-  el.addEventListener("dblclick", ev => { if (MD.draft && (MD.draft.t === "line" || MD.draft.t === "area" || MD.draft.t === "arrow")) { ev.preventDefault(); ev.stopPropagation(); mdFinish(); } }, true);
+  el.addEventListener("dblclick", ev => { const r0 = el.getBoundingClientRect(), tx = !MD.draft && hitAt([ev.clientX - r0.left, ev.clientY - r0.top], ["md-text"])[0];
+    if (tx && tx.properties.id) { ev.preventDefault(); ev.stopPropagation(); MD.sel = tx.properties.id; mdSync(); mdPanel(); mdTypeOn(MD.sel); return; }
+    if (MD.draft && (MD.draft.t === "line" || MD.draft.t === "area" || MD.draft.t === "arrow")) { ev.preventDefault(); ev.stopPropagation(); mdFinish(); } }, true);
+}
+// A text item typed on the map itself: a box over its place, its words and size as drawn; Enter keeps it, Shift+Enter
+// starts a new line, Esc leaves it as it was.
+function mdTypeOn(id) {
+  const it = id && mdGet(id), ml = MS.ml, f = $(".msframe"); if (!it || it.t !== "text" || !ml || !f) return;
+  document.querySelectorAll(".mdtyping").forEach(x => x.remove());
+  const p = ml.project(it.c), ta = document.createElement("textarea"), was = it.text || "";
+  ta.className = "mdtyping"; ta.value = was === "Text" ? "" : was; ta.placeholder = "Text"; ta.setAttribute("aria-label", "Text on the map"); ta.maxLength = 600;
+  Object.assign(ta.style, { left: p.x + "px", top: p.y + "px", width: Math.round((it.bw || 14) * (it.size || 16) * .62 + 24) + "px", fontSize: (it.size || 16) + "px", color: it.color || "#17202C", background: it.fill || "rgba(255,255,255,.92)" });
+  f.appendChild(ta); ta.focus();
+  const fit = () => { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; }; fit();
+  let done = false;
+  const end = keep => { if (done) return; done = true; const v = ta.value.trim(); ta.remove(); if (!keep || v === was) return;
+    if (!v) { mdDo(() => { MS.m.items = mdItems().filter(x => x.id !== id); MD.sel = null; }); return; }
+    mdDo(() => { it.text = v; }); };
+  ta.addEventListener("input", fit);
+  ta.addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Escape") { e.preventDefault(); end(false); } else if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); end(true); } });
+  ta.addEventListener("blur", () => end(true));
 }
 function mdEraseAt(p, q) { if (MD.eraseAt) MD.eraseAt(p, q); }
 function mdDraft() { const ml = MS.ml, D = MD.draft; if (!ml || !D) return;
@@ -303,7 +362,30 @@ function mdDraft() { const ml = MS.ml, D = MD.draft; if (!ml || !D) return;
     : D.kind === "nogo" || D.kind === "satpatch" ? [{ type: "Feature", properties: { k: "draft" }, geometry: { type: "LineString", coordinates: [...D.c, D.c[0]] } }]
     : [{ type: "Feature", properties: { k: "draft" }, geometry: { type: "LineString", coordinates: D.c.length > 1 ? D.c : [D.c[0], D.c[0]] } }];
   ml.getSource("mdsel").setData({ type: "FeatureCollection", features: F }); }
-function mdAdd(it) { mdDo(() => { it.id = mdId(); it.color = it.color || MD.color; it.name = it.name || ""; it.layer = it.layer || ""; MS.m.items = [...mdItems(), it]; MD.sel = it.id; }); }
+function mdAdd(it) { mdDo(() => { it.id = mdId(); it.color = it.color || MD.color; it.name = it.name || ""; it.layer = it.layer || ""; MS.m.items = [...mdItems(), it]; MD.sel = it.id; }); mdPlaced(it); }
+// One placement and the tool goes back to Select, its popups closed and nothing left selected; a brief ring shows
+// where the new item landed. A locked tool (double-click it) or Shift held keeps placing. Text stays selected to type.
+function mdPlaced(it) {
+  if (MD.tool === "select" || MD.lock || MD.shift) return;
+  if (typeof SP !== "undefined" && SP.pinned) spEnd(null);
+  MD.tool = "select"; if (it.t !== "text") MD.sel = null;
+  if (MS.ml) MS.ml.doubleClickZoom.enable();
+  mdSync(); mdPanel(); mdFlash(it);
+}
+function mdFlash(it) {
+  const f = $(".msframe"), ml = MS.ml; if (!f || !ml) return;
+  const P = mdPts(it).filter(p => p && isFinite(p[0])); if (!P.length) return;
+  const c = ml.project([P.reduce((a, p) => a + p[0], 0) / P.length, P.reduce((a, p) => a + p[1], 0) / P.length]);
+  const r = document.createElement("i"); r.className = "mdflash"; r.style.left = c.x + "px"; r.style.top = c.y + "px";
+  f.appendChild(r); setTimeout(() => r.remove(), 800);
+}
+function mdToolSet(k, lock) {
+  if (MD.draft) mdFinish();
+  MD.tool = k; MD.lock = !!lock && k !== "select"; MD.sel = null; mdSync(); mdPanel();
+  if (k === "sym" && !(window.ms && window.ms.Symbol)) msLoad().then(mdPanel).catch(() => {});
+  if (k === "sym") mdSymbols(false);
+  if (MS.ml) MS.ml.doubleClickZoom[k === "line" || k === "area" || k === "arrow" ? "disable" : "enable"]();
+}
 function mdFinish() { const D = MD.draft; MD.draft = null;
   if (D && D.t === "arrow" && D.c.length > 1) mdAdd({ t: "arrow", c: D.c, w: 3, style: "arrow" });
   else if (D && D.t === "line" && D.c.length > 1) mdAdd({ t: "line", c: D.c, w: 3 }); else if (D && D.t === "area" && D.c.length > 2) mdAdd({ t: "area", c: D.c }); else { mdSync(); mdPanel(); } }
@@ -327,7 +409,15 @@ function mdDragEnd() { const D = MD.drag; MD.drag = null; MS.ml.dragPan.enable()
 // ---- pictures
 // A picture: the browser over the pictures Piquet holds for its stories, or one from this device.
 async function mdPicPick(q) {
-  const data = await pickPicture({ title: "A picture for the map" }); if (!data) return;
+  mdPicPut(await pickPicture({ title: "A picture for the map", lib: true }), q);
+}
+// A picture dropped on the map from this computer: its credit asked, placed where it was dropped.
+async function mdPicDrop(e) {
+  const f = e.dataTransfer.files && e.dataTransfer.files[0], ml = MS.ml; if (!f || !ml) return; e.preventDefault();
+  const r = $(".msframe").getBoundingClientRect(), v = ml.unproject([e.clientX - r.left, e.clientY - r.top]); mdPicPut(await picFromFile(f, true), [v.lng, v.lat]);
+}
+async function mdPicPut(data, q) {
+  if (!data) return;
   if (!MS.m.id) { await msSave(); if (!MS.m.id) return; }
   let r; try { r = await post("/api/maps/picup", { map: MS.m.id, data: data.url }); } catch (e) { toast(e.message); return; }
   const ml = MS.ml, f0 = $(".msframe"), p = ml.project(q), w = f0.clientWidth / 4, h = w / data.ar;
@@ -376,8 +466,9 @@ function mdProfile(it) {
 // ---- the side panel: the tool's choices, the selected item, or the list of items
 function mdPanel() {
   const P = $(".msside"); if (!P || !MS.m) return;
-  $$("[data-mdtool]").forEach(b => { b.classList.toggle("on", b.dataset.mdtool === MD.tool); b.disabled = MS.mode !== "locked"; });
+  $$("[data-mdtool]").forEach(b => { b.classList.toggle("on", b.dataset.mdtool === MD.tool); b.classList.toggle("locked", MD.lock && b.dataset.mdtool === MD.tool); b.disabled = MS.mode !== "locked"; });
   const ub = $("#mdundo"), rb = $("#mdredo"); if (ub) ub.disabled = !MD.undo.length; if (rb) rb.disabled = !MD.redo.length;
+  if (typeof msChrome === "function") msChrome();
   if (MS.mode !== "locked") { P.innerHTML = msCropForm(); return; }
   const sw = (cur, attr) => `<div class="mdsw">${MD_COLORS.map(c => `<button type="button" ${attr}="${c}" class="${c === cur ? "on" : ""}" style="--c:${c}" aria-label="Colour ${c}"></button>`).join("")}</div>`;
   const D = MD.draft;
@@ -387,7 +478,7 @@ function mdPanel() {
   const it = MD.sel && mdGet(MD.sel);
   if (!it) {
     const tool = MD.tool === "marker" ? `<h4>Marker</h4><div class="mdicons">${Object.entries(MD_ICONS).map(([k, [l]]) => `<button type="button" data-mdicon="${k}" class="${MD.icon === k ? "on" : ""}" title="${esc(l)}">${mdIconHtml(k, MD.color)}<span>${esc(l)}</span></button>`).join("")}</div>`
-      : MD.tool === "sym" ? `<h4>Symbol</h4>${mdMilForm(MD.mil, "data-mdmil")}<p class="small muted">Tap the map to place it.</p>`
+      : MD.tool === "sym" ? `<h4>Symbol</h4>${MD.stamp ? mdArtBtn(MD.stamp, "stamp") : mdMilForm(MD.mil, "data-mdmil")}<p class="small muted">Tap the map to place it.</p>`
       : MD.tool === "flag" ? `<h4>Flag</h4><label class="small">Country <input id="mdflagc" list="mdcountries" value="${esc(MD.flagc)}" placeholder="such as Ukraine"></label>${mdCountryList()}<p class="small muted">Tap the map to place it.</p>`
       : MD.tool === "nogo" ? `<h4>No-go zone</h4><p class="small muted">Draw its outline in one stroke; it closes by itself.</p>`
       : MD.tool === "front" ? `<h4>Front line</h4><label class="small">Force <select data-mdmil="actor">${mdActors().map(a => `<option value="${esc(a.id)}"${MD.mil.actor === a.id ? " selected" : ""}>${esc(a.name)} (${MD_AFF[a.aff].toLowerCase()})</option>`).join("")}<option value="N"${MD.mil.actor === "N" ? " selected" : ""}>Neutral</option><option value="U"${MD.mil.actor === "U" ? " selected" : ""}>Unknown</option></select></label><p class="small muted">Draw it in one stroke.</p>`
@@ -418,35 +509,67 @@ function mdPanel() {
     extra = `<label class="small">Radius <input type="number" id="mdrad" min="0" step="any" value="${+v.toFixed(3)}"> ${u}</label><p class="small">Area ${mdArea(Math.PI * it.r * it.r)}</p>`; }
   else if (it.t === "marker" && it.mil) extra = `${mdMilForm(it.mil, "data-mdsetmil")}<label class="small">Designation <input id="mddesig" value="${esc(it.desig || "")}" maxlength="21" placeholder="such as 1-22 IN or A/2-7"></label>
       <label class="small">Higher formation <input id="mdhigher" value="${esc(it.higher || "")}" maxlength="21" placeholder="such as 3 BCT, 1 CAV"></label>`;
+  else if (it.t === "marker" && mdArt(it)) extra = mdArtBtn(it, "item");
   else if (it.t === "marker" && it.flag) extra = `<label class="small">Country <input id="mdsetflag" list="mdcountries" value="${esc(it.flag)}"></label>${mdCountryList()}`;
   else if (it.t === "marker") extra = `<div class="mdicons">${Object.entries(MD_ICONS).map(([k, [l]]) => `<button type="button" data-mdseticon="${k}" class="${it.icon === k && !it.sym ? "on" : ""}" title="${esc(l)}">${mdIconHtml(k, it.color)}<span>${esc(l)}</span></button>`).join("")}</div>
       ${it.icon === "pin" ? `<label class="small">Number <input type="number" id="mdnum" min="0" value="${esc(it.num || 1)}"></label>` : ""}
       <label class="small">NATO symbol code <input id="mdsym" value="${esc(it.sym || "")}" placeholder="such as SFGPUCI----" maxlength="20"></label>
       ${it.pic ? `<img class="mdpicp" src="/api/maps/pic?map=${encodeURIComponent(MS.m.id)}&f=${encodeURIComponent(it.pic)}" alt=""><button type="button" class="small" id="mdpicx">Take the picture off</button>` : `<button type="button" class="small" id="mdpicadd">Attach a picture</button>`}`;
-  else if (it.t === "text") extra = `<label class="small">Text <input id="mdtext" value="${esc(it.text || "")}" maxlength="200"></label>
+  else if (it.t === "text") extra = `<label class="small">Text <textarea id="mdtext" rows="3" maxlength="600">${esc(it.text || "")}</textarea></label>
+      <div class="row small"><select data-mdf="bw" aria-label="Box width">${[[8, "Narrow"], [14, "Normal"], [22, "Wide"], [34, "Widest"]].map(([v, l]) => `<option value="${v}"${(it.bw || 14) === v ? " selected" : ""}>${l}</option>`).join("")}</select>
+      <label>Fill <input type="color" data-mdfill="1" value="${esc(it.fill || "#FFFFFF")}"></label>${it.fill ? `<button type="button" class="small" data-mdnofill="1">No fill</button>` : ""}
+      <label><input type="checkbox" data-mdf="bd"${it.bd ? " checked" : ""}> Border</label><button type="button" class="small" data-mdtype="1">Type on the map</button></div>
       <div class="row small"><select data-mdf="size" aria-label="Size">${[[12, "Small"], [16, "Normal"], [22, "Large"], [30, "Huge"]].map(([v, l]) => `<option value="${v}"${(it.size || 16) === v ? " selected" : ""}>${l}</option>`).join("")}</select>
       <label><input type="checkbox" data-mdf="halo"${it.halo === false ? "" : " checked"}> Outline</label></div>`;
   else if (it.t === "pic" && it.sat) extra = `<p class="small">EOX Sentinel-2 cloudless 2024 imagery of the area outlined, kept with the map.</p>`;
-  else if (it.t === "pic") extra = `<p class="small">Drag it to move it; drag its corner to size it.</p>`;
+  else if (it.t === "pic") extra = `<p class="small">Drag it to move it; drag its corner to size it.</p><div class="row small"><button type="button" class="small" data-mdpicedit="1">Edit picture…</button><button type="button" class="small" data-mdpiccr="1">Credit…</button></div>`;
   P.innerHTML = `<h4>${esc(mdKind(it))}</h4>
     <label class="small">Name <input id="mdname" value="${esc(it.name || "")}" maxlength="80"></label>
     ${it.t !== "pic" && it.t !== "front" && !it.mil && !it.flag ? `<h4>Colour</h4>${sw(it.color, "data-mdsetcolor")}` : ""}
     ${extra}
     <label class="small">Note <textarea id="mdnote" rows="3" maxlength="2000">${esc(it.note || "")}</textarea></label>
     <label class="small">Layer <input id="mdlayer" list="mdlayers" value="${esc(it.layer || "")}" maxlength="40" placeholder="such as Day 1, Water, Exits"></label><datalist id="mdlayers">${layers.map(l => `<option value="${esc(l)}">`).join("")}</datalist>
+    ${typeof msQuickHtml === "function" ? msQuickHtml(it) : ""}
     <div class="row"><button type="button" class="small" id="mddone">Done</button><span class="spacer"></span><button type="button" class="small danger" id="mddel">Delete</button></div>
     ${typeof provLine === "function" ? provLine(it.prov) : ""}`;
   mdNav(P);
 }
-const mdKind = it => it.t === "marker" ? (it.flag ? "Flag" : it.mil ? `${mdForceName(it.mil.actor)} ${((MD_SYMS.find(x => x[0] === it.mil.type) || MD_SYMS[0])[1]).toLowerCase()}${it.mil.hq ? " HQ" : ""}${it.mil.ech && it.mil.ech !== "-" ? ` (${MD_ECH.find(e => e[0] === it.mil.ech)[1].toLowerCase()})` : ""}` : it.sym ? "NATO symbol" : (MD_ICONS[it.icon] || MD_ICONS.checkpoint)[0])
+const mdKind = it => it.t === "marker" ? (it.flag ? "Flag" : it.mil && it.mil.what ? mdMilName(it.mil) : it.mil ? `${mdForceName(it.mil.actor)} ${((MD_SYMS.find(x => x[0] === it.mil.type) || MD_SYMS[0])[1]).toLowerCase()}${it.mil.hq ? " HQ" : ""}${it.mil.ech && it.mil.ech !== "-" ? ` (${MD_ECH.find(e => e[0] === it.mil.ech)[1].toLowerCase()})` : ""}` : it.sym ? "NATO symbol" : (MD_ICONS[it.icon] || MD_ICONS.checkpoint)[0])
   : { line: it.free ? "Freehand line" : "Line", area: it.rect ? "Rectangle" : "Area", circle: "Circle", text: "Text", pic: it.sat ? "Satellite patch" : "Picture", nogo: "No-go zone", front: `${mdForceName(it.actor || "U")} front line`, arrow: it.style === "axis" ? "Axis of advance" : "Arrow" }[it.t] || it.t;
 // The symbol's choices: the force (an actor on this map, Neutral or Unknown), what it is, its echelon and HQ.
+// The symbol shown as itself, with its name; a tap opens the Symbols & Icons panel at NATO, this map's forces first.
+const mdMilName = m => m.what ? `${mdForceName(m.actor)} ${m.what}${m.hq ? " HQ" : ""}${m.ech && m.ech !== "-" ? ` (${MD_ECH.find(e => e[0] === m.ech)[1].toLowerCase()})` : ""}` : "";
 function mdMilForm(m, attr) {
-  return `<label class="small">Force <select ${attr}="actor">${mdActors().map(a => `<option value="${esc(a.id)}"${m.actor === a.id ? " selected" : ""}>${esc(a.name)} (${MD_AFF[a.aff].toLowerCase()})</option>`).join("")}<option value="N"${m.actor === "N" ? " selected" : ""}>Neutral</option><option value="U"${m.actor === "U" ? " selected" : ""}>Unknown</option></select></label>
-    <label class="small">What <select ${attr}="type">${MD_SYMS.map(([k, l]) => `<option value="${k}"${m.type === k ? " selected" : ""}>${l}</option>`).join("")}</select></label>
-    <div class="row small"><label>Echelon <select ${attr}="ech">${MD_ECH.map(([k, l]) => `<option value="${k}"${(m.ech || "-") === k ? " selected" : ""}>${l}</option>`).join("")}</select></label>
-    <label><input type="checkbox" ${attr}="hq"${m.hq ? " checked" : ""}> Headquarters</label></div>
-    ${window.ms && window.ms.Symbol ? `<div class="mdsymp">${new window.ms.Symbol(mdSidc(m), { size: 30 }).asSVG()}</div>` : ""}`;
+  return `<button type="button" class="mdsymbtn" data-mdpick="${attr}">${window.ms && window.ms.Symbol ? new window.ms.Symbol(mdSidc(m), { size: 30 }).asSVG() : ""}<span>${esc(mdMilName(m) || mdKindMil(m))}</span><b>Change</b></button>`;
+}
+const mdKindMil = m => `${mdForceName(m.actor)} ${((MD_SYMS.find(x => x[0] === m.type) || MD_SYMS[0])[1]).toLowerCase()}`;
+// What the panel picked, as this map's symbol: the force picked (else the side), what it is, its size and HQ.
+function mdMilFrom(x) { const s = x.sidc, side = s[1], who = SP.whose && (mdActors().find(a => a.id === SP.whose) || {}).aff === side ? SP.whose : side;
+  return { actor: who, dim: s[2], fn: s.slice(4, 10).replace(/-+$/, ""), hq: s[10] === "A", ech: s[11] === "-" ? "-" : s[11], what: (x.label || x.name.replace(/^(Friendly|Hostile|Neutral|Unknown) /, "").replace(/ (team|squad|section|platoon|company|battalion|regiment|brigade|division|corps|army)?(, HQ)?$/, "")).toLowerCase(), type: "unit" }; }
+async function mdPickSym(attr) {
+  const m = attr === "data-mdmil" ? MD.mil : (mdGet(MD.sel) || {}).mil; if (!m) return;
+  const A = mdActors(); SP.whose = A.some(a => a.id === m.actor) ? m.actor : ""; SP.side = mdAffOf(m.actor); SP.size = m.ech || "-"; SP.hq = !!m.hq;
+  const forces = A.map(a => ({ id: a.id, name: a.name, cc: FLAGS[a.flag] || "", side: a.aff }));
+  const use = x => { if (!x || !x.sidc) return; const n = mdMilFrom(x);
+    if (attr === "data-mdmil") { MD.mil = n; mdPanel(); return; }
+    const it = MD.sel && mdGet(MD.sel); if (it && it.mil) mdDo(() => { it.mil = n; it.actor = n.actor; it.sym = mdSidc(n); it.color = MD_AFFCOL[mdAffOf(n.actor)]; }); };
+  const p = await symPick({ title: "NATO symbol", set: "nato", sets: ["nato"], forces, onPick: attr === "data-mdmil" ? use : undefined });
+  use(p);
+}
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-mdpick]"); if (b) mdPickSym(b.dataset.mdpick);
+  const a = e.target.closest && e.target.closest("[data-mdart]"); if (a) mdSymbols(a.dataset.mdart === "item"); });
+const mdArtBtn = (x, k) => `<button type="button" class="mdsymbtn" data-mdart="${k}"><img src="${x.svg ? "data:image/svg+xml;charset=utf-8," + encodeURIComponent(x.svg.includes("xmlns=") ? x.svg : x.svg.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"')) : esc(x.src || "")}" alt="" width="30" height="30"><span>${esc(x.name || "Icon")}</span><b>Change</b></button>`;
+// The Symbols & Icons panel on the map: what is picked becomes the Symbol tool's stamp (a tap places it, again and
+// again), or replaces the selected icon. NATO symbols keep their own form; the forces on this map come first.
+async function mdSymbols(item) {
+  const forces = mdActors().map(a => ({ id: a.id, name: a.name, cc: FLAGS[a.flag] || "", side: a.aff }));
+  const it = item && MD.sel && mdGet(MD.sel);
+  const use = x => { if (!x) return;
+    if (it) { if (x.sidc) return; mdDo(() => { Object.assign(it, { svg: x.src ? "" : x.svg, src: x.src || "", name: x.name, color: x.color }); }); return; }
+    if (x.sidc) { MD.mil = mdMilFrom(x); MD.stamp = null; } else MD.stamp = { svg: x.svg, src: x.src || "", name: x.name, color: x.color, actor: x.set === "forces" ? SP.whose : "" };
+    if (MD.draft) mdFinish(); MD.tool = "sym"; MD.sel = null; mdSync(); mdPanel(); };
+  const p = await symPick({ title: "Symbols & Icons", forces, sets: it ? ["all", "simple", "forces", "places", "lucide", "tabler", "mine"] : undefined, onPick: it ? undefined : use });
+  use(p);
 }
 const mdCountryList = () => document.getElementById("mdcountries") ? "" : `<datalist id="mdcountries">${Object.keys(FLAGS).sort().map(c => `<option value="${esc(c)}">`).join("")}</datalist>`;
 const mdLabel = x => x.name || (x.t === "text" ? x.text : "") || mdKind(x) + (x.t === "marker" && x.icon === "pin" ? " " + (x.num || "") : "");
@@ -462,7 +585,7 @@ function mdLegend() {
   if (!on) { if (L) L.remove(); return; }
   if (!L) { L = document.createElement("div"); L.className = "mslegend"; f.appendChild(L); }
   const by = mdLegendRows();
-  L.innerHTML = `<b>Legend</b>${Object.entries(by).map(([g, rs]) => `${g ? `<div class="mslg">${esc(g)}</div>` : ""}${rs.map(r => `<div class="mslr">${r.x.t === "marker" && !r.x.sym && !r.x.flag ? mdIconHtml(r.x.icon || "checkpoint", r.x.color) : r.x.t === "marker" ? `<img src="${mdIconUrl(r.x)}" alt="" style="width:18px;height:auto">` : `<i style="background:${esc(r.x.color || "#888")}${r.x.t === "line" || r.x.t === "arrow" ? ";height:3px;margin:6px 0" : ""}${r.x.t === "nogo" ? ";background:repeating-linear-gradient(135deg,#C0161F 0 2px,#fbe3e4 2px 5px)" : ""}"></i>`}<span>${esc(mdLegText(r))}</span></div>`).join("")}`).join("")}`;
+  L.innerHTML = `<b>Legend</b>${Object.entries(by).map(([g, rs]) => `${g ? `<div class="mslg">${esc(g)}</div>` : ""}${rs.map(r => `<div class="mslr">${r.x.t === "marker" && mdArt(r.x) ? `<img src="${mdIconUrl(r.x)}" alt="" style="width:18px;height:auto">` : r.x.t === "marker" && !r.x.sym && !r.x.flag ? mdIconHtml(r.x.icon || "checkpoint", r.x.color) : r.x.t === "marker" ? `<img src="${mdIconUrl(r.x)}" alt="" style="width:18px;height:auto">` : `<i style="background:${esc(r.x.color || "#888")}${r.x.t === "line" || r.x.t === "arrow" ? ";height:3px;margin:6px 0" : ""}${r.x.t === "nogo" ? ";background:repeating-linear-gradient(135deg,#C0161F 0 2px,#fbe3e4 2px 5px)" : ""}"></i>`}<span>${esc(mdLegText(r))}</span></div>`).join("")}`).join("")}`;
 }
 // A marker's icon as a small picture, for the legend.
 function mdIconUrl(it) { const im = mdIconImage(mdIconId(it)); if (!im) return "";
@@ -479,13 +602,14 @@ function mdLegendRows() {
 }
 
 // ---- panel and toolbar events
+// Double-click a tool to keep it on for every tap and stroke; Esc, V or a click on it gives Select back.
+document.addEventListener("dblclick", e => { const t = e.target.closest && e.target.closest("#v-maps [data-mdtool]"); if (!t || t.dataset.mdtool === "select") return; mdToolSet(t.dataset.mdtool, true); });
 document.addEventListener("click", e => {
   if (!e.target.closest("#v-maps")) return;
   const t = e.target.closest("[data-mdtool]");
-  // A tool stays on for every tap and stroke until it is pressed again (back to Select) or another is picked.
-  if (t) { if (MD.draft) mdFinish(); MD.tool = MD.tool === t.dataset.mdtool && t.dataset.mdtool !== "select" ? "select" : t.dataset.mdtool; MD.sel = null; mdSync(); mdPanel();
-    if (MD.tool === "sym" && !(window.ms && window.ms.Symbol)) msLoad().then(mdPanel).catch(() => {});
-    if (MS.ml) MS.ml.doubleClickZoom[MD.tool === "line" || MD.tool === "area" ? "disable" : "enable"](); return; }
+  // A tool places once, then Select is back; pressing it again also gives Select. The pen and eraser stay on.
+  if (t) { const k = t.dataset.mdtool; if (e.detail > 1) return;
+    mdToolSet(MD.tool === k && k !== "select" ? "select" : k, k === "pen" || k === "erase"); return; }
   if (e.target.closest("#mdundo")) { mdBack(false); return; }
   if (e.target.closest("#mdredo")) { mdBack(true); return; }
   if (e.target.closest("#mdfinish")) { mdFinish(); return; }
@@ -501,6 +625,11 @@ document.addEventListener("click", e => {
   if (e.target.closest("#mdelev")) { mdElev(it); return; }
   if (e.target.closest("#mdpicadd")) { mdAttachPic(it); return; }
   if (e.target.closest("#mdpicx")) { mdDo(() => { delete it.pic; }); return; }
+  if (e.target.closest("[data-mdnofill]")) { mdDo(() => { delete it.fill; }); return; }
+  if (e.target.closest("[data-mdtype]")) { mdTypeOn(it.id); return; }
+  if (e.target.closest("[data-mdpiccr]")) { picCredit((it.name || "").replace(/^Picture: /, "")).then(c => mdDo(() => { it.name = c ? `Picture: ${c}` : ""; })); return; }
+  if (e.target.closest("[data-mdpicedit]")) { picEdit(`/api/maps/pic?map=${encodeURIComponent(MS.m.id)}&f=${encodeURIComponent(it.f)}`).then(async data => { if (!data) return;
+    try { const r = await post("/api/maps/picup", { map: MS.m.id, data }); mdDo(() => { it.f = r.f; }); } catch (er) { toast(er.message); } }); return; }
 });
 // Typing changes the item as it goes (one undo step per field, taken when the field is entered).
 document.addEventListener("focusin", e => { if (e.target.closest && e.target.closest(".msside") && /^md/.test(e.target.id || "")) { MD.undo.push(JSON.stringify(mdItems())); MD.redo = []; } });
@@ -516,6 +645,7 @@ document.addEventListener("input", e => {
 });
 document.addEventListener("change", e => {
   if (e.target.id === "mdleg" && MS.m) { MS.m.legend = e.target.checked; msTouch(); mdLegend(); return; }
+  if (e.target.dataset && e.target.dataset.mdfill) { const it0 = MD.sel && mdGet(MD.sel); if (it0) mdDo(() => { it0.fill = e.target.value; }); return; }
   const it = MD.sel && mdGet(MD.sel), f = e.target.dataset && e.target.dataset.mdf; if (!it || !f) return;
   mdDo(() => { it[f] = e.target.type === "checkbox" ? e.target.checked : +e.target.value; });
 });
@@ -523,7 +653,8 @@ document.addEventListener("keydown", e => {
   if (!MS.ml || !$("#v-maps.cur") || e.target.closest("input, textarea, select")) return;
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); mdBack(e.shiftKey); return; }
   if (e.key === "Enter" && MD.draft) { mdFinish(); return; }
-  if (e.key === "Escape") { if (MD.draft) { MD.draft = null; mdSync(); mdPanel(); } else if (MD.sel) { MD.sel = null; mdSync(); mdPanel(); } return; }
+  if (e.key === "Escape") { if (MD.draft) { MD.draft = null; mdSync(); mdPanel(); } else if (MD.tool !== "select") mdToolSet("select"); else if (MD.sel) { MD.sel = null; mdSync(); mdPanel(); } return; }
+  if (e.key.toLowerCase() === "v" && !e.ctrlKey && !e.metaKey && !e.altKey && MD.tool !== "select") { e.preventDefault(); mdToolSet("select"); return; }
   if ((e.key === "Delete" || e.key === "Backspace") && MD.sel) { e.preventDefault(); if ((mdGet(MD.sel) || {}).lock) { announce("Locked. Unlock it first."); return; } const id = MD.sel; mdDo(() => { MS.m.items = mdItems().filter(x => x.id !== id); MD.sel = null; }); return; }
 });
 
@@ -633,14 +764,17 @@ const MD_TEXT_SIZES = [12, 16, 22, 30];
 const MD_NAV = {
   title: "On this map", noun: "this map", empty: "Nothing drawn yet.",
   list() {
-    const xs = mdItems(), layers = [...new Set(xs.map(x => x.layer).filter(Boolean))];
+    // Grouped by layer, and what belongs to a force on this map (its symbols, its front line) under that force.
+    const xs = mdItems(), layers = [...new Set(xs.map(x => x.layer).filter(Boolean))], force = x => !x.layer && x.actor && mdActors().some(a => a.id === x.actor) ? x.actor : "";
+    const forces = [...new Set(xs.map(force).filter(Boolean))];
     return [...layers.map(l => ({ id: "layer:" + l, kind: "Layer", name: l, fixed: true, where: "" })),
-      ...xs.map(x => ({ id: x.id, kind: mdKind(x), name: mdLabel(x), where: mdWhere(x), locked: !!x.lock, parent: x.layer ? "layer:" + x.layer : "",
+      ...forces.map(a => ({ id: "force:" + a, kind: "Force", name: mdForceName(a), fixed: true, where: "" })),
+      ...xs.map(x => ({ id: x.id, kind: mdKind(x), name: mdLabel(x), where: mdWhere(x), locked: !!x.lock, parent: x.layer ? "layer:" + x.layer : force(x) ? "force:" + force(x) : "",
         sizable: !(x.t === "marker" || (x.t === "pic" && x.sat)), minPts: x.t === "area" || x.t === "nogo" ? 3 : 2 }))];
   },
   summary: xs => { const own = xs.filter(x => !x.fixed); return own.length ? onCount(own) : "nothing yet"; },
   sel: () => MD.sel || "",
-  select(id) { if (id.startsWith("layer:")) return; MD.sel = id; MD.tool = "select"; mdSync(); },
+  select(id) { if (id.startsWith("layer:") || id.startsWith("force:")) return; MD.sel = id; MD.tool = "select"; mdSync(); },
   redraw: () => mdPanel(),
   move(id, dx, dy) {
     const it = mdGet(id); if (!it) return ""; if (it.lock) return `${mdLabel(it)} is locked`;
@@ -665,6 +799,9 @@ const MD_NAV = {
     const j = mdItems().findIndex(x => x.id === id); return `${{ up: "Forward", down: "Back", front: "To the front", back: "To the back" }[how]}: ${j + 1} of ${xs.length}`;
   },
   lock(id, on) { const it = mdGet(id); if (!it) return ""; mdDo(() => { if (on) it.lock = true; else delete it.lock; }); return `${mdLabel(it)} ${on ? "locked" : "unlocked"}`; },
+  dup(id) { const it = mdGet(id); if (!it || (it.t === "pic" && it.sat)) return "";
+    const c = JSON.parse(JSON.stringify(it)); delete c.lock; c.c = Array.isArray(c.c[0]) ? c.c.map(p => mdNudge(p, 12, 12)) : mdNudge(c.c, 12, 12); delete c.ring;
+    mdAdd(c); return `Duplicated ${mdLabel(it)}`; },
   remove(id) { const it = mdGet(id); if (!it) return ""; if (it.lock) return `${mdLabel(it)} is locked`;
     mdDo(() => { MS.m.items = mdItems().filter(x => x.id !== id); MD.sel = null; }); return `Deleted ${mdLabel(it)}. Undo brings it back.`; },
   fields(id) {
@@ -707,7 +844,7 @@ const MD_NAV = {
   },
   describe() { return mdDescribe(); },
 };
-function mdNav(P) { let h = P.querySelector("#mdnav"); if (!h) { h = document.createElement("div"); h.id = "mdnav"; P.appendChild(h); } onPanel(h, "map", MD_NAV); }
+function mdNav(P) { P = document.getElementById("mslayers") || P; let h = P.querySelector("#mdnav"); if (!h) { h = document.createElement("div"); h.id = "mdnav"; P.appendChild(h); } onPanel(h, "map", MD_NAV); }
 // The whole map in words, in order: its area, its forces, then each layer's marks with where they are and who added them.
 function mdDescribe() {
   const m = MS.m || {}, xs = mdItems(), cr = m.crop;

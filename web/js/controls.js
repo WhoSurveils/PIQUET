@@ -711,6 +711,16 @@ function svcCtl(V) {
   return `<div class="ctl"><b>Service</b><p>${V.state === "running" ? `Runs as a ${kind}.` : V.state === "installed" ? `A ${kind} is set up; this copy was started by hand.` : "Started by hand."}</p>
     ${V.state !== "running" ? `<button data-svc="install">${V.state === "installed" ? "Run under the service" : "Install as a service"}</button>` : ""}${V.state !== "off" ? `<button class="danger" data-svc="remove">Remove service…</button>` : ""}</div>`;
 }
+// Piquet's own window (intel.py app): whether it can open here, and opening it in the tray at sign-in (Linux).
+function appCtl(A) {
+  if (!A) return "";
+  const need = !A.window ? "pip install pywebview pystray" : "";
+  return `<div class="ctl"><b>Desktop app</b><p>${need ? `Opens in the browser until <code>${esc(need)}</code>.` : `Piquet in its own window${A.tray ? ", with a tray icon" : "; no tray icon here, so closing the window quits"}.`} The desktop and app menu launchers open it.</p>
+    ${A.plat ? `<label class="small"><input type="checkbox" data-appauto${A.autostart ? " checked" : ""}> Open at sign-in</label>` : ""}</div>`;
+}
+document.addEventListener("change", async e => { const t = e.target.closest && e.target.closest("[data-appauto]"); if (!t) return;
+  try { const r = await post("/api/system/app", { autostart: t.checked }); t.checked = r.autostart; toast(r.autostart ? "Piquet opens in the tray at sign-in" : "Piquet no longer opens at sign-in"); }
+  catch (er) { t.checked = !t.checked; toast(er.message); } });
 async function svcAct(what) {
   let V;
   try { V = (await api("/api/system")).svc; } catch (e) { toast(e.message); return; }
@@ -938,7 +948,7 @@ async function loadSystem() {
         <div class="ctl"><b>Restart Piquet</b><p>Stop and start again on the same code. About 10 seconds.</p><button data-sys="restart">Restart</button></div>
         <div class="ctl"><b>Stop Piquet</b><p>Nothing is pulled or pushed until you press Resume, through updates and reboots too.</p><button class="danger" data-sys="stop">Stop…</button></div>
         <div class="ctl"><b>Force quit</b><p>Kill Piquet at once when it is stuck; the service starts it again in about 10 seconds.</p><button class="danger" data-sys="kill">Force quit…</button></div>
-        ${svcCtl(S.svc)}
+        ${svcCtl(S.svc)}${appCtl(S.app)}
         <div class="ctl"><b>Check for an update</b><p>Get the newest version from GitHub and restart on it.</p><button id="sysupd">Update</button></div>
         <div class="ctl"><b>Refresh everything</b><p>Pull The Wire, GDELT, the core sites and your AO now.</p><button data-task="all">Run</button></div>
         <div class="ctl"><b>Baseline plan</b><p>Fill every page's starting data, spaced out over time.</p><button data-bp="1">Plan…</button></div>

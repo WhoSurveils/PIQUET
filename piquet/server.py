@@ -44,8 +44,10 @@ from piquet.encpages import *  # noqa: F401,F403
 from piquet.encscopes import *  # noqa: F401,F403
 from piquet.encstory import *  # noqa: F401,F403
 from piquet.proseissue import *  # noqa: F401,F403
+from piquet.desktop import *  # noqa: F401,F403
 from piquet.prosestudio import *  # noqa: F401,F403
 from piquet.browse import *  # noqa: F401,F403
+from piquet.symbols import *  # noqa: F401,F403
 from piquet.inventory import *  # noqa: F401,F403
 from piquet.instance import *  # noqa: F401,F403
 from piquet.acceptance import *  # noqa: F401,F403
@@ -645,6 +647,10 @@ class Handler(BaseHTTPRequestHandler):
         if m and os.path.isfile(os.path.join(ROOT, "web", "vendor", f"{m.group(1)}.{m.group(2)}")):
             # A library kept with Piquet, named by its version, so the browser can keep it: a new version is a new name.
             return self.send_file(os.path.join(ROOT, "web", "vendor", f"{m.group(1)}.{m.group(2)}"), "text/javascript" if m.group(2) == "js" else "text/css", "max-age=31536000, immutable")
+        m = re.fullmatch(r"/vendor/icons/(lucide|tabler)\.json", u.path)
+        if m:
+            # Icon drawings kept with Piquet (artwork, no code): nothing private.
+            return self.send_file(os.path.join(ROOT, "web", "vendor", "icons", f"{m.group(1)}.json"), "application/json", "max-age=86400")
         m = re.fullmatch(r"/(js|css)/([a-z0-9-]+)\.(js|css)", u.path)
         if m and m.group(1) == m.group(3) and os.path.isfile(os.path.join(ROOT, "web", m.group(1), f"{m.group(2)}.{m.group(3)}")):
             # The page's code and look, as published on GitHub: nothing private, so they open without the key (the
@@ -936,6 +942,16 @@ class Handler(BaseHTTPRequestHandler):
                                            claims=element_claims(g("id"), g("no"), int(g("el") or 0))))
             except (LookupError, ValueError) as e:
                 return self.send(404, {"error": str(e)})
+        if p == "/api/symbols":
+            return self.send(200, symbols_catalog())
+        if p == "/api/icons/file":
+            try:
+                raw, ct = icon_file(g("id") or "")
+                return self.send(200, raw, ct, {"Cache-Control": "max-age=604800"})
+            except (LookupError, OSError):
+                return self.send(404, b"", "text/plain")
+        if p == "/api/studio/start":
+            return self.send(200, studio_start())
         if p == "/api/browse":
             k = g("kind") or ""
             if k in BR_ROUTE and not access_allows(self.access(), route_need("GET", BR_ROUTE[k])):
@@ -1170,7 +1186,7 @@ class Handler(BaseHTTPRequestHandler):
                 "requests": sum(1 for r_ in requests_all() if r_["status"] == "pending") if self.access().get("owner") else 0, "update": update_available(), "update_check": update_check_on(),
                 "can_update": os.path.isdir(os.path.join(ROOT, ".git")), "welcome": not kv_get("welcome_done") and self.can("ab:settings"),
                 "learn_new": bool(kv_get("welcome_done")) and not kv_get("learn_seen") and self.can("ab:settings"), "busy": STATE["busy"], "generated": PICTURE["generated"],
-                "standby": standby(), "setup": setup_pending(), "paused": pulls_paused(), "ipr_drop": ipr_drop_view(),
+                "standby": standby(), "setup": setup_pending(), "install_use": kv_get("install_use") if not kv_get("welcome_done") and self.can("ab:settings") else None, "paused": pulls_paused(), "ipr_drop": ipr_drop_view(),
                 "asleep": bool(sleep_locked(self.access().get("device"))), "jobs": jobs_view(JOB_TL.dev),
                 # A test or test mode running, so every screen shows its bar.
                 "test": {k: TEST["cur"][k] for k in ("id", "label", "page", "start", "mode")} if TEST["cur"] and self.can("ab:log") else None,
@@ -1550,6 +1566,12 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(200, {"pics": spread_pictures(g("id"))})
             except LookupError as e:
                 return self.send(404, {"error": str(e)})
+        if p == "/api/spread/lib":
+            try:
+                raw, ct = writer_lib_file(g("k"))
+            except LookupError as e:
+                return self.send(404, {"error": str(e)})
+            return self.send(200, raw, ct, {"Cache-Control": "private, max-age=86400"})
         if p == "/api/spread/pic":
             got = spread_pic(g("u"))
             if not got:
@@ -1970,7 +1992,7 @@ class Handler(BaseHTTPRequestHandler):
         conn_action(self.seen(start=True), u.path, self.body())
         if u.path.startswith("/api/live/") and self.live_route("POST", u.path, q, None) is not None:
             return None
-        if u.path.startswith("/api/dossiers/") or u.path.startswith("/api/system/"):
+        if u.path.startswith("/api/dossiers/") or u.path.startswith("/api/system/") or u.path == "/api/setup/start":
             out = self.ops(u.path, q)
             if u.path.startswith("/api/dossiers/") and not self.access()["owner"] and isinstance(out[1], dict):
                 out = (out[0], dossier_redact(out[1]), *out[2:])
@@ -2292,6 +2314,11 @@ class Handler(BaseHTTPRequestHandler):
             if not self.can("ab:dossiers"):
                 return self.send(403, {"error": NO_ACCESS, "access": False})
             return self.send(200, lib_editions_set(self.body()))
+        if u.path == "/api/library/pickfor":
+            try:
+                return self.send(200, lib_pick_for((self.body() or {}).get("heads")))
+            except LookupError as e:
+                return self.send(404, {"error": str(e)})
         if u.path in ("/api/library/send", "/api/library/topub"):
             b = self.body()
             toks = [str(t) for t in (b.get("pick") or [])][:60]
@@ -2533,9 +2560,11 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(404, {"error": str(e)})
             except ValueError as e:
                 return self.send(400, {"error": str(e)})
-        if u.path in ("/api/graphics/save", "/api/graphics/delete", "/api/graphics/duplicate", "/api/graphics/draft", "/api/graphics/render", "/api/graphics/topub", "/api/graphics/send", "/api/graphics/mapedit"):
+        if u.path in ("/api/graphics/save", "/api/graphics/delete", "/api/graphics/duplicate", "/api/graphics/draft", "/api/graphics/render", "/api/graphics/topub", "/api/graphics/send", "/api/graphics/mapedit", "/api/graphics/pic"):
             b = self.body() or {}
             try:
+                if u.path.endswith("/pic"):
+                    return self.send(200, lib_pic_put(b))
                 if u.path.endswith("mapedit"):
                     return self.send(200, gfx_mapedit(str(b.get("id") or "")))
                 if u.path.endswith("save"):
@@ -2548,6 +2577,8 @@ class Handler(BaseHTTPRequestHandler):
                 if u.path.endswith("duplicate"):
                     return self.send(200, gfx_duplicate(str(b.get("id") or "")))
                 if u.path.endswith("draft"):
+                    if isinstance(b.get("stories") or b.get("heads"), list):
+                        return self.send(200, gfx_draft_for(b.get("stories") or b.get("heads"), str(b.get("title") or "")))
                     if b.get("from"):
                         return self.send(200, gfx_draft_from(str(b.get("from")), str(b.get("size") or "portrait")))
                     d = gfx_from_map(str(b.get("map"))) if b.get("map") else gfx_draft(str(b.get("theater") or ""), int(b.get("days") or 14)) if b.get("theater") else gfx_save({"title": str(b.get("title") or "")})
@@ -2594,6 +2625,14 @@ class Handler(BaseHTTPRequestHandler):
                 if u.path.endswith("revoke"):
                     return self.send(200, agent_revoke(str(b.get("id") or "")))
                 return self.send(200, agents_stop(b.get("on", True) is not False))
+            except LookupError as e:
+                return self.send(404, {"error": str(e)})
+            except ValueError as e:
+                return self.send(400, {"error": str(e)})
+        if u.path in ("/api/icons/add", "/api/icons/delete"):
+            b = self.body()
+            try:
+                return self.send(200, icon_add(b) if u.path.endswith("add") else icon_delete(str(b.get("id") or "")))
             except LookupError as e:
                 return self.send(404, {"error": str(e)})
             except ValueError as e:
@@ -2826,13 +2865,15 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(404, {"error": str(e)})
             except ValueError as e:
                 return self.send(409, {"error": str(e)})
-        if u.path in ("/api/writer/crawl", "/api/writer/make", "/api/writer/save", "/api/writer/source", "/api/writer/read", "/api/writer/cite", "/api/writer/pic", "/api/writer/send"):
+        if u.path in ("/api/writer/crawl", "/api/writer/make", "/api/writer/save", "/api/writer/source", "/api/writer/read", "/api/writer/cite", "/api/writer/pic", "/api/writer/lib", "/api/writer/send"):
             b = self.body()
             try:
                 if u.path == "/api/writer/send":
                     return self.send(200, writer_send(b))
                 if u.path == "/api/writer/pic":
                     return self.send(200, writer_pic(b))
+                if u.path == "/api/writer/lib":
+                    return self.send(200, writer_lib_put(b))
                 if u.path == "/api/writer/cite":
                     return self.send(200, writer_cite(b))
                 if u.path == "/api/writer/save":
@@ -3513,6 +3554,12 @@ def _ops(self, path, q):
     if path == "/api/system/service":
         ok, out = service_handover() if b.get("do") == "install" else service_remove() if b.get("do") == "remove" else (False, {"error": "Install or remove"})
         return (202 if ok else 409), out
+    if path == "/api/system/app":
+        try:
+            app_autostart(bool(b.get("autostart")))
+        except (ValueError, OSError) as e:
+            return 409, {"error": str(e)}
+        return 200, app_status()
     if path == "/api/system/stop":
         if b.get("confirm") != "STOP":
             return 400, {"error": "Confirm with STOP"}
@@ -3730,18 +3777,24 @@ JOB_ROUTES = {
 }
 
 
+def server_prep():
+    """What a Piquet that serves does first, whether started by run, serve or the app."""
+    service_logging()
+    # systemd stops Piquet with SIGTERM, which skips Python's exit hooks: exit cleanly instead, so the Log rows
+    # and network notes still waiting in memory are saved (a finished Tier 1 crawl was lost that way).
+    if threading.current_thread() is threading.main_thread():      # the app's first run starts it from the window's thread
+        signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
+    db_raise_file_limit()
+    db_sweeper()
+    try:
+        desktop_launchers()
+    except Exception as e:
+        log(f"launchers: {e}")
+
+
 def main(usage=""):
     if (sys.argv[1] if len(sys.argv) > 1 else "run") in ("run", "serve"):
-        service_logging()
-        # systemd stops Piquet with SIGTERM, which skips Python's exit hooks: exit cleanly instead, so the Log rows
-        # and network notes still waiting in memory are saved (a finished Tier 1 crawl was lost that way).
-        signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
-        db_raise_file_limit()
-        db_sweeper()
-        try:
-            desktop_launchers()
-        except Exception as e:
-            log(f"launchers: {e}")
+        server_prep()
     cmd = sys.argv[1] if len(sys.argv) > 1 else "run"
     arg = sys.argv[2] if len(sys.argv) > 2 else None
     if cmd == "crawl":
@@ -3878,6 +3931,17 @@ def main(usage=""):
         ok, lines = uninstall_all(delete_data=wipe)
         print("\n".join(lines))
         sys.exit(0 if ok else 1)
+    elif cmd == "install-choices":
+        # From tools/installer.py: its choices as JSON on stdin; --show prints what is set now.
+        if "--show" in sys.argv[2:]:
+            print(json.dumps(install_state()))
+            sys.exit(0)
+        try:
+            ok, lines = install_apply(json.loads(sys.stdin.read() or "{}"))
+        except ValueError as e:
+            sys.exit(f"Not changed: {e}")
+        print("\n".join(lines))
+        sys.exit(0 if ok else 1)
     elif cmd in ("install-service", "uninstall-service"):
         ok, lines = install_service() if cmd == "install-service" else uninstall_service()
         print("\n".join(lines))
@@ -3891,28 +3955,35 @@ def main(usage=""):
         record("system", "start", "info", f"{APP} {VERSION['commit']} started (server only)")
         serve()
     elif cmd == "run":
-        install_check()
-        setup_hold()
-        traffic_load()
-        threading.Thread(target=event_writer, daemon=True).start()
-        record("system", "start", "info", f"{APP} {VERSION['commit']} started"
-               + (": stopped, on standby until Resume" if standby() else ""))
-        threading.Thread(target=bw_loop, daemon=True).start()
-        fp_start()
-        threading.Thread(target=geo_check, daemon=True, name="geo-check").start()
-        threading.Thread(target=ev_check, daemon=True, name="evidence-check").start()
-        threading.Thread(target=scheduler, daemon=True).start()
-        threading.Thread(target=show_worker, daemon=True).start()
-        threading.Thread(target=radio_worker, daemon=True).start()
-        threading.Thread(target=request_loop, daemon=True).start()
-        threading.Thread(target=chat_loop, daemon=True, name="chat-bots").start()
-        threading.Thread(target=once_after_update, daemon=True).start()
-        # The War Room's signals worked out soon after a start, so its first open does not wait for them.
-        _st = threading.Timer(45, sig_record_soon); _st.daemon = True; _st.start()
+        run_all()
         serve()
+    elif cmd == "app":
+        # Its own window and tray icon; started here only when no Piquet answers on this computer yet.
+        app_main(lambda: (server_prep(), run_all(), threading.Thread(target=serve, daemon=True, name="server").start()), hidden="--tray" in sys.argv)
     else:
         print(usage)
 
+
+def run_all():
+    """Everything `intel.py run` starts beside the server: the scheduler and its workers."""
+    install_check()
+    setup_hold()
+    traffic_load()
+    threading.Thread(target=event_writer, daemon=True).start()
+    record("system", "start", "info", f"{APP} {VERSION['commit']} started"
+           + (": stopped, on standby until Resume" if standby() else ""))
+    threading.Thread(target=bw_loop, daemon=True).start()
+    fp_start()
+    threading.Thread(target=geo_check, daemon=True, name="geo-check").start()
+    threading.Thread(target=ev_check, daemon=True, name="evidence-check").start()
+    threading.Thread(target=scheduler, daemon=True).start()
+    threading.Thread(target=show_worker, daemon=True).start()
+    threading.Thread(target=radio_worker, daemon=True).start()
+    threading.Thread(target=request_loop, daemon=True).start()
+    threading.Thread(target=chat_loop, daemon=True, name="chat-bots").start()
+    threading.Thread(target=once_after_update, daemon=True).start()
+    # The War Room's signals worked out soon after a start, so its first open does not wait for them.
+    _st = threading.Timer(45, sig_record_soon); _st.daemon = True; _st.start()
 
 
 # What this file adds, for `from piquet.server import *`: every name defined here, underscored ones too.

@@ -30,7 +30,9 @@ const plural = (k, w) => `${n(k)} ${w}${k === 1 ? "" : "s"}`;
 const money = x => x == null ? "" : "$" + Number(x).toFixed(x < 10 ? 2 : 2);
 const pct = (a, b) => (a == null || !b) ? null : Math.round((a - b) / b * 1000) / 10;
 let toastT;
-function toast(msg) { if (typeof tsNote === "function") tsNote("toast", `Toast: ${msg}`); const t = $("#toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(toastT); toastT = setTimeout(() => t.style.display = "none", 3600); }
+function toast(msg) { if (typeof tsNote === "function") tsNote("toast", `Toast: ${msg}`); const t = $("#toast"); t.textContent = msg;
+  // An open modal window (setup, a popup) covers the page: the message goes inside the top one so it can be read.
+  const top = [...document.querySelectorAll("dialog[open]")].filter(d => d.matches(":modal")).pop() || document.body; if (t.parentElement !== top) top.appendChild(t); t.style.display = "block"; clearTimeout(toastT); toastT = setTimeout(() => t.style.display = "none", 3600); }
 async function api(path, opt = {}) {
   const fin = loadReq(path);
   try { return await apiRaw(path, opt, fin); } finally { if (fin) fin(); }
@@ -291,7 +293,7 @@ let EVSHOW = {};
 const titleOnly = r => r.members.filter(m => m.title_only).length;
 function renderEvent(r, keepScroll = false) {
   const top = $("#dbody").scrollTop;
-  showDrawer(eventHtml(r, EVSHOW), `${starBtn("event", r.id, r.headline)}${stAct("pin", r.id, r.headline)}${stAct("hide", r.id, r.headline)}<a class="small" href="#event=${encodeURIComponent(r.id)}" title="Bookmark this link to come back to this event">Link</a><button type="button" class="ghost small" id="evpush">Send to phone</button><button type="button" class="ghost small" data-write="|${esc(r.id)}">Write a spread</button><button type="button" class="ghost small" data-pop="event|${esc(r.id)}">Pop out</button>${sbBtns(`data-sbpop="event|${esc(r.id)}|${esc(r.headline)}"`)}`);
+  showDrawer(eventHtml(r, EVSHOW), `${starBtn("event", r.id, r.headline)}${stAct("pin", r.id, r.headline)}${stAct("hide", r.id, r.headline)}<a class="small" href="#event=${encodeURIComponent(r.id)}" title="Bookmark this link to come back to this event">Link</a>${typeof stBtn === "function" ? stBtn("event", r.id, r.headline, "ghost small") : ""}<button type="button" class="ghost small" id="evpush">Send to phone</button><button type="button" class="ghost small" data-write="|${esc(r.id)}">Write a spread</button><button type="button" class="ghost small" data-pop="event|${esc(r.id)}">Pop out</button>${sbBtns(`data-sbpop="event|${esc(r.id)}|${esc(r.headline)}"`)}`);
   $("#evpush").onclick = () => pushDoc("event", r.id);
   if (keepScroll) $("#dbody").scrollTop = top;
   $("#dbody").querySelectorAll("[data-fpkey]").forEach(b => b.onclick = () => fpCard(b.dataset.fpkey));
@@ -391,7 +393,7 @@ const NAV = [
   ["Monitor", [["overview", "HUB", "overview"], ["war", "War Room", "war"], ["commands", "Commands", "commands"], ["groups", "Groups", "groups"], ["handoffs", "Handoffs", "handoffs"], ["traces", "Traces and profiles", "trace"], ["briefshow", "Display", "brief"]]],
   ["Pages", null],
   ["Feeds", [["social", "Social", "social"], ["shows", "Shows", "wire"], ["radio", "Radio", "radio"], ["wire", "The Wire", "wire"], ["sources", "Sources", "sources"]]],
-  ["Create", [["dossiers", "Dossiers", "dossiers"], ["pubs", "Editorial", "brief"], ["maps", "Maps", "map"], ["graphics", "Graphics", "graphics"], ["library", "PROSE", "book"]]],
+  ["Create", [["studio", "Studio", "studio"], ["dossiers", "Dossiers", "dossiers"], ["pubs", "Editorial", "brief"], ["maps", "Maps", "map"], ["graphics", "Graphics", "graphics"], ["library", "PROSE", "book"]]],
   ["Operations", [["devices", "Devices", "tablet"], ["log", "Log", "log"], ["tests", "Tests", "check"], ["settings", "Settings", "settings"]]],
 ];
 const TITLES = {};
@@ -512,7 +514,7 @@ async function showView(v) {
     const t = v.split("=")[1]; hubT = CIP_TABS.some(x => x[0] === t) ? t : "dash"; v = "overview";
   }
   const key = v.startsWith("mod=") ? "mod" : v.startsWith("view=") ? "view" : v.startsWith("briefshow=") ? "briefshow" : v.startsWith("maps=") ? "maps" : v.startsWith("graphics=") ? "graphics" : v;
-  const known = ["maps", "graphics", "library", "overview", "cip", "war", "commands", "groups", "handoffs", "traces", "mod", "wire", "sources", "social", "shows", "radio", "log", "tests", "devices", "view", "dossiers", "pubs", "system", "settings", "briefshow"];
+  const known = ["maps", "graphics", "library", "overview", "cip", "war", "commands", "groups", "handoffs", "traces", "mod", "wire", "sources", "social", "shows", "radio", "log", "tests", "devices", "view", "dossiers", "studio", "pubs", "system", "settings", "briefshow"];
   if (!known.includes(key)) v = "overview";
   if (!accPage(v) && !(v === "overview" && (hubT === "dash" || CIP_TABS.some(x => x[0] === hubT)))) {
     // Opened at no page in particular: the first page this device has. Otherwise the plain line.
@@ -545,6 +547,7 @@ async function showView(v) {
     else if (key === "view") await loadView(v.split("=")[1] || "");
     else if (key === "briefshow") await loadBriefShow();
     else if (v === "dossiers") { if (DS.keep) DS.keep = false; else await loadDossiers(); }
+    else if (v === "studio") await loadStudio();
     else if (v === "pubs") await loadPubs();
     else if (key === "maps") await loadMaps();
     else if (key === "graphics") await loadGraphics();
