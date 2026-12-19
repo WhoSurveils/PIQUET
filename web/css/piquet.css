@@ -1675,7 +1675,7 @@ main { padding-top: 8px; }
 .vhead.vtabs > div:first-child > .tabstrip { margin: 0 !important; border-bottom: 0; flex: 1 1 auto; min-width: 0; }
 .vhead.vtabs > div:first-child > .tabpick { margin: 0 !important; flex: 1 1 auto; padding: 5px 10px; font-size: 14px; }
 /* The map over the whole screen, under the top bar. */
-/* K4: the whole screen, over the app's side and top bars (30, 20), under pop-outs (40). */
+/* The whole screen, over the app's side and top bars (30, 20), under pop-outs (40). */
 .tmap.full { position: fixed; z-index: 35; top: 0; left: 0; right: 0; bottom: 0; margin: 0; max-width: none; border-radius: 0;
   padding: calc(6px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));
   background: var(--base); display: flex; flex-direction: column; }
@@ -2394,7 +2394,7 @@ svg [data-layer]:not([data-layer=towns]):not([data-layer=time]):not([data-layer=
 .wclv.FLASH { color: var(--flash); font-weight: 700; } .wclv.IMMEDIATE { color: var(--immediate); font-weight: 600; }
 .wcspan { margin: 0; } .wcinbar { padding: 0; }
 @media (max-width: 760px) { .wcpop { top: 60px; } }
-/* S1 stacks: marks closer than a finger's width as one stack icon with its count; it scales round its centre like a badge. */
+/* Stacks: marks closer than a finger's width as one stack icon with its count; it scales round its centre like a badge. */
 .mzw > svg .stk { transform-box: view-box; transform: scale(var(--tk, 1)); }
 .mzw > svg .mzstack, .mzw .mzstkmk { cursor: pointer; } .mzw > svg .stkn { pointer-events: none; }
 svg .cbadge, .mzw .mzmk[data-balpop] { cursor: pointer; }
@@ -2416,7 +2416,7 @@ svg .cbadge, .mzw .mzmk[data-balpop] { cursor: pointer; }
 .gxpaper .gmk { cursor: grab; } .gxpaper .gmk:active { cursor: grabbing; }
 .gxstage.adding .gxpaper svg { cursor: crosshair; }
 @media (max-width: 900px) { .gxhead select, .gxhead button { min-height: 38px; } }
-/* K6: every map card and pop-out in one frame: title (the country), tabs, then the body that scrolls; the tab row
+/* Every map card and pop-out in one frame: title (the country), tabs, then the body that scrolls; the tab row
    tucks as the body scrolls down (.tuck) and comes back on scrolling up, at the top, or with ☰. */
 .mzcard { display: flex; flex-direction: column; overflow: hidden; padding: 0; }
 .mzcard > .mzch { flex: none; padding: 8px 8px 6px 10px; border-bottom: 1px solid var(--line); }
@@ -2432,16 +2432,16 @@ svg .cbadge, .mzw .mzmk[data-balpop] { cursor: pointer; }
 .ctp[hidden] { display: none; }
 .popw .potog { padding: 1px 7px; }
 .popw.tuck > .popages, .popw.tuck > .popsel, .popw.tuck > .pofilt { display: none; }
-/* K7: a country's own forces. */
+/* A country's own forces. */
 .ownt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin: 2px 0 6px; } .ownt > b { font-size: 20px; }
 .ownh { margin: 6px 0 2px; text-transform: uppercase; letter-spacing: .06em; font-size: 10.5px; }
 table.owns { border-collapse: collapse; font-size: 12px; width: 100%; } table.owns th, table.owns td { padding: 2px 6px 2px 0; text-align: right; white-space: nowrap; }
 table.owns th:first-child, table.owns tbody th { text-align: left; font-weight: 600; } table.owns tr.ownoc { border-top: 1px solid var(--line); }
 .mzcard .mzrc { cursor: pointer; }
-/* S4: the menu a tap on a graphic's map opens. */
+/* The menu a tap on a graphic's map opens. */
 .gxmenu { position: fixed; z-index: 70; display: grid; min-width: 190px; padding: 4px; background: var(--panel); border: 1px solid var(--line2); border-radius: 10px; box-shadow: var(--shadow); }
 .gxmenu button { text-align: left; border: 0; background: none; padding: 9px 12px; border-radius: 7px; font-size: 14px; } .gxmenu button:hover, .gxmenu button:focus-visible { background: var(--panel2); }
-/* S6: the graphics editor over an editorial page. */
+/* The graphics editor over an editorial page. */
 dialog.edgfx { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--base); }
 dialog.edgfx iframe { width: 100%; height: 100%; border: 0; display: block; }
 body.gxembed .side, body.gxembed header.top, body.gxembed #sbarR, body.gxembed .sbar { display: none !important; }
@@ -3065,7 +3065,7 @@ th[aria-sort="descending"] .thsort::after { content: "▼"; font-size: 9px; }
 body:not(.textspill) :is(.card, .sbcard, .cards > table > tbody > tr) :is(p, h1, h2, h3, h4, li, small, label, td, th, .small, .muted, .meta) { overflow-wrap: anywhere; max-width: 100%; }
 body:not(.textspill) :is(.card, .sbcard) :is(p, h1, h2, h3, h4, li, .small, .meta) { overflow: hidden; }
 body:not(.textspill) .cards > table > tbody > tr, body:not(.textspill) .cards > table > tfoot > tr { padding-left: 12px; padding-right: 12px; overflow: hidden; }
-/* ----- Pages as dashboards (UI rework B1, dash.js): a 12-column card grid, 6 on a tablet, one on a phone. */
+/* ----- Pages as dashboards (dash.js): a 12-column card grid, 6 on a tablet, one on a phone. */
 .dashg { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; align-items: start; margin: 0 0 14px; }
 .dashg > * { grid-column: span var(--dw, 12); min-width: 0; }
 .dcard { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; min-width: 0; overflow-wrap: break-word; }
@@ -3109,7 +3109,7 @@ body:not(.textspill) .cards > table > tbody > tr, body:not(.textspill) .cards > 
 .dhead > h2 .muted { font-weight: 400; font-size: 12.5px; }
 .panel .dashg.dfold { margin-top: 8px; } .conscards { margin-top: 4px; }
 .dsjump { margin: 4px 0 10px; } .dsjump button { padding: 3px 9px; font-size: 12.5px; }
-/* B7 sweep fixes: rows of buttons wrap inside a card, a search with its matches takes a form's full width. */
+/* Rows of buttons wrap inside a card, a search with its matches takes a form's full width. */
 .dcard :is(.row, .toolbar, .tmtools, .seg) { flex-wrap: wrap; } .tmtools { flex-wrap: wrap; row-gap: 4px; }
 .form label:has(> .chipsel) { grid-column: 1 / -1; } .chipsel button { max-width: 100%; }
 .chipsel .chipr { display: flex; flex-wrap: wrap; gap: 3px; max-height: 180px; overflow: auto; }

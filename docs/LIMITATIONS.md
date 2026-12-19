@@ -1,6 +1,6 @@
 # Known limitations
 
-What Piquet does not do, by design or not yet built. Updated 2026-12-13.
+What Piquet does not do, by design or not yet built.
 
 ## By design or accepted
 
@@ -13,11 +13,10 @@ What Piquet does not do, by design or not yet built. Updated 2026-12-13.
 
 ## Sources
 
-- Terms for the 14 services left open earlier were checked on 2026-11-29 (Sources > Outside services shows each verdict). Still open:
-  - **Changed 2026-11-29:** Google News searches moved to Bing News (Google's robots.txt refuses its feeds); Bing has no date ranges, so a profile's searches of old windows rely on GDELT. Taiwan's defence ministry is never read: its daily reports come from pages you save and import on the Taiwan Strait theater. Simply Cyber's show notes are linked, not copied.
-  - **Kept by choice though the site refuses automated reads:** YouTube channel feeds; X, Threads and Facebook through Chrome.
-  - **Not readable by the check (terms pages refused or blank):** USNI, ISW (terms and map-use policy), AAA, AmmoSeek, TinyURL, UKMTO, MARAD, Japan's defence ministry site policy.
-  - **Updates are unsigned by choice**.
+- Each outside service's terms are shown under Sources > Outside services.
+  - Google News is not searched: its robots.txt refuses its feeds. Searches go to Bing News, which has no date ranges, so a profile's searches of old windows rely on GDELT. Taiwan's defence ministry is never read: its daily reports come from pages you save and import on the Taiwan Strait theater. Simply Cyber's show notes are linked, not copied.
+  - Read though the site refuses automated reads: YouTube channel feeds; X, Threads and Facebook through Chrome.
+  - Terms pages the check could not read (refused or blank): USNI, ISW (terms and map-use policy), AAA, AmmoSeek, TinyURL, UKMTO, MARAD, Japan's defence ministry site policy.
 - Some official sites refuse automated reads. Piquet uses a dated archive copy or a file you save yourself, never a workaround. Their coverage depends on you.
 - Forces for Colombia, Mexico, India, South Korea and Ukraine need documents you save and import.
 

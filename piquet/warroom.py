@@ -810,7 +810,7 @@ def battle_from(tid, span, key, now=None):
 
 
 def battle_belongs(t, headline, owned=None):
-    """Whether a kept record still belongs to its theater under today's rule (Q1): a headline mainly about a country
+    """Whether a kept record still belongs to its theater under today's rule: a headline mainly about a country
     another theater covers, naming none of this theater's own groups, countries or nearby countries, does not. Records
     kept before the rule (a Zamfara clash under Haiti) leave the sums."""
     owned = owned if owned is not None else {c for x in load_theaters() for c in x["countries"]}
@@ -1780,7 +1780,7 @@ def incident_place(r, t, box):
                 return pt[0], pt[1], m.group(1), True
     mine = set(t.get("countries") or [])
     # A town the report names, inside the frame, in the theater's countries or one the report itself names: never a
-    # neighbour's town the report does not name (F08: "IRGC chief Ahmad Vahidi" put a strike at Al Ahmadi, Kuwait).
+    # neighbour's town the report does not name ("IRGC chief Ahmad Vahidi" put a strike at Al Ahmadi, Kuwait).
     where = mine | set((r.get("countries") or [])[:3])
     for text in (r.get("headline") or "", ledes):
         hit = city_match(text, box, where)
@@ -1824,7 +1824,7 @@ def incidents_record(pic=None):
                 continue
             text = (r.get("headline") or "") + " " + " ".join((m.get("lede") or "") for m in (r.get("members") or [])[:3])
             kind = incident_kind(r.get("headline") or "") or incident_kind(text) or ("other" if WARLIKE & set(r.get("categories") or []) else None)
-            # An attack its reports date two or more days before Piquet read them is no incident of now (F05).
+            # An attack its reports date two or more days before Piquet read them is no incident of now.
             if kind and event_ts([((m.get("title") or "") + ". " + (m.get("lede") or ""), m.get("published")) for m in (r.get("members") or [])[:4]],
                                  r.get("first_seen") or time.time()) < (r.get("first_seen") or time.time()) - 2 * 86400:
                 continue

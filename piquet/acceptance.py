@@ -98,7 +98,7 @@ def acc_unsc_held():
 
 
 def acc_unsc_spv():
-    """V4's gap: S/PV verbatim records stay links only, so a generic heading the Library has not bound is unresolved."""
+    """A known gap: S/PV verbatim records stay links only, so a generic heading the Library has not bound is unresolved."""
     return _item("unavailable", "S/PV verbatim records are links only: documents.un.org's robots forbid /doc and /api, so "
                  "Piquet does not read them. A generic heading stays as the Library lists it until the Library binds a subject, "
                  "or it is bound by hand in unsc-subjects.json.")
@@ -373,17 +373,17 @@ def live_sipri():
 PROFILE_KEYS = ("apidata", "courtlistener", "companies_house", "sam", "dol", "edgar", "opensanctions")
 
 # ---------------------------------------------------------------- the packs
-# auto: (id, label, fn); live: (id, label, fn, MB); manual: (id, label). plans: the plans whose acceptance it closes.
+# auto: (id, label, fn); live: (id, label, fn, MB); manual: (id, label).
 ACC_PACKS = [
-    {"id": "un", "title": "UN meetings by subject", "plans": ["enc-ledger-validation.md V4"], "family": "unsc",
+    {"id": "un", "title": "UN meetings by subject", "family": "unsc",
      "rollback": "Hand bindings are layers on unsc-subjects.json: Evidence store, Drop my changes.",
      "auto": [("held", "Meetings kept with their record symbol", acc_unsc_held),
               ("prov", "Hand-bound subjects keep source, date and basis", lambda: acc_provenance("unsc-subjects.json")),
-              ("spv", "S/PV verbatim records (V4)", acc_unsc_spv)],
+              ("spv", "S/PV verbatim records", acc_unsc_spv)],
      "live": [("library", "UN Library meetings page", live_unsc, 0.3)],
      "manual": [("p13", "PROSE's UN page lists each meeting once, shared theaters noted"),
                 ("generic", "A generic heading shows as the Library lists it, with the record linked")]},
-    {"id": "forces", "title": "Forces: external documents", "plans": ["forces-monthly.md"], "family": "forces",
+    {"id": "forces", "title": "Forces: external documents", "family": "forces",
      "rollback": "A saved file's figures are a layer on forces.json: Evidence store, Drop my changes (kept as retired).",
      "auto": [("prov", "Forces figures keep source, date and basis", lambda: acc_provenance("forces.json")),
               ("routes", "How each source is reached", acc_forces_routes),
@@ -392,14 +392,14 @@ ACC_PACKS = [
      "manual": [("save", "Save a refusing source's page or PDF in a browser and Import a saved file: the figures, page and words show"),
                 ("confirm", "Confirm a figure: Counts and the map cards show it with the file's publisher and date"),
                 ("drop", "Drop my changes on forces.json: the shipped figure is back and the import is listed as retired")]},
-    {"id": "agencies", "title": "U.S. agencies' offices abroad", "plans": ["interactive-maps.md (agencies)"], "family": "agencies",
+    {"id": "agencies", "title": "U.S. agencies' offices abroad", "family": "agencies",
      "rollback": "Turn the family off: the last lists read stay; agencies.json layers drop under Evidence store.",
      "auto": [("lists", "Each agency's list: complete, dated, or missing", acc_agencies),
               ("prov", "Hand-kept agency offices keep source, date and basis", lambda: acc_provenance("agencies.json"))],
      "live": [("archive", "Internet Archive copy of the DEA's list", live_agencies, 0.01)],
      "manual": [("map", "The agencies layer on a theater map shows offices with the archive copy's date and days old"),
                 ("gap", "An agency with no list (FAS, ATF) or an incomplete one (HSI) says so on the map card")]},
-    {"id": "acled", "title": "ACLED account and manual import", "plans": ["static-maps-keys.md"], "family": "acled",
+    {"id": "acled", "title": "ACLED account and manual import", "family": "acled",
      "rollback": "Turn the family off: nothing more is read; rows already held age out after ACLED's keep period.",
      "auto": [("key", "ACLED account set", lambda: acc_keys(["acled"])),
               ("rows", "Rows keep their day, source and the attribution line", acc_acled_rows)],
@@ -407,7 +407,7 @@ ACC_PACKS = [
      "manual": [("import", "With an Open account: download an export from myACLED and Import file; rows show on the map"),
                 ("static", "A theater's still map: click zooms in, double-click back, no free pan"),
                 ("cite", "ACLED figures carry 'ACLED ... accessed on <date>' wherever they show")]},
-    {"id": "strikes", "title": "Strike counts with keys", "plans": ["strike-counts.md"], "family": None,
+    {"id": "strikes", "title": "Strike counts with keys", "family": None,
      "families": ["kaggle", "ucdp", "s2strikes"],
      "rollback": "Kept report tallies: Strike counts, Remove (kept as taken back). Turn Kaggle, UCDP or S2 off here.",
      "auto": [("keys", "Kaggle and UCDP keys set", lambda: acc_keys(["kaggle", "ucdp"])),
@@ -417,7 +417,7 @@ ACC_PACKS = [
      "manual": [("ledger", "Strike counts on a theater: reported vs counted kept apart, each strike opens its sources"),
                 ("salvo", "Salvo symbols on the map match the night's launched and downed figures"),
                 ("tally", "Import a saved report, keep a tally, then Remove it: it leaves the table and stays listed as taken back")]},
-    {"id": "profiles", "title": "Profiles: live sources and Done when", "plans": ["profiles.md"], "family": "profiles",
+    {"id": "profiles", "title": "Profiles: live sources and Done when", "family": "profiles",
      "rollback": "Turn the family off: no profile reads or tools run; profiles and records kept stay.",
      "auto": [("donewhen", "Done when tests (same name, company names, one-year agency, 200-item board, attachment, frozen/live)",
                lambda: acc_checks_class("ProfilesDoneWhen", "Done when tests")),
@@ -433,7 +433,7 @@ ACC_PACKS = [
                 ("attach", "A report with analyst notes, sent to a dossier, arrives on the phone as its attachment"),
                 ("frozen", "A profile part placed in an editorial updates on Update editorial, and holds still when frozen"),
                 ("cobb", "Cobb County Sheriff's Office over 2024-05-10 to 2025-05-10: that year's news, releases, FBI figures and grants")]},
-    {"id": "writer", "title": "Writer: real send and pictures", "plans": ["spread-writer.md"], "family": None,
+    {"id": "writer", "title": "Writer: real send and pictures", "family": None,
      "rollback": "A sent feature cannot be unsent; a feature placed in an editorial is taken out there.",
      "auto": [("dossier", "A dossier to send to", acc_dossier_ready)],
      "live": [],
@@ -442,7 +442,7 @@ ACC_PACKS = [
                 ("resize_ipad", "The same on an iPad"),
                 ("resize_desk", "The same on a desktop browser"),
                 ("cite", "A highlighted passage cites its source in Chicago style in the sent copy")]},
-    {"id": "forces-live", "title": "Troops and the military balance", "plans": ["troop-counts.md", "military-balance.md"], "family": None,
+    {"id": "forces-live", "title": "Troops and the military balance", "family": None,
      "families": ["deployments", "balance"],
      "rollback": "Turn deployments or the balance off here; hand-kept files drop their layers under Evidence store.",
      "auto": [("official", "Official deployment counts dated and kept apart", acc_deployments_official),
@@ -456,7 +456,7 @@ ACC_PACKS = [
      "manual": [("grid", "The troop grid separates official counts from news estimates; no estimate shows as a total"),
                 ("adversarial", "A news report of a deployment does not change an official count"),
                 ("estimates", "Every estimate in the balance and costs is labelled as one, with its basis")]},
-    {"id": "portfolio", "title": "Other plans awaiting acceptance", "plans": ["portfolio-validation.md"], "family": None,
+    {"id": "portfolio", "title": "Other features awaiting acceptance", "family": None,
      "rollback": "Each item names its own.",
      "auto": [],
      "live": [],
@@ -561,7 +561,7 @@ def acc_view(pid):
     before it, its switch(es), and its coverage gaps kept apart from its defects."""
     p = _pack(pid)
     c = acc_db()
-    out = {"id": p["id"], "title": p["title"], "plans": p["plans"], "rollback": p["rollback"],
+    out = {"id": p["id"], "title": p["title"], "rollback": p["rollback"],
            "families": [{"id": f, "label": FAMILIES[f], "on": family_on(f)} for f in _families(p)], "checks": []}
     for kind in ("auto", "live"):
         last = _latest(pid, kind)

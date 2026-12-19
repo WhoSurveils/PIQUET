@@ -613,7 +613,7 @@ _R = {
                         "/api/storage", "/api/usage", "/api/setup/check", "/api/reports", "/api/notify", "/api/plugins", "/api/geonames"],
         "ab:system": ["/api/system", "/api/baseplan", "/api/bandwidth", "/api/history", "/api/usage/where"],
         "ab:log": ["/api/log", "/api/timings", "/api/tests", "/api/test", "/api/checks", "/api/encyclopedia/preprint", "/api/handfiles", "/api/evidence", "/api/evidence/preview", "/api/evidence/cleanproof", "/api/forces", "/api/strikes/import", "/api/strikes/audit", "/api/acceptance", "/api/ipguard", "/api/ipreputation", "/api/quarantine", "/api/claims", "/api/claims/trace", "/api/log/summary", "/api/activity", "/api/activity/item", "/api/activity/raw"],
-        "owner": ["/api/chatbots", "/api/agents", "/api/advisor", "/api/connections", "/api/keys", "/api/keys/acled", "/api/keys/ready", "/api/devices", "/api/access/requests", "/api/views", "/api/kiosks", "/api/screens", "/api/stack/script", "/api/displays"],
+        "owner": ["/api/chatbots", "/api/llm", "/api/agents", "/api/advisor", "/api/connections", "/api/keys", "/api/keys/acled", "/api/keys/ready", "/api/devices", "/api/access/requests", "/api/views", "/api/kiosks", "/api/screens", "/api/stack/script", "/api/displays"],
     },
     "POST": {
         "read": ["/api/turnover/open", "/api/turnover/mark", "/api/turnover/done"],
@@ -669,7 +669,7 @@ _R = {
                       "/api/system/stoppull", "/api/system/skiptopic", "/api/system/pause", "/api/system/pausepull",
                       "/api/system/sweep"],
         # Live acceptance checks send keyed sources their own test, as the Keys card's Test does: the owner's.
-        "owner": ["/api/chatbots/add", "/api/chatbots/check", "/api/chatbots/relink", "/api/chatbots/remove", "/api/chatbots/find", "/api/chatbots/link",
+        "owner": ["/api/llm", "/api/llm/test", "/api/chatbots/add", "/api/chatbots/check", "/api/chatbots/relink", "/api/chatbots/remove", "/api/chatbots/find", "/api/chatbots/link",
                   "/api/chatbots/unlink", "/api/chatbots/hello", "/api/chatbots/commands",
                   "/api/agents/save", "/api/agents/revoke", "/api/agents/stop", "/api/agents/proposal", "/api/updatesource", "/api/guest/save", "/api/guest/apply", "/api/advisor/decide", "/api/acceptance/run", "/api/access", "/api/connections/kick", "/api/connections/unblock", "/api/connections/remove", "/api/connections/ban", "/api/connections/unban", "/api/connections/name", "/api/keys",
                   "/api/keys/test", "/api/keys/acled/import", "/api/keys/acled/pull", "/api/dossiers/cipher", "/api/dossiers/install", "/api/dossiers/message", "/api/devices/profile", "/api/profiles/save",

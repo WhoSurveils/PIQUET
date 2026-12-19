@@ -73,6 +73,7 @@ def fp_db():
 
 
 def fp_schema(c):
+    c.execute("PRAGMA auto_vacuum=INCREMENTAL")   # takes hold only on a new, empty database (db_incremental)
     c.execute("PRAGMA journal_mode=WAL")
     c.executescript("""
     CREATE TABLE IF NOT EXISTS fp_articles(
@@ -953,9 +954,7 @@ def fp_purge(mode="all", before=None, source=None, ids=None):
                     for t, col in (("fp_versions", "aid"), ("fp_keys", "aid"), ("fp_bands", "aid"), ("fp_win", "aid"), ("fp_matches", "a"), ("fp_matches", "b")):
                         c.execute(f"DELETE FROM {t} WHERE {col} IN ({ph})", ch)
                     c.execute(f"DELETE FROM fp_articles WHERE id IN ({ph})", ch)
-        c.execute("PRAGMA wal_checkpoint(TRUNCATE)")
-        c.execute("VACUUM")
-        c.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+        db_compact(c)
     finally:
         c.close()
     record("purge", "fingerprints", "ok", f"Purged {n} fingerprints ({'all' if mode == 'all' else 'before ' + stamp(float(before)) if mode == 'before' else 'the oldest, over their limit' if mode == 'ids' else source}).")

@@ -600,7 +600,7 @@ def sc_fold_posts(posts, n=SC_POSTS_KEPT):
 
 
 def sc_posts(P):
-    """A kept edition's U.S. posts by place: the bases kept since A5, or for an older edition its DMDC rows as assigned only.
+    """A kept edition's U.S. posts by place: the bases it kept, or for an older edition its DMDC rows as assigned only.
     An edition kept before its places were folded (the first 30 only) gets the rest back as one DMDC row when the
     places it dropped are DMDC's assigned counts, so its parts add up to its total."""
     if P.get("posts"):
@@ -641,13 +641,13 @@ SC_POSTS_FOOT = ("Assigned: DMDC personnel by country, which leaves out units on
 
 
 def sc_presence(cid):
-    """presence.json's places for a command: a known U.S. presence that no count Piquet holds covers (V5)."""
+    """presence.json's places for a command: a known U.S. presence that no count Piquet holds covers."""
     from piquet.military import presence_places  # imported when called: defined later
     return presence_places(cid)
 
 
 def sc_posture_lead(name, total, parts, P, pres):
-    """The posture headline (V5): what was counted, by basis, never "troops in X"; and a note whenever a basis is
+    """The posture headline: what was counted, by basis, never "troops in X"; and a note whenever a basis is
     missing (no rotational, deployed or total-present figure) or a known presence has no count."""
     word = lambda k: "assigned" if k == "assigned" else DEP_BASES[k].lower()
     made = ", ".join(f"{n:,} {word(k)}" + (f" (DMDC, {P['asof']})" if k == "assigned" and P.get("asof") else "") for k, n in parts)
@@ -664,7 +664,7 @@ def sc_posture_lead(name, total, parts, P, pres):
 
 def lay_cmd_posture(D, no):
     """U.S. posture: a numbered pin at each country with U.S. troops counted, each place's total and every basis behind it;
-    the places known to have a presence but no count, from presence.json, as "present, not counted" (V5)."""
+    the places known to have a presence but no count, from presence.json, as "present, not counted"."""
     P = D.ed.get("us") or {}
     posts = sc_posts(P)
     rows = [(r, ep_country_point(r["where"])) for r in posts]
@@ -1046,7 +1046,7 @@ def lay_grp_members(D, no):
         ro = D.ed.get("roster") or {}
         att = ro.get("attends") or []
         if D.ed.get("analytic"):
-            line = f"{len(ms)} states: an analytic grouping, not an organization"   # F21: no members, meetings or votes of its own
+            line = f"{len(ms)} states: an analytic grouping, not an organization"   # No members, meetings or votes of its own
         else:
             sets = ro.get("parts") or []
             line = f"{len(ms)} members" + (f" as of {grp_day(ro['as_of'])}" if ro.get("as_of") else "") + \
@@ -1308,7 +1308,7 @@ EP_SETS.update({
 })
 
 
-# ================================================================ encyclopedia pages in editorials (I1)
+# ================================================================ encyclopedia pages in editorials
 # An editorial's Infographic block can show one encyclopedia page: "n:<owner>|<edition>|<page>". Fixed layouts:
 # a wrong figure is put right in the data and the page drawn again, so the block has no editor.
 SC_PAGE_RX = re.compile(r"n:((?:[cgtp]:)?[a-z0-9-]{2,40})\|((?:week|month|ed)-[\w-]{4,20})\|([a-z][a-z0-9-]{1,29})")

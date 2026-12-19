@@ -1,6 +1,6 @@
 # Piquet code map
 
-Made by `python3 intel.py codemap` from the code itself (09f7bcc). Each section is a `# ====` header in intel.py or a file in piquet/.
+Made by `python3 intel.py codemap` from the code itself (382a649). Each section is a `# ====` header in intel.py or a file in piquet/.
 
 ## settings and shared state
 
@@ -24,20 +24,20 @@ Made by `python3 intel.py codemap` from the code itself (09f7bcc). Each section 
 
 ## storage
 
-`piquet/core.py`, lines 574–876.
+`piquet/core.py`, lines 574–924.
 
 - **Settings:** `families_off`, `health`, `quarantine_lifted`
-- **Functions (16):** `db_connect`, `db_close_thread`, `db_open_files`, `db_raise_file_limit`, `db_sweeper`, `_thread_run`, `db`, `db_schema`, `kv_set`, `kv_get`, `family_on`, `withheld`, `quarantine_view`, `quarantine_set`, `save_articles`, `merge_health`
+- **Functions (18):** `db_connect`, `db_close_thread`, `db_open_files`, `db_raise_file_limit`, `db_sweeper`, `_thread_run`, `db_compact`, `db_incremental`, `db`, `db_schema`, `kv_set`, `kv_get`, `family_on`, `withheld`, `quarantine_view`, `quarantine_set`, `save_articles`, `merge_health`
 
 ## network log
 
-`piquet/core.py`, lines 877–994. Every request Piquet sends: when, to which site, for which feature, its status and the bytes each way, kept NET_KEEP_DAYS and at most NET_MAX_ROWS rows. A request that carries something out (a body, a key, a login) is an upload and lists the fields it sent, never their values. Mail goes out past urllib and is noted by hand.
+`piquet/core.py`, lines 925–1042. Every request Piquet sends: when, to which site, for which feature, its status and the bytes each way, kept NET_KEEP_DAYS and at most NET_MAX_ROWS rows. A request that carries something out (a body, a key, a login) is an upload and lists the fields it sent, never their values. Mail goes out past urllib and is noted by hand.
 
 - **Functions (5):** `upload_fields`, `net_note`, `net_flush`, `net_query`, `net_csv`
 
 ## fetching
 
-`piquet/core.py`, lines 995–2776.
+`piquet/core.py`, lines 1043–2824.
 
 - **Sends:** Chrome page loads, web requests
 - **Sites:** developers.cloudflare.com, docs.abuseipdb.com, github.com, ntfy.sh, security.cloudflare-dns.com, support.google.com
@@ -46,45 +46,45 @@ Made by `python3 intel.py codemap` from the code itself (09f7bcc). Each section 
 
 ## parsing
 
-`piquet/core.py`, lines 2777–3228.
+`piquet/core.py`, lines 2825–3276.
 
 - **Functions (17):** `parse`, `ld_article`, `parse_dt`, `url_date`, `text_date`, `ld_any_date`, `visible_date`, `_safe_dt`, `join`, `canon`, `fetch_form`, `is_article`, `clean`, `strip_site`, `unboiler`, `page_authors`, `extract`
 
 ## source registry
 
-`piquet/core.py`, lines 3229–3253.
+`piquet/core.py`, lines 3277–3301.
 
 - **Functions (2):** `guess_cc`, `blocked`
 
 ## article pictures
 
-`piquet/core.py`, lines 3254–3403.
+`piquet/core.py`, lines 3302–3451.
 
 - **Sends:** Chrome page loads, web requests
 - **Functions (6):** `img_url_ok`, `page_image`, `img_size`, `redraw_jpeg`, `fetch_image`, `pic_held`
 
 ## the host machine
 
-`piquet/core.py`, lines 3404–3525. Piquet shares a small machine (a Pi, often) with whatever else runs on it. Heavy work (Chrome pages, PDF printing, story traces and the other optional pulls) waits while the machine is hot, short of memory or disk, or already busy, so Piquet never pushes it over. Briefs, alerts and the core news pulls still run. Thresholds can be changed in config.json under "machine".
+`piquet/core.py`, lines 3452–3573. Piquet shares a small machine (a Pi, often) with whatever else runs on it. Heavy work (Chrome pages, PDF printing, story traces and the other optional pulls) waits while the machine is hot, short of memory or disk, or already busy, so Piquet never pushes it over. Briefs, alerts and the core news pulls still run. Thresholds can be changed in config.json under "machine".
 
 - **Settings:** `machine`
 - **Functions (5):** `os_memory`, `cpu_busy`, `host_view`, `host_strain`, `host_hard_strain`
 
 ## recently deleted
 
-`piquet/core.py`, lines 3526–3667. A deleted report goes to Recently deleted for TRASH_DAYS, whole, and Restore puts it back as it was; the purge empties what is older. Each kind names its table and columns, so a restore writes the same row back.
+`piquet/core.py`, lines 3574–3715. A deleted report goes to Recently deleted for TRASH_DAYS, whole, and Restore puts it back as it was; the purge empties what is older. Each kind names its table and columns, so a restore writes the same row back.
 
 - **Functions (7):** `_trash_table`, `trash_put`, `trash_list`, `trash_restore`, `trash_expire`, `_trash_slug`, `trash_keep`
 
 ## editor revisions, save conflicts, provenance
 
-`piquet/core.py`, lines 3668–3941. Every editor's save keeps a revision: a copy of the whole document as saved, compressed. Saves by the same person within REV_GAP of the revision they started fold into it, so typing does not make hundreds; a revision is kept REV_KEEP deep and REV_MAX_BYTES at most a document (the newest always). An editor saved by its Save button keeps every save as its own revision. Restore saves the old copy as a new revision, so nothing restored over is lost. The original document stays where it always was: revisions only add.
+`piquet/core.py`, lines 3716–3989. Every editor's save keeps a revision: a copy of the whole document as saved, compressed. Saves by the same person within REV_GAP of the revision they started fold into it, so typing does not make hundreds; a revision is kept REV_KEEP deep and REV_MAX_BYTES at most a document (the newest always). An editor saved by its Save button keeps every save as its own revision. Restore saves the old copy as a new revision, so nothing restored over is lost. The original document stays where it always was: revisions only add.
 
 - **Functions (16):** `edit_actor`, `edit_v`, `_rev_table`, `_rev_raw`, `rev_put`, `rev_list`, `rev_get`, `rev_drop`, `_diff_label`, `_diff_short`, `doc_diff`, `rev_compare`, `rev_restore`, `prov_src`, `prov_clean`, `prov_items`
 
 ## sends that go once
 
-`piquet/core.py`, lines 3942–3981. Each send dialog carries a key of its own: a second press, a double tap or a retried request with the same key gets the first send's answer instead of sending again. A failed send frees its key, so Retry sends. Kept 30 minutes.
+`piquet/core.py`, lines 3990–4029. Each send dialog carries a key of its own: a second press, a double tap or a retried request with the same key gets the first send's answer instead of sending again. A failed send frees its key, so Retry sends. Kept 30 minutes.
 
 - **Functions (1):** `send_once`
 
@@ -316,7 +316,7 @@ Made by `python3 intel.py codemap` from the code itself (09f7bcc). Each section 
 
 ## your AO
 
-`piquet/pages.py`, lines 860–1240. Local outlets rarely reach the core list, and their stories rarely reach a second outlet. A news search lists the local TV stations, papers and public radio covering the reader's city, state and AO places: headline, outlet, time and link. The reader's statehouse newsroom is read too. Every AO event goes in the brief's AO section, whatever the bar. The search is Bing News since 2026-11-29: Bing News's robots.txt refuses its feeds (/rss), and Google's terms bar automated reads against robots.txt. Bing's feed is not refused (personal, non-commercial use).
+`piquet/pages.py`, lines 860–1240. Local outlets rarely reach the core list, and their stories rarely reach a second outlet. A news search lists the local TV stations, papers and public radio covering the reader's city, state and AO places: headline, outlet, time and link. The reader's statehouse newsroom is read too. Every AO event goes in the brief's AO section, whatever the bar. The search is Bing News: Google News's robots.txt refuses its feeds (/rss), and Google's terms bar automated reads against robots.txt. Bing's feed is not refused (personal, non-commercial use).
 
 - **Sends:** web requests
 - **Sites:** bing.com, uscc.gov
@@ -332,14 +332,14 @@ Made by `python3 intel.py codemap` from the code itself (09f7bcc). Each section 
 
 ## purge
 
-`piquet/reports.py`, lines 131–561.
+`piquet/reports.py`, lines 131–568.
 
 - **Settings:** `cap_purge`, `fp_max_mb`, `last_purge`, `max_data_mb`, `retention_days`
-- **Functions (24):** `dir_size`, `disk_mb`, `storage`, `as_int`, `keep_days`, `purge`, `fp_bytes`, `stars_tables`, `size_cap`, `fp_cap`, `star_set`, `stars_of`, `star_urls`, `stars_view`, `_files_under`, `_newest`, `_rm`, `purge_units`, `_sql`, `starred_bytes`, `cap_purge`, `fp_cap_purge`, `capped_size`, `purge_cycle`
+- **Functions (25):** `dir_size`, `disk_mb`, `db_files_size`, `storage`, `as_int`, `keep_days`, `purge`, `fp_bytes`, `stars_tables`, `size_cap`, `fp_cap`, `star_set`, `stars_of`, `star_urls`, `stars_view`, `_files_under`, `_newest`, `_rm`, `purge_units`, `_sql`, `starred_bytes`, `cap_purge`, `fp_cap_purge`, `capped_size`, `purge_cycle`
 
 ## reports (save and export)
 
-`piquet/reports.py`, lines 562–693.
+`piquet/reports.py`, lines 569–700.
 
 - **Functions (3):** `build_report`, `report_text`, `report_html`
 
@@ -457,13 +457,13 @@ Made by `python3 intel.py codemap` from the code itself (09f7bcc). Each section 
 
 ## article fingerprints
 
-`piquet/fingerprints.py`, lines 33–1251. Each article entering the cache gets a fingerprint in data/fingerprints.db, a store apart from intel.db that the purge, the size cap, compaction and the clean sweep leave alone. Its key is the SHA-256 of its address, source and first-seen time; a re-read with changed text is a new version under the same key. It holds who and when (source, authors, times, address, the headline made plain), each sentence that carries a figure, a date, a quote or a name (made plain and hashed, its text kept), the figures with what they count, the dates, quotes and speakers, credits, names and themes, a MinHash likeness sketch in bands, and the picture's fingerprints. Never word counts or word frequencies, and filler sentences are left out. A headline-only article (GDELT, a feed) gets its key, who and when and headline; the rest is added when its text is read. Under the sentences, a layer of passages: winnowing (as plagiarism checkers do) keeps the smallest hash in each window of FP_WIN_W runs of FP_WIN_K content words, so any run of 13 content words two articles share (about one long sentence) gives them a shared hash, wherever it sits and whether or not it carries a figure or a name; each hash keeps the sentence it starts in, which says where in each article the borrowed passage is. Made from what Piquet already fetched, on a background queue, so a pull never waits and nothing downloads.
+`piquet/fingerprints.py`, lines 33–1250. Each article entering the cache gets a fingerprint in data/fingerprints.db, a store apart from intel.db that the purge, the size cap, compaction and the clean sweep leave alone. Its key is the SHA-256 of its address, source and first-seen time; a re-read with changed text is a new version under the same key. It holds who and when (source, authors, times, address, the headline made plain), each sentence that carries a figure, a date, a quote or a name (made plain and hashed, its text kept), the figures with what they count, the dates, quotes and speakers, credits, names and themes, a MinHash likeness sketch in bands, and the picture's fingerprints. Never word counts or word frequencies, and filler sentences are left out. A headline-only article (GDELT, a feed) gets its key, who and when and headline; the rest is added when its text is read. Under the sentences, a layer of passages: winnowing (as plagiarism checkers do) keeps the smallest hash in each window of FP_WIN_W runs of FP_WIN_K content words, so any run of 13 content words two articles share (about one long sentence) gives them a shared hash, wherever it sits and whether or not it carries a figure or a name; each hash keeps the sentence it starts in, which says where in each article the borrowed passage is. Made from what Piquet already fetched, on a background queue, so a pull never waits and nothing downloads.
 
 - **Functions (54):** `fp_db`, `fp_schema`, `fp_key`, `fp_hash`, `num_text`, `fp_tokens`, `fp_plain`, `fp_dates`, `fp_quotes`, `fp_names`, `fp_figures`, `fp_counts`, `fp_shingles`, `fp_minhash`, `fp_band_keys`, `fp_likeness`, `fp_sig_blob`, `fp_sig_load`, `fp_winnow`, `fp_win_blob`, `fp_win_load`, `fp_title_norm`, `fp_text`, `fp_themes`, `fp_picture`, `fingerprint`, `fp_write_keys`, `fp_add`, `fp_version`, `fp_levels`, `fp_site`, `fp_when`, `fp_shared`, `fp_match`, `fp_recheck`, `fp_matches_of`, `fp_get`, `fp_like`, `fp_search`, `fp_by_url` …
 
 ## same story
 
-`piquet/fingerprints.py`, lines 1252–1328. Social, Shows, Radio and The Wire show one story once, with every post, point or report that tells it kept beneath: nothing is dropped, only gathered. Two items tell the same story when they link the same page, their headlines read the same made plain, or their headlines share most of their words (SAME_JACCARD of them, SAME_MIN_WORDS at least), within SAME_WINDOW of each other.
+`piquet/fingerprints.py`, lines 1251–1327. Social, Shows, Radio and The Wire show one story once, with every post, point or report that tells it kept beneath: nothing is dropped, only gathered. Two items tell the same story when they link the same page, their headlines read the same made plain, or their headlines share most of their words (SAME_JACCARD of them, SAME_MIN_WORDS at least), within SAME_WINDOW of each other.
 
 - **Functions (3):** `same_story`, `story_mark`, `events_by_url`
 
@@ -862,40 +862,40 @@ Made by `python3 intel.py codemap` from the code itself (09f7bcc). Each section 
 
 ## system: restart, stop, clean sweep
 
-`piquet/system.py`, lines 1809–2173.
+`piquet/system.py`, lines 1809–2171.
 
 - **Settings:** `delay_seconds`, `desktop_launchers`, `fail:`, `max_kbps`, `ok:`, `per_site_parallel`, `requests_per_second`, `task:`, `timeout`, `welcome_done`, `workers`
 - **Functions (17):** `_flush_and_exit`, `system_kill`, `desktop_launchers`, `system_restart`, `restart_self`, `code_loads`, `system_stop`, `setup_hold`, `setup_start`, `system_resume`, `clean_sweep`, `dash_view`, `system_info`, `activity_now`, `activity_next`, `activity_query`, `activity_body`
 
 ## code map
 
-`piquet/system.py`, lines 2174–2238. What each part of the program does, read from its files so it never goes stale: each section under a "# ====" header in intel.py or piquet/ with its file and the lines it spans, the comment that opens it, its functions, the sites it reaches, the settings it reads and what it sends. `python3 intel.py codemap` writes it to docs/CODEMAP.md; the app shows it live.
+`piquet/system.py`, lines 2172–2236. What each part of the program does, read from its files so it never goes stale: each section under a "# ====" header in intel.py or piquet/ with its file and the lines it spans, the comment that opens it, its functions, the sites it reaches, the settings it reads and what it sends. `python3 intel.py codemap` writes it to docs/CODEMAP.md; the app shows it live.
 
 - **Sends:** email, posts to linked accounts
 - **Functions (3):** `code_map`, `code_map_file`, `code_map_md`
 
 ## test runs
 
-`piquet/system.py`, lines 2239–2251. A test from the Log page: the reader picks the button to try (every button in the program, read from its pages' code and grouped by page), starts, presses it, and ends with how it went. Everything that happened in between is kept with the test: what the reader pressed and saw (each button, each toast, each request the page made and its answer, each page error, sent from the page), and Piquet's own log, console lines and network requests of the window. Kept TEST_KEEP tests, apart from the log's 14 days. The log notes each test with a link to its results. Test mode (the Tests page) is a test of everything: on until the reader turns it off, every click and every request kept, with the Piquet functions each request ran.
+`piquet/system.py`, lines 2237–2249. A test from the Log page: the reader picks the button to try (every button in the program, read from its pages' code and grouped by page), starts, presses it, and ends with how it went. Everything that happened in between is kept with the test: what the reader pressed and saw (each button, each toast, each request the page made and its answer, each page error, sent from the page), and Piquet's own log, console lines and network requests of the window. Kept TEST_KEEP tests, apart from the log's 14 days. The log notes each test with a link to its results. Test mode (the Tests page) is a test of everything: on until the reader turns it off, every click and every request kept, with the Piquet functions each request ran.
 
 
 ## request timings
 
-`piquet/system.py`, lines 2252–2614. How long each page request takes on this Piquet, kept so the slow ones can be found and sped up (Log page, Slowest requests). One row a path (with a map's src, since each map is built on its own): how many, the average, the slowest with its query, the last, and how many took a second or more. Saved every few minutes so a restart keeps them; Clear starts again.
+`piquet/system.py`, lines 2250–2612. How long each page request takes on this Piquet, kept so the slow ones can be found and sped up (Log page, Slowest requests). One row a path (with a map's src, since each map is built on its own): how many, the average, the slowest with its query, the last, and how many took a second or more. Saved every few minutes so a restart keeps them; Clear starts again.
 
 - **Settings:** `req_times_since`, `req_timings`, `tests`
 - **Functions (22):** `req_key`, `_req_saved_rows`, `req_note`, `req_times`, `req_times_clear`, `test_label`, `test_buttons`, `test_functions`, `test_db`, `tests_all`, `test_current`, `test_on`, `_test_where`, `test_trace_begin`, `test_trace_end`, `_test_srv_flush`, `test_start`, `test_client`, `test_end`, `test_mark`, `test_get`, `test_delete`
 
 ## program checks
 
-`piquet/system.py`, lines 2615–2782. Piquet's own checks (tests/), run from the Tests page: in a process of their own at low priority, each from a temporary copy of the program, so they never touch this copy's data and send nothing to the network. Each check's result is written as it finishes, so the page shows how far it has got. The last CHECKS_KEEP runs are kept.
+`piquet/system.py`, lines 2613–2780. Piquet's own checks (tests/), run from the Tests page: in a process of their own at low priority, each from a temporary copy of the program, so they never touch this copy's data and send nothing to the network. Each check's result is written as it finishes, so the page shows how far it has got. The last CHECKS_KEEP runs are kept.
 
 - **Settings:** `checks`
 - **Functions (9):** `_checks_index`, `_checks_read`, `_checks_count`, `checks_state`, `checks_start`, `checks_stop`, `_checks_wait`, `checks_get`, `checks_delete`
 
 ## hand-kept files
 
-`piquet/system.py`, lines 2783–2867. The files copied by hand from published sources: what each holds, which pages read it, how often it should be looked at again, and what the 2026-11-22 audit found. The Tests page lists them, each with the newest date it was checked or copied (its own "checked" and "copied" fields) and whether a review is due. Nothing here is downloaded.
+`piquet/system.py`, lines 2781–2865. The files copied by hand from published sources: what each holds, which pages read it, how often it should be looked at again, and what its last review found. The Tests page lists them, each with the newest date it was checked or copied (its own "checked" and "copied" fields) and whether a review is due. Nothing here is downloaded.
 
 - **Functions (2):** `hand_dates`, `hand_files`
 
@@ -1182,7 +1182,7 @@ Made by `python3 intel.py codemap` from the code itself (09f7bcc). Each section 
 
 - **Functions (8):** `grp_roster`, `grp_day`, `lay_grp_members`, `lay_grp_numbers`, `lay_grp_compare`, `lay_grp_where`, `lay_grp_meet`, `lay_grp_gave`
 
-## encyclopedia pages in editorials (I1)
+## encyclopedia pages in editorials
 
 `piquet/encscopes.py`, lines 1311–1354. An editorial's Infographic block can show one encyclopedia page: "n:<owner>|<edition>|<page>". Fixed layouts: a wrong figure is put right in the data and the page drawn again, so the block has no editor.
 
@@ -1338,10 +1338,10 @@ Made by `python3 intel.py codemap` from the code itself (09f7bcc). Each section 
 
 ## server
 
-`piquet/server.py`, lines 61–3991.
+`piquet/server.py`, lines 61–4007.
 
 - **Sends:** pushes to phones (ntfy), email, Chrome page loads, web requests
-- **Settings:** `adv`, `allowed_hosts`, `handoff_wh`, `host`, `install_use`, `learn_seen`, `my_sources`, `notes_seen`, `notify_log`, `pages`, `port`, `radio_found`, `show_eps`, `social`, `social_posts`, `social_state`, `task:`, `themes_saved`, `topic_runs`, `topics`, `ucdp`, `verify_updates`, `welcome_done`
+- **Settings:** `adv`, `allowed_hosts`, `handoff_wh`, `host`, `install_use`, `learn_seen`, `llm`, `my_sources`, `notes_seen`, `notify_log`, `pages`, `port`, `radio_found`, `show_eps`, `social`, `social_posts`, `social_state`, `task:`, `themes_saved`, `topic_runs`, `topics`, `ucdp`, `verify_updates`, `welcome_done`
 - **Functions (12):** `picture_query`, `war_view`, `theater_events`, `ucdp_view`, `signin_page`, `push_now`, `_ops`, `timezone_view`, `serve`, `server_prep`, `main`, `run_all`
 
 ## the Events chapter: the tally, Russia and NATO

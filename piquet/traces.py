@@ -600,7 +600,7 @@ TRACE_COMMEM = re.compile(r"\b(?:anniversary|commemorat\w*|memorial (?:service|d
 
 
 def trace_subject(t, docs):
-    """V2: the reports that are about the story. The story's core names are those its seed reports carry and others
+    """The reports that are about the story. The story's core names are those its seed reports carry and others
     repeat, or, with no seed read, the names three in ten of its reports carry (two reports at least). A report stays
     when it names two of them (or the one, when there is one) and the trace's words; a commemoration stays only when
     the story is one. A seed report, or one with no text to judge, always stays. Returns (kept, out), out each with why."""

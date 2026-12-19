@@ -115,12 +115,12 @@ function bwSeg() {
 }
 function bwFold() {
   const box = document.querySelector("#bwfold"); if (!box) return;
-  const now = Date.now() / 1000, today = bwDay(now), n = f => { const was = BW.fold; BW.fold = f; const k = bwIn().length; BW.fold = was; return k; };
+  const now = Date.now() / 1000, today = bwDay(now), n = f => { const was = BW.fold; BW.fold = f; try { return bwIn().length; } finally { BW.fold = was; } };
   const row = (f, label, lvl = 0, kids = false) => `<button type="button" class="bwf${BW.fold === f ? " on" : ""}" data-bwf="${esc(f)}" style="padding-left:${10 + lvl * 14}px"${BW.fold === f ? ' aria-current="true"' : ""}>${kids ? `<span class="bwcar" aria-hidden="true">${BW.fold.startsWith(f) ? "▾" : "▸"}</span>` : ""}<span>${esc(label)}</span><small>${n(f)}</small></button>`;
   let h = row("all", "Everything") + row("today", "Today") + row("week", "Last 7 days");
   if (BW.o.group) { const gs = [...new Set(BW.all.map(x => x.tags[BW.o.group]).filter(Boolean))].sort(); if (gs.length > 1) h += `<b class="bwfh">${esc(BW.o.group)}</b>` + gs.map(g => row("g:" + g, g)).join(""); }
   const L = BW.o.lazy;
-  if (L && L.folders.length > 1) h += `<b class="bwfh">${esc(L.label)}</b>` + L.folders.map(([id, label]) => `<button type="button" class="bwf${BW.fold === "l:" + id ? " on" : ""}" data-bwf="l:${esc(id)}"><span>${esc(label)}</span><small>${BW.loaded.has(id) ? n(BW.all.filter(x => x.from === id).length) : ""}</small></button>`).join("");
+  if (L && L.folders.length > 1) h += `<b class="bwfh">${esc(L.label)}</b>` + L.folders.map(([id, label]) => `<button type="button" class="bwf${BW.fold === "l:" + id ? " on" : ""}" data-bwf="l:${esc(id)}"><span>${esc(label)}</span><small>${BW.loaded.has(id) ? n("l:" + id) : ""}</small></button>`).join("");
   const days = [...new Set(BW.all.filter(x => x.ts).map(x => bwDay(x.ts)))].sort().reverse();
   if (days.length) {
     h += `<b class="bwfh">By date</b>`;
@@ -147,7 +147,7 @@ function bwList() {
   const xs = bwIn();
   box.className = "bwlist " + (BW.view === "grid" ? "bwgrid" : "bwrows"); box.setAttribute("aria-multiselectable", String(!!BW.o.multi));
   // On a phone the folders inside this one head the list (the folder tree is the computer's left column).
-  const count = f => { if (f.startsWith("l:") && !BW.loaded.has(f.slice(2))) return ""; const was = BW.fold; BW.fold = f; const k = bwIn().length; BW.fold = was; return String(k); };
+  const count = f => { if (f.startsWith("l:") && !BW.loaded.has(f.slice(2))) return ""; const was = BW.fold; BW.fold = f; try { return String(bwIn().length); } finally { BW.fold = was; } };
   const dirs = BW.q.trim() ? "" : bwKids(BW.fold).map(f => `<div class="bwit bwdir" data-bwf="${esc(f)}" role="button" tabindex="-1"><span class="bwth" aria-hidden="true">📁</span>
       <span class="bwtx"><b>${esc(bwName(f))}</b></span><small class="bwn">${esc(count(f))} ›</small></div>`).join("");
   if (!xs.length) { box.innerHTML = dirs + `<p class="small muted bwempty">${BW.all.length ? "Nothing matches" : esc(BW.o.empty || "Nothing here yet")}</p>`; return; }

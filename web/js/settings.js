@@ -67,6 +67,7 @@ async function renderSettings() {
   </fieldset>
   ${ACC && !ACC.owner ? "" : `<fieldset data-tab="Free keys"><legend>Free keys</legend><div id="keysbox">${loaderHtml()}</div></fieldset>`}
   ${ACC && !ACC.owner ? "" : `<fieldset data-tab="Chat bots"><legend>Discord and Telegram</legend><div id="botbox">${loaderHtml()}</div></fieldset>`}
+  ${ACC && !ACC.owner ? "" : `<fieldset data-tab="Local LLM"><legend>Local LLM</legend><div id="llmbox">${loaderHtml()}</div></fieldset>`}
   <fieldset data-tab="Crawling"><legend>How Piquet reads sites</legend><div id="crawlbox">${loaderHtml()}</div></fieldset>
   <fieldset data-tab="Crawling"><legend>Encrypted DNS</legend><div id="dohbox">${loaderHtml()}</div></fieldset>
   <fieldset data-tab="Crawling"><legend>IP reputation guard</legend><div id="iprgbox">${loaderHtml()}</div></fieldset>
@@ -142,7 +143,7 @@ async function renderSettings() {
   </fieldset>`;
   $("#setmsg").textContent = "";
   setTabs();
-  wordsTab(); tuneTab(); tzTab(); crawlTab(); dohTab(); iprgTab(); keysTab(); botsTab();
+  wordsTab(); tuneTab(); tzTab(); crawlTab(); dohTab(); iprgTab(); keysTab(); botsTab(); llmTab();
   setTimeout(() => consStaged("settings"), 0);
   $$("#themes [data-theme]").forEach(b => b.onclick = () => { setTheme({ ...themePref(), name: b.dataset.theme });
     $$("#themes [data-theme]").forEach(x => x.classList.toggle("on", x === b)); });
@@ -878,3 +879,22 @@ document.addEventListener("click", async e => {
     if (typeof updLabel === "function") updLabel({ ...UPD, avail: null }); }
   catch (err) { toast(err.message); }
 });
+
+// Settings, Local LLM: a model on this machine or network (Ollama) that PIQB may ask about a claim. Off unless set.
+async function llmTab(v) {
+  const box = $("#llmbox"); if (!box) return;
+  try { v = v || await api("/api/llm"); } catch (e) { box.innerHTML = `<p class="small err">${esc(e.message)}</p>`; return; }
+  box.innerHTML = `<div class="checks"><label><input type="checkbox" id="llmon"${v.on ? " checked" : ""}><span>Use a local model</span></label></div>
+    <div class="form" style="margin-top:8px"><label>Address<input type="text" id="llmurl" value="${esc(v.url)}" placeholder="http://127.0.0.1:11434"></label>
+      <label>Model<input type="text" id="llmmodel" value="${esc(v.model)}" placeholder="qwen2.5:7b" list="llmlist"><datalist id="llmlist"></datalist></label></div>
+    <div class="row" style="margin-top:8px"><button type="button" id="llmtest">Test</button><button type="button" class="primary" id="llmsave">Save</button><span class="small muted" id="llmmsg"></span></div>`;
+  const read = () => ({ on: $("#llmon").checked, url: $("#llmurl").value.trim(), model: $("#llmmodel").value.trim() });
+  $("#llmtest").onclick = async () => { const m = $("#llmmsg"); m.textContent = "Asking…";
+    try { const r = await post("/api/llm/test", read());
+      if (!r.ok) { m.textContent = r.error; return; }
+      $("#llmlist").innerHTML = r.models.map(x => `<option value="${esc(x)}">`).join("");
+      if (!$("#llmmodel").value && r.models.length) $("#llmmodel").value = r.models[0];
+      m.textContent = r.models.length ? `Answered: ${r.models.join(", ")}` : "Answered, but it has no models yet: ollama pull qwen2.5:7b";
+    } catch (e) { m.textContent = e.message; } };
+  $("#llmsave").onclick = async () => { try { llmTab(await post("/api/llm", read())); toast("Saved"); } catch (e) { toast(e.message); } };
+}

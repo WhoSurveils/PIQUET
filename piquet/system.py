@@ -2014,9 +2014,7 @@ def clean_sweep():
             continue  # the theaters' intel baselines are kept for good (piquet/gfxpush.py)
         path = os.path.join(DATA, f)
         shutil.rmtree(path, ignore_errors=True) if os.path.isdir(path) else os.remove(path)
-    c.execute("PRAGMA wal_checkpoint(TRUNCATE)")
-    c.execute("VACUUM")
-    c.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+    db_compact(c)
     c.close()
     empty = {"generated": None, "clusters": []}
     PICTURE.update(empty, **index_picture(empty))
@@ -2782,13 +2780,13 @@ def checks_delete(rid):
 
 # ==== hand-kept files
 # The files copied by hand from published sources: what each holds, which pages read it, how often it should be looked
-# at again, and what the 2026-11-22 audit found. The Tests page lists them, each with the newest date it was checked
+# at again, and what its last review found. The Tests page lists them, each with the newest date it was checked
 # or copied (its own "checked" and "copied" fields) and whether a review is due. Nothing here is downloaded.
 HAND_FILES = (
     ("forces.json", "Armed forces personnel, ranked by source", "Counts, Balance, map cards, PROSE", 30,
      "China, Taiwan, Japan and Russia. New editions are looked for monthly. Each figure is checked against its quoted words (Tests page, Evidence store)."),
     ("holdings.json", "Equipment and personnel tables (IISS figures as published)", "Counts, Balance, PROSE", 90,
-     "China's and Taiwan's tables are the 2022 and 2023 editions (IISS via TIME, and a 2023 report), shown flagged as old (user, 27 November 2026); only Poland's (2025 edition) is current. Personnel here is superseded by forces.json. Each figure is recorded with its table row (Tests page, Evidence store)."),
+     "China's and Taiwan's tables are the 2022 and 2023 editions (IISS via TIME, and a 2023 report), shown flagged as old; only Poland's (2025 edition) is current. Personnel here is superseded by forces.json. Each figure is recorded with its table row (Tests page, Evidence store)."),
     ("deliveries.json", "Orders and deliveries by programme", "Balance, Counts", 90, "Each source carries the day it was last read and copied in (17 November 2026, from the file's history); each shipment its own source, date and words, checked against them (Tests page, Evidence store)."),
     ("transfers.json", "Arms transfers reported to the OSCE", "Balance", 365, "Filed once a year; add the new year's filing when it is out."),
     ("nato.json", "NATO's defence expenditure tables", "Balance, Counts", 365, "NATO's yearly report; copy the new tables when it comes out (usually June)."),

@@ -701,7 +701,7 @@ def build_pages(bid):
     """The build's numbered page drawings and the meta they were printed with: ([{no, sid, title, kind, svg}], meta)."""
     d = _json(os.path.join(build_dir(bid), "pages.json"), None)
     if not d:
-        raise LookupError("This build kept no page drawings (it was built before R14); rebuild it to review its pages.")
+        raise LookupError("This build kept no page drawings (an older build); rebuild it to review its pages.")
     return d.get("pages") or [], d.get("meta") or {}, d.get("companion") or ""
 
 
@@ -1017,7 +1017,7 @@ def _editable(bid, who):
 def issue_edit(bid, page, el, prop, value, reason="", source="", finding="", acc=None, claim_value=None, draft=False):
     """One edit to one element of one page, on the build's patch layer (the build's own files never change). A signed
     build is edited the same way: reassessing makes a new unsigned revision and the signed one stays as it was.
-    P4: a text that prints a claim's figure is a semantic edit: when the new text no longer prints the claim's value, the
+    A text that prints a claim's figure is a semantic edit: when the new text no longer prints the claim's value, the
     claim's new value (claim_value) and its source link (source) come with it, and the claim record changes too."""
     from piquet.prosemr import mr_numbers, mr_norm  # imported when called
     who = editor_identity(acc)
@@ -1466,7 +1466,7 @@ def issue_candidate_start(bid, acc, override=""):
     try:
         left = [p["no"] for p in build_pages(bid)[0] if PX_UNSOURCED_MARK in p["svg"]]
     except LookupError:
-        left = []                                        # a build kept before R14 has no page drawings to hold a mark
+        left = []                                        # an older build has no page drawings to hold a mark
     if left:
         raise ValueError(f"Page{'s' if len(left) > 1 else ''} {', '.join(map(str, left))} print{'' if len(left) > 1 else 's'} a figure without a source: "
                          "give its source in the PROSE Editor, or release it there with User Draft Override.")

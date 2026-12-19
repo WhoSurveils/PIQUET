@@ -1,4 +1,4 @@
-// Headless sweep (UI rework B7): every page at 390, 768 and 1280 px; reports leftover drop-downs, sideways page
+// Headless sweep: every page at 390, 768 and 1280 px; reports leftover drop-downs, sideways page
 // scroll and text that runs past its card. Not run by the unit tests: it needs google-chrome and a Piquet that is
 // awake (a copy of the code serving on another port with config.local.json {"port": 8799} does).
 // Usage: SWEEP_TMP=/some/tmp node tests/ui_sweep.mjs <devtools port> <base url> <out.json> "#cip" "#war" ...

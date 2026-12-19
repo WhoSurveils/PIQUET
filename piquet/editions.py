@@ -2509,7 +2509,7 @@ def social_post(b):
 # ================================================================ Simply Cyber Daily Cyber Threat Brief
 
 # At 11:00 each day, if that day's episode went out as a live stream, Piquet builds a short report: the episode, its
-# video and a link to its show notes. Since 2026-11-29 the show notes are linked, not copied: Simply Cyber's terms forbid
+# video and a link to its show notes. The show notes are linked, not copied: Simply Cyber's terms forbid
 # republishing them and allow only an RSS feed to be read automatically. No live stream that day, no report.
 SC_CHANNEL = "https://www.youtube.com/@SimplyCyber/streams"
 SC_NOTES = "https://cyberthreatbrief.simplycyber.io/episodes/"

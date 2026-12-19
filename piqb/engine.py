@@ -4,8 +4,8 @@ machine-readable copy), never Piquet's database, and scores it with PIQB 2.0.0's
 Rows, by domain:
 - fact / number: every claim the issue prints with its source (issue.json "claims"). External: the cited page is
   read (or its kept snapshot, read-only) and the claim checked without AI (piquet.prosetrace.entail): an exact match
-  (the value and unit, a spelled-out count, one craft named singly) on a page read in full is VERIFIED (D1); any other
-  match is QUALIFIED until the local LLM or an editor confirms it (D2); negated or a conflicting number FALSE, a unit mismatch QUALIFIED, anything else UNSUPPORTED. No source
+  (the value and unit, a spelled-out count, one craft named singly) on a page read in full is VERIFIED; any other
+  match is QUALIFIED until the local LLM or an editor confirms it; negated or a conflicting number FALSE, a unit mismatch QUALIFIED, anything else UNSUPPORTED. No source
   link is UNSUPPORTED. Not read at all (offline) is UNTESTED. Each external claim gets its source row too.
 - map: each map of each page, VERIFIED when its checks are clean, else FALSE for the defect found.
 - editorial / production: each page, VERIFIED when the lint and preflight find nothing on it, else one
@@ -124,7 +124,7 @@ def _host(url):
 
 
 # Sites whose terms keep Piquet to their feed (Sightline Media's): PIQB may check a claim against the Internet Archive's
-# copy of a page, as for a site that refuses scripts, and never asks the site itself (user, 2026-12-06).
+# copy of a page, as for a site that refuses scripts, and never asks the site itself.
 ARCHIVE_ONLY = ("militarytimes.com", "defensenews.com")
 
 
@@ -369,7 +369,7 @@ D1_ARCHIVE_DAYS = 60     # an archived copy of a figure with no date of its own 
 
 
 def d1_exact(det, text, c):
-    """D1: an exact match (entail's "exact": the value and unit, a spelled-out count, a single named craft) on a page read
+    """An exact match (entail's "exact": the value and unit, a spelled-out count, a single named craft) on a page read
     in full stands as VERIFIED without an editor. Not on a teaser, and not on an archived copy older than the figure:
     one taken before the date the figure prints, or, for a figure with no date of its own, more than D1_ARCHIVE_DAYS old."""
     # a short PDF (a ministry's one-page release) is the whole document, not a paywall's teaser
@@ -389,8 +389,7 @@ def d1_exact(det, text, c):
         return False
 
 
-# Feeds Piquet imports and reads directly (2026-11-27: "the map imports can just have a citation back to the plugin,
-# like IODA and S2, and that by itself will make it credible"). A figure cited to one is Piquet's reading of that feed's own
+# Feeds Piquet imports and reads directly, such as IODA and S2: the citation back to the feed is the proof. A figure cited to one is Piquet's reading of that feed's own
 # record: the citation is its source, so it is not searched for in the feed's landing page, which never prints it.
 FEEDS = (("dwp.dmdc.osd.mil", "DMDC personnel reports"), ("armstransfers.sipri.org", "SIPRI Arms Transfers Database"),
          ("sipri.org/databases/milex", "SIPRI Military Expenditure Database"), ("ioda.inetintel.cc.gatech.edu", "IODA (Georgia Tech)"),
@@ -414,7 +413,7 @@ def feed_of(url):
 VERDICT = {"entailed": "VERIFIED", "negated": "FALSE", "conflict": "FALSE", "unit-mismatch": "QUALIFIED", "not-found": "UNSUPPORTED"}
 
 
-CARRY_DAYS = 90                    # Q7: an editor's decision carried from an earlier issue lapses after this many days
+CARRY_DAYS = 90                    # An editor's decision carried from an earlier issue lapses after this many days
 _YEAR = re.compile(r"\b(19[5-9]\d|20[0-4]\d)\b")
 
 
@@ -447,7 +446,7 @@ def symbol_exact(value, url, text):
 
 
 def other_year(span, c):
-    """Q6: the year the source's own sentence gives the matched value, when it is none the claim allows (its occurred
+    """The year the source's own sentence gives the matched value, when it is none the claim allows (its occurred
     year, else the published year or the one before, and any year the figure or value names); "" when it fits."""
     val = str(c.get("value") or "")
     # a number inside a document's symbol (S/96/Rev.7, A/RES/77/1) names the document, not a figure to date
@@ -547,7 +546,7 @@ def claim_rows(issue, fetch=None, snap_dir=None, plugin=None, keep=False, progre
         if feed:
             rec = str(c.get("record") or "")
             if rec:
-                # Q5: the stored record the figure was read from rides in issue.json; the value must stand in it.
+                # The stored record the figure was read from rides in issue.json; the value must stand in it.
                 # A value that leads with the feed's figure and then Piquet's own notes ("6,095 TIV m; all since the war
                 # began in 2022, ... GMLRS"): the lead is the record's, so it alone is checked, and the notes are named.
                 lead, notes = (val.split(";", 1) + [""])[:2] if feed in RECORD_LEAD_FEEDS else (val, "")
@@ -633,7 +632,7 @@ def claim_rows(issue, fetch=None, snap_dir=None, plugin=None, keep=False, progre
                 det = dict(det, verdict="not-found", why=f"the value is not in the report's text ({len(text) // 1000}k characters; its tables may be images), "
                            f"and the words appear elsewhere beside other numbers")
             v = VERDICT.get(det["verdict"], "UNSUPPORTED")
-            # D2 (2026-11-27): a value-and-words match is a candidate, not a verification. It is VERIFIED only when the
+            # A value-and-words match is a candidate, not a verification. It is VERIFIED only when the
             # local LLM agrees on the same retrieved text or an editor recorded a sourced verification of this claim;
             # otherwise QUALIFIED. A plugin's yes without the match lifts UNSUPPORTED to QUALIFIED, never further.
             ask = None
@@ -654,19 +653,19 @@ def claim_rows(issue, fetch=None, snap_dir=None, plugin=None, keep=False, progre
             elif v in ("VERIFIED", "QUALIFIED") and not (ask or confirmed) and symbol_exact(val, url, text):
                 # a document cited by its symbol, read at the symbol's own address and printing it: the citation stands
                 v = "VERIFIED"
-                det = dict(det, verdict="entailed", span=url, why="the document cited by its symbol, read at that symbol's own address, prints the symbol (exact match, confirmed without an editor, D1)")
+                det = dict(det, verdict="entailed", span=url, why="the document cited by its symbol, read at that symbol's own address, prints the symbol (exact match, confirmed without an editor)")
             elif not det.get("exact") and not (ask or confirmed) and slug_exact(val, url):
                 # A headline whose words are the report's own address (the outlet published it there; its page may since
                 # carry a newer headline): exact.
                 v = "VERIFIED"
-                det = dict(det, verdict="entailed", span=url, why="the headline's words are the report's own address (exact match, confirmed without an editor, D1)")
+                det = dict(det, verdict="entailed", span=url, why="the headline's words are the report's own address (exact match, confirmed without an editor)")
             elif v == "VERIFIED" and not confirmed and (yr := other_year(det.get("span") or "", c)):
                 v = "QUALIFIED"
                 det["why"] = (det.get("why") or "") + f" (the source's sentence dates it to {yr}, not the figure's time)"
             elif v == "VERIFIED" and not (ask or confirmed) and d1_exact(det, text, c):
-                # D1 (relaxing D2 for exact matches only): the exact value and unit, the
+                # An exact match is the exception: the exact value and unit, the
                 # count spelled out, or the one craft named singly, beside the figure's words on a page read in full.
-                det["why"] = (det.get("why") or "") + " (exact match on the page read in full: confirmed without an editor, D1)"
+                det["why"] = (det.get("why") or "") + " (exact match on the page read in full: confirmed without an editor)"
             elif v == "VERIFIED" and not (ask or confirmed):
                 v = "QUALIFIED"
                 det["why"] = (det.get("why") or "") + " (value and words found; awaiting the LLM check or an editor's sourced verification)"
@@ -680,7 +679,7 @@ def claim_rows(issue, fetch=None, snap_dir=None, plugin=None, keep=False, progre
                 rows.append(dict(r, id=r["id"] + "-S", domain="source", claim="Provenance of: " + r["claim"], verdict="UNTESTED"))
                 continue
             res = {"id": r["id"], "verdict": v, "evidence": (det.get("why") or "") + archived_note(text) + (f": {det['span'][:300]}" if det.get("span") else ""),
-                   # Provenance is its own question (P3): the printed link was read and holds the claim's value and words.
+                   # Provenance is its own question: the printed link was read and holds the claim's value and words.
                    "urls": [url], "provenance_verdict": "VERIFIED" if v in ("VERIFIED", "QUALIFIED") and det["verdict"] == "entailed" else "UNSUPPORTED" if v != "FALSE" else "FALSE",
                    "provenance_evidence": f"the printed link was read ({hashlib.sha256(text.encode()).hexdigest()[:16]}){archived_note(text)}"}
             src = apply_result(r, res, {normurl(url)}, 1, "deterministic")
@@ -701,7 +700,7 @@ def check_rows(issue):
         k += 1
         r = make_row(f"K{k:04}", page, {"claim": claim, "anchor": "issue check", "domain": dom, "risk": risk, "external": False, "printed_source": "issue"})
         r.update(verdict=verdict, evidence=evidence)
-        # The exact thing to open (P1): the check, the page's numbered elements it names, the claim it reads.
+        # The exact thing to open: the check, the page's numbered elements it names, the claim it reads.
         c = c or {}
         r["target"] = {"page": page, "check": c.get("check", ""), "elements": [e for e in (c.get("el") or []) if e], "claim_id": c.get("claim", "")}
         rows.append(r)
@@ -728,7 +727,7 @@ def check_rows(issue):
             continue
         bad = {c.get("check") for c in by_page.get(p["no"], [])}
         if not bad & PRODUCTION:
-            # A test that ran and found nothing, named (P3): the preflight measured every text on the page.
+            # A test that ran and found nothing, named: the preflight measured every text on the page.
             add("production", "minor", f"Page {p['no']} prints cleanly", p["no"], "VERIFIED",
                 "preflight ran on every text of the page: bounds, clipped titles, type size, contrast, overlaps, links; none failed")
         if not any(b and (b.startswith("lint-") or b in ("empty-divider", "promise-absent")) for b in bad):
@@ -763,7 +762,7 @@ def _flat(s):
 
 
 def inventory_rows(issue, printed):
-    """The PDF read on its own (P7) against the machine-readable issue, both ways, page by page: every issue text is in
+    """The PDF read on its own against the machine-readable issue, both ways, page by page: every issue text is in
     the printed page, every printed run is in the issue. Returns (rows, pages the reading covered)."""
     rows, k = [], 0
 
@@ -808,7 +807,7 @@ def inventory_rows(issue, printed):
 
 
 def legacy_rows(printed):
-    """An issue with no issue.json (P7 legacy baseline): its printed figures read from the PDF itself, each an item that
+    """An issue with no issue.json (an older build): its printed figures read from the PDF itself, each an item that
     no machine-readable claim backs, so an older issue still has an inventory to compare a regenerated one with."""
     rows, k = [], 0
     for no, runs in enumerate(printed, 1):
@@ -834,7 +833,7 @@ def _told(progress, rows):
 
 
 def assess(pdf, fetch=None, snap_dir=None, plugin=None, keep=False, progress=None):
-    """Score one PROSE PDF: (score dict, rows). The PDF is read on its own as well (P7): a page counts as reviewed only when
+    """Score one PROSE PDF: (score dict, rows). The PDF is read on its own as well: a page counts as reviewed only when
     both its machine-readable copy and its printed text were read. Without issue.json the printed figures are inventoried
     from the PDF (legacy) under a PROVISIONAL HOLD."""
     issue = read_issue(pdf)

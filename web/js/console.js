@@ -39,6 +39,7 @@ const CONS_WINS = [
     ["#gdeltbox", "GDELT pacing", "settings"], ['fieldset[data-tab="Chrome"]', "Chrome", "settings"], ["#keysbox", "Free keys", "settings"]] },
   { id: "tokens", area: "cfg", title: "Tokens", parts: [["#keysbox", "Free keys", "settings"]] },
   { id: "chatbots", area: "cfg", title: "Chat bots", parts: [["#botbox", "Discord and Telegram", "settings"]] },
+  { id: "llm", area: "cfg", title: "Local LLM", parts: [["#llmbox", "Local LLM", "settings"]] },
   { id: "updates", area: "cfg", title: "Updates", parts: [['fieldset[data-tab="Updates"]', "Settings", "settings"], ["#sp-upd", "Status", "system"]] },
   { id: "storage", area: "cfg", title: "Storage", parts: [['fieldset[data-tab="Storage"]', "Settings", "settings"], ["#sp-store", "Status", "system"]] },
   { id: "content", area: "pref", title: "Content", parts: [['fieldset[data-tab="Your sources"]', "Your sources", "settings"], ['fieldset[data-tab="Priorities"]', "Priorities", "settings"],
@@ -54,7 +55,7 @@ const CONS_OLDTAB = { "Data use": ["datause"], Network: ["network", "Requests"],
   Look: ["look", "Look"], "Location and AO": ["content", "Location and AO"], "Your sources": ["content", "Your sources"], Priorities: ["content", "Priorities"],
   "Free keys": ["crawling", "Free keys"], Crawling: ["crawling", "How Piquet reads sites"], Words: ["content", "Words"], Scoring: ["content", "Scoring"],
   GDELT: ["crawling", "GDELT pacing"], Pacing: ["pacing", "Pacing"], Regions: ["content", "Regions"], Pages: ["content", "Pages"], Updates: ["updates", "Settings"],
-  "Email and text": ["alerts"], Storage: ["storage", "Settings"], "Chat bots": ["chatbots"] };
+  "Email and text": ["alerts"], Storage: ["storage", "Settings"], "Chat bots": ["chatbots"], "Local LLM": ["llm"] };
 const CONS = { area: "dash", q: "", open: null, borrowed: [], loaded: { system: 0, settings: 0 }, flash: "", here: false, door: "" };
 let CONSROOT = null;
 
@@ -131,6 +132,7 @@ function consStaged(who) { CONS.loaded[who] = Date.now(); if (CONSROOT && CONSRO
 function consGive() {
   CONS.borrowed.forEach(([node, ph]) => { if (ph.isConnected) ph.replaceWith(node); else node.remove(); });
   CONS.borrowed = []; CONS.open = null;
+  document.querySelectorAll("#conswin > .conswpop").forEach(b => b.remove());
 }
 
 function consDraw() {

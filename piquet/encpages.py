@@ -70,7 +70,7 @@ class _Ck:
     pics = []          # the picture slots drawn (x0, y0, x1, y1): no text may lie on one 
     ids = 0
     pre = "e"
-    foot = ""          # a line the page's source foot adds (V7: a command's counts are not added to its theaters')
+    foot = ""          # a line the page's source foot adds (a command's counts are not added to its theaters')
 
 
 def ep_e(s):
@@ -407,8 +407,8 @@ def _confl_raw():
 
 
 def enc_quarantine(ed):
-    """An edition as it may be drawn now: the kinds QUARANTINE withholds taken out of it, so a stored edition built before
-    the 2026-11-22 audit never prints them again. The dead and hurt summed from reports (its toll), and the attacks placed
+    """An edition as it may be drawn now: the kinds QUARANTINE withholds taken out of it, so a stored edition built by an
+    older version never prints them again. The dead and hurt summed from reports (its toll), and the attacks placed
     from reports (strikes, incidents, Piquet's points on the map data). ACLED, UCDP, FIRMS and the S2 sites stay."""
     if not isinstance(ed, dict):
         return ed
@@ -445,7 +445,7 @@ class EncData:
         self.scoped = ed.get("scope") in ("command", "group", "trace", "profile")
         s, e = datetime.fromtimestamp(ed["start"], TZ), datetime.fromtimestamp(ed["end"] - 1, TZ)
         self.start, self.end, self.week = s, e, s.isocalendar()[1]
-        # V3: the figures to date (losses, forces, deployments, memberships) are read when an edition is built. Built more
+        # The figures to date (losses, forces, deployments, memberships) are read when an edition is built. Built more
         # than two days after its period (a rebuild), they are as of that day, and every page says so; events stay inside the period.
         fa = ed.get("figs_at") or ed.get("at") or ed["end"]
         self.revised = fa > ed["end"] + 2 * 86400
@@ -595,7 +595,7 @@ def ep_sources_pla(D):
 def ep_sources_lead(D, rows):
     if D.pla_ok:
         return ep_sources_pla(D)
-    # The period named as the edition's own: a monthly edition's figure is "this month" (F0's machine copy found the
+    # The period named as the edition's own: a monthly edition's figure is "this month" (the machine-readable copy found the
     # monthly source rows still said "this week").
     per = getattr(D, "period", "week")
     return [(lab, f"{ep_nice(v)} this {per}" + (f"; {ep_nice(p)} over the {pdays} days held the {per} before" if p is not None else ""), src, "")
@@ -1078,7 +1078,7 @@ def lay_arms_pins(D, no):
 
 def ep_arms_lead(a, ia, b, ib, span, la=None, lb=None):
     """The ledger's lead: where each side's major arms came from in the years SIPRI covers, a side with none said so.
-    Never "in the war": the years may begin before it (F13). A side whose suppliers are all tagged off the main list
+    Never "in the war": the years may begin before it. A side whose suppliers are all tagged off the main list
     (before the war, parts, minor) is said with them and their tag, never "no major arms" (2026-11-22 QA Q25-Q27:
     Russia's deliveries to Iran, 2023-24, were left out and the lead said SIPRI records none, 2021 to 2025)."""
     yrs = f"{span.get('from')} to {span.get('to')}"
@@ -2027,11 +2027,11 @@ def lay_theater_callouts(D, no):
     n_recent = sum(1 for s in st if recent(s["day"]))
     # Attacks and places are counted apart: "6 attacks at 3 named places", never "3 places, 6 of them".
     npl = len({s['place'] for s in st})
-    # A place outside the theater's own countries is named in the title's scope (F08: a Kuwaiti place on "Iran").
+    # A place outside the theater's own countries is named in the title's scope (a Kuwaiti place on "Iran").
     own = set((next((t for t in theaters_all() if t["id"] == D.ed.get("theater")), {}) or {}).get("countries") or [])
     abroad = sorted({s.get("country") for s in st if s.get("country") and own and s.get("country") not in own})
     scope = D.name + (f" and {', '.join(abroad)}" if abroad else "")
-    # Dates, never "this month" or "the last three days": a book revised later must not read as current (F16).
+    # Dates, never "this month" or "the last three days": a book revised later must not read as current.
     title = (f"{len(st)} attack{'s' if len(st) != 1 else ''} reported at {npl} named place{'s' if npl != 1 else ''}, {scope}, {D.span}"
              + (f"; {n_recent} on {ep_span_days(days)[:-1]}" if n_recent and n_recent < len(st) else ""))
     sub = f"{D.span}" + (" · subset: attacks with a named place" if mon.get("acled") else "")
@@ -2239,7 +2239,7 @@ def lay_twin_48h(D, no):
     mid = lambda xs: (sum(p["lat"] for p in xs) / len(xs), sum(p["lon"] for p in xs) / len(xs))
     m_all, m_48 = mid(pts), mid(last2)
     km = enc_km(m_48, m_all)
-    # The arrow joins the average places of reports, never a force's move; too few reports and it says nothing (F18).
+    # The arrow joins the average places of reports, never a force's move; too few reports and it says nothing.
     moved = km > ENC_TWIN_KM and len(early) >= 10 and len(last2) >= 10
 
     def panel(x, y, w, h):
@@ -2608,7 +2608,7 @@ def lay_ledger(D, no):
                 g, _ = ep_fit(36, yy + 8, XA - 110 - 36 - 12, 40, lab, 15, 400, EP_INK, maxlines=2)
                 o.append(g)
                 # Each value kept inside its own column, wrapped onto two lines and smaller when long ("no figure
-                # since 2021" ran into the next column, 2026-11-22); a missing figure in grey, never a zero.
+                # since 2021" once ran into the next column); a missing figure in grey, never a zero.
                 for right, t_, v_, big in ((XA, ta, a, a and a >= b), (XB, tb, b, b and b > a)):
                     g, _ = ep_fit(right - 104, yy + 8, 100, 40, t_, 16, 800 if big else 400, EP_INK if v_ else EP_MUTED, "end", maxlines=2, font=EP_GN, valign="middle")
                     o.append(g)
@@ -3136,7 +3136,7 @@ def enc_draw(ed):
 
 
 # The drawing rules' version: raised when a change makes kept pages wrong (a fix to figures, counts or wording), so the
-# Encyclopedia page can say which entries were drawn before it and need Rebuild. 2: the 22 Nov 2026 accuracy fixes. 3: the ledger plan (D2 forms, V2-V7, PROSE).
+# Encyclopedia page can say which entries were drawn before it and need Rebuild. 2: accuracy fixes. 3: figure forms and their checks.
 ENC_RULES = 16   # 16: each printed figure its source states: an encounter's craft count only where its page gives it beside the craft, hand-kept encounters cite their dated archive copy, a craft word that is not its page's is Piquet's summary, timeline entries one claim per fact with the source that states it, a unit price row carries the price. 15: every source row checkable: each encounter in its source's own words, its craft counts and Piquet's account of it; Taiwan's daily reports one by one under the week's sums; each nation's troop total over its posts, each post and each reported line with its own link; both sides' shares. 14: no text over other text (a two-line title over its deck, a chapter title over its numeral, the aid ledger over the foot), country names measured as drawn so none is cut by the frame, the forces key readable. 13: the issue's own checks cleared: every figure a page prints has its claim (theme, brief and folded cost lines kept their tables; forces totals, aid totals and shares, spending before and now, trace statistics), base-map names give way to the page's marks, fitted type never under 6.5 pt, headings fit the page. 12: sourced official UN 193-member roster. 11: sourced Minsk I history entry. 10: mission ownership, separate event/strike comparisons, cost-source and command-cost scope, and named figure attribution. 9: the road to war as an opening map and timeline, events named for where they count. 8: the sparse pages: What the command said dropped, ships folded into forces, a sparse cost or toll folded into actors or numbers. 7: forces F5 (personnel only from forces.json, as-of dates). 4: the 2026-11-22 audit's rules (one incident one count, event dates, actuality, accidents, labels). 5: the QA package (arms leads, TIV decimals, names, EU roster). 6: QA D and B (ledger cells, meetings, forces, figures, origins, priced losses, keys)
 
 
@@ -3206,7 +3206,7 @@ def enc_drawn(tid, eid, keys=None):
     return ed, out
 
 
-# V6: a checkable PDF. Each figure gets an evidence level, and after each entry's pages a sources section in plain
+# A checkable PDF. Each figure gets an evidence level, and after each entry's pages a sources section in plain
 # HTML lists every figure with its value, source, level and a link that works in the PDF.
 EP_EVIDENCE = (("official", "Official", "a government, military or intergovernmental body's own figure"),
                ("dataset", "Dataset", "an academic or research body's published data (SIPRI, Kiel, Oryx, UCDP, ACLED and the like)"),
@@ -4334,7 +4334,7 @@ def lib_fold_cost(svg, owner, eid):
         o.append(ep_tx(36, y + 16, f"and {len(rows) - n} more lines in the source table.", 12, 400, EP_MUTED, font=EP_GN, style="italic"))
     at = svg.rfind("</svg>")
     out = svg[:at] + "".join(o) + svg[at:]
-    # The lines it adds are claims of this page too, with their sources (F0): kept in the page's own metadata.
+    # The lines it adds are claims of this page too, with their sources: kept in the page's own metadata.
     from piquet.prosemr import mr_read_meta  # imported when called: the module is imported above for the others
     meta = mr_read_meta(svg) or {}
     meta["sources"] = list(meta.get("sources") or []) + [{"figure": f"{th}: {f}", "value": v, "source": s_, "url": u_} for th, f, v, s_, u_ in rows]
@@ -5532,7 +5532,7 @@ def lib_estimate(tokens):
 
 
 LIB_PDF_SRC = os.path.join(DATA, "pdf", "piquet-prose-sources.pdf")
-LIB_PDF_MR = os.path.join(DATA, "pdf", "piquet-encyclopedia.issue.json")   # the machine-readable copy (F0)
+LIB_PDF_MR = os.path.join(DATA, "pdf", "piquet-encyclopedia.issue.json")   # the machine-readable copy
 # Print layouts: "screen" the drawn page as it is; "bound" US Letter with a mirrored inner gutter
 # (~76 pt inside, ~42 pt outside); "punch" US Letter with ~76 pt on the left of every page for a three-hole punch. The
 # drawn pages are scaled into the safe box, never redrawn, so the preflight names pages whose smallest type prints small.
@@ -6238,7 +6238,7 @@ def th_srcs(e):
 
 
 def th_flash_now(e):
-    """Whether a kept Flash would still be Flash under the current rules (V2): (True, "") or (False, why). A Flash whose
+    """Whether a kept Flash would still be Flash under the current rules: (True, "") or (False, why). A Flash whose
     Tier 1 terms the current rules all leave out (a war word in a report with no military or conflict category; a term
     every headline carrying it uses for a past war, in a legal sense or in comment) and that had no toll of 50 or a
     magnitude 7 to stand on is not one now. A Flash rated on a toll, a quake or the wire alone stands."""
@@ -6691,7 +6691,7 @@ def th_build_week(start, end):
         MapLog.reset()
         try:
             svg, src = fn(i + 1)
-            # Its maps and figure-to-source table ride in the page, as every other page's do (F0): without them the
+            # Its maps and figure-to-source table ride in the page, as every other page's do: without them the
             # machine-readable issue said the page claimed nothing.
             snap = MapLog.snapshot()
             svg = mr_with_meta(ep_declutter(svg, {"maps": snap}), {"layout": "encounters" if key.startswith("ec") else "theme" if not key.startswith("event") else "event", "maps": snap,

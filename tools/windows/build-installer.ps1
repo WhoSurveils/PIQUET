@@ -1,11 +1,11 @@
 # Builds build\Piquet-Setup.exe on Windows with Inno Setup 6 (free: https://jrsoftware.org/isdl.php, or
-# winget install -e --id JRSoftware.InnoSetup). The repository the installer fetches Piquet from defaults to this
-# copy's origin:
+# winget install -e --id JRSoftware.InnoSetup). The repository the installer fetches Piquet from defaults to Piquet's
+# public one, so a build made from any copy fetches the public code:
 #   powershell -ExecutionPolicy Bypass -File tools\windows\build-installer.ps1 [repository URL]
 param([string]$Repo = "")
 $ErrorActionPreference = "Stop"
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
-if (-not $Repo) { $Repo = (git -C $here remote get-url origin 2>$null) }
+if (-not $Repo) { $Repo = "https://github.com/WhoSurveils/PIQUET.git" }
 if (-not ($Repo -match '^(https?://|git@|ssh://)')) { throw "Give the repository's address: build-installer.ps1 https://github.com/you/piquet.git" }
 $iscc = (Get-Command iscc -ErrorAction SilentlyContinue).Source
 if (-not $iscc) {

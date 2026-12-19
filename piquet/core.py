@@ -669,6 +669,53 @@ def _thread_run(self):
 threading.Thread.run = _thread_run
 
 
+def db_compact(c, chunk=1000, pause=0.05):
+    """Give the pages a purge freed back to the disk a chunk at a time, each chunk its own short write, so pages and
+    pulls get in between. A VACUUM keeps the write lock till it ends, and on a Pi that passed the 60 s other
+    connections wait ("database is locked"). True when the log could be emptied after."""
+    c.commit()
+    if c.execute("PRAGMA auto_vacuum").fetchone()[0] != 2:
+        # Not set at start (db_incremental failed, or a database opened only now): set it with the one VACUUM.
+        c.execute("PRAGMA auto_vacuum=INCREMENTAL")
+        c.execute("VACUUM")
+    else:
+        left = c.execute("PRAGMA freelist_count").fetchone()[0]
+        while left:
+            c.execute(f"PRAGMA incremental_vacuum({chunk})").fetchall()
+            c.execute("PRAGMA wal_checkpoint(PASSIVE)").fetchall()
+            n = c.execute("PRAGMA freelist_count").fetchone()[0]
+            if n >= left:
+                break
+            left = n
+            time.sleep(pause)
+    # TRUNCATE holds writers off while it waits for readers: wait 2 s at most, the next purge empties it.
+    c.execute("PRAGMA busy_timeout=2000")
+    try:
+        return not c.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()[0]
+    finally:
+        c.execute("PRAGMA busy_timeout=60000")
+
+
+def db_incremental(path):
+    """Set a database to give freed pages back in chunks (db_compact). A new one is set when made; one made before
+    takes a single VACUUM, run at start before anything else opens it."""
+    if not os.path.exists(path):
+        return
+    c = db_connect(path, timeout=60)
+    try:
+        if c.execute("PRAGMA auto_vacuum").fetchone()[0] == 2:
+            return
+        log(f"Compacting {os.path.basename(path)} once ({os.path.getsize(path) / 1e6:.0f} MB) so its daily clean-up "
+            "no longer holds up other work. On a Pi this can take a few minutes.")
+        c.execute("PRAGMA auto_vacuum=INCREMENTAL")
+        c.execute("VACUUM")
+        c.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+    except sqlite3.Error as e:
+        log(f"{os.path.basename(path)}: compacting left for the next start ({e})")
+    finally:
+        c.close()
+
+
 def db():
     c = db_connect(DB_PATH, timeout=60)
     if DB_PATH in _SCHEMA_OK:
@@ -683,6 +730,7 @@ def db():
 def db_schema(c):
     """The tables, made once a database. Under a lock, and marked made only once they are: on a fresh
     install the first threads open the database together, and one must not read a table not made yet."""
+    c.execute("PRAGMA auto_vacuum=INCREMENTAL")   # takes hold only on a new, empty database (db_incremental)
     c.execute("PRAGMA journal_mode=WAL")
     c.executescript("""
     CREATE TABLE IF NOT EXISTS seen(url TEXT PRIMARY KEY, ts REAL, ok INT);
@@ -2088,7 +2136,7 @@ _WINDOW_NAME = {60: "minute", 300: "five minutes", 600: "ten minutes", 3600: "ho
 # Sites whose terms or answers rule out reading their pages (checked 2026-11-21): ACLED's EULA bans crawling (its API,
 # with an account, goes through piquet/acled.py), RUSI asks written permission for any reproduction, IISS refuses
 # automated reads. Their new reports come from search headlines instead (analysis_search); their pages are never fetched.
-# Military Times: dropped 2026-11-23 (its terms ban scraping), so not even its feed is read.
+# Military Times: its terms ban scraping, so not even its feed is read.
 NO_FETCH_HOSTS = ("acleddata.com", "rusi.org", "iiss.org", "militarytimes.com")
 # Sites read through their RSS feed only: their terms ban scraping and data mining whatever the use (Sightline Media's
 # terms of service, updated 5 Nov 2025; checked 2026-11-22). Only the feed's path is ever fetched, never a page.

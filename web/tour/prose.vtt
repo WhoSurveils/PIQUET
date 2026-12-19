@@ -1,13 +1,22 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.510
-PROSE: Piquet's reference book, drawn from the figures it holds.
+00:00:00.000 --> 00:00:04.656
+PROSE: Piquet's book, drawn from the figures it holds.
 
-00:00:05.510 --> 00:00:08.513
-The Dashboard: the issue, its PIQB score and what holds it.
+00:00:04.656 --> 00:00:09.229
+Findings lists what PIQB found on the issue.
 
-00:00:08.513 --> 00:00:11.516
-Every page lists its figures and links their sources.
+00:00:09.229 --> 00:00:13.751
+Each finding links its source page. Decide by source, once for all its figures.
 
-00:00:11.516 --> 00:00:14.525
-Unsigned issues carry PIQUET DRAFT. Only an editor's signature verifies one.
+00:00:13.751 --> 00:00:20.789
+Open the editor to change a page.
+
+00:00:20.789 --> 00:00:23.990
+Pages on the left, the page in the middle, its edits on the right.
+
+00:00:23.990 --> 00:00:28.087
+Pick anything on the page: a title, a figure, a map, a bar.
+
+00:00:28.087 --> 00:00:32.113
+A changed figure asks for its source. Without one the page stays DRAFT.

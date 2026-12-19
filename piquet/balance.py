@@ -620,7 +620,7 @@ def csis_missiles(country=None):
         return []
     return [m for m in d.get("missiles") or [] if not country or m["country"] == country]
 
-# ---------------------------------------------------------------- equipment specs (F1b): Military Factory and Army
+# ---------------------------------------------------------------- equipment specs: Military Factory and Army
 # Recognition, looked up on demand from a Counts type row (estimate first), kept a month. Both are analyst reference
 # sites whose terms forbid reuse; figures are copied anyway: robots kept (Army Recognition's
 # 3 s Crawl-delay through SITE_GAPS), every figure cited with the site, the page and the day it was read, marked as an

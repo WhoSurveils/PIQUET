@@ -652,7 +652,7 @@ function acDraw() {
     return `<details class="card acpack" data-acp="${esc(p.id)}"${AC.open.has(p.id) ? " open" : ""}><summary><b>${esc(p.title)}</b>
       ${p.accepted ? `<span class="small" style="color:var(--ok)">accepted</span>` : ""}
       <span class="small muted">${["pass", "defect", "unavailable", "waiting", "off"].filter(k => p.counts[k]).map(k => `${n(p.counts[k])} ${acSt[k][0].toLowerCase()}`).join(" · ")}</span></summary>
-      <p class="small muted">${esc(p.plans.join(", "))} · Rollback: ${esc(p.rollback)}</p>
+      <p class="small muted">Rollback: ${esc(p.rollback)}</p>
       ${fams ? `<div class="row">${fams}</div>` : ""}
       <div class="row">${rows("auto").length ? `<button type="button" class="small" data-acrun="${esc(p.id)}|auto"${log ? "" : " disabled"}>Check what is held</button>` : ""}
         ${rows("live").length ? `<button type="button" class="small" data-acrun="${esc(p.id)}|live"${owner ? "" : " disabled"}>Run live checks</button>` : ""}

@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.884
+Piquet needs no AI. A model of your own can help PIQB.
+
+00:00:05.884 --> 00:00:09.418
+Install Ollama, then ollama pull qwen2.5:7b on that machine.
+
+00:00:09.418 --> 00:00:13.422
+Settings, Configuration, Local LLM.
+
+00:00:13.422 --> 00:00:19.994
+Tick Use a local model and give its address.
+
+00:00:19.994 --> 00:00:23.655
+Test lists the models it has. Save turns it on.
+
+00:00:23.655 --> 00:00:25.183
+It only flags a claim for you to look at, and stays on your network.

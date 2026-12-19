@@ -22,7 +22,7 @@ function msLoad() {
     js.onerror = () => { msLib = null; no(new Error("Military symbols could not load")); }; document.head.appendChild(js); });
   return msLib;
 }
-// One size scale for every map's marks (M5): a mark's diameter on screen stays between MZ_MK_MIN and MZ_MK_MAX
+// One size scale for every map's marks: a mark's diameter on screen stays between MZ_MK_MIN and MZ_MK_MAX
 // pixels however the server drew it, and military symbols are drawn at MZ_SYM_PX.
 const MZ_MK_MIN = 5, MZ_MK_MAX = 14, MZ_SYM_PX = 10;
 function mzMarkSizes(svg, W) {
@@ -696,7 +696,7 @@ function mzAttach(svg) {
   // Its title bar drags it anywhere on the screen; Right bar sends it to the bar (sidebars.js).
   const open = (title, body, kind = "mark") => { box.insertAdjacentHTML("beforeend", `<div class="mzcard" role="dialog" aria-label="${esc(String(title).replace(/<[^>]*>/g, ""))}" data-kind="${kind}"><div class="mzch"><b>${title}</b><button type="button" class="ghost small mztog" data-ctog aria-label="Show the tabs" title="Tabs">☰</button><button type="button" class="ghost small mzbar" data-mzbar="R" title="Send to the right bar">Right bar</button><button type="button" class="mzx" aria-label="Close">×</button></div><div class="mzcb">${body}</div></div>`);
     const card = box.querySelector(".mzcard"); mzPlaceCard(box, card); if (typeof mzCardOpened === "function") mzCardOpened(box, card); return card; };
-  // Where the finger or pointer last went down on this map: a card opens beside it (K5).
+  // Where the finger or pointer last went down on this map: a card opens beside it.
   box.addEventListener("pointerdown", e => { if (!e.target.closest(".mzcard, .mzb")) box.mzTap = [e.clientX, e.clientY]; }, true);
   box.addEventListener("click", ev => { const b = ev.target.closest(".mzcard .mzx, .mzcard [data-mzfit], .mzcard [data-mzth], .mzcard [data-mzq]"); if (!b) return; ev.stopPropagation();
     if (b.matches(".mzx")) close(); else if (b.dataset.mzth) openTheater(b.dataset.mzth);
@@ -877,7 +877,7 @@ function mzAttach(svg) {
       if (box.dataset.still) stillApply(box.dataset.still); if (ev.target.isConnected) ev.target.closest(".row").remove(); };
   }
 
-  // A world map zoomed far out picks a region; closer in, a country (K7). A country in the region's list opens its card.
+  // A world map zoomed far out picks a region; closer in, a country. A country in the region's list opens its card.
   const isWorld = geo.length === 4 && geo[2] - geo[0] >= 300;
   async function regionCard(name) {
     close(); box.dataset.sel = "r:" + name;
@@ -1278,7 +1278,7 @@ function mzListRow(it, i) {
   return `<div class="li mzli" data-mzi="${i}" role="button" tabindex="0"><span class="mzsw">${sw || `<svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" fill="${esc(it.c)}" stroke="#fff" stroke-width="1"/></svg>`}</span><span class="mzlb"><span class="small muted">${esc([J.k, when].filter(Boolean).join(" · "))}${cn}</span><span>${esc(head)}</span></span></div>`;
 }
 // Every card names the country (a strike's card the country it hit; a list, the country they are in, and each row
-// its own when they differ), and a list is split into tabs by what each mark is (K6).
+// its own when they differ), and a list is split into tabs by what each mark is.
 function mzListBody(items) {
   const T = {}, C = {};
   items.forEach((it, i) => { const k = it.cat || "other"; T[k] = (T[k] || "") + mzListRow(it, i); if (!it.more) C[k] = (C[k] || 0) + 1; });
@@ -1551,7 +1551,7 @@ function mzCardBody(d, zones) {
   if ((zones || []).length) add("zones", zones.map(z => mzMark(z[1])).join(""));
   return mzTabs(T);
 }
-// A country's own forces (K7): its total, every figure held with its source and year, and for the United States
+// A country's own forces: its total, every figure held with its source and year, and for the United States
 // where they are (CONUS, OCONUS and its parts), each linked to where it can be checked.
 function mzOwnForces(o) {
   const lk = (txt, r) => r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${txt}</a>` : txt;
@@ -1568,7 +1568,7 @@ function mzRegionBody(d) {
   if (!d.countries.length) return `<p class="small muted">No region holds it.</p>`;
   return `<div class="small muted">${n(d.countries.length)} countries · ${n(d.total)} in their forces where a figure is held</div><div class="list">${d.countries.map(c => `<div class="li mzrc" data-mzrc="${esc(c.name)}" role="button" tabindex="0"><span class="lt">${typeof flag === "function" ? flag(c.name) : ""}${esc(c.name)}</span> <span class="lm">${c.total ? `<b>${n(c.total)}</b> ${esc(c.label)} · ${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.src)}</a>` : esc(c.src)}${c.year ? `, ${esc(c.year)}` : ""}` : "no figure held"}</span></div>`).join("")}</div>`;
 }
-// A card's content in tabs (K6): each tab only when it has something, the first open. The tab row sits at the top of
+// A card's content in tabs: each tab only when it has something, the first open. The tab row sits at the top of
 // the card's body, tucks away as the body scrolls down and comes back on scrolling up, at the top, or with ☰.
 const MZ_TABS = [["overview", "Overview"], ["kinetic", "Kinetic"], ["news", "News"], ["troops", "Troops"], ["air", "Air"], ["balance", "Balance"], ["agencies", "Agencies"], ["zones", "Zones"], ["territory", "Territory"], ["other", "Other"]];
 function mzTabs(T, counts) {

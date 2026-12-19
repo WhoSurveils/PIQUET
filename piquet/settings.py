@@ -1045,7 +1045,7 @@ def setup_check(net=True):
             "On. Trusted: " + ", ".join(f"{x['name']} ({x['fp'][:19]}…)" for x in uv["signers"]) if uv["verify"] else
             f"Off: {TRUST_FILE} lists no keys, so whatever reaches {uv['remote'] or 'the remote'} is installed.",
             "Ask the publisher to sign their commits, or if you publish this copy, put your own key in "
-            f"{TRUST_FILE} (README, Signed updates)." if held else "README, Signed updates: about five minutes.", warn=True)
+            f"{TRUST_FILE} (docs/SIGNING.md)." if held else "docs/SIGNING.md: about five minutes.", warn=True)
     svc, inst = service_installed(), f'{"py" if WINDOWS else "python3"} "{ENTRY}" install-service'
     if WINDOWS:
         add("service", "Starts with Windows", svc, "recommended", "Starts Piquet when you sign in, so it keeps watch without a window open.",

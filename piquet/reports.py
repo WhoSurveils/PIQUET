@@ -151,8 +151,20 @@ def disk_mb():
     return _DISK["mb"]
 
 
+def db_files_size(path):
+    """A database's size on disk with its -wal and -shm files. Either can go between looking and reading (the last
+    connection closing removes them), so a file that is gone counts as nothing instead of failing the page."""
+    total = 0
+    for s in ("", "-wal", "-shm"):
+        try:
+            total += os.path.getsize(path + s)
+        except OSError:
+            pass
+    return total
+
+
 def storage():
-    return {"db": sum(os.path.getsize(DB_PATH + s) for s in ("", "-wal", "-shm") if os.path.exists(DB_PATH + s)),
+    return {"db": db_files_size(DB_PATH),
             "chrome": dir_size(os.path.join(DATA, "chrome")), "data": dir_size(DATA),
             "articles": db().execute("SELECT COUNT(*) FROM articles").fetchone()[0],
             "handoffs": db().execute("SELECT COUNT(*) FROM handoffs").fetchone()[0],
@@ -227,10 +239,7 @@ def purge(days=None, deep=False):
         fp = os.path.join(PIC_DIR, f)
         if time.time() - os.path.getmtime(fp) > PIC_DAYS * 86400:
             os.remove(fp)
-    c.execute("PRAGMA wal_checkpoint(TRUNCATE)")
-    c.execute("VACUUM")
-    # VACUUM in WAL mode writes the whole database into the log. Fold it back and empty the log.
-    busy = c.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()[0]
+    busy = not db_compact(c)
     c.close()
     if busy:
         wal = os.path.getsize(DB_PATH + "-wal") if os.path.exists(DB_PATH + "-wal") else 0
@@ -247,7 +256,7 @@ def purge(days=None, deep=False):
 
 def fp_bytes():
     """The fingerprint store's size on disk: kept apart from the size cap, which the purge cannot shrink it to meet."""
-    return sum(os.path.getsize(FP_PATH + s) for s in ("", "-wal", "-shm") if os.path.exists(FP_PATH + s))
+    return db_files_size(FP_PATH)
 
 
 # ---------------------------------------------------------------- stars and the size limits
@@ -490,9 +499,7 @@ def cap_purge(cap=None):
         freed += got
         c = db()
         try:
-            c.execute("PRAGMA wal_checkpoint(TRUNCATE)")
-            c.execute("VACUUM")
-            c.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+            db_compact(c)
         finally:
             c.close()
     sb = starred_bytes()

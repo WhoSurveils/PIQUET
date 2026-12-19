@@ -308,12 +308,13 @@ const TOUR_STEPS = [
     save: async b => { const v = k => +b.querySelector(`[name="${k}"]`)?.value || 0; if (!TOUR.bw) return;
       await post("/api/limits", { budget_gb: v("tb_month"), day_gb: v("tb_day"), cycle_day: v("tb_cycle") || 1, warn_pct: v("tb_warn"), strict: !!b.querySelector('[name="tb_strict"]')?.checked });
       if (v("tb_size") || v("tb_fp")) await post("/api/profile", { max_data_mb: Math.max(200, v("tb_size") || 1500), fp_max_mb: Math.max(100, v("tb_fp") || 1500) }); } },
-  { t: "Staying up to date", load: async () => { try { const s = await api("/api/status"); TOUR.upd = { check: s.update_check, git: s.can_update }; } catch (_) { TOUR.upd = null; } },
+  { t: "Staying up to date", load: async () => { try { const s = await api("/api/status"); TOUR.upd = { check: s.update_check, git: s.can_update, auto: true }; try { TOUR.upd.auto = (await api("/api/notify")).auto_update !== false; } catch (_) {} } catch (_) { TOUR.upd = null; } },
     body: () => { const U = TOUR.upd; if (!U) return `<p class="help">Couldn't load this. Set it later in System, Configuration, Updates.</p>`;
       if (!U.git) return `<p class="help" style="margin-top:0">This copy wasn't installed with git, so it can't get new versions by itself. To get them, install Piquet with <code>git clone</code> (see the README). Your settings carry over if you copy the <code>data</code> folder and <code>config.local.json</code> across.</p>`;
-      return `<p class="help" style="margin-top:0">New versions of Piquet are published on GitHub. Piquet never installs one by itself: you choose when, with the <b>Update</b> button at the bottom of the sidebar. Updating takes about a minute, and if the new version doesn't start, the one you had is put back.</p>
-      <div class="checks"><label><input type="checkbox" name="tu_check"${U.check ? " checked" : ""}><span>Check GitHub once a day for a new version<small>A few kilobytes a day. When one is out, the button says <b>Update ready</b>, the Log lists what changed, and phones whose dossier carries update notices get a push. Off: the button says <b>Check for updates</b> and asks only when you press it. A version that is out also waits in the Turnover Brief for <b>Update</b>, unless new versions install by themselves. <b>Updates come from</b> (Settings, Updates): origin, or your own fork and branch; going back to origin later means merging your fork's commits with origin yourself, and until then Piquet holds origin's updates rather than drop them.</small></span></label></div>`; },
-    save: async b => { const x = b.querySelector('[name="tu_check"]'); if (x && TOUR.upd && x.checked !== TOUR.upd.check) { await post("/api/updatecheck", { check: x.checked }); updLabel({ ...UPD, check: x.checked }); } } },
+      return `<p class="help" style="margin-top:0">New versions of Piquet are published on GitHub. Updating takes about a minute, and if the new version doesn't start, the one you had is put back.</p>
+      <div class="checks"><label><input type="checkbox" name="tu_auto"${U.auto ? " checked" : ""}><span>Install new versions by themselves<small>On: Piquet installs a new version when its daily check finds one. Off: nothing installs until you press <b>Update</b> at the bottom of the sidebar. Change it any time in Settings, Updates.</small></span></label><label><input type="checkbox" name="tu_check"${U.check ? " checked" : ""}><span>Check GitHub once a day for a new version<small>A few kilobytes a day. When one is out, the button says <b>Update ready</b>, the Log lists what changed, and phones whose dossier carries update notices get a push. Off: the button says <b>Check for updates</b> and asks only when you press it. A version that is out also waits in the Turnover Brief for <b>Update</b>, unless new versions install by themselves. <b>Updates come from</b> (Settings, Updates): origin, or your own fork and branch; going back to origin later means merging your fork's commits with origin yourself, and until then Piquet holds origin's updates rather than drop them.</small></span></label></div>`; },
+    save: async b => { const x = b.querySelector('[name="tu_check"]'); if (x && TOUR.upd && x.checked !== TOUR.upd.check) { await post("/api/updatecheck", { check: x.checked }); updLabel({ ...UPD, check: x.checked }); }
+      const a = b.querySelector('[name="tu_auto"]'); if (a && TOUR.upd && a.checked !== TOUR.upd.auto) { await post("/api/updatecheck", { auto: a.checked }); TOUR.upd.auto = a.checked; } } },
   // The sleep screen: on or off, after how long, and whether waking needs the access key (on unless turned off).
   { t: "Sleep screen", load: async () => { try { TOUR.slp = (await api("/api/display")).sleep; } catch (_) { TOUR.slp = null; } },
     body: () => { const S = TOUR.slp; if (!S) return `<p class="help">Couldn't load this. Set it later in Settings, Preferences, Appearance, Display.</p>`;
@@ -550,14 +551,14 @@ const TOUR_STEPS = [
       <dt>Pages</dt><dd>${MODS.length ? esc(MODS.map(m => (MODINFO[m] || [m])[0]).join(", ")) : "None"}${ed("Pages and picks")}</dd>
       <dt>Data use</dt><dd>${TOUR.usage ? `${esc(TOUR.usage.mode === "custom" ? "Custom" : TOUR.usage.presets[TOUR.usage.mode].label)}, about ${gbTxt(TOUR.usage.total_gb)} GB a month` : "–"}${ed("How much internet to use")}</dd>
       <dt>Caps</dt><dd>${c.budget_gb || c.day_gb ? [c.budget_gb && c.budget_gb + " GB a month", c.day_gb && c.day_gb + " GB a day"].filter(Boolean).join(", ") + (c.strict ? ", strict" : "") : "None"}${ed("Limits and protection")}</dd>
-      <dt>Updates</dt><dd>${TOUR.upd && !TOUR.upd.git ? "Not a git copy" : UPD.check ? "Checked once a day, installed when you press Update" : "Only when you press Check for updates"}${ed("Staying up to date")}</dd>
+      <dt>Updates</dt><dd>${TOUR.upd && !TOUR.upd.git ? "Not a git copy" : UPD.check ? (TOUR.upd && TOUR.upd.auto ? "Checked once a day, installed by themselves" : "Checked once a day, installed when you press Update") : "Only when you press Check for updates"}${ed("Staying up to date")}</dd>
       <dt>Outlets</dt><dd>${TOUR.srcs ? `${n(TOUR.srcs.length - TOUR.off.size)} on${TOUR.off.size ? `, ${n(TOUR.off.size)} turned off` : ""}` : "–"}${ed("Make it yours")}</dd>
       <dt>Chrome</dt><dd>${TOUR.chrome ? (TOUR.chrome.installed ? "Installed" : "Not installed") : "–"}${ed("Chrome for walled sites")}</dd>
       <dt>Phone</dt><dd>${TOUR.dossiers ? `${TOUR.dossiers} dossier${TOUR.dossiers === 1 ? "" : "s"}` : "No dossier yet"}${ed("On your phone")}</dd>
       ${TOUR.setup ? `<dt>Starts with Piquet</dt><dd>${TOUR.after.length ? esc(TOUR.after.map(x => x[0]).join(", ")) : "Only the news"}</dd>` : ""}
     </dl>`; }, tail: () => `
     ${TOUR.fresh ? `<label class="chk" style="display:flex;gap:8px;align-items:center;margin:12px 0"><input type="checkbox" id="tourpull" checked> Pull the news now so there's something to look at. It takes a few minutes.</label>` : ""}
-    <p class="help">Setup and Learn Piquet open again from Setup and tour in Settings.</p>` },
+    <p class="help"><b>Learn Piquet</b> has a short video of each part of Piquet. It opens again any time, with Setup, from Setup and tour in Settings.</p>` },
 ];
 // Everything on each page, kept as one reference: the Learn pages show the parts that are theirs.
 const TOUR_REF = () => `
@@ -613,13 +614,15 @@ const TOUR_REF = () => `
 // Learn Piquet: one step per part of Piquet, with a picture of it (or a short video), what it is for,
 // how to start with it, and everything on it under Everything on it.
 const LEARN = [
+  { t: "Piquet in 15 seconds", video: "overview",
+    lead: "The whole of Piquet, quickly: the HUB, the War Room and its theaters, Commands, Studio, PROSE, dossiers and Settings. Each part has its own video next." },
   { t: "The screen", shot: "screen", video: "getting-around", topbar: true,
     lead: "Every page has the same frame: the menu on the left, the top bar with search and the tools, the page's own head, and the window under it that scrolls.",
     how: ["Open a page from the menu. On a phone, the foot bar holds the tools.", "Search in the top bar finds any event by place, person, outlet or word.", "The turning logo means a pull is running. Press it for Live activity.", "Refresh pulls the news now. It shows what it will download first."] },
-  { t: "The HUB", shot: "hub", need: "page:overview", items: ["HUB", "HUB: the CIP dashboard"],
+  { t: "The HUB", shot: "hub", video: "hub-arrange", need: "page:overview", items: ["HUB", "HUB: the CIP dashboard"],
     lead: "The HUB is the common picture: the brief, what is happening in your AO, and S2's reports, sectors and map on one dashboard.",
     how: ["Read the brief at the top, starting with its bottom line (BLUF).", "Check the AO status lights on the Shift Desk: red is alert, amber is watch, green is clear.", "Tap any count or light to see the reports behind it.", "Mark entries Seen, Acting or Done so every device knows."] },
-  { t: "War Room", shot: "warroom", need: "page:war", items: ["War Room", "Deployments", "Coming up"],
+  { t: "War Room", shot: "warroom", video: "war-theater", need: "page:war", items: ["War Room", "Deployments", "Coming up"],
     lead: "Every tracked conflict, each as a dashboard of its own: the situation, strikes, forces, close encounters, outages, the UN and PROSE.",
     how: ["Open a theater for its Situation Room.", "Tap any count to see each report it adds up, with its link.", "Manage theaters adds, edits or retires one."] },
   { t: "Commands", shot: "commands", need: "page:commands", items: ["Commands"],
@@ -646,7 +649,7 @@ const LEARN = [
   { t: "Editorial, Maps and Graphics", shot: "editorial", video: "editorial", need: "ab:editorial",
     lead: "The Create tools. Editorial lays your briefs and pages out as a publication, Maps draws maps of your own, and Graphics makes infographics. Each can go to a dossier, the Display or a PDF.",
     how: ["Open Editorial and pick the publication. Stories fill its slots as briefs come in.", "Tap a slot to add a story, a map, a graphic or a PROSE page.", "Nothing is sent until you press Update editorial or Send.", "Maps and Graphics save each piece to use again."] },
-  { t: "Studio", need: "ab:maps",
+  { t: "Studio", video: "studio-map", need: "ab:maps",
     lead: "Studio is where everything you make starts and opens: editorials, graphics, maps, PROSE pages and spreads. Every mode has the same frame, laid out like an illustration program.",
     how: ["Start new opens a mode's choices: Blank, its templates, and what Piquet holds today. A double-click starts blank.", "Open lists your recent work and everything Piquet holds, each marked with the mode it opens in.",
       "Ctrl+K anywhere finds and starts anything by name.", "In every mode: the menus along the top, the tools down the left, the panels on the right (Properties, Layers, Libraries), the help bar and status bar along the foot.",
@@ -674,10 +677,13 @@ const LEARN = [
   { t: "PROSE", shot: "prose", video: "prose", need: "page:library", items: ["PROSE Reports", "PROSE issue", "PROSE: Draft, Checked, Signed"],
     lead: "PROSE is Piquet's reference book. Weekly and monthly editions are drawn from the figures Piquet already holds, and every figure links its source.",
     how: ["The PROSE page opens on its Dashboard: the issue, its PIQB score and what holds it.", "Findings walks through what PIQB found, page by page.", "An issue is DRAFT until checked, and verified only once an editor signs it."] },
+  { t: "Run PIQB", video: "piqb", need: "page:library",
+    lead: "PIQB, the PROSE Issue Quality Benchmark, checks an issue before it goes out: every figure against its source.",
+    how: ["On the PROSE Dashboard, <b>Local PIQB</b> checks against the figures Piquet holds. No download.", "<b>Online PIQB</b> also reads each source page again, and shows its download first.", "<b>Watch PIQB</b> shows a run as it goes.", "9.5 or more with nothing blocking is ready for an editor's sign-off. Findings lists the rest."] },
   { t: "Devices and access", shot: "devices", need: "owner", items: ["Access key", "Devices", "Show on a screen", "A Home Assistant page", "Device access"],
     lead: "Everything about the devices that use this Piquet: who is on, who is asking to come in, their access, and screens and kiosks.",
     how: ["Approve or deny a device asking to come in.", "Give each device a profile. Owner can do everything.", "Show on a screen makes a kiosk link for a wall tablet."] },
-  { t: "Log and Tests", shot: "tests", need: "ab:log", items: ["Log", "Tests", "Force quit", "Progress line"],
+  { t: "Log and Tests", shot: "tests", video: "logs", need: "ab:log", items: ["Log", "Tests", "Force quit", "Progress line"],
     lead: "Log holds everything Piquet did and every failure. Tests records what a button did when something seems wrong, and runs Piquet's own checks.",
     how: ["Something failed? Look at the Log first.", "Turn test mode on, repeat the problem, then Copy the test for a bug report."] },
   { t: "Settings", shot: "settings", need: "ab:settings", items: ["Settings", "Find a setting", "Page settings"],
@@ -689,19 +695,22 @@ const LEARN = [
       "☆ Star an article, event, brief, report, handoff, trace, PROSE edition or issue, infographic or map to keep it for good. Press it again to unstar.",
       "Settings, Storage lists everything starred and how much room it takes. If your stars alone pass the limit you're told, and they still aren't touched.",
       "Purge now runs the purge straight away. Clean sweep deletes everything but your settings and dossiers, stars or not."] },
-  { t: "Free keys and tokens", need: "owner",
+  { t: "Free keys and tokens", video: "keys", need: "owner",
     lead: "Some sources need a free key or account: they give data a plain crawl can't. All of them are optional, and Piquet works without any.",
     how: ["Settings, Configuration, Crawling, Free keys lists each key with what it unlocks and step-by-step sign-up.", "Wars and forces: UCDP, ACLED, NASA FIRMS, Kaggle and DVIDS. Politics and records: api.data.gov, CourtListener, SAM.gov, SEC EDGAR, OpenSanctions.", "Paste the key, Save, then Test. Keys stay on this machine and go only to the service they belong to.", "Each key's budget is watched, so Piquet never goes past what the service allows."] },
-  { t: "AI agents and MCP", need: "owner",
+  { t: "AI agents and MCP", video: "mcp", need: "owner",
     lead: "You can let an AI agent you run (Claude Code, Codex and others) work in PROSE, Editorial, Maps and Graphics through Piquet's MCP server.",
     how: ["Make an agent key on Devices, Access, Agents, and pick what it may do.", "Run the server where the agent runs: <code>PIQUET_URL=http://127.0.0.1:8787 PIQUET_AGENT_KEY=pqa_… python3 -m piquet.mcp</code>.", "An agent never sends, signs, publishes, pulls or changes settings. What it makes is a draft or a proposal, and you decide.", "Revoke on Agents ends its access at once."] },
-  { t: "Chat bots", need: "owner",
+  { t: "Chat bots", video: "bots", need: "owner",
     lead: "A dossier can post to Discord or Telegram as well as to ntfy, through a bot of your own that Piquet runs.",
     how: ["Settings, Chat bots: add a bot with its token and link the chats it posts to.", "Pick the chats as a dossier's destination.", "Commands from the chat are off unless you turn them on."] },
-  { t: "A local LLM", need: "owner",
+  { t: "A local LLM", video: "llm", need: "owner",
     lead: "Piquet needs no AI. You can attach a model running on your own network (Ollama, for example Qwen) to help PIQB check PROSE claims.",
-    how: ["Install Ollama and pull a model, for example <code>ollama pull qwen2.5:7b</code>.", "Set it in config.local.json: <code>\"llm\": {\"on\": true, \"url\": \"http://127.0.0.1:11434\", \"model\": \"qwen2.5:7b\"}</code>.", "It only flags a possible paraphrase for a person to look at. It never decides a finding by itself.", "It stays on your network: Piquet never sends claims to an outside AI service."] },
-  { t: "Stop, update and back up", need: "owner",
+    how: ["Install Ollama and pull a model, for example <code>ollama pull qwen2.5:7b</code>.", "Settings, Configuration, Local LLM: tick Use a local model, press Test to list the models at its address, pick one and Save.", "It only flags a possible paraphrase for a person to look at. It never decides a finding by itself.", "It stays on your network: Piquet never sends claims to an outside AI service."] },
+  { t: "The Turnover Brief", video: "turnover",
+    lead: "Away 30 minutes or more, or woken from the sleep screen, Piquet opens the Turnover Brief: what happened while you were away.",
+    how: ["News, Piquet status, Network, Decisions and the Log, for the time you were away.", "Read or clear each item. Flash and Immediate need an acknowledgement.", "<b>Keep in side bar</b> puts it off. It opens again next time."] },
+  { t: "Stop, update and back up", video: "updates", need: "owner",
     lead: "Keeping Piquet running, and stopping it safely.",
     how: ["<b>Stop Piquet</b> (the power button) puts it on standby: nothing is pulled or pushed until Resume, through restarts and updates.", "<b>Update</b> at the foot of the menu installs a new version. If it won't start, the old one is put back.", "<code>intel.py backup</code> makes one zip of your settings and data. <code>restore</code> puts it back.", "<code>intel.py uninstall</code> takes out the service and keeps your data."] },
 ];

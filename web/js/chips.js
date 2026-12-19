@@ -1,4 +1,4 @@
-/* ----- No drop-downs (UI rework), on every page. Each <select> any page draws shows as a row of chips, or for a
+/* ----- No drop-downs, on every page. Each <select> any page draws shows as a row of chips, or for a
    long list as a search with its matches on show under it (no hidden list). The select itself stays in the page,
    hidden: a pick sets it and fires input and change as a real pick would, so every page's handlers work untouched,
    and code that sets .value or redraws the options is followed (the chips redraw with it).

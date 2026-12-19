@@ -18,7 +18,7 @@ from piquet.signals import sig_series, SIG_LABEL as _SIG_LABEL, SIGNALS  # noqa:
 from piquet.gfxpush import gp_snapshot, gp_actors, gp_began  # noqa: F401
 
 _SHARED = set(globals())
-# V7: a toll in the book is the deaths in the reports Piquet read, never a full count, and says so wherever it prints.
+# A toll in the book is the deaths in the reports Piquet read, never a full count, and says so wherever it prints.
 SIG_LABEL = dict(_SIG_LABEL, killed=("Killed in the reports Piquet read",) + tuple(_SIG_LABEL["killed"][1:]))
 
 # ================================================================ encyclopedia: editions and their store
@@ -546,7 +546,7 @@ def enc_toll(t, start, end):
               "an epidemic's or a disaster's toll" if not_war_toll(h) else \
               "an accident, not an attack" if mishap(h) else \
               "more than one event plausibly gives" if k > EVENT_CAP["killed"] or w > EVENT_CAP["wounded"] else ""
-        # The day its reports say it happened, not the day Piquet read it (F05: Oct. 29's dead read on 13 Nov).
+        # The day its reports say it happened, not the day Piquet read it (Oct. 29's dead read on 13 Nov).
         when = event_ts(dated, ts)
         if not why and not (start <= when < end):
             why = f"happened on {datetime.fromtimestamp(when, TZ):%a %-d %b}, outside the {'week' if end - start <= 8 * 86400 else 'period'}"
@@ -587,7 +587,7 @@ def enc_toll(t, start, end):
 
 def enc_unsc(t, start, end):
     """The Security Council's meetings in the week naming the theater's countries, each with its press release, and
-    (V4) the other theaters the same meeting names, so a line can say it is shared and no total counts it twice."""
+    the other theaters the same meeting names, so a line can say it is shared and no total counts it twice."""
     from piquet.signals import unsc_meetings  # imported when called: defined later
     a, b = datetime.fromtimestamp(start, TZ).date().isoformat(), datetime.fromtimestamp(end - 1, TZ).date().isoformat()
     try:

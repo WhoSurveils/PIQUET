@@ -1,4 +1,4 @@
-/* ----- Pages as dashboards (UI rework). A page is a grid of cards: 12 columns on a wide screen, 6 on a tablet,
+/* ----- Pages as dashboards. A page is a grid of cards: 12 columns on a wide screen, 6 on a tablet,
    one on a phone. Every card has the same head: its title, how fresh it is, how many sources it draws on, then a row of
    plain buttons (no menu). Each card carries data-arr, so Arrange hides, sizes and orders it like any other block,
    and a hidden card leaves a "Hidden: X · Show" chip at the page's foot (controls.js arrApply). */
@@ -37,7 +37,7 @@ document.addEventListener("click", e => {
   inp.value = Math.min(hi, Math.max(lo, (+inp.value || 0) + d)); inp.dispatchEvent(new Event("change", { bubbles: true }));
   b.parentNode.querySelectorAll("button").forEach(x => { const s = +x.dataset[Object.keys(x.dataset).find(y => y.endsWith("Step"))]; x.disabled = s < 0 ? +inp.value <= lo : +inp.value >= hi; });
 });
-// An older page's sections, each made a card (B2-B6): the html is split at its h2 headings; each heading's words are
+// An older page's sections, each made a card: the html is split at its h2 headings; each heading's words are
 // the card's title and a muted note beside them stays in its head. What comes before the first heading stays above the
 // grid. half names the titles that sit half width (side by side on a wide screen); key prefixes each card's Arrange key.
 function dashSections(html, { key = "", half = [], pre = [], widths = {} } = {}) {

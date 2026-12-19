@@ -946,7 +946,7 @@ def lay_tr_head(D, no):
     """Headline and figures: how an outlet changed its own headline, each title at the time Piquet first saw it, then the
     figures as the reports first gave them. Headlines of different outlets are never set against each other; an edition
     kept before this (which did) shows its figures only."""
-    chg, figs = (D.ed.get("head_changes") or [])[:3], [f for f in D.ed.get("figures") or [] if f.get("context")][:8]   # F17: never a figure without its words
+    chg, figs = (D.ed.get("head_changes") or [])[:3], [f for f in D.ed.get("figures") or [] if f.get("context")][:8]   # Never a figure without its words
     if not chg and len(figs) < 2:
         raise EncSkip("No outlet changed its headline, and fewer than two figures.")
 

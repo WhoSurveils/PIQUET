@@ -662,6 +662,7 @@ _TDB = {"lock": threading.Lock()}
 def tiles_db():
     import sqlite3
     c = db_connect(TILES_DB, timeout=30, check_same_thread=False)
+    c.execute("PRAGMA auto_vacuum=INCREMENTAL")   # takes hold only on a new, empty database (db_incremental)
     c.execute("CREATE TABLE IF NOT EXISTS tiles(k TEXT PRIMARY KEY, data BLOB, ct TEXT, at REAL, seen REAL)")
     c.execute("CREATE TABLE IF NOT EXISTS packs(id TEXT PRIMARY KEY, data TEXT)")
     c.execute("CREATE TABLE IF NOT EXISTS pack_tiles(pack TEXT, k TEXT, PRIMARY KEY(pack, k))")
@@ -956,8 +957,7 @@ def off_remove(pid):
         c.execute("DELETE FROM packs WHERE id=?", (pid,))
         c.execute("DELETE FROM pack_tiles WHERE pack=?", (pid,))
         c.execute("DELETE FROM tiles WHERE k NOT LIKE 'url:%' AND k NOT IN (SELECT k FROM pack_tiles) AND seen < ?", (time.time() - 86400,))
-        c.commit()
-        c.execute("VACUUM")
+        db_compact(c)
         c.close()
     return off_list()
 

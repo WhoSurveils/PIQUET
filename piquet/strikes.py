@@ -735,7 +735,7 @@ def date_ord(day):
 
 
 def strike_obs_official(t, lo, off):
-    """The official series' rows for a theater as salvo observations, a night each (K4 fills the series)."""
+    """The official series' rows for a theater as salvo observations, a night each."""
     with STRIKE_LOCK:
         rows = strikes_tables().execute("SELECT night, src, kind, SUM(launched), SUM(downed), MIN(t0), COUNT(*) FROM strike_off WHERE theater=? AND t1>=? "
                                         "GROUP BY night, src, kind", (t["id"], lo)).fetchall()
@@ -760,7 +760,7 @@ def strike_obs_official(t, lo, off):
             for (night, src), cl in by.items()]
 
 
-STRIKE_OFFICIAL = {}             # the official series by id: {"label", "url"} (K4)
+STRIKE_OFFICIAL = {}             # the official series by id: {"label", "url"}
 
 
 def strikes_rebuild(only=None):

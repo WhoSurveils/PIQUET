@@ -6,7 +6,7 @@
 #
 #   tools/build-appimage.sh [repository URL] [--appdir-only]
 #
-# The repository defaults to this copy's origin. appimagetool (https://github.com/AppImage/appimagetool/releases)
+# The repository defaults to Piquet's public one, so a build made from any copy fetches the public code. appimagetool (https://github.com/AppImage/appimagetool/releases)
 # must be on PATH to pack the AppImage; --appdir-only stops after making build/Piquet.AppDir.
 set -eu
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -19,7 +19,7 @@ for a in "$@"; do
     *) REPO="$a" ;;
   esac
 done
-[ -n "$REPO" ] || REPO="$(git -C "$ROOT" remote get-url origin 2>/dev/null || true)"
+[ -n "$REPO" ] || REPO="https://github.com/WhoSurveils/PIQUET.git"
 case "$REPO" in
   https://*|http://*|git@*|ssh://*) ;;
   *) echo "Give the repository's address: tools/build-appimage.sh https://github.com/you/piquet.git" >&2; exit 1 ;;

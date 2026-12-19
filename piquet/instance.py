@@ -486,13 +486,13 @@ def _platform_pack(pid):
         manual += [("battery", "On battery and after sign-out/sign-in the task still runs Piquet with no window")]
     if pid == "mac":
         manual += [("login", "After a log out and log in the launch agent starts Piquet again")]
-    return {"id": f"platform-{pid}", "title": f"Platform: {PLATFORMS[pid]}", "plans": ["master-completion-roadmap.md"], "family": None,
+    return {"id": f"platform-{pid}", "title": f"Platform: {PLATFORMS[pid]}", "family": None,
             "rollback": "python3 intel.py uninstall-service takes the service out; a reinstall keeps the previous definition until the new one starts.",
             "auto": [(i, l, _here(pid, f)) for i, l, f in auto], "live": [], "manual": manual}
 
 
 INSTANCE_PACKS = [_platform_pack(p) for p in PLATFORMS] + [
-    {"id": "instance", "title": "This instance: network, sources, code map, clean start", "plans": ["master-completion-roadmap.md"], "family": None,
+    {"id": "instance", "title": "This instance: network, sources, code map, clean start", "family": None,
      "rollback": "Nothing here changes data; backups are made with python3 intel.py backup.",
      "auto": [("net", "Network log covers all outside traffic", chk_net_coverage),
               ("inventory", "Outside services table lists every site", chk_inventory),

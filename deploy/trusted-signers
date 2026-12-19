@@ -5,11 +5,13 @@
 #
 # With a key here, a machine running Piquet installs an update only when its newest commit is
 # signed by one of these keys. Anything else is held, and the System page says why.
-# With no keys here (as now), updates are installed without that check, and the System page
+# With no keys here, updates are installed without that check, and the System page
 # says they are not verified.
 #
 # Machines read this list from the version they already run, never from the download, so an
 # update cannot add its own signer. To change the list, publish the new one in a commit signed
 # by a key already on it.
 #
-# Running your own fork? Put your own key here (README, Signed updates), or leave it empty.
+# Running your own fork? Put your own key here (docs/SIGNING.md), or leave it empty.
+
+piquet ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIYb9cybl0rzMY4esYKL/czx8HVcEKl/IDhgKmhel96i piquet signing

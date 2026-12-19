@@ -591,3 +591,45 @@ def earliest_label(origin_kind, credited=False):
     if credited or origin_kind == "credited":
         return "Credited origin"
     return "Earliest found"
+
+
+def llm_view(cfg=None):
+    """The local model as Settings, Local LLM shows it: on, address and model."""
+    c = cfg if cfg is not None else (_cfg().get("llm") or {})
+    return {"on": bool(c.get("on")), "url": c.get("url") or "http://127.0.0.1:11434", "model": c.get("model") or ""}
+
+
+def llm_clean(b):
+    """A Local LLM setting from the page, checked: an http(s) address and a model name."""
+    url = str(b.get("url") or "http://127.0.0.1:11434").strip().rstrip("/")
+    if not re.match(r"^https?://[^\s/]+(:\d+)?(/\S*)?$", url):
+        raise ValueError("The address must start with http:// or https://")
+    model = str(b.get("model") or "").strip()[:80]
+    if model and not re.match(r"^[\w.:/@+-]+$", model):
+        raise ValueError("That model name has characters Ollama doesn't use")
+    on = bool(b.get("on"))
+    if on and not model:
+        raise ValueError("Pick a model first")
+    return {"on": on, "url": url, "model": model}
+
+
+def llm_test(b, get=None):
+    """Asks the address for its models (Ollama's /api/tags): {"ok", "models"} or {"ok": False, "error"}."""
+    c = llm_clean(dict(b, on=False))
+    try:
+        if get:
+            d = get(c["url"] + "/api/tags")
+        else:
+            from urllib.request import Request
+            from piquet.core import logged_call
+            raw, _ = logged_call(Request(c["url"] + "/api/tags"), 10, limit=500_000, feat="other")
+            d = json.loads(raw.decode("utf-8", "replace"))
+    except Exception as e:
+        return {"ok": False, "error": f"No answer from {c['url']}: {str(e)[:160]}"}
+    models = sorted(m.get("name") for m in (d or {}).get("models") or [] if m.get("name"))
+    return {"ok": True, "models": models}
+
+
+def _cfg():
+    from piquet.core import CFG
+    return CFG

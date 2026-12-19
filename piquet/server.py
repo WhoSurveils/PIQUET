@@ -1606,6 +1606,9 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200, dict(v, forms=entity_forms())) if v else self.send(404, {"error": "No such profile"})
         if p == "/api/keys":
             return self.send(200, {"keys": free_keys_view()})
+        if p == "/api/llm":
+            from piquet.prosetrace import llm_view
+            return self.send(200, llm_view())
         if p == "/api/keys/ready":
             return self.send(200, {"tokens": tokens_ready()})
         if p == "/api/keys/acled":
@@ -2974,6 +2977,16 @@ class Handler(BaseHTTPRequestHandler):
             entity_delete(g("id"))
             es_drop("p:" + str(g("id") or ""))
             return self.send(200, {"ok": True})
+        if u.path in ("/api/llm", "/api/llm/test"):
+            from piquet.prosetrace import llm_clean, llm_test, llm_view
+            try:
+                if u.path == "/api/llm/test":
+                    return self.send(200, llm_test(self.body()))
+                local_cfg_set(llm=llm_clean(self.body()))
+                record("settings", "llm", "ok", "Local LLM " + ("on: " + CFG["llm"]["model"] if CFG["llm"]["on"] else "off"))
+                return self.send(200, llm_view())
+            except ValueError as e:
+                return self.send(400, {"error": str(e)})
         if u.path == "/api/keys":
             try:
                 return self.send(200, {"keys": free_keys_save(self.body())})
@@ -3785,6 +3798,9 @@ def server_prep():
     if threading.current_thread() is threading.main_thread():      # the app's first run starts it from the window's thread
         signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
     db_raise_file_limit()
+    from piquet.mapstudio import TILES_DB  # imported when called: defined later
+    for path in (DB_PATH, FP_PATH, TILES_DB):
+        db_incremental(path)
     db_sweeper()
     try:
         desktop_launchers()

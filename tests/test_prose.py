@@ -45,8 +45,8 @@ def mini_pdf(extra_catalog=b""):
     return b"".join(out)
 
 
-class F0MachineReadable(unittest.TestCase):
-    """F0: the machine-readable issue: text with coordinates, claims, maps as GeoJSON, attached to the PDF."""
+class MachineReadable(unittest.TestCase):
+    """The machine-readable issue: text with coordinates, claims, maps as GeoJSON, attached to the PDF."""
 
     def test_texts_follow_nested_svg_scaling(self):
         svg = ('<svg viewBox="0 0 900 1200"><text x="10" y="20" font-size="12">Plain 1,234</text>'
@@ -157,7 +157,7 @@ class F0MachineReadable(unittest.TestCase):
 import piquet.prosetrace as tr
 
 
-class R10Traceability(unittest.TestCase):
+class Traceability(unittest.TestCase):
     """a claim checked against a kept copy of its source without AI; corroboration only across lineages."""
 
     SRC = ("Russia increased its military spending by 5.9 per cent in 2025 to an estimated $190 billion. "
@@ -291,7 +291,7 @@ def ev(head, lede="", pub=None, level="IMMEDIATE", why=(), countries=(), cats=No
             "first_seen": pub, "members": [{"title": head, "lede": lede, "published": pub, "url": "https://x.example/a"}]}
 
 
-class R1TimePlaceWeight(unittest.TestCase):
+class TimePlaceWeight(unittest.TestCase):
     """occurrence apart from publication; week by occurrence; place where it happened; weight by consequence."""
     START = _dt(2026, 11, 16, 0, 0, tzinfo=EST).timestamp()
     END = _dt(2026, 11, 23, 0, 0, tzinfo=EST).timestamp()
@@ -362,7 +362,7 @@ class R1TimePlaceWeight(unittest.TestCase):
 import piquet.proseforce as pf
 
 
-class R2Personnel(unittest.TestCase):
+class Personnel(unittest.TestCase):
     """a troop figure's status from its sentence; bounds only flag; duplicates collapse; U.S. parts named."""
     WARS = [{"countries": ["Ukraine", "Russia"]}]
 
@@ -431,7 +431,7 @@ class R2Personnel(unittest.TestCase):
 import piquet.proseagg as pa
 
 
-class R3FullPopulation(unittest.TestCase):
+class FullPopulation(unittest.TestCase):
     """totals over the whole population before any top-N; missing is not zero; overlapping groups never summed."""
     ROWS = [{"donor": f"D{i}", "committed": 100 - i, "given": 50 - i / 2} for i in range(30)]
 
@@ -484,7 +484,7 @@ class R3FullPopulation(unittest.TestCase):
 import piquet.prosearms as pz
 
 
-class R4ArmsRecipients(unittest.TestCase):
+class ArmsRecipients(unittest.TestCase):
     """recipients as recorded, their kind, conflict relevance; a non-party state never stands in for an armed group."""
     LEB = {"id": "israel-lebanon", "arms_pair": ["Israel", "Lebanon"], "countries": ["Lebanon"],
            "parties": [{"name": "Israel", "kind": "state"}, {"name": "Hezbollah", "kind": "nonstate", "sipri": "Hezbollah (Lebanon)"}]}
@@ -536,7 +536,7 @@ class R4ArmsRecipients(unittest.TestCase):
 import piquet.proseioda as pio
 
 
-class R5IodaClasses(unittest.TestCase):
+class IodaClasses(unittest.TestCase):
     """alerts are alerts; a correlated set across unrelated countries is a suspected artifact, never outages."""
     T0 = 1_800_000_000
 
@@ -600,7 +600,7 @@ class R5IodaClasses(unittest.TestCase):
 import piquet.prosetrace as ptr
 
 
-class R6MediaLineage(unittest.TestCase):
+class MediaLineage(unittest.TestCase):
     """boilerplate stripped before figures; units kept; wire copy is one lineage; earliest found is not origin; aliases merged."""
     STORY = set(ptr.key_terms("Trump Xi Putin summit Shenzhen talks"))
 
@@ -663,7 +663,7 @@ class R6MediaLineage(unittest.TestCase):
 import piquet.prosecarto as pcar
 
 
-class R9Cartography(unittest.TestCase):
+class Cartography(unittest.TestCase):
     """maps checked from their data: frame and extent, collisions, place distance, disputed notes, legends."""
 
     def mp(self, feats, labels=(), bounds=(20, 40, 50, 60), legend=()):
@@ -748,7 +748,7 @@ class R9Cartography(unittest.TestCase):
 import piquet.proseedit as ped
 
 
-class R7R12TermsStructureBluf(unittest.TestCase):
+class TermsStructureBluf(unittest.TestCase):
     """lexicon, plurals, no zero-page or promised-absent sections, no empty dividers. BLUF from developments."""
 
     def rules(self, t):
@@ -822,7 +822,7 @@ class R7R12TermsStructureBluf(unittest.TestCase):
 import piquet.prosepre as ppf
 
 
-class R11Preflight(unittest.TestCase):
+class Preflight(unittest.TestCase):
     """preflight on the printed issue: a clean page passes; each defect is found."""
     W, H = 1000, 1300
 
@@ -872,7 +872,7 @@ class R11Preflight(unittest.TestCase):
         self.assertIn("pdf-page-count", {c["check"] for c in ppf.preflight(issue, self.W, self.H, .75, pdf)})
         self.assertNotIn("pdf-page-count", {c["check"] for c in ppf.preflight(dict(issue, page_count=1), self.W, self.H, .75, pdf)})
 
-class R13Piqb(unittest.TestCase):
+class Piqb(unittest.TestCase):
     """PIQB scores the PDF from its attached issue.json alone, no AI by default; builds kept; Wormhole held."""
 
     def issue(self, claims, checks=(), preflight=(), pages=None):
@@ -889,7 +889,7 @@ class R13Piqb(unittest.TestCase):
         page = "About 10,000 U.S. troops are stationed in Poland, the ministry said."
         s, rows = E.assess(self.pdf(self.issue([c])), fetch=lambda u: page)
         got = {r["id"]: r["verdict"] for r in rows}
-        # D2: the match alone is a candidate (QUALIFIED); the link that holds it is verified provenance.
+        # The match alone is a candidate (QUALIFIED); the link that holds it is verified provenance.
         self.assertEqual((got["C0001"], got["C0001-S"]), ("QUALIFIED", "VERIFIED"))
         # An editor's sourced verification, carried in the issue, makes it VERIFIED; so does the local LLM agreeing.
         iss = dict(self.issue([c]), verifications=[{"claim_id": "p1-s1", "source": "https://gov.example.pl/a", "editor": "A. Editor"}])
@@ -906,8 +906,8 @@ class R13Piqb(unittest.TestCase):
         iss = dict(self.issue([c]), verifications=[{"claim_id": "p1-s1", "source": "", "editor": "x"}])
         self.assertEqual({r["id"]: r["verdict"] for r in E.assess(self.pdf(iss), fetch=lambda u: page)[1]}["C0001"], "QUALIFIED")
 
-    def test_d1_exact_match_on_a_full_page_verifies_without_an_editor(self):
-        # D1 (2026-12-07): the exact value and unit, a spelled-out count or one craft named singly, beside the figure's
+    def test_exact_match_on_a_full_page_verifies_without_an_editor(self):
+        # the exact value and unit, a spelled-out count or one craft named singly, beside the figure's
         # words on a page read in full, is VERIFIED; a teaser, a looser match or an archived copy older than the figure stays QUALIFIED.
         import piqb.engine as E
         filler = " The ministry's statement went on to describe the exercises, the units taking part and the training areas used." * 4
@@ -917,7 +917,7 @@ class R13Piqb(unittest.TestCase):
         c = {"id": "p1-s1", "page": 1, "figure": "U.S. troops in Poland", "value": "10,000", "source": "Poland MoD", "url": "https://gov.example.pl/a"}
         r = verdict(c, "About 10,000 U.S. troops are stationed in Poland, the ministry said." + filler)
         self.assertEqual(r["verdict"], "VERIFIED")
-        self.assertIn("D1", r["evidence"])
+        self.assertIn("confirmed without an editor", r["evidence"])
         two = {"id": "p1-s2", "page": 1, "figure": "2026-12-02: Russian Su-24 aircraft near Estonia", "value": "2", "source": "Estonia MoD", "url": "https://news.example.org/b"}
         self.assertEqual(verdict(two, "Two Russian Su-24 aircraft flew near Estonia on 2 December, the defence forces said." + filler)["verdict"], "VERIFIED")
         self.assertEqual(verdict(c, "About 10,000 U.S. troops are stationed in Poland, the ministry said.")["verdict"], "QUALIFIED")   # a teaser
@@ -1037,7 +1037,10 @@ class R13Piqb(unittest.TestCase):
         with self.assertRaises(ValueError):
             intel.issue_signoff(st["id"], intel.device_access("host"))          # a held build cannot be approved
         self.assertEqual(intel.lib_build_status()["id"], st["id"])
-        with mock.patch.object(intel, "lib_pdf", return_value=(pdf, 1)), mock.patch.dict(intel.LIB_PRE, {"build": st}):
+        PI = sys.modules["piquet.proseissue"]
+        mine = lambda n=500, _all=PI.builds_list: [b for b in _all(n) if b["id"] == st["id"]]   # signed builds other tests keep stay out
+        with mock.patch.object(intel, "lib_pdf", return_value=(pdf, 1)), mock.patch.dict(intel.LIB_PRE, {"build": st}), \
+                mock.patch.object(PI, "builds_list", mine):
             with self.assertRaises(ValueError) as cm:
                 intel.lib_send([], "wormhole")
             self.assertIn("No signed issue", str(cm.exception))
@@ -1069,7 +1072,7 @@ def make_build(status="READY FOR SIGN-OFF", score=9.8, decision="RECOMMEND RELEA
     return bid
 
 
-class R14aIdentityStatesAudit(unittest.TestCase):
+class IdentityStatesAudit(unittest.TestCase):
     def setUp(self):
         keep = intel.kv_get("prose_editors")
         self.addCleanup(lambda: intel.kv_set("prose_editors", keep or {}))
@@ -1144,7 +1147,7 @@ class R14aIdentityStatesAudit(unittest.TestCase):
         with self.assertRaises(ValueError):
             intel.build_move(bid, "SENT")
 
-    def test_r13_builds_read_with_r14_states(self):
+    def test_builds_read_with_states(self):
         for old, new in (("FAILED", "EDITOR REVIEW"), ("AWAITING SIGN-OFF", "READY FOR SIGN-OFF"), ("APPROVED", "APPROVED / SIGNED")):
             bid = make_build(status=old)
             self.assertEqual(intel.build_read(bid)["status"], new)
@@ -1157,7 +1160,7 @@ def frow(i, page, claim, verdict="UNSUPPORTED", risk="major", domain="number"):
     return {"id": i, "page": page, "claim": claim, "verdict": verdict, "risk": risk, "domain": domain, "evidence": "e", "urls": [], "printed_source": "AP"}
 
 
-class R14bFindings(unittest.TestCase):
+class Findings(unittest.TestCase):
     def setUp(self):
         keep = intel.kv_get("prose_editors")
         self.addCleanup(lambda: intel.kv_set("prose_editors", keep or {}))
@@ -1280,7 +1283,7 @@ PAGE_SVG = ('<svg viewBox="0 0 900 1200" width="900" height="1200"><metadata id=
             '<rect x="10" y="10" width="50" height="20" fill="#336699"/><a href="https://x.example"><text x="5" y="5">Link</text></a></g></svg>')
 
 
-class R14cEditor(unittest.TestCase):
+class Editor(unittest.TestCase):
     def setUp(self):
         keep = intel.kv_get("prose_editors")
         self.addCleanup(lambda: intel.kv_set("prose_editors", keep or {}))
@@ -1356,11 +1359,11 @@ class R14cEditor(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "superseded"):
             intel.issue_edit(old, 1, self.el("rect"), "fill", "red", acc=self.host)
         bare = make_build(status="EDITOR REVIEW")
-        with self.assertRaisesRegex(LookupError, "before R14"):
+        with self.assertRaisesRegex(LookupError, "an older build"):
             intel.draft_page_svg(bare, 1)
 
 
-class R14dReassess(unittest.TestCase):
+class Reassess(unittest.TestCase):
     def setUp(self):
         keep = intel.kv_get("prose_editors")
         self.addCleanup(lambda: intel.kv_set("prose_editors", keep or {}))
@@ -1427,7 +1430,7 @@ TITLE_SVG = ('<svg viewBox="0 0 900 1200" width="900" height="1200"><text x="90"
              '<text x="90" y="660" font-size="18">Every page this Piquet instance has drawn.</text></svg>')
 
 
-class R14eSignedRelease(unittest.TestCase):
+class SignedRelease(unittest.TestCase):
     def setUp(self):
         keep = intel.kv_get("prose_editors")
         self.addCleanup(lambda: intel.kv_set("prose_editors", keep or {}))
@@ -1843,7 +1846,7 @@ class InternalChecks20261127(unittest.TestCase):
             self.assertEqual(E.default_fetch("https://docs.un.org/en/A/1").archived, "2025-10-01")
             self.assertFalse(any(u.startswith("https://docs.un.org") for u in asked))        # never the refusing site itself
             asked.clear()
-            self.assertEqual(E.default_fetch("https://www.militarytimes.com/x").archived, "2025-10-01")   # its archive copy (user, 2026-12-06)
+            self.assertEqual(E.default_fetch("https://www.militarytimes.com/x").archived, "2025-10-01")   # its archive copy
             self.assertFalse(any("militarytimes.com/x" in u and "archive.org" not in u for u in asked))  # never the site itself
             asked.clear()
             self.assertIsNone(E.default_fetch("https://www.acleddata.com/x"))               # headlines only: not even an archive copy
@@ -1853,7 +1856,7 @@ class InternalChecks20261127(unittest.TestCase):
         self.assertIn("Internet Archive's copy of 2025-10-01", rows[0]["evidence"])
 
 
-class PiqbRefineP1P3(unittest.TestCase):
+class PiqbFindingElements(unittest.TestCase):
     def setUp(self):
         keep = intel.kv_get("prose_editors")
         self.addCleanup(lambda: intel.kv_set("prose_editors", keep or {}))
@@ -1900,7 +1903,7 @@ class PiqbRefineP1P3(unittest.TestCase):
         self.assertEqual(intel.issue_verifications(bid), [])                     # the newest decision stands
 
 
-class PiqbRefineP4(unittest.TestCase):
+class PiqbSemanticEdits(unittest.TestCase):
     def setUp(self):
         keep = intel.kv_get("prose_editors")
         self.addCleanup(lambda: intel.kv_set("prose_editors", keep or {}))
@@ -2074,7 +2077,7 @@ class EditReassessSign(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "No signed issue"):
             intel.signed_for(tok, "screen")
 
-class PiqbRefineP5(unittest.TestCase):
+class PiqbAuditTrail(unittest.TestCase):
     def setUp(self):
         keep = intel.kv_get("prose_editors")
         self.addCleanup(lambda: intel.kv_set("prose_editors", keep or {}))
@@ -2108,7 +2111,7 @@ class PiqbRefineP5(unittest.TestCase):
             intel.signed_for(["e~zz-p5"], "screen")
 
 
-class PiqbRefineP6(unittest.TestCase):
+class PiqbIssueDiff(unittest.TestCase):
     def test_moved_changed_improved_worsened_and_lost_are_told_apart(self):
         t = lambda cid: {"claim_id": cid}
         a = make_build(status="EDITOR REVIEW", score=5, decision="HOLD", rows=[
@@ -2155,7 +2158,7 @@ def text_pdf(lines, form_line=None):
     return out + b"trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n" % (len(objs) + 1, x)
 
 
-class PiqbRefineP7(unittest.TestCase):
+class PiqbPdfRead(unittest.TestCase):
     def test_the_pdf_text_is_read_with_its_place_and_forms(self):
         from piqb.pdftext import pdf_pages, page_words
         pages = pdf_pages(text_pdf(["Troops 79,863", "Spending $954.4 bn"], form_line="Drawn by Piquet"))
@@ -2249,7 +2252,7 @@ class FeedsAndPiquetFigures(unittest.TestCase):
 
 class ProsePageOverrideAndDraft(unittest.TestCase):
     """2026-12-01: on the PROSE page the Owner may sign over PIQB's hold with a reason, or send an issue as a DRAFT."""
-    setUp, printed = R14eSignedRelease.setUp, R14eSignedRelease.printed
+    setUp, printed = SignedRelease.setUp, SignedRelease.printed
 
     def test_override_signs_a_held_issue_and_says_so(self):
         held = make_build(status="EDITOR REVIEW", score=6.1, decision="HOLD", pages=self.pages)
@@ -3680,7 +3683,7 @@ class CarriedVerifications(unittest.TestCase):
         self.assertEqual(ec_src_rows(dict(r, source="news"))[0][2], "U.S. European Command")
 
 
-class PiqbReadsDec6(unittest.TestCase):
+class PiqbReads(unittest.TestCase):
     """2026-12-06 issue: PIQB misreads found by hand, and the PROSE faults behind its true findings."""
 
     def test_split_thousands_and_figure_labels(self):
@@ -3928,7 +3931,7 @@ class PiqbEncounterReads(unittest.TestCase):
         self.assertTrue(E.is_shell("��}�r�H��o;��F�q[" * 30))
 
 
-class EditorActionsDec13(unittest.TestCase):
+class EditorActions(unittest.TestCase):
     """The four claims issue 20261213-182601 held for an editor, and Piquet's own figures counted again."""
 
     def test_baseline_year_does_not_date_the_figure(self):

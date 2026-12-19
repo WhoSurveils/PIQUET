@@ -7,7 +7,7 @@
 #
 #   tools/mac/build-app.sh [repository URL] [--app-only]
 #
-# The repository defaults to this copy's origin. Run on a Mac: iconutil makes the icon and hdiutil the .dmg
+# The repository defaults to Piquet's public one, so a build made from any copy fetches the public code. Run on a Mac: iconutil makes the icon and hdiutil the .dmg
 # (--app-only stops after build/Piquet.app, and anywhere else the icon is left out). The app is unsigned, so the
 # first open is right-click, Open.
 set -eu
@@ -21,7 +21,7 @@ for a in "$@"; do
     *) REPO="$a" ;;
   esac
 done
-[ -n "$REPO" ] || REPO="$(git -C "$ROOT" remote get-url origin 2>/dev/null || true)"
+[ -n "$REPO" ] || REPO="https://github.com/WhoSurveils/PIQUET.git"
 case "$REPO" in
   https://*|http://*|git@*|ssh://*) ;;
   *) echo "Give the repository's address: tools/mac/build-app.sh https://github.com/you/piquet.git" >&2; exit 1 ;;

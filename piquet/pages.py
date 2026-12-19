@@ -862,7 +862,7 @@ def traffic_cycle():
 # A news search lists the local TV stations, papers and public radio covering the reader's
 # city, state and AO places: headline, outlet, time and link. The reader's statehouse newsroom
 # is read too. Every AO event goes in the brief's AO section, whatever the bar.
-# The search is Bing News since 2026-11-29: Bing News's robots.txt refuses its feeds (/rss), and Google's terms
+# The search is Bing News: Google News's robots.txt refuses its feeds (/rss), and Google's terms
 # bar automated reads against robots.txt. Bing's feed is not refused (personal, non-commercial use).
 
 
@@ -927,7 +927,7 @@ BING_FAN, BING_GAP = 12, 1.0    # plain searches one OR search may become, and t
 
 def bing_queries(q, fan=BING_FAN):
     """(searches, checks, nots): a search written with ORs and brackets, as Piquet writes them for every service,
-    made into plain searches Bing answers (2026-12-01: its feed answers nothing for OR, and | or a lower-case or
+    made into plain searches Bing answers (its feed answers nothing for OR, and | or a lower-case or
     reads as AND). One search for each choice of the OR group with the most choices, or for each combination when
     there are no more than fan of them; the words outside any OR go in every one. checks: the other OR groups, one
     of whose words a report's headline or summary must carry; nots: words (from -word) none may carry."""
@@ -993,8 +993,8 @@ def bing_queries(q, fan=BING_FAN):
 
 
 def gnews_resolve(u):
-    """The outlet's own address behind a search link. Bing's links are the outlet's own; an old Bing News link
-    kept from before 2026-11-29 is not followed (its robots.txt refuses), so it gives ""."""
+    """The outlet's own address behind a search link. Bing's links are the outlet's own; an old Google News link
+    kept by an older version is not followed (its robots.txt refuses), so it gives ""."""
     return "" if "news.google.com" in (u or "") else u
 
 

@@ -456,7 +456,7 @@ class Gdelt(unittest.TestCase):
         intel.pull_check()
 
 
-class GdeltBrokerG2(unittest.TestCase):
+class GdeltBroker(unittest.TestCase):
     """: packed query families, saturated windows split, one request for callers asking the same thing."""
 
     def test_terms_are_packed_into_valid_families(self):
@@ -1405,8 +1405,8 @@ class UnscAndIodaPages(unittest.TestCase):
             self.assertLessEqual(x_ + r_, intel.EP_W)
 
 
-class NewsForcesC3C4(unittest.TestCase):
-    # C3/C4: U.S. carriers the news names are listed as reported; stranded seafarers are not a force; kept rows misread
+class NewsForces(unittest.TestCase):
+    # U.S. carriers the news names are listed as reported; stranded seafarers are not a force; kept rows misread
     # before a rules change are read again at once.
     def test_named_carriers_and_misreads(self):
         r = {"id": "e1", "countries": ["Iran"], "regions": ["Middle East"], "categories": {"military": 1}, "last_seen": 0,
@@ -6100,7 +6100,7 @@ class Deployments(unittest.TestCase):
         self.assertFalse(hasattr(intel, "handoff_attachment"))
 
     def test_dmdc_totals_conus_and_oconus(self):
-        """K7: the U.S. forces' own totals by service, and CONUS (48 states and DC) apart from Alaska and Hawaii, the
+        """The U.S. forces' own totals by service, and CONUS (48 states and DC) apart from Alaska and Hawaii, the
         territories, mail addresses and abroad, adding up to the sheet's grand total."""
         H = {"C": "ARMY", "D": "NAVY", "E": "TOTAL", "F": "ARMY NATIONAL GUARD", "G": "TOTAL", "H": "ARMY", "I": "TOTAL"}
         row = lambda a, b, act, gd, cv: {**({"A": a} if a else {}), **({"B": b} if b else {}), "C": act, "D": 0, "E": act, "F": gd, "G": gd, "H": cv, "I": cv, "J": act + gd + cv}
@@ -11189,7 +11189,7 @@ class AuditQuarantine(unittest.TestCase):
         self.assertEqual(len([p for p in intel.enc_withhold_pages(ed)["pages"] if p["on"]]), 4)
 
     def test_a_place_word_never_pulls_in_another_theaters_story(self):
-        # F01: "gangs" put a Zamfara, Nigeria clash and its 50 dead under Haiti.
+        # "gangs" put a Zamfara, Nigeria clash and its 50 dead under Haiti.
         import json as _j
         th = _j.load(open(os.path.join(HERE, "conflicts.json"), encoding="utf-8"))["theaters"]
         for t in th:
@@ -11213,17 +11213,17 @@ class AuditQuarantine(unittest.TestCase):
         def total(evs):
             incs = intel.toll_incidents(evs)
             return len(incs), intel.toll_sum(incs, "killed"), intel.toll_sum(incs, "wounded")
-        # F02: one Zamfara clash, two outlets, 50 and 50: one incident of 50, not 100.
+        # One Zamfara clash, two outlets, 50 and 50: one incident of 50, not 100.
         self.assertEqual(total([E("a", 0, 50, 0, "Clashes between gangs, vigilantes kill over 50 in Zamfara - Report"),
                                 E("b", 5 * 3600, 50, 0, "Nigeria Village Clash Reportedly Kills 50+. Residents of Zoma village in Zamfara say a gunfight killed over 50 people")]),
                          (1, [50, 50], [0, 0]))
-        # F03: one Libyan gas-plant blast, 1 killed and 4 hurt, told twice: 4 hurt, not 8.
+        # One Libyan gas-plant blast, 1 killed and 4 hurt, told twice: 4 hurt, not 8.
         self.assertEqual(total([E("l1", 0, 1, 4, "One worker killed, four injured as fire triggers explosion at Libyan gas complex"),
                                 E("l2", 3600, 1, 4, "1 killed, 4 injured in explosion at Libya's Marsa Brega gas complex")]), (1, [1, 1], [4, 4]))
-        # F04: 49 then 44 for one wave of ADF raids in Ituri: a range, not 93.
+        # 49 then 44 for one wave of ADF raids in Ituri: a range, not 93.
         self.assertEqual(total([E("c1", 0, 49, 0, "ADF rebels kill 49 in Mambasa territory, Ituri"),
                                 E("c2", D, 44, 0, "IS-linked fighters kill 44 civilians in Ebola-hit DR Congo's Ituri")]), (1, [44, 49], [0, 0]))
-        # F06: two same-day two-death firefights, nothing named in common: a possible copy, 2 to 4.
+        # Two same-day two-death firefights, nothing named in common: a possible copy, 2 to 4.
         self.assertEqual(total([E("m1", 0, 2, 0, "Two dead after armed confrontation"),
                                 E("m2", 7200, 2, 0, "2 dead after gunfight breaks out in western Mexico")]), (1, [2, 4], [0, 0]))
         # Two places, same toll, same day: two incidents.
@@ -11234,7 +11234,7 @@ class AuditQuarantine(unittest.TestCase):
     def test_the_day_it_happened_not_the_day_it_was_read(self):
         pub = intel.datetime(2026, 11, 13, 17, 10, tzinfo=intel.TZ).timestamp()
         d = lambda t: str(intel.event_day(t, pub))
-        # F05: Border Report, 13 Nov: the six were killed on Oct. 29.
+        # Border Report, 13 Nov: the six were killed on Oct. 29.
         self.assertEqual(d("The girl, who held dual U.S. and Mexican citizenship, was among six people killed Oct. 29 during a security operation"), "2026-10-29")
         self.assertEqual(d("Gunmen killed 12 people on Tuesday in Zamfara."), "2026-11-10")
         self.assertEqual(d("A drone strike killed 3 yesterday."), "2026-11-12")
@@ -11244,18 +11244,18 @@ class AuditQuarantine(unittest.TestCase):
         self.assertEqual(intel.event_ts([("Six people killed in Matamoros", pub)], pub), pub)
 
     def test_a_threat_is_no_strike_and_a_name_is_no_town(self):
-        # F07: deliberation and warnings mapped as strikes.
+        # Deliberation and warnings mapped as strikes.
         self.assertFalse(intel.incident_ok("Trump weighs holding off on new Iran strikes unless Tehran provokes US"))
         self.assertFalse(intel.incident_ok("IRGC chief Ahmad Vahidi warns US of 'devastating and painful strikes' over military action"))
         self.assertTrue(intel.incident_ok("Israeli strike hits Isfahan air base"))
         self.assertTrue(intel.incident_ok("Drone strike kills 3 in Kharkiv as Zelensky warns of more"))   # done, whatever else it says
-        # F08: a person's name is not a town.
+        # A person's name is not a town.
         self.assertTrue(intel.city_in_name("IRGC chief Ahmad Vahidi warns US", "Ahmad"))
         self.assertFalse(intel.city_in_name("Drone strike hits Kharkiv Oblast", "Kharkiv"))
         self.assertFalse(intel.city_in_name("Shelling in Kherson on Monday", "Kherson"))
 
     def test_an_accident_is_not_a_war_toll(self):
-        # F19: a gas-complex fire and blast in Libya's war toll.
+        # A gas-complex fire and blast in Libya's war toll.
         self.assertTrue(intel.mishap("One worker killed, four injured as fire triggers explosion at Libyan gas complex"))
         self.assertTrue(intel.mishap("Bus crash kills 12 in Kenya"))
         self.assertFalse(intel.mishap("Drone strike sparks fire at Ryazan oil refinery"))
@@ -11270,10 +11270,10 @@ class AuditQuarantine(unittest.TestCase):
             "Ukraine": {"items": [("United States", 6095, ""), ("Poland", 1407, "")],
                         "meta": {"United States": {"years": [2022, 2025], "what": ["GMLRS"]}, "Poland": {"years": [2021, 2025], "what": ["T-72M1"]}}}})
         ru = P.ep_arms_items(D, "Russia", "Ukraine")
-        self.assertNotIn("United States", [r[0] for r in ru])                 # F12: arms the other side: off Russia's list
+        self.assertNotIn("United States", [r[0] for r in ru])                 # Arms the other side: off Russia's list
         ua = {r[0]: r for r in P.ep_arms_items(D, "Ukraine", "Russia")}
         self.assertEqual(ua["United States"][3], "war")
-        self.assertEqual(ua["Poland"][3], "span")                              # F13: began in 2021, before the war
+        self.assertEqual(ua["Poland"][3], "span")                              # Began in 2021, before the war
         self.assertNotIn("all since the war", ua["Poland"][4])
         lead = P.ep_arms_lead("Ukraine", [("United States", 1, ""), ("Poland", 1, "")], "Russia", [("Iran", 1, "")], {"from": 2021, "to": 2025})
         self.assertNotIn("in the war", lead)
@@ -11281,7 +11281,7 @@ class AuditQuarantine(unittest.TestCase):
 
     def test_labels_say_what_the_figure_is(self):
         from piquet import encpages as P
-        # F20: a day label shared by two different events is no corroboration; a reprint is no second report.
+        # A day label shared by two different events is no corroboration; a reprint is no second report.
         rows = [{"figure": "Fri 13 Nov", "value": "2 killed, 0 hurt: “Two dead after armed confrontation”", "source": "a", "url": "https://a.com/1"},
                 {"figure": "Fri 13 Nov", "value": "6 killed, 0 hurt: “Six killed in cartel operation”", "source": "b", "url": "https://b.com/2"}]
         self.assertEqual(P.ep_evidence(rows[0], rows), "single")
@@ -11290,7 +11290,7 @@ class AuditQuarantine(unittest.TestCase):
         self.assertEqual(P.ep_evidence(copy[0], copy), "single")
         two = [copy[0], dict(copy[1], value="50 killed: “Village gunfight leaves 50 dead”")]
         self.assertEqual(P.ep_evidence(two[0], two), "corroborated")       # two outlets, the same figure, their own words
-        # F21: an analytic grouping has no meetings or votes page.
+        # An analytic grouping has no meetings or votes page.
         self.assertIn("nuclear powers", P.GRP_ANALYTIC if hasattr(P, "GRP_ANALYTIC") else sys.modules["piquet.encscopes"].GRP_ANALYTIC)
 
     def test_a_kept_edition_is_flagged_by_the_audits_checks(self):
@@ -11351,11 +11351,11 @@ class AuditQuarantine(unittest.TestCase):
         from piquet import military as m
         r = lambda cs: {"id": "e", "countries": cs}
         src = {"url": "u", "source": "s"}
-        # F09: NY Post, 19 Nov: the Latin American leader is El Salvador's president, not the United States.
+        # NY Post, 19 Nov: the Latin American leader is El Salvador's president, not the United States.
         s = ("Thousands of desperate Haitians in Port-au-Prince flooded the streets this week in support of El Salvador’s hardline president "
              "Nayib Bukele, after the Latin American leader deployed roughly 2,500 troops to the long-troubled island nation")
         self.assertEqual([(x["force"], x["where"]) for x in m.dep_from_sentence(s, r(["Haiti", "El Salvador"]), src, "2026-11-19")], [("El Salvador", "Haiti")])
-        # F10: MercoPress, 19 Nov: June, in Venezuela; neither now nor Colombia.
+        # MercoPress, 19 Nov: June, in Venezuela; neither now nor Colombia.
         s = "After the June earthquakes in La Guaira and Caracas, some 2,000 US troops were deployed to help with the emergency."
         if intel.datetime.now(intel.TZ).month >= 8:
             self.assertTrue(m.dep_old(s, intel.datetime.now(intel.TZ).year))
@@ -12489,7 +12489,7 @@ class EquipmentCounts(unittest.TestCase):
         war = open(os.path.join(HERE, "web", "js", "warroom.js"), encoding="utf-8").read()
         self.assertIn("${gearTable(x.gear, { force: false })}", war)
         self.assertIn("${gearLine(t.forces)}", war)
-        self.assertNotIn("<h3>Equipment</h3>${gearTable(us.gear)}", war)        # on the command's encyclopedia now (C4)
+        self.assertNotIn("<h3>Equipment</h3>${gearTable(us.gear)}", war)        # on the command's encyclopedia now
 
 
 class WarRoomWindow(unittest.TestCase):
@@ -13004,16 +13004,16 @@ class MapTowns(unittest.TestCase):
             self.assertIn(needle, maps)
         css = open(os.path.join(intel.ROOT, "web", "css", "piquet.css"), encoding="utf-8").read()
         self.assertIn("svg.mzfocus [data-c]:not(.mzfoc)", css)
-        # Hover (M3): pointer devices only, a tag and an edge, nothing opens.
+        # Hover: pointer devices only, a tag and an edge, nothing opens.
         hv = maps[maps.index("// ---- Hover (pointer devices only"):maps.index('svg.addEventListener("pointerleave"')]
         self.assertIn('matchMedia("(hover: hover) and (pointer: fine)")', hv)
         self.assertIn("Number of events", hv)
         self.assertNotIn("open(", hv)
-        # Events box and filters (M4), on what the map holds.
+        # Events box and filters, on what the map holds.
         for needle in ("function mzEvents(box, svg)", "Attacks on infrastructure", "Civilian fatalities", "Select date range", "Show territorial control lines", "Events outside the area"):
             self.assertIn(needle, maps)
         self.assertIn(".mzevbox", css)
-        # One size scale (M5): marks between 5 and 14 px across, symbols at 10 px.
+        # One size scale: marks between 5 and 14 px across, symbols at 10 px.
         self.assertIn("const MZ_MK_MIN = 5, MZ_MK_MAX = 14, MZ_SYM_PX = 10;", maps)
         self.assertIn("mzMarkSizes(svg, W);", maps)
         self.assertIn("[data-mkcap]", css)
@@ -13225,7 +13225,7 @@ class Balance(unittest.TestCase):
         self.assertEqual((f["spend"]["since"], f["spend"]["change"]), (2023, round((42528.1 / 28998.1 - 1) * 100, 1)))
         self.assertEqual(f["gdp_share"]["year"], 2025)
         self.assertEqual(intel.bal_current("Poland", "personnel", 2025)["value"], 216100.0)              # the World Bank series, read back
-        self.assertEqual((f["personnel"]["src"], f["personnel"]["tier"]), ("NATO", "official"))         # shown: its own NATO report, ranked first (F5)
+        self.assertEqual((f["personnel"]["src"], f["personnel"]["tier"]), ("NATO", "official"))         # shown: its own NATO report, ranked first
         self.assertEqual({r["kind"]: r["n"] for r in f["received"]}, {"tanks": 297, "air defence": 2})
         self.assertEqual([x["country"] for x in f["imports"]["by"]], ["South Korea", "United States"])
         self.assertEqual([(x["country"], x["tiv"], x["n_deals"]) for x in f["exports"]["by"]], [("Ukraine", 120.0, 1)])
@@ -13337,7 +13337,7 @@ class Balance(unittest.TestCase):
         self.assertIn("180 ordered", k2["detail"])
         self.assertEqual(rows["recv:tanks"]["n_deals"], 2)
         th = intel.bal_group_rows(["Poland"], 2025)[0]
-        self.assertEqual([m_["proof"].get("copy", "") for m_ in th["more"]], ["milex.xlsx", ""])   # personnel: NATO's own report, linked (F5)
+        self.assertEqual([m_["proof"].get("copy", "") for m_ in th["more"]], ["milex.xlsx", ""])   # personnel: NATO's own report, linked
         card = intel.bal_card("Poland")
         self.assertTrue(card["spend_proof"]["url"] and card["personnel_proof"]["url"] and card["reg_proof"]["copy"])
         raw, ctype = intel.bal_file("register-all.csv")
@@ -13406,7 +13406,7 @@ class Balance(unittest.TestCase):
         self.assertEqual(d["us_share"], 22.2)
         self.assertTrue(all(x["proof"]["url"] for x in d["suppliers"]))
         js = open(os.path.join(HERE, "web", "js", "warroom.js"), encoding="utf-8").read()
-        self.assertNotIn('${balSecHtml("command", c.id, "h2")}', js)           # the command's encyclopedia has it (C4)
+        self.assertNotIn('${balSecHtml("command", c.id, "h2")}', js)           # the command's encyclopedia has it
         self.assertIn("fixWin(); calFill(box); calMiniFill(box); ecAreaFill(box); balSecs(box);", js)
 
     def test_oryx_losses_the_un_register_and_natos_tables(self):
@@ -14393,7 +14393,7 @@ class ForcesFetch(unittest.TestCase):
         self.assertIn('askData("forces_fetch"', js)
 
     def test_best_figure_shown_with_its_tier_and_date(self):
-        """F5: the War Room, Counts and PROSE show forces.json's best current figure with its tier and as-of date."""
+        """The War Room, Counts and PROSE show forces.json's best current figure with its tier and as-of date."""
         pe = intel.bal_personnel("Japan")
         self.assertEqual((pe["value"], pe["tier"], pe["as_of"], pe["label"]), (217701, "official", "2026-03-31", "active"))
         F = intel.enc_forces(["Japan", "Poland"])
@@ -14831,7 +14831,7 @@ class Holdings(unittest.TestCase):
         self.assertEqual([d["text"] for d in t["deals"][:5]], ["K2: 180", "Leopard 2: 233", "M1 Abrams: 233", "PT-91 Twardy: 205", "T-72M1/M1R: 46"])
         self.assertEqual(t["fold"], "5 types, 5 other years")
         self.assertNotIn("hold:tanks:k2", rows)                                  # types sit under their total
-        self.assertNotIn("hold:personnel:active", rows)                          # forces.json's figure shows under Forces (F5)
+        self.assertNotIn("hold:personnel:active", rows)                          # forces.json's figure shows under Forces
         self.assertEqual(rows["hold:fga"]["deals"][3]["text"], "Su-22: 0")
 
     def test_shown_in_the_balance_tab_before_any_fill(self):
@@ -16105,7 +16105,7 @@ class Encyclopedia(unittest.TestCase):
         ru["figs_at"] = ru["end"] + 5 * 86400                          # a month takes its figures' date from its newest week
         self.assertIn("Revised 21 Nov 2026", words(self.draw(ru, "ledger", "cost")[0]))
 
-    def test_qa_b5_unsc_subject_bound_by_hand(self):
+    def test_unsc_subject_bound_by_hand(self):
         h = intel.unsc_hand()
         self.assertEqual(h["S/PV.10270"]["places"], ["Yemen"])
         ed = {"start": time.time() - 7 * 86400, "end": time.time(), "unsc": [{"rec": "S/PV.10270", "topic": "The situation in the Middle East", "hand": "x"}]}
@@ -16113,7 +16113,7 @@ class Encyclopedia(unittest.TestCase):
         self.assertIn("1 Security Council meeting on it", line)
         self.assertIn("bound by hand", line)
 
-    def test_qa_b4_cross_command_theater(self):
+    def test_cross_command_theater(self):
         P = sys.modules["piquet.encscopes"]
         with mock.patch.object(P, "db", lambda: mock.Mock(execute=lambda *a: mock.Mock(fetchone=lambda: (None,)))), \
                 mock.patch.object(P, "sc_week_events", lambda *a: 4):
@@ -16124,16 +16124,16 @@ class Encyclopedia(unittest.TestCase):
         self.assertIn("counted in CENTCOM", sh["name"])
         self.assertFalse(next(r for r in rows if r["id"] == "somalia")["cross"])
 
-    def test_qa_d5_keys_and_labels(self):
+    def test_keys_and_labels(self):
         P = sys.modules["piquet.encpages"]
         fake = lambda *a, **k: ('<svg viewBox="0 0 520 300"><text>SOMALILAND</text><text>SOMALIA</text></svg>', None, (40.0, 0.0, 55.0, 15.0))
         with mock.patch.object(P, "gfx_map", fake):
             m, _, _ = intel.ep_map((40.0, 0.0, 55.0, 15.0), 36, 200, 800, 500)
-        self.assertIn("SOMALILAND*", m)                                           # F12: starred and keyed, never erased
+        self.assertIn("SOMALILAND*", m)                                           # Starred and keyed, never erased
         self.assertIn("African Union", m)
-        self.assertEqual(intel.sc_force_kind("UNIFIL"), "UN mission: member states' contingents")   # F19
+        self.assertEqual(intel.sc_force_kind("UNIFIL"), "UN mission: member states' contingents")
         self.assertEqual(intel.sc_force_kind("Poland"), "national forces")
-        self.assertIn("not every incident", intel.ep_book_foot("Piquet's events, each linked in the table"))   # F21
+        self.assertIn("not every incident", intel.ep_book_foot("Piquet's events, each linked in the table"))
 
     def test_a_side_with_only_old_spending_shows_no_figure_since(self):
         ru = self.week46()["russia-ukraine"]
@@ -16248,7 +16248,7 @@ class Encyclopedia(unittest.TestCase):
         self.assertEqual(intel.battle_report("Drone strike kills four", "")["killed"], 4)
         self.assertEqual(intel.battle_report("Drone attacks on Leningrad region, killing one", "")["killed"], 1)
 
-    def test_e4_pages_and_numbered_pins(self):
+    def test_pages_and_numbered_pins(self):
         E = self.week46()
         tw, ru = E["taiwan-scs"], E["russia-ukraine"]
         for key, lid in (("equipment", "size"), ("map", "arrows"), ("map", "callouts"), ("toll", "line")):
@@ -16409,7 +16409,7 @@ class Encyclopedia(unittest.TestCase):
         self.assertEqual(page.count("<section class=pg>"), n)
         self.assertIn("Left out:", page)
         self.assertIn('width="900" height="1200"', page)
-        # V6: after the pages, a sources section with links that work in the PDF and an evidence level per figure.
+        # After the pages, a sources section with links that work in the PDF and an evidence level per figure.
         self.assertIn("<section class=srcs><h2>Sources: ", page)
         self.assertRegex(page, r'<a href="https?://')
         self.assertIn("Evidence levels: Official", page)
@@ -17083,7 +17083,7 @@ class ThemePages(unittest.TestCase):
         pg = next(p for p in ed["pages"] if p["key"] == "flash")
         self.assertTrue(all(s_["url"].startswith("https://ex.com/") for s_ in pg["sources"]))
         inc = html.unescape(intel.enc_page_svg(intel.TH_OWNER, ed["id"], "incidents"))
-        self.assertIn("4 news reports of attacks placed across 1", inc)   # reports, not distinct incidents (F15)
+        self.assertIn("4 news reports of attacks placed across 1", inc)   # reports, not distinct incidents
         self.assertNotIn("the week before", inc)                          # the week before was never held
         ev = html.unescape(intel.enc_page_svg(intel.TH_OWNER, ed["id"], "eventa"))
         self.assertIn("Event 0 headline", ev)
@@ -17095,7 +17095,7 @@ class ThemePages(unittest.TestCase):
         ch = next(c for c in b["chapters"] if c["title"] == "Events")
         self.assertEqual(b["chapters"][0]["title"], "Events")                  # right after the front matter
         self.assertEqual(ch["entries"][0]["owner"], intel.TH_OWNER)
-        # The book shows the week as a handoff table, not a page per event (C5); the editions keep the event pages.
+        # The book shows the week as a handoff table, not a page per event; the editions keep the event pages.
         ids_ = [s_["id"] for s_ in b["sheets"]]
         self.assertTrue(any(i.startswith("ho:") for i in ids_))
         self.assertFalse(any(i.endswith(("|eventa", "|flash")) for i in ids_))
@@ -17143,7 +17143,7 @@ class ThemePages(unittest.TestCase):
         with c:
             c.execute("INSERT OR REPLACE INTO briefs VALUES(?,?,?,?)", ("b-later", "AM", self.end + 2 * 86400 + 600, json.dumps({"reports": {"ev9": later, "ev8": other}})))
         try:
-            # V2: three shared words with a name the event carries, and the same kind; a fund story sharing words is not "since".
+            # Three shared words with a name the event carries, and the same kind; a fund story sharing words is not "since".
             self.assertIsNone(intel.th_since(dict(e, primary="economy"), self.end))
             self.assertIsNone(intel.th_since(dict(e, entities=[]), self.end))
             got = intel.th_since(e, self.end)
@@ -17372,7 +17372,7 @@ class EncScopes(unittest.TestCase):
         self.assertEqual(bad, [])
         t = html.unescape(re.sub(r"<[^>]+>", " ", svg))
         t = re.sub(r"\s+", " ", t)
-        self.assertIn("Counted in INDOPACOM: ", t)                    # V5: what was counted, never "troops in"
+        self.assertIn("Counted in INDOPACOM: ", t)                    # What was counted, never "troops in"
         self.assertIn("93,469 in all", t)
         self.assertNotIn("presence is larger", t)                     # a rotational count is held
         self.assertIn("2,000 rotational", t)                         # the rotation DMDC leaves out
@@ -17418,7 +17418,7 @@ class EncScopes(unittest.TestCase):
         self.assertIn("were not read", intel.enc_un_line(ed, 0, None))
         self.assertIn("(read up to", intel.enc_un_line(ed, 0, self.start + 86400))
         self.assertNotIn("read up to", intel.enc_un_line(ed, 0, self.end + 60))
-        # V4: a meeting counted once, and one naming another theater says it is shared.
+        # A meeting counted once, and one naming another theater says it is shared.
         m1 = {"rec": "S/PV.10270", "day": "2026-11-18", "topic": "The situation in the Middle East", "places": ["Yemen", "Iran"], "shared": ["Yemen"]}
         m2 = {"rec": "S/PV.10272", "day": "2026-11-19", "topic": "Iran", "places": ["Iran"], "shared": []}
         ed["unsc"] = [m1, m2, dict(m1)]
@@ -18657,7 +18657,7 @@ class DeployReadFixes(unittest.TestCase):
                 if intel.dep_rx("cue").search(sent) and not intel.dep_rx("not").search(sent)]
 
     def test_cards_have_tabs_and_name_the_country(self):
-        """K6: a country's card in tabs, a list of marks in tabs by kind, every mark card naming the country it is in,
+        """A country's card in tabs, a list of marks in tabs by kind, every mark card naming the country it is in,
         and the tab row tucking on scroll, on map cards and pop-outs alike."""
         with open(os.path.join(HERE, "web", "js", "maps.js"), encoding="utf-8") as f:
             js = f.read()
@@ -18671,7 +18671,7 @@ class DeployReadFixes(unittest.TestCase):
         self.assertIn('"Event · " + (", ".join((r.get("countries") or [])[:3])', src)
 
     def test_cards_open_beside_the_tap(self):
-        """K5: a map card opens beside the point tapped, inside the map, and keeps there as it loads until dragged."""
+        """A map card opens beside the point tapped, inside the map, and keeps there as it loads until dragged."""
         with open(os.path.join(HERE, "web", "js", "maps.js"), encoding="utf-8") as f:
             js = f.read()
         self.assertIn("function mzPlaceCard(box, card)", js)
@@ -18679,7 +18679,7 @@ class DeployReadFixes(unittest.TestCase):
         self.assertIn("box.mzTap = [e.clientX, e.clientY]", js)
 
     def test_full_screen_is_the_whole_screen(self):
-        """K4: Full covers the whole screen over the top and side bars, under pop-outs, and asks the browser's own."""
+        """Full covers the whole screen over the top and side bars, under pop-outs, and asks the browser's own."""
         with open(os.path.join(HERE, "web", "js", "warroom.js"), encoding="utf-8") as f:
             js = f.read()
         with open(os.path.join(HERE, "web", "css", "piquet.css"), encoding="utf-8") as f:
@@ -19156,6 +19156,12 @@ class MapStudio(unittest.TestCase):
         for part in ('Need "Python.Python.3.12"', 'Need "Git.Git"', "git clone $Repo $Dir", "-m pip install --user --upgrade pywebview pystray", '$s.Arguments = "`"$Dir\\intel.py`" app"'):
             self.assertIn(part, ps)
         self.assertIn('"/DRepo=$Repo"', win("build-installer.ps1"))
+        # Every build fetches the public repository unless it is given another, never the builder's own origin.
+        self.assertIn('$Repo = "https://github.com/WhoSurveils/PIQUET.git"', win("build-installer.ps1"))
+        for f in (("build-appimage.sh",), ("mac", "build-app.sh")):
+            b = open(os.path.join(HERE, "tools", *f), encoding="utf-8").read()
+            self.assertIn('REPO="https://github.com/WhoSurveils/PIQUET.git"', b)
+            self.assertNotIn("remote get-url origin", b)
         self.assertTrue(open(os.path.join(HERE, "tools", "windows", "piquet.ico"), "rb").read(4) == b"\0\0\1\0")
         # macOS: Piquet.app, a launcher that finds Python 3.10+, clones the repository once and runs intel.py app.
         mac = open(os.path.join(HERE, "tools", "mac", "build-app.sh"), encoding="utf-8").read()
@@ -19839,7 +19845,7 @@ class BudgetBooks(unittest.TestCase):
 
 
 class EquipmentSpecs(unittest.TestCase):
-    """F1b: a Counts type's specs from Military Factory and Army Recognition, looked up on demand after the estimate,
+    """A Counts type's specs from Military Factory and Army Recognition, looked up on demand after the estimate,
     kept a month, each marked an analyst estimate with its page and the day it was read."""
     MF_IDX = ('<a href="/armor/detail.php?armor_id=12" title="Development and Operational History, Technical Specifications and Picture of the BMP-3 (Boyevaya Mashina Pekhoty)">'
               '<a href="/armor/detail.php?armor_id=161" title="Development and Operational History, Technical Specifications and Picture of the T-90">'
@@ -19973,7 +19979,7 @@ class OfficialAssessments(unittest.TestCase):
 
 
 class TrustedSources(unittest.TestCase):
-    """F0: Correlates of War's personnel and FAS's warheads, read into the balance and shown on Counts with their kind."""
+    """Correlates of War's personnel and FAS's warheads, read into the balance and shown on Counts with their kind."""
 
     def tearDown(self):
         with intel.bal_db() as c:
@@ -20015,7 +20021,7 @@ class TrustedSources(unittest.TestCase):
 
 
 class AnalystFigures(unittest.TestCase):
-    """F1: Global Firepower's and CSIS Missile Threat's figures copied, ranked below official counts and marked as analyst estimates."""
+    """Global Firepower's and CSIS Missile Threat's figures copied, ranked below official counts and marked as analyst estimates."""
 
     def tearDown(self):
         with intel.bal_db() as c:
@@ -20244,7 +20250,7 @@ class CipSectors(unittest.TestCase):
             self.assertIn(L, names)
 
 
-class StrikeCountsS2(unittest.TestCase):
+class StrikeCounts(unittest.TestCase):
     """S2's kinetic layers in full, each record's type kept as S2 published it and sorted into a kind for counting."""
 
     def test_kinds(self):
@@ -22008,11 +22014,11 @@ class Acceptance(unittest.TestCase):
         p.start()
         self.addCleanup(p.stop)
 
-    def test_every_pack_names_its_plans_rollback_and_checks(self):
+    def test_every_pack_names_its_rollback_and_checks(self):
         ids = [p["id"] for p in intel.ACC_PACKS]
         self.assertEqual(len(ids), len(set(ids)))
         for p in intel.ACC_PACKS:
-            self.assertTrue(p["plans"] and p["rollback"], p["id"])
+            self.assertTrue(p["rollback"], p["id"])
             self.assertTrue(p["auto"] or p["live"] or p["manual"], p["id"])
             for f in ([p["family"]] if p.get("family") else []) + list(p.get("families") or []):
                 self.assertIn(f, intel.FAMILIES)
@@ -22021,10 +22027,7 @@ class Acceptance(unittest.TestCase):
             for kind in ("auto", "live", "manual"):
                 rid = [r[0] for r in p[kind]]
                 self.assertEqual(len(rid), len(set(rid)), (p["id"], kind))
-        covered = " ".join(x for p in intel.ACC_PACKS for x in p["plans"])
-        for plan in ("enc-ledger-validation", "forces-monthly", "interactive-maps", "static-maps-keys", "strike-counts", "profiles",
-                     "spread-writer", "troop-counts", "military-balance", "portfolio-validation"):
-            self.assertIn(plan, covered)
+        self.assertNotIn("plans", " ".join(k for p in intel.ACC_PACKS for k in p))
 
     def test_live_checks_keep_source_gaps_apart_from_defects(self):
         def raise_(e):
@@ -22077,7 +22080,7 @@ class Acceptance(unittest.TestCase):
 
     def test_runs_are_kept_and_a_turned_off_family_sends_nothing(self):
         called = []
-        pack = {"id": "zz", "title": "Test pack", "plans": ["x"], "rollback": "x", "family": "acled",
+        pack = {"id": "zz", "title": "Test pack", "rollback": "x", "family": "acled",
                 "auto": [("a", "held", lambda: intel._item("pass", "fine"))],
                 "live": [("l", "live", lambda: called.append(1) or intel._item("pass"), 0.01)], "manual": [("m", "by hand")]}
         with self.mock.patch.dict(intel.ACC_BY_ID, {"zz": pack}):
@@ -22116,7 +22119,7 @@ class Acceptance(unittest.TestCase):
         self.assertIn("iPhone", h["marks"][1]["note"])
 
     def test_a_pack_is_accepted_when_nothing_is_a_defect_or_left_to_run(self):
-        pack = {"id": "zy", "title": "T", "plans": ["x"], "rollback": "x", "family": None,
+        pack = {"id": "zy", "title": "T", "rollback": "x", "family": None,
                 "auto": [("a", "held", lambda: intel._item("pass")), ("b", "gap", lambda: intel._item("unavailable", "refused"))], "live": [], "manual": []}
         with self.mock.patch.dict(intel.ACC_BY_ID, {"zy": pack}):
             self.assertFalse(intel.acc_view("zy")["accepted"])
@@ -22690,7 +22693,7 @@ class FrontPageFeature(unittest.TestCase):
         self.assertLess(src.index("feat = feature_cover(doc, R, lay, ref)"), src.index("elif faith_pick:"))
 
 
-class PhoneFixesDec5(unittest.TestCase):
+class PhoneFixes(unittest.TestCase):
     """The PROSE Editor (Hand and Select tools, Cancel and Save), popups clear of the notch,
     the Findings popup laid out down the page, the issue picker's list on a phone, the PIQB report in the app, and no
     bounce at the foot of a page."""
@@ -23371,3 +23374,132 @@ class SymbolsIconsTest(unittest.TestCase):
         md = open(os.path.join(intel.ROOT, "web", "js", "mapdraw.js"), encoding="utf-8").read()
         self.assertIn("data-mdpick", md)
         self.assertNotIn('<select ${attr}="type">', md)  # the three drop-downs are gone
+
+
+class SignedReleases(unittest.TestCase):
+    """Updates are signed, demo snapshots and releases come out signed, and setup asks about installing by itself."""
+
+    def test_a_key_is_trusted_and_snapshots_are_signed(self):
+        txt = open(os.path.join(HERE, "deploy", "trusted-signers"), encoding="utf-8").read()
+        self.assertRegex(txt, r"(?m)^piquet ssh-ed25519 \S+ piquet signing$")
+        sh_ = open(os.path.join(HERE, "tools", "demo-release.sh"), encoding="utf-8").read()
+        for part in ('git commit-tree -S "$tree"', 'verify-commit "$commit" 2>/dev/null || die "the snapshot did not come out signed by a trusted key"', "is not in deploy/trusted-signers",
+                     'git tag -s -m "Piquet $rel"', 'gh release create "$rel"', "web/tour/*.webm", "--verify-tag"):
+            self.assertIn(part, sh_)
+        self.assertNotIn("push --force", sh_)
+        self.assertIn("docs/SIGNING.md", open(os.path.join(HERE, "piquet", "settings.py"), encoding="utf-8").read())
+
+    def test_setup_asks_whether_updates_install_by_themselves(self):
+        js = open(os.path.join(HERE, "web", "js", "tour.js"), encoding="utf-8").read()
+        self.assertIn('name="tu_auto"', js)
+        self.assertIn('await post("/api/updatecheck", { auto: a.checked })', js)
+        self.assertNotIn("Piquet never installs one by itself", js)
+        self.assertIn("<b>Learn Piquet</b> has a short video of each part of Piquet", js)
+
+    def test_the_readme_is_short_and_has_the_pictures_first(self):
+        md = open(os.path.join(HERE, "README.md"), encoding="utf-8").read()
+        self.assertLess(md.index("docs/screens/warroom.png"), md.index("### Install"))
+        for part in ("git clone https://github.com/WhoSurveils/PIQUET.git", "### Uninstall", "docs/STORAGE.md", "web/tour/overview.webm", "docs/screens/overview.webp"):
+            self.assertIn(part, md)
+        for f in ("STORAGE.md", "DESKTOP.md", "SIGNING.md"):
+            self.assertTrue(os.path.exists(os.path.join(HERE, "docs", f)), f)
+
+    def test_settings_sets_a_local_llm(self):
+        from piquet.prosetrace import llm_clean, llm_test, llm_view
+        self.assertEqual(llm_clean({"on": True, "url": "http://10.0.0.5:11434/", "model": "qwen2.5:7b"}),
+                         {"on": True, "url": "http://10.0.0.5:11434", "model": "qwen2.5:7b"})
+        for bad in ({"url": "file:///etc/passwd"}, {"url": "http://x", "model": "a b"}, {"on": True, "model": ""}):
+            with self.assertRaises(ValueError):
+                llm_clean(bad)
+        self.assertEqual(llm_test({"url": "http://h:1"}, get=lambda u: {"models": [{"name": "qwen2.5:7b"}, {"name": "llama3.2"}]}),
+                         {"ok": True, "models": ["llama3.2", "qwen2.5:7b"]})
+        def down(u):
+            raise OSError("refused")
+        self.assertFalse(llm_test({"url": "http://h:1"}, get=down)["ok"])
+        self.assertEqual(llm_view({})["url"], "http://127.0.0.1:11434")
+        for m in ("GET", "POST"):
+            self.assertEqual(intel.route_need(m, "/api/llm"), "owner")
+        self.assertEqual(intel.route_need("POST", "/api/llm/test"), "owner")
+        self.assertFalse(intel.agent_route_ok("POST", "/api/llm", "owner"))
+        js = open(os.path.join(HERE, "web", "js", "settings.js"), encoding="utf-8").read()
+        self.assertIn('<div id="llmbox">', js)
+        self.assertIn('{ id: "llm", area: "cfg", title: "Local LLM"', open(os.path.join(HERE, "web", "js", "console.js"), encoding="utf-8").read())
+
+    def test_storage_counts_a_database_file_that_went_as_nothing(self):
+        from piquet.reports import db_files_size
+        d = tempfile.mkdtemp()
+        p = os.path.join(d, "x.db")
+        with open(p, "wb") as f:
+            f.write(b"\0" * 100)
+        self.assertEqual(db_files_size(p), 100)   # no -wal or -shm: they count as nothing
+        os.remove(p)
+        self.assertEqual(db_files_size(p), 0)
+        shutil.rmtree(d, ignore_errors=True)
+
+    def test_a_closed_settings_window_leaves_no_box_behind(self):
+        js = open(os.path.join(HERE, "web", "js", "console.js")).read()
+        give = js[js.index("function consGive()"):js.index("function consDraw()")]
+        self.assertIn('document.querySelectorAll("#conswin > .conswpop").forEach(b => b.remove());', give)
+
+    def test_the_browser_counts_a_loaded_folder_by_its_name(self):
+        js = open(os.path.join(HERE, "web", "js", "browse.js")).read()
+        self.assertIn('BW.loaded.has(id) ? n("l:" + id) : ""', js)
+        self.assertNotIn("n(BW.all.filter(", js)
+        self.assertEqual(js.count("finally { BW.fold = was; }"), 2)
+
+
+class DbCompact(unittest.TestCase):
+    """The purge gives freed pages back a chunk at a time, so a writer is never shut out for long."""
+
+    def make(self, incremental):
+        d = tempfile.mkdtemp(dir=TMP)
+        path = os.path.join(d, "t.db")
+        c = sqlite3.connect(path, timeout=60)
+        if incremental:
+            c.execute("PRAGMA auto_vacuum=INCREMENTAL")
+        c.execute("PRAGMA journal_mode=WAL")
+        c.execute("CREATE TABLE a(x)")
+        with c:
+            c.executemany("INSERT INTO a VALUES(?)", [(os.urandom(3000),) for _ in range(6000)])
+        c.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+        with c:
+            c.execute("DELETE FROM a WHERE rowid % 4 != 0")
+        return path, c
+
+    def test_chunks_shrink_the_file_and_let_a_writer_in(self):
+        path, c = self.make(True)
+        size = os.path.getsize(path)
+        waits = []
+
+        def write():
+            w = sqlite3.connect(path, timeout=5)
+            for _ in range(15):
+                t = time.time()
+                with w:
+                    w.execute("INSERT INTO a VALUES(1)")
+                waits.append(time.time() - t)
+                time.sleep(0.01)
+            w.close()
+        th = threading.Thread(target=write)
+        th.start()
+        self.assertTrue(intel.core.db_compact(c, chunk=200, pause=0.02))
+        th.join()
+        self.assertEqual(c.execute("PRAGMA freelist_count").fetchone()[0], 0)
+        self.assertLess(os.path.getsize(path), size * 0.5)
+        self.assertLess(max(waits), 1)
+        self.assertEqual(c.execute("PRAGMA busy_timeout").fetchone()[0], 60000)
+
+    def test_an_old_database_is_set_once_and_then_compacts_in_chunks(self):
+        path, c = self.make(False)
+        c.close()
+        intel.core.db_incremental(path)
+        c = sqlite3.connect(path)
+        self.assertEqual(c.execute("PRAGMA auto_vacuum").fetchone()[0], 2)
+        path2, c2 = self.make(False)          # one never set at start is set by the purge itself
+        intel.core.db_compact(c2)
+        self.assertEqual(c2.execute("PRAGMA auto_vacuum").fetchone()[0], 2)
+
+    def test_no_full_vacuum_left_in_the_purges(self):
+        for f in ("reports.py", "fingerprints.py", "system.py", "mapstudio.py"):
+            src = open(os.path.join(HERE, "piquet", f)).read()
+            self.assertNotIn('execute("VACUUM")', src, f)

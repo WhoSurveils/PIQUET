@@ -1,0 +1,3 @@
+# Piquet's own window
+
+`python3 intel.py app` opens Piquet in a window of its own with a tray icon (Open, Pause pulls, Status, Where it connects, Quit). first run asks: this computer, or another Piquet like the Pi by its address. closing the window keeps Piquet running, Quit stops it. needs `pip install pywebview pystray` (Linux also `python3-gi gir1.2-webkit2-4.1` or `4.0`); without them it opens the browser instead. installers that fetch Piquet with git and keep it updating: `tools/build-appimage.sh` (Linux AppImage), `tools\windows\build-installer.ps1` (Windows, Inno Setup; unsigned, so SmartScreen asks: More info, Run anyway), `tools/mac/build-app.sh` (macOS .app and .dmg, needs Python 3.10+ from python.org or brew; unsigned, so the first open is right-click, Open).
