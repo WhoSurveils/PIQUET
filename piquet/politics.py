@@ -250,7 +250,7 @@ INTEREST_FETCH = 12  # full articles a pick's search fetches a run; the rest kee
 
 def interests():
     """interests.json, read again whenever it changes on disk."""
-    path = os.path.join(ROOT, "interests.json")
+    path = os.path.join(FACTS, "interests.json")
     try:
         mt = os.path.getmtime(path)
     except OSError:
@@ -1164,7 +1164,7 @@ UN_DAYS_URL = "https://www.un.org/en/observances/list-days-weeks"
 
 def cal_file():
     """calendar.json, read again whenever it changes on disk."""
-    path = os.path.join(ROOT, "calendar.json")
+    path = os.path.join(FACTS, "calendar.json")
     try:
         mt = os.path.getmtime(path)
         if mt != _CAL["at"]:

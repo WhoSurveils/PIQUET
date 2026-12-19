@@ -232,7 +232,7 @@ def _path_key(path):
 
 # ---------------------------------------------------------------- layers
 def shipped_path(name):
-    return os.path.join(ROOT, name)
+    return os.path.join(FACTS, name)
 
 
 def shipped_doc(name):

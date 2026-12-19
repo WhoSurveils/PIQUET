@@ -19,7 +19,7 @@ def disputed():
     try:
         root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         own = os.path.join(root, "data", "views", "disputed.json")
-        with open(own if os.path.exists(own) else os.path.join(root, "disputed.json"), encoding="utf-8") as f:
+        with open(own if os.path.exists(own) else os.path.join(root, "facts", "disputed.json"), encoding="utf-8") as f:
             return [dict(x, box=tuple(x["box"])) for x in json.load(f).get("territories") or []]
     except (OSError, ValueError, KeyError):
         return []

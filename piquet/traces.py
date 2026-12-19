@@ -1246,7 +1246,7 @@ PARTY_TAG = re.compile(r"\(([DRI])-[A-Z][\w.]*\)|\b(Democrat(?:ic)?|Republican|G
 
 def lean_list():
     """The lean list: each loaded word or phrase, the side it leans to and whether it runs for or against what it names."""
-    path = os.path.join(ROOT, "leanwords.json")
+    path = os.path.join(FACTS, "leanwords.json")
     try:
         mt = os.path.getmtime(path)
     except OSError:

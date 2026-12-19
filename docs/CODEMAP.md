@@ -1,43 +1,43 @@
 # Piquet code map
 
-Made by `python3 intel.py codemap` from the code itself (382a649). Each section is a `# ====` header in intel.py or a file in piquet/.
+Made by `python3 intel.py codemap` from the code itself (59d01b1). Each section is a `# ====` header in intel.py or a file in piquet/.
 
 ## settings and shared state
 
-`piquet/core.py`, lines 23–333. Where Piquet lives and which version runs, config.json with its local overrides, the word lists, the time zone and standby. Every other part reads these.
+`piquet/core.py`, lines 23–334. Where Piquet lives and which version runs, config.json with its local overrides, the word lists, the time zone and standby. Every other part reads these.
 
 - **Settings:** `timezone`
 - **Functions (16):** `mac_certs`, `code_files`, `web_files`, `git`, `code_version`, `running_as_service`, `started_by_service`, `fact_path`, `conflicts_doc`, `lex_load`, `share`, `standby`, `setup_pending`, `zone`, `system_zone_name`, `pin_zone`
 
 ## live activity
 
-`piquet/core.py`, lines 334–465. Every request Piquet sends with the reply it got, every step a pull takes and every console line, for the activity panel behind the status at the top of the page. Replies are kept gzipped under data/traffic: the newest `keep` entries, and apart from them the newest `keep_failed` failures, so a busy crawl cannot push out last night's refusals. The index survives restarts.
+`piquet/core.py`, lines 335–466. Every request Piquet sends with the reply it got, every step a pull takes and every console line, for the activity panel behind the status at the top of the page. Replies are kept gzipped under data/traffic: the newest `keep` entries, and apart from them the newest `keep_failed` failures, so a busy crawl cannot push out last night's refusals. The index survives restarts.
 
 - **Settings:** `traffic`
 - **Functions (6):** `traffic_failed`, `traffic_add`, `traffic_compact`, `traffic_load`, `traffic_note`, `log`
 
 ## activity log
 
-`piquet/core.py`, lines 466–573. Every action Piquet takes and how it went: pulls, briefs, pushes, emails, phone requests and the replies to them, updates, purges, restarts, and every error with its message and traceback. Rows wait in a queue and a writer thread saves them every two seconds, so recording never holds up the work or waits on a busy database. The same message again within 10 minutes adds to the earlier row's count instead of a new row. Kept 14 days, shown on the Log page.
+`piquet/core.py`, lines 467–574. Every action Piquet takes and how it went: pulls, briefs, pushes, emails, phone requests and the replies to them, updates, purges, restarts, and every error with its message and traceback. Rows wait in a queue and a writer thread saves them every two seconds, so recording never holds up the work or waits on a busy database. The same message again within 10 minutes adds to the earlier row's count instead of a new row. Kept 14 days, shown on the Log page.
 
 - **Functions (5):** `record`, `flush_events`, `error_key`, `log_query`, `event_writer`
 
 ## storage
 
-`piquet/core.py`, lines 574–924.
+`piquet/core.py`, lines 575–925.
 
 - **Settings:** `families_off`, `health`, `quarantine_lifted`
 - **Functions (18):** `db_connect`, `db_close_thread`, `db_open_files`, `db_raise_file_limit`, `db_sweeper`, `_thread_run`, `db_compact`, `db_incremental`, `db`, `db_schema`, `kv_set`, `kv_get`, `family_on`, `withheld`, `quarantine_view`, `quarantine_set`, `save_articles`, `merge_health`
 
 ## network log
 
-`piquet/core.py`, lines 925–1042. Every request Piquet sends: when, to which site, for which feature, its status and the bytes each way, kept NET_KEEP_DAYS and at most NET_MAX_ROWS rows. A request that carries something out (a body, a key, a login) is an upload and lists the fields it sent, never their values. Mail goes out past urllib and is noted by hand.
+`piquet/core.py`, lines 926–1043. Every request Piquet sends: when, to which site, for which feature, its status and the bytes each way, kept NET_KEEP_DAYS and at most NET_MAX_ROWS rows. A request that carries something out (a body, a key, a login) is an upload and lists the fields it sent, never their values. Mail goes out past urllib and is noted by hand.
 
 - **Functions (5):** `upload_fields`, `net_note`, `net_flush`, `net_query`, `net_csv`
 
 ## fetching
 
-`piquet/core.py`, lines 1043–2824.
+`piquet/core.py`, lines 1044–2825.
 
 - **Sends:** Chrome page loads, web requests
 - **Sites:** developers.cloudflare.com, docs.abuseipdb.com, github.com, ntfy.sh, security.cloudflare-dns.com, support.google.com
@@ -46,45 +46,45 @@ Made by `python3 intel.py codemap` from the code itself (382a649). Each section 
 
 ## parsing
 
-`piquet/core.py`, lines 2825–3276.
+`piquet/core.py`, lines 2826–3277.
 
 - **Functions (17):** `parse`, `ld_article`, `parse_dt`, `url_date`, `text_date`, `ld_any_date`, `visible_date`, `_safe_dt`, `join`, `canon`, `fetch_form`, `is_article`, `clean`, `strip_site`, `unboiler`, `page_authors`, `extract`
 
 ## source registry
 
-`piquet/core.py`, lines 3277–3301.
+`piquet/core.py`, lines 3278–3302.
 
 - **Functions (2):** `guess_cc`, `blocked`
 
 ## article pictures
 
-`piquet/core.py`, lines 3302–3451.
+`piquet/core.py`, lines 3303–3452.
 
 - **Sends:** Chrome page loads, web requests
 - **Functions (6):** `img_url_ok`, `page_image`, `img_size`, `redraw_jpeg`, `fetch_image`, `pic_held`
 
 ## the host machine
 
-`piquet/core.py`, lines 3452–3573. Piquet shares a small machine (a Pi, often) with whatever else runs on it. Heavy work (Chrome pages, PDF printing, story traces and the other optional pulls) waits while the machine is hot, short of memory or disk, or already busy, so Piquet never pushes it over. Briefs, alerts and the core news pulls still run. Thresholds can be changed in config.json under "machine".
+`piquet/core.py`, lines 3453–3574. Piquet shares a small machine (a Pi, often) with whatever else runs on it. Heavy work (Chrome pages, PDF printing, story traces and the other optional pulls) waits while the machine is hot, short of memory or disk, or already busy, so Piquet never pushes it over. Briefs, alerts and the core news pulls still run. Thresholds can be changed in config.json under "machine".
 
 - **Settings:** `machine`
 - **Functions (5):** `os_memory`, `cpu_busy`, `host_view`, `host_strain`, `host_hard_strain`
 
 ## recently deleted
 
-`piquet/core.py`, lines 3574–3715. A deleted report goes to Recently deleted for TRASH_DAYS, whole, and Restore puts it back as it was; the purge empties what is older. Each kind names its table and columns, so a restore writes the same row back.
+`piquet/core.py`, lines 3575–3716. A deleted report goes to Recently deleted for TRASH_DAYS, whole, and Restore puts it back as it was; the purge empties what is older. Each kind names its table and columns, so a restore writes the same row back.
 
 - **Functions (7):** `_trash_table`, `trash_put`, `trash_list`, `trash_restore`, `trash_expire`, `_trash_slug`, `trash_keep`
 
 ## editor revisions, save conflicts, provenance
 
-`piquet/core.py`, lines 3716–3989. Every editor's save keeps a revision: a copy of the whole document as saved, compressed. Saves by the same person within REV_GAP of the revision they started fold into it, so typing does not make hundreds; a revision is kept REV_KEEP deep and REV_MAX_BYTES at most a document (the newest always). An editor saved by its Save button keeps every save as its own revision. Restore saves the old copy as a new revision, so nothing restored over is lost. The original document stays where it always was: revisions only add.
+`piquet/core.py`, lines 3717–3990. Every editor's save keeps a revision: a copy of the whole document as saved, compressed. Saves by the same person within REV_GAP of the revision they started fold into it, so typing does not make hundreds; a revision is kept REV_KEEP deep and REV_MAX_BYTES at most a document (the newest always). An editor saved by its Save button keeps every save as its own revision. Restore saves the old copy as a new revision, so nothing restored over is lost. The original document stays where it always was: revisions only add.
 
 - **Functions (16):** `edit_actor`, `edit_v`, `_rev_table`, `_rev_raw`, `rev_put`, `rev_list`, `rev_get`, `rev_drop`, `_diff_label`, `_diff_short`, `doc_diff`, `rev_compare`, `rev_restore`, `prov_src`, `prov_clean`, `prov_items`
 
 ## sends that go once
 
-`piquet/core.py`, lines 3990–4029. Each send dialog carries a key of its own: a second press, a double tap or a retried request with the same key gets the first send's answer instead of sending again. A failed send frees its key, so Retry sends. Kept 30 minutes.
+`piquet/core.py`, lines 3991–4030. Each send dialog carries a key of its own: a second press, a double tap or a retried request with the same key gets the first send's answer instead of sending again. A failed send frees its key, so Retry sends. Kept 30 minutes.
 
 - **Functions (1):** `send_once`
 

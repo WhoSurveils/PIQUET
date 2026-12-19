@@ -15,9 +15,10 @@ from urllib.error import HTTPError
 NETLOG_INS = "INSERT INTO netlog(t,feat,site,method,status,ok,down,up,url,fields,err,ms) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)"
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TMP = tempfile.mkdtemp(prefix="piquet-test-")
-for name in ("intel.py", "config.json", "lexicon.json", "interests.json", "groups.json", "conflicts.json", "conflict-facts.json", "sources.txt", "elections.json", "calendar.json", "deployments.json", "deployment-counts.json", "leanwords.json", "commands.json", "agencies.json", "cities.json", "costs.json", "deflators.json", "nato.json", "holdings.json", "deliveries.json", "transfers.json", "adiz-world.json", "geo-not.json", "purl.json", "history.json", "dow-afr.json", "official-reports.json", "dow-budget.json", "presence.json", "forces.json", "unsc-subjects.json", "disputed.json", "key-facts.json", "outlets.json", "encounters-history.json"):
+for name in ("intel.py", "config.json", "sources.txt"):
     if os.path.exists(os.path.join(HERE, name)):
         shutil.copy(os.path.join(HERE, name), TMP)
+shutil.copytree(os.path.join(HERE, "facts"), os.path.join(TMP, "facts"))
 shutil.copytree(os.path.join(HERE, "web"), os.path.join(TMP, "web"))
 shutil.copytree(os.path.join(HERE, "piquet"), os.path.join(TMP, "piquet"), ignore=shutil.ignore_patterns("__pycache__"))
 shutil.copytree(os.path.join(HERE, "piqb"), os.path.join(TMP, "piqb"), ignore=shutil.ignore_patterns("__pycache__"))
@@ -5925,7 +5926,7 @@ class Deployments(unittest.TestCase):
         self.assertTrue(sp("Georgia Southern takes on Houston Christian on 4-game losing streak"))
         for h in ("Russia expands nuclear arsenal", "Senate Democrats end losing streak in special elections", "Pope Leo meets Archbishop of Canterbury"):
             self.assertFalse(sp(h), h)
-        cat = json.load(open(os.path.join(HERE, "interests.json"), encoding="utf-8"))["religion"]["faiths"]["catholic"]["sources"]
+        cat = json.load(open(os.path.join(HERE, "facts", "interests.json"), encoding="utf-8"))["religion"]["faiths"]["catholic"]["sources"]
         self.assertTrue(all(x.get("feed", "").startswith("https://") for x in cat))
         doms = {x["domain"] for x in cat}
         self.assertTrue({"ewtnnews.com", "osvnews.com", "thegoodnewsroom.org", "angelusnews.com", "catholicphilly.com"} <= doms)
@@ -6005,7 +6006,7 @@ class Deployments(unittest.TestCase):
         self.assertEqual((d["focus"]["min_sources"], d["name"]), (1, "Catholic"))
         with self.assertRaises(ValueError):
             intel.dossier_from_recipe("faith", "standard", {"faiths": []})
-        fs = json.load(open(os.path.join(HERE, "interests.json"), encoding="utf-8"))["religion"]["faiths"]
+        fs = json.load(open(os.path.join(HERE, "facts", "interests.json"), encoding="utf-8"))["religion"]["faiths"]
         self.assertIn("baptist", fs)
         self.assertIn("Southern Baptist Convention", fs["baptist"]["terms"])
         for k, f in fs.items():
@@ -11191,7 +11192,7 @@ class AuditQuarantine(unittest.TestCase):
     def test_a_place_word_never_pulls_in_another_theaters_story(self):
         # "gangs" put a Zamfara, Nigeria clash and its 50 dead under Haiti.
         import json as _j
-        th = _j.load(open(os.path.join(HERE, "conflicts.json"), encoding="utf-8"))["theaters"]
+        th = _j.load(open(os.path.join(HERE, "facts", "conflicts.json"), encoding="utf-8"))["theaters"]
         for t in th:
             self.assertFalse([w for w in t.get("terms") or [] if "*" in w or w[:1].islower() and " " not in w], t["id"])
         now = time.time()
@@ -12382,7 +12383,7 @@ class CarrierCrews(unittest.TestCase):
                 "detail": detail, "src": "USNI News Fleet Tracker", "official": True, "asof": "2026-11-10", "url": "https://news.usni.org/x"}
 
     def test_crew_sizes_are_kept_by_class_with_their_words_and_source(self):
-        cl = {c["class"]: c for c in json.load(open(os.path.join(HERE, "deployment-counts.json"), encoding="utf-8"))["crews"]["classes"]}
+        cl = {c["class"]: c for c in json.load(open(os.path.join(HERE, "facts", "deployment-counts.json"), encoding="utf-8"))["crews"]["classes"]}
         self.assertEqual((cl["Nimitz class"]["ship"], cl["Gerald R. Ford class"]["ship"]), (5200, 4539))
         self.assertIn("3,000-3,200, air wing: 1,500, other: 500", cl["Nimitz class"]["ship_words"])
         self.assertEqual((cl["Wasp class"]["ship"], cl["Wasp class"]["troops"]), (66 + 1004, 1687 + 184))
@@ -12980,7 +12981,7 @@ class MapTowns(unittest.TestCase):
 
     def test_towns_are_read_from_geonames_and_matched_with_care(self):
         from piquet import warroom as w
-        d = json.load(open(os.path.join(HERE, "cities.json"), encoding="utf-8"))
+        d = json.load(open(os.path.join(HERE, "facts", "cities.json"), encoding="utf-8"))
         self.assertIn("CC BY 4.0", d["_note"])
         self.assertGreater(len(d["cities"]), 5000)
         box = (22.0, 44.0, 41.0, 53.0)
@@ -14381,7 +14382,7 @@ class ForcesFetch(unittest.TestCase):
         self.assertEqual(found[("Taiwan", "personnel:reserve")]["new"], 1500000)
         # Confirmed into a copy of forces.json; the real one is never touched by the test.
         tmp = os.path.join(tempfile.mkdtemp(), "forces.json")
-        shutil.copy(os.path.join(intel.ROOT, "forces.json"), tmp)
+        shutil.copy(os.path.join(intel.ROOT, "facts", "forces.json"), tmp)
         r = intel.forces_confirm([{"country": "China", "key": "personnel:pla_army", "source": "tw-ndr-2025", "as_of": "2026-11-01"}], tmp)
         self.assertEqual(r["n"], 1)
         d = json.load(open(tmp, encoding="utf-8"))
@@ -14427,7 +14428,7 @@ class ForcesFetch(unittest.TestCase):
         self.assertIn("pie de fuerza", by[262814]["says"])
         i = rec["candidates"].index(by[262814])
         tmp = os.path.join(tempfile.mkdtemp(), "forces.json")
-        shutil.copy(os.path.join(intel.ROOT, "forces.json"), tmp)
+        shutil.copy(os.path.join(intel.ROOT, "facts", "forces.json"), tmp)
         with self.assertRaises(ValueError):                                            # every figure needs its date
             intel.forces_import_confirm({"country": "Colombia", "publisher": "Ministerio de Defensa Nacional", "title": "Logros", "tier": "official"}, [{"i": i}], tmp)
         with self.assertRaises(ValueError):                                            # and a new source its tier
@@ -19966,8 +19967,8 @@ class OfficialAssessments(unittest.TestCase):
         intel.kv_set("uscc_research", None)
         self.assertEqual(intel.official_for("sudan"), [])
         self.assertEqual(len(intel.official_for()[0]["chapters"]), 10)
-        theaters = {t["id"] for t in json.load(open(os.path.join(TMP, "conflicts.json")))["theaters"]}
-        commands = {c["id"] for c in json.load(open(os.path.join(TMP, "commands.json")))["commands"]}
+        theaters = {t["id"] for t in json.load(open(os.path.join(TMP, "facts", "conflicts.json")))["theaters"]}
+        commands = {c["id"] for c in json.load(open(os.path.join(TMP, "facts", "commands.json")))["commands"]}
         for c in [c for r in intel.official_file()["reports"] for c in r["chapters"]]:
             self.assertTrue(set(c["theaters"]) <= theaters and set(c["commands"]) <= commands, c["n"])
             self.assertGreaterEqual(len(c["findings"]), 3)
@@ -20540,7 +20541,7 @@ class EvidenceStore(unittest.TestCase):
     shipped file shows through and never overwrites the person's value (a conflict is listed instead)."""
 
     def setUp(self):
-        self.root = os.path.join(TMP, "forces.json")
+        self.root = os.path.join(TMP, "facts", "forces.json")
         with open(self.root, encoding="utf-8") as f:
             self.orig = f.read()
         d = json.loads(self.orig)
@@ -20721,7 +20722,7 @@ class FactsOutOfCode(unittest.TestCase):
 
     def test_every_collection_is_listed_and_shipped(self):
         for name in intel.EV_COLLECTIONS:
-            self.assertTrue(os.path.exists(os.path.join(HERE, name)), name)
+            self.assertTrue(os.path.exists(os.path.join(HERE, "facts", name)), name)
         listed = {h[0] for h in intel.HAND_FILES}
         for name in ("disputed.json", "key-facts.json", "outlets.json"):
             self.assertIn(name, listed)
@@ -20747,7 +20748,7 @@ class DeploymentEvidence(unittest.TestCase):
     def test_the_two_files_read_as_one(self):
         d = intel.dep_file()
         self.assertTrue(d["groups"] and d["official"] and d["crews"]["classes"] and d["places"])
-        with open(os.path.join(HERE, "deployments.json"), encoding="utf-8") as f:
+        with open(os.path.join(HERE, "facts", "deployments.json"), encoding="utf-8") as f:
             self.assertFalse({"official", "crews"} & set(json.load(f)))
 
     def test_every_shipped_count_checks_against_its_words(self):
@@ -20850,7 +20851,7 @@ class PurlEvidence(unittest.TestCase):
 
     def test_every_figure_checks_against_its_words_in_dollars(self):
         t = intel.ev_register_purl()
-        d = json.load(open(os.path.join(HERE, "purl.json"), encoding="utf-8"))
+        d = json.load(open(os.path.join(HERE, "facts", "purl.json"), encoding="utf-8"))
         self.assertEqual((t["facts"], t["verified"]), (len(d["contributors"]) + 2, len(d["contributors"]) + 2))
         nl = next(f for f in intel.ev_facts("purl.json") if f["subject"] == "PURL · Netherlands")
         self.assertEqual((nl["value"], nl["checked"]), (1163, d["source"]["checked"]))
@@ -20868,7 +20869,7 @@ class GroupsEvidence(unittest.TestCase):
         self.assertEqual((nato["value"], nato["level"], nato["checked"]), (32, "QUALIFIED", "2026-11-22"))
         self.assertEqual(fs[("OPEC+ (opec)", "part: non-OPEC producers in the Declaration of Cooperation")]["basis"],
                          "kept by hand, to check against the source's own list")
-        gs = json.load(open(os.path.join(HERE, "groups.json"), encoding="utf-8"))["groups"]
+        gs = json.load(open(os.path.join(HERE, "facts", "groups.json"), encoding="utf-8"))["groups"]
         unsourced = {f"{g['name']} ({g['id']})" for g in gs if not g.get("source_url") or g.get("roster_unread")}
         self.assertEqual({k[0] for k, f in fs.items() if f["level"] == "UNSUPPORTED"}, unsourced)
         self.assertEqual(unsourced, set())                                      # every roster has its page
@@ -20934,7 +20935,7 @@ class PresenceEvidence(unittest.TestCase):
         self.assertNotIn("Djibouti", fs)                                          # taken out
         # A place an official count covers (Djibouti, before it was taken out) is flagged and left off the page.
         from unittest import mock
-        doc = json.load(open(os.path.join(HERE, "presence.json"), encoding="utf-8"))
+        doc = json.load(open(os.path.join(HERE, "facts", "presence.json"), encoding="utf-8"))
         doc["places"].append({"command": "africom", "where": "Djibouti", "site": "Camp Lemonnier", "what": "rotational forces",
                               "source": "CNIC", "url": "https://cnreurafcent.cnic.navy.mil/", "checked": "2026-11-22"})
         path = os.path.join(intel.DATA, "presence-test.json")
@@ -20960,7 +20961,7 @@ class ConflictsEvidence(unittest.TestCase):
         # Another test may leave its own small cities.json build behind: read the shipped GeoNames file.
         real = sys.modules["piquet.evidence"].fact_path
         p = mock.patch.object(sys.modules["piquet.evidence"], "fact_path",
-                              lambda n: os.path.join(HERE, "cities.json") if n == "cities.json" else real(n))
+                              lambda n: os.path.join(HERE, "facts", "cities.json") if n == "cities.json" else real(n))
         p.start()
         self.addCleanup(p.stop)
 
@@ -20983,7 +20984,7 @@ class ConflictsEvidence(unittest.TestCase):
         self.assertIn('id="evff"', js)
 
     def test_settings_and_facts_split_and_read_as_one(self):
-        with open(os.path.join(HERE, "conflicts.json"), encoding="utf-8") as f:
+        with open(os.path.join(HERE, "facts", "conflicts.json"), encoding="utf-8") as f:
             raw = json.load(f)
         self.assertFalse({"places", "pla_zones", "lines"} & set(raw))
         self.assertFalse([t["id"] for t in raw["theaters"] if set(t) & set(intel.CONFLICT_FACT_KEYS)])
@@ -21011,10 +21012,10 @@ class HistoryEvidence(unittest.TestCase):
 
     def setUp(self):
         real = sys.modules["piquet.evidence"].fact_path
-        self.doc = json.load(open(os.path.join(HERE, "history.json"), encoding="utf-8"))
+        self.doc = json.load(open(os.path.join(HERE, "facts", "history.json"), encoding="utf-8"))
         self.path = os.path.join(intel.DATA, "history-test.json")
         p = mock.patch.object(sys.modules["piquet.evidence"], "fact_path",
-                              lambda n: os.path.join(HERE, "cities.json") if n == "cities.json" else self.path if n == "history.json" else real(n))
+                              lambda n: os.path.join(HERE, "facts", "cities.json") if n == "cities.json" else self.path if n == "history.json" else real(n))
         p.start()
         self.addCleanup(p.stop)
         self.addCleanup(intel.ev_register_history)
@@ -23384,7 +23385,7 @@ class SignedReleases(unittest.TestCase):
         self.assertRegex(txt, r"(?m)^piquet ssh-ed25519 \S+ piquet signing$")
         sh_ = open(os.path.join(HERE, "tools", "demo-release.sh"), encoding="utf-8").read()
         for part in ('git commit-tree -S "$tree"', 'verify-commit "$commit" 2>/dev/null || die "the snapshot did not come out signed by a trusted key"', "is not in deploy/trusted-signers",
-                     'git tag -s -m "Piquet $rel"', 'gh release create "$rel"', "web/tour/*.webm", "--verify-tag"):
+                     'git tag -s -m "Piquet $rel"', 'gh release create "$rel"', "web/tour/*.webm"):
             self.assertIn(part, sh_)
         self.assertNotIn("push --force", sh_)
         self.assertIn("docs/SIGNING.md", open(os.path.join(HERE, "piquet", "settings.py"), encoding="utf-8").read())

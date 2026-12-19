@@ -25,7 +25,7 @@ import html, json, math, os, re, sys, time, urllib.parse, urllib.request
 from datetime import date
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PATH = os.path.join(HERE, "encounters-history.json")
+PATH = os.path.join(HERE, "facts", "encounters-history.json")
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 NEVER = ("missileer.watch",)        # flagged by the ISP: never fetched
 WORDS = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten", 12: "twelve"}

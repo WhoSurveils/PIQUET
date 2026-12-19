@@ -15,7 +15,8 @@ def setUpModule():
     os.makedirs(os.path.join(test_piquet.TMP, "data"), exist_ok=True)
     for name in ("conflicts.json", "conflict-facts.json", "groups.json", "commands.json", "history.json", "forces.json", "holdings.json", "transfers.json",
                  "deliveries.json", "costs.json", "nato.json", "unsc-subjects.json", "cities.json", "geo-not.json", "disputed.json", "encounters-history.json"):
-        src, dst = os.path.join(HERE, name), os.path.join(test_piquet.TMP, name)
+        src, dst = os.path.join(HERE, "facts", name), os.path.join(test_piquet.TMP, "facts", name)
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
         if os.path.exists(src) and not os.path.exists(dst):
             shutil.copy(src, dst)
     if not os.path.isdir(os.path.join(test_piquet.TMP, "piqb")):
@@ -419,7 +420,7 @@ class Personnel(unittest.TestCase):
         self.assertNotIn("no official", intel.sc_us_kind(posts2))
 
     def test_gang_suppression_force_is_named_for_its_mission_and_country(self):
-        with open(os.path.join(HERE, "deployments.json"), encoding="utf-8") as f:
+        with open(os.path.join(HERE, "facts", "deployments.json"), encoding="utf-8") as f:
             groups = json.load(f)["groups"]
         force = next(g for g in groups if "Multinational Security Support" in g.get("terms", []))
         self.assertEqual((force["name"], force["country"], force["kind"]),
@@ -2870,7 +2871,7 @@ class EncounterHistory(unittest.TestCase):
     """2026-12-05: the hand-kept records since 1990, each sourced, with the craft, response and outcome where stated."""
 
     def test_every_record_is_sourced_and_russia_nato_reaches_back(self):
-        doc = json.load(open(os.path.join(HERE, "encounters-history.json"), encoding="utf-8"))
+        doc = json.load(open(os.path.join(HERE, "facts", "encounters-history.json"), encoding="utf-8"))
         for r in doc["records"]:
             self.assertTrue(r["url"].startswith("https://") and r["stated_by"] and r["day"] >= "1990", r["title"][:60])
             self.assertIn(r["stance"], ("record", "claim", "reported"))
@@ -3107,7 +3108,7 @@ class EncounterHistoryChecked(unittest.TestCase):
     that passed are printed."""
 
     def test_every_record_passed_its_page_check(self):
-        doc = json.load(open(os.path.join(HERE, "encounters-history.json"), encoding="utf-8"))
+        doc = json.load(open(os.path.join(HERE, "facts", "encounters-history.json"), encoding="utf-8"))
         bad = [(r["day"], r["side_a"]) for r in doc["records"] if not (r.get("check") or {}).get("ok")]
         self.assertFalse(bad)
         for r in doc["records"]:
@@ -3181,7 +3182,7 @@ class EncounterCountsOnTheirPage(unittest.TestCase):
         self.assertEqual((f15["n"], f15["count_url"], f15["count_by"]), (8, "https://b.example", "Japan MOD"))
 
     def test_every_count_printed_was_found_beside_its_craft(self):
-        doc = json.load(open(os.path.join(HERE, "encounters-history.json"), encoding="utf-8"))
+        doc = json.load(open(os.path.join(HERE, "facts", "encounters-history.json"), encoding="utf-8"))
         for r in doc["records"]:
             ks = r["check"].get("craft")
             self.assertIsNotNone(ks, r["day"])
@@ -3846,7 +3847,7 @@ class PiqbReads(unittest.TestCase):
         self.assertEqual([(r[1], r[3]) for r in rows], [("A on 24 August", "u1"), ("over 90% in December", "u0"), ("One fact.", "u2")])
 
     def test_history_facts_are_printed_words_with_a_source(self):
-        doc = json.load(open(os.path.join(HERE, "history.json"), encoding="utf-8"))
+        doc = json.load(open(os.path.join(HERE, "facts", "history.json"), encoding="utf-8"))
         for t in doc["theaters"].values():
             for e in t["entries"]:
                 if ";" in e["text"]:

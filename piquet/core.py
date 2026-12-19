@@ -110,8 +110,9 @@ CFG = json.load(open(os.path.join(ROOT, "config.json"), encoding="utf-8"))
 if os.path.exists(os.path.join(ROOT, "config.local.json")):
     for _k, _v in json.load(open(os.path.join(ROOT, "config.local.json"), encoding="utf-8")).items():
         CFG[_k] = {**CFG[_k], **_v} if isinstance(_v, dict) and isinstance(CFG.get(_k), dict) else _v
-LEX_BASE = json.load(open(os.path.join(ROOT, "lexicon.json"), encoding="utf-8"))
+LEX_BASE = json.load(open(os.path.join(ROOT, "facts", "lexicon.json"), encoding="utf-8"))
 DATA = os.path.join(ROOT, "data")
+FACTS = os.path.join(ROOT, "facts")   # the shipped fact files and word lists
 
 
 def fact_path(name):
@@ -119,7 +120,7 @@ def fact_path(name):
     with the person's layers, or a file rebuilt from its open source; piquet/evidence.py) when there is one, else
     the shipped file."""
     v = os.path.join(DATA, "views", name)
-    return v if os.path.exists(v) else os.path.join(ROOT, name)
+    return v if os.path.exists(v) else os.path.join(ROOT, "facts", name)
 # The reader's own word lists (Settings, Words) live beside the data, so an update never touches them.
 # Each list there replaces the shipped one of the same name; names Piquet does not ship are ignored.
 LEX_LOCAL = os.path.join(DATA, "lexicon.local.json")

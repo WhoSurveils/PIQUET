@@ -120,8 +120,10 @@ def clean_copy(dest, data=None):
     """The clean instance: code and settings only, an empty data folder (with the running copy's GeoNames download,
     when it has one, since that is an open source a new instance fetches, not a shipped fact)."""
     for n in CLEAN_KEEP:
-        if os.path.exists(os.path.join(HERE, n)):
-            shutil.copy(os.path.join(HERE, n), dest)
+        sub = "" if os.path.exists(os.path.join(HERE, n)) else "facts"          # word lists live with the facts
+        if os.path.exists(os.path.join(HERE, sub, n)):
+            os.makedirs(os.path.join(dest, sub), exist_ok=True)
+            shutil.copy(os.path.join(HERE, sub, n), os.path.join(dest, sub))
     for d in CLEAN_DIRS:
         shutil.copytree(os.path.join(HERE, d), os.path.join(dest, d), ignore=shutil.ignore_patterns("__pycache__"))
     os.makedirs(os.path.join(dest, "data"))
@@ -150,10 +152,10 @@ def clean_proof(timeout=300):
         if len(out) < 2:
             return {"ok": False, "error": (p.stderr or p.stdout)[-2000:], "at": time.time()}
         rep = json.loads(out[1])
-        shipped = [f for f in os.listdir(HERE) if f.endswith(".json") and f not in CLEAN_KEEP]
+        shipped = [f for f in os.listdir(os.path.join(HERE, "facts")) if f.endswith(".json") and f not in CLEAN_KEEP]
         probed = {x["file"] for x in rep["files"]}
         rep.update(ok=all(x["state"] != "failing" for x in rep["files"]) and all(x["ok"] for x in rep["pages"]),
-                   at=time.time(), kept=list(CLEAN_KEEP), unprobed=sorted(set(shipped) - probed - {"package.json", "config.local.json"}),
+                   at=time.time(), kept=list(CLEAN_KEEP), unprobed=sorted(set(shipped) - probed),
                    counts={s: sum(1 for x in rep["files"] if x["state"] == s) for s in ("filled", "empty", "failing")})
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
